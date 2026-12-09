@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[AI Study #1] ML - Workflow | oerreo.log</title><meta name="description" content="학부연구생 시절 공부한 AI 내용. 위키독스, 유튜브, 여러 서적 등을 참고함. **Machine Learning Workflow** 1. **Acquisition** (수집) 데이터 수집(data set) In NLP : 자연어 데이터를 말뭉치 or 코퍼스(corpus) → 조사나 연구 목적에 의해서 특정 도메인으로부터 수집된 텍스트 집">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[AI Study #1] ML - Workflow</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2026-04-17T11:13:13.718Z">2026년 4월 17일</time></div>
+<ul class="tags" aria-label="태그"><li><a href="../../?tag=AI">AI</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=Machine%20Learning">Machine Learning</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a aria-current="page" href="../../post/AI-Study-ML-Workflow/">[AI Study #1] ML - Workflow</a></li><li><a href="../../post/AI-Study-2-Concepts/">[AI Study #2] ML - Concepts</a></li><li><a href="../../post/AI-Study-3-ML-Autograd/">[AI Study #3] ML - Autograd</a></li><li><a href="../../post/AI-Study-4-ML-Operating-Vector-and-Matrix/">[AI Study #4] ML - Operating Vector and Matrix</a></li><li><a href="../../post/AI-Study-5-ML-Hypothesis-Activation-Function/">[AI Study #5] ML - Hypothesis &amp; Activation Function</a></li><li><a href="../../post/AI-Study-6-ML-Loss-Function/">[AI Study #6] ML - Loss Function</a></li></ol></details>
+<span class="series-pages">1/6  <a href="../../post/AI-Study-2-Concepts/" aria-label="시리즈 다음 글">›</a></span></div></section>
+<img class="article-cover" src="../../media/d3a2443137d544a919351b22.png" alt="" decoding="async">
+
+<div class="prose"><blockquote>
+<p>학부연구생 시절 공부한 AI 내용. 위키독스, 유튜브, 여러 서적 등을 참고함.</p>
+</blockquote>
+<blockquote>
+<p><strong>Machine Learning Workflow</strong></p>
+</blockquote>
+<p><img src="../../media/d3a2443137d544a919351b22.png" alt="" loading="lazy" decoding="async" /></p>
+<ol>
+<li>
+<p><strong>Acquisition</strong> (수집)</p>
+<ul>
+<li>데이터 수집(data set)</li>
+<li>In NLP : 자연어 데이터를 말뭉치 or 코퍼스(corpus) → 조사나 연구 목적에 의해서 특정 도메인으로부터 수집된 텍스트 집합</li>
+</ul>
+</li>
+<li>
+<p><strong>Inspectionand Exploration</strong> (점검 및 탐색) or <strong>Exploratory Data Analysis, EDA</strong> (탐색적 데이터 분석)</p>
+<ul>
+<li>데이터의 구조, 노이즈 데이터, 머신 러닝 적용을 위해서 데이터를 어떻게 정제해야하는지</li>
+<li>독립 변수, 종속 변수, 변수 유형, 변수의 데이터 타입 등을 점검하며 데이터의 특징과 내재하는 구조적 관계를 파악</li>
+<li>시각화와 간단한 통계 테스트를 진행하기도</li>
+</ul>
+</li>
+<li>
+<p><strong>Preprocessing and Cleaning</strong> (전처리 및 정제)</p>
+<ul>
+<li>In NLP : 토큰화, 정제, 정규화, 불용어 제거 등</li>
+<li>까다로운 전처리의 경우에는 전처리 과정에서 머신 러닝이 사용되기도</li>
+</ul>
+</li>
+<li>
+<p><strong>Modeling and Training</strong> (모델링 및 훈련)</p>
+<ul>
+<li>
+<p>모델링 : 머신 러닝에 대한 코드를 작성하는 단계</p>
+<ul>
+<li>적절한 머신 러닝 알고리즘을 선택</li>
+</ul>
+</li>
+<li>
+<p>훈련 : 전처리가 완료 된 데이터를 ML알고리즘을 통해 기계에게 학습(training)(훈련)</p>
+</li>
+<li>
+<p>그 후에 기계는 우리가 원하는 태스크(task)인 기계 번역, 음성 인식, 텍스트 분류 등의 자연어 처리 작업을 수행할 수 있게 됨.</p>
+</li>
+<li>
+<p>Division of Data set</p>
+<p><img src="https://prod-files-secure.s3.us-west-2.amazonaws.com/3d9973c0-47d4-4e7f-b987-d34e14492e4c/0069ff06-9204-41b1-abce-0184fb42d5a6/Untitled.png" alt="Untitled" loading="lazy" decoding="async" /></p>
+</li>
+<li>
+<p>데이터 중 일부는 테스트용으로 남겨두고 훈련용 데이터만 훈련에 사용해야 함.</p>
+<ul>
+<li>현재 성능 측정 및 과적합(overfitting) 상황 방지</li>
+</ul>
+</li>
+<li>
+<p>훈련용, 검증용, 테스트용이 더 좋음.</p>
+<ul>
+<li>훈련용-학습지, 검증용-모의고사, 테스트용-수능 시험</li>
+<li>Validation : 훈련용 데이터로 얼마나 제대로 학습이 되었는지 판단.
+<ul>
+<li>모델의 성능을 개선하는데 사용.</li>
+</ul>
+</li>
+<li>Testing : 모델의 최종 성능을 평가하는 데이터
+<ul>
+<li>모델의 성능을 수치화하여 평가하기 위해 사용 = 채점</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Evaluation</strong> (평가)</p>
+<ul>
+<li>기계가 예측한 데이터가 테스트용 데이터의 실제 정답과 얼마나 가까운지를 측정</li>
+</ul>
+</li>
+<li>
+<p><strong>Deploment</strong> (배포)</p>
+<ul>
+<li>평가 단계에서 성공적으로 훈련이 된 것으로 판단되면, 완성된 모델을 배포</li>
+<li>완성된 모델에 대한 전체적인 피드백으로 인해 모델을 업데이트 해야하는 상황이 온다면 수집 단계로 돌아갈 수 있음.</li>
+</ul>
+</li>
+</ol>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/AI-Study-ML-Workflow">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

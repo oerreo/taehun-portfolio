@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[HDLBits #11~15] Vectors - 1 | oerreo.log</title><meta name="description" content="#11 Vectors 벡터 선언: n-bits에 대해 [n-1:0]으로 선언 #12 Vectors in more detail Declaring Vectors 벡터는 유사한 시그널들을 묶어둔 것. 예를 들어, wire로 선언 시 n개의 wire를 그룹으로 하는 벡터인 것. Endian을 다르게 선언할 수 있지만, 하나로 통일하는 게 좋음. ">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[HDLBits #11~15] Vectors - 1</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2026-04-11T11:56:32.307Z">2026년 4월 11일</time></div>
+<ul class="tags" aria-label="태그"><li><a href="../../?tag=RTL">RTL</a></li><li><a href="../../?tag=Verilog">Verilog</a></li><li><a href="../../?tag=VerilogHDL">VerilogHDL</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=Verilog%20Coding%20Test">Verilog Coding Test</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a href="../../post/HDLBits-14-Basics-1/">[HDLBits #1~4] Basics - 1</a></li><li><a href="../../post/HDLBits-510-Basics-2/">[HDLBits #5~10] Basics - 2</a></li><li><a aria-current="page" href="../../post/HDLBits-1115-Vectors-1/">[HDLBits #11~15] Vectors - 1</a></li><li><a href="../../post/HDLBits-1619-Vectors-2/">[HDLBits #16~19] Vectors - 2</a></li></ol></details>
+<span class="series-pages">3/4 <a href="../../post/HDLBits-510-Basics-2/" aria-label="시리즈 이전 글">‹</a> <a href="../../post/HDLBits-1619-Vectors-2/" aria-label="시리즈 다음 글">›</a></span></div></section>
+
+<aside class="toc"><details><summary>목차</summary><ul><li data-level="1"><a href="#11-vectors">#11 Vectors</a></li><li data-level="1"><a href="#12-vectors-in-more-detail">#12 Vectors in more detail</a></li><li data-level="3"><a href="#declaring-vectors">Declaring Vectors</a></li><li data-level="3"><a href="#implicit-nets">Implicit nets</a></li><li data-level="3"><a href="#unpacked-vs-packed-arrays">Unpacked vs. Packed Arrays</a></li><li data-level="3"><a href="#accessing-vector-elements-part-select">Accessing Vector Elements: Part-Select</a></li><li data-level="1"><a href="#13-vector-part-select">#13 Vector part select</a></li><li data-level="1"><a href="#14-vector-gates">#14 Vector gates</a></li><li data-level="1"><a href="#15-four-input-gates">#15 Four-input gates</a></li></ul></details></aside>
+<div class="prose"><h2 id="11-vectors">#11 Vectors</h2>
+<ul>
+<li>벡터 선언: n-bits에 대해 [n-1:0]으로 선언</li>
+</ul>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C5E478">EX</span></span>
+<span class="line"><span style="color:#C792EA">wire</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">99</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">my_vector</span><span style="color:#D6DEEB">;      </span><span style="color:#637777;font-style:italic">// 100-element 벡터 선언</span></span>
+<span class="line"><span style="color:#C792EA">assign</span><span style="color:#C5E478"> out</span><span style="color:#7FDBCA"> =</span><span style="color:#C5E478"> my_vector</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">10</span><span style="color:#D6DEEB">]; </span><span style="color:#637777;font-style:italic">// 인덱싱, 슬라이싱으로 특정 비트만 드라이브 가능</span></span>
+<span class="line"></span></code></pre>
+<p><img src="../../media/eb9c01615c3784c05a860580.png" alt="" loading="lazy" decoding="async" /></p>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">module</span><span style="color:#D6DEEB"> top_module(</span></span>
+<span class="line"><span style="color:#C792EA">	input</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">2</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">vec</span><span style="color:#D6DEEB">, </span></span>
+<span class="line"><span style="color:#C792EA">	output</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">2</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">outv</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">	output</span><span style="color:#C5E478"> o2</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">	output</span><span style="color:#C5E478"> o1</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">	output</span><span style="color:#C5E478"> o0</span></span>
+<span class="line"><span style="color:#D6DEEB">);</span></span>
+<span class="line"><span style="color:#D6DEEB">	</span></span>
+<span class="line"><span style="color:#C792EA">	assign</span><span style="color:#C5E478"> outv</span><span style="color:#7FDBCA"> =</span><span style="color:#C5E478"> vec</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">	assign</span><span style="color:#C5E478"> o0</span><span style="color:#7FDBCA"> =</span><span style="color:#C5E478"> vec</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">];</span></span>
+<span class="line"><span style="color:#C792EA">	assign</span><span style="color:#C5E478"> o1</span><span style="color:#7FDBCA"> =</span><span style="color:#C5E478"> vec</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">1</span><span style="color:#D6DEEB">];</span></span>
+<span class="line"><span style="color:#C792EA">	assign</span><span style="color:#C5E478"> o2</span><span style="color:#7FDBCA"> =</span><span style="color:#C5E478"> vec</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">2</span><span style="color:#D6DEEB">];</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">    // assign {o2, o1, o0} = vec;도 가능</span></span>
+<span class="line"><span style="color:#D6DEEB">	</span></span>
+<span class="line"><span style="color:#C792EA">endmodule</span></span>
+<span class="line"></span>
+<span class="line"></span></code></pre>
+<h2 id="12-vectors-in-more-detail">#12 Vectors in more detail</h2>
+<h4 id="declaring-vectors">Declaring Vectors</h4>
+<ul>
+<li>벡터는 유사한 시그널들을 묶어둔 것.</li>
+<li>예를 들어, wire로 선언 시 n개의 wire를 그룹으로 하는 벡터인 것.</li>
+<li>Endian을 다르게 선언할 수 있지만, 하나로 통일하는 게 좋음.
+<ul>
+<li>물론, 엔디안은 <strong>바이트</strong> 개념이기에 위는 인덱스 방향일 뿐이니, 헷갈리지 말 것.</li>
+<li>디버깅, ILA, 주소 계산 다 편하게 [n-1:0]으로 쓰자.</li>
+</ul>
+</li>
+</ul>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C5E478">type</span><span style="color:#D6DEEB"> [</span><span style="color:#C5E478">upper</span><span style="color:#D6DEEB">:</span><span style="color:#C5E478">lower</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">vector_name</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C5E478">EX</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">wire</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">7</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">w</span><span style="color:#D6DEEB">;         </span><span style="color:#637777;font-style:italic">// 8-bit wire</span></span>
+<span class="line"><span style="color:#C792EA">reg</span><span style="color:#D6DEEB">  [</span><span style="color:#F78C6C">4</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">1</span><span style="color:#D6DEEB">] </span><span style="color:#F78C6C">x</span><span style="color:#D6DEEB">;         </span><span style="color:#637777;font-style:italic">// 4-bit reg</span></span>
+<span class="line"><span style="color:#C792EA">output</span><span style="color:#C792EA"> reg</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">y</span><span style="color:#D6DEEB">;   </span><span style="color:#637777;font-style:italic">// 1-bit reg, output port, 1비트여도 벡터</span></span>
+<span class="line"><span style="color:#C792EA">input</span><span style="color:#C792EA"> wire</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">3</span><span style="color:#D6DEEB">:</span><span style="color:#7FDBCA">-</span><span style="color:#F78C6C">2</span><span style="color:#D6DEEB">] </span><span style="color:#F78C6C">z</span><span style="color:#D6DEEB">;  </span><span style="color:#637777;font-style:italic">// 6-bit wire input (negative ranges도 가능)</span></span>
+<span class="line"><span style="color:#C792EA">output</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">3</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">a</span><span style="color:#D6DEEB">;       </span><span style="color:#637777;font-style:italic">// 4-bit output wire. type 없이 port만 설정하면 자동으로 wire</span></span>
+<span class="line"><span style="color:#C792EA">wire</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">7</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">b</span><span style="color:#D6DEEB">;         </span><span style="color:#637777;font-style:italic">// 8-bit wire where b[0]이 MSB가 됨.(Big Endian)</span></span>
+<span class="line"></span>
+<span class="line"></span></code></pre>
+<h4 id="implicit-nets">Implicit nets</h4>
+<ul>
+<li>선언을 하지 않고 assign 시 벡터는 항상 1bit wire로 생성됨. 이를 Implicit net이라고 함.</li>
+<li>이는 시스템에 악영향을 주고, 디버깅 시 불리함.(컴파일은 되지만, 시뮬레이션 결과만 달라질 수 있음.)</li>
+<li>따라서, 아래 코드 추가해서 막는 게 좋음.</li>
+</ul>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">`default_nettype</span><span style="color:#C5E478"> none</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>아래 Implicit nets의 예시</li>
+</ul>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">wire</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">2</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">a</span><span style="color:#D6DEEB">, </span><span style="color:#C5E478">c</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">assign</span><span style="color:#C5E478"> a</span><span style="color:#7FDBCA"> =</span><span style="color:#F78C6C"> 3'b101</span><span style="color:#D6DEEB">;  </span><span style="color:#637777;font-style:italic">// a = 101</span></span>
+<span class="line"><span style="color:#C792EA">assign</span><span style="color:#C5E478"> b</span><span style="color:#7FDBCA"> =</span><span style="color:#C5E478"> a</span><span style="color:#D6DEEB">;       </span><span style="color:#637777;font-style:italic">// b =   1  implicitly-created wire</span></span>
+<span class="line"><span style="color:#C792EA">assign</span><span style="color:#C5E478"> c</span><span style="color:#7FDBCA"> =</span><span style="color:#C5E478"> b</span><span style="color:#D6DEEB">;       </span><span style="color:#637777;font-style:italic">// c = 001  &lt;-- bug, 원래는 c = a처럼 할당되어야 함.</span></span>
+<span class="line"><span style="color:#C5E478">my_module</span><span style="color:#C5E478"> i1</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">d</span><span style="color:#D6DEEB">,</span><span style="color:#C5E478">e</span><span style="color:#D6DEEB">); </span><span style="color:#637777;font-style:italic">// 포트에 매핑되는 d, e도 선언이 안 되어 있다면, 똑같이 생성됨.</span></span>
+<span class="line"><span style="color:#D6DEEB">                    </span></span>
+<span class="line"></span></code></pre>
+<h4 id="unpacked-vs-packed-arrays">Unpacked vs. Packed Arrays</h4>
+<ul>
+<li>packed: 비트들이 붙어서 하나의 값 (vector) =&gt; Bit-width
+<ul>
+<li>AXI 데이터, BRAM 데이터 → vector로 packed인 경우가 많음.</li>
+</ul>
+</li>
+<li>unpacked: 값들이 여러 개 모인 배열 (array)
+<ul>
+<li>메모리 구조 → unpacked (mem[addr])</li>
+</ul>
+</li>
+</ul>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">reg</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">7</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">mem</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">255</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">];   </span><span style="color:#637777;font-style:italic">// 256개의 8-bit 레지스터</span></span>
+<span class="line"><span style="color:#C792EA">reg</span><span style="color:#C5E478"> mem2</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">28</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">];         </span><span style="color:#637777;font-style:italic">// 29개의 1-bit reg</span></span>
+<span class="line"></span></code></pre>
+<h4 id="accessing-vector-elements-part-select">Accessing Vector Elements: Part-Select</h4>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">assign</span><span style="color:#C5E478"> w</span><span style="color:#7FDBCA"> =</span><span style="color:#C5E478"> a</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>
+<p>여기서 w의 bit-width가 a보다 크다면, w가 signed, unsigned 선언 여부에 따라 상위 비트가 채워짐.</p>
+<ul>
+<li>Signed: Sign Extension</li>
+<li>Unsigned: Zero Extension</li>
+</ul>
+</li>
+<li>
+<p>아래는 Part-select. (인덱싱과 슬라이싱)</p>
+</li>
+<li>
+<p>벡터(n-bit data)에서 특정 부분 추출 -&gt; 시그널에서 일부를 추출하는 것과 같음.</p>
+</li>
+</ul>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C5E478">w</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">3</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">]      </span><span style="color:#637777;font-style:italic">// 하위 4비트</span></span>
+<span class="line"><span style="color:#F78C6C">x</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">1</span><span style="color:#D6DEEB">]        </span><span style="color:#637777;font-style:italic">// 1번째 비트</span></span>
+<span class="line"><span style="color:#F78C6C">x</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">1</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">1</span><span style="color:#D6DEEB">]      </span><span style="color:#637777;font-style:italic">// 1번째 비트. 그냥 range 표현</span></span>
+<span class="line"><span style="color:#F78C6C">z</span><span style="color:#D6DEEB">[</span><span style="color:#7FDBCA">-</span><span style="color:#F78C6C">1</span><span style="color:#D6DEEB">:</span><span style="color:#7FDBCA">-</span><span style="color:#F78C6C">2</span><span style="color:#D6DEEB">]    </span><span style="color:#637777;font-style:italic">// 하위 2비트</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>MSB→LSB의 인덱스 방향(내림차순)으로 슬라이싱.
+<ul>
+<li>즉, 엔디안에 따라 [3:0], [0:3] 등 달라질 수 있지만, 통일할 것.</li>
+</ul>
+</li>
+</ul>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C5E478">b</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">3</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">]      </span><span style="color:#637777;font-style:italic">// 빅-엔디안이라면, 이건 잘못된 것.</span></span>
+<span class="line"><span style="color:#C5E478">b</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">3</span><span style="color:#D6DEEB">]      </span><span style="color:#637777;font-style:italic">// 상위 4비트.</span></span>
+<span class="line"><span style="color:#C792EA">assign</span><span style="color:#C5E478"> w</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">3</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#7FDBCA">=</span><span style="color:#C5E478"> b</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">3</span><span style="color:#D6DEEB">];    </span><span style="color:#637777;font-style:italic">// b의 상위 4 bit를 w의 하위 4 bit에 할당. </span></span>
+<span class="line"><span style="color:#637777;font-style:italic">// w[3]=b[0], w[2]=b[1], ...</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>16bit data의 예로, 상위 byte, 하위 byte 구분해서 사용하기 용의함.</li>
+</ul>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C5E478">data</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">15</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">8</span><span style="color:#D6DEEB">]   </span><span style="color:#637777;font-style:italic">// 상위 바이트</span></span>
+<span class="line"><span style="color:#C5E478">data</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">7</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">]    </span><span style="color:#637777;font-style:italic">// 하위 바이트</span></span>
+<span class="line"></span></code></pre>
+<p><img src="../../media/6135bd3d1fab331d12f0f924.png" alt="" loading="lazy" decoding="async" /></p>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">module</span><span style="color:#D6DEEB"> top_module (</span></span>
+<span class="line"><span style="color:#C792EA">	input</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">15</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">in</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">	output</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">7</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">out_hi</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">	output</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">7</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">out_lo</span></span>
+<span class="line"><span style="color:#D6DEEB">);</span></span>
+<span class="line"><span style="color:#D6DEEB">	</span></span>
+<span class="line"><span style="color:#C792EA">	assign</span><span style="color:#C5E478"> out_hi</span><span style="color:#7FDBCA"> =</span><span style="color:#C5E478"> in</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">15</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">8</span><span style="color:#D6DEEB">];</span></span>
+<span class="line"><span style="color:#C792EA">	assign</span><span style="color:#C5E478"> out_lo</span><span style="color:#7FDBCA"> =</span><span style="color:#C5E478"> in</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">7</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">];</span></span>
+<span class="line"><span style="color:#D6DEEB">	</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">	// Concatenation: assign {out_hi, out_lo} = in;</span></span>
+<span class="line"><span style="color:#D6DEEB">	</span></span>
+<span class="line"><span style="color:#C792EA">endmodule</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>Concat 연산자를 사용해서 가능하지만, 명시적으로 할당해주는 것이 실무에서 디버깅하기에 유리해 보임.
+<ul>
+<li>Concat은 bit가 정확히 표현되지 않기 때문에?</li>
+</ul>
+</li>
+</ul>
+<h2 id="13-vector-part-select">#13 Vector part select</h2>
+<ul>
+<li>Little Endian을 Big Endian으로 바꾸는 문제
+<img src="../../media/21d51dde37fd8bee0dfc454a.png" alt="" loading="lazy" decoding="async" /></li>
+</ul>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">module</span><span style="color:#D6DEEB"> top_module( </span></span>
+<span class="line"><span style="color:#C792EA">    input</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">31</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">in</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    output</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">31</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">out</span><span style="color:#D6DEEB"> );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">    assign</span><span style="color:#C5E478"> out</span><span style="color:#7FDBCA"> =</span><span style="color:#D6DEEB"> {</span><span style="color:#C5E478">in</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">7</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">], </span><span style="color:#C5E478">in</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">15</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">8</span><span style="color:#D6DEEB">], </span><span style="color:#C5E478">in</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">23</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">16</span><span style="color:#D6DEEB">], </span><span style="color:#C5E478">in</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">31</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">24</span><span style="color:#D6DEEB">]};</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">endmodule</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>이 문제는 엔디안을 뒤집는 것이 명확히 표현되므로, Concat으로 사용해도 괜찮음.</li>
+</ul>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">	assign</span><span style="color:#C5E478"> out</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">31</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">24</span><span style="color:#D6DEEB">] </span><span style="color:#7FDBCA">=</span><span style="color:#C5E478"> in</span><span style="color:#D6DEEB">[ </span><span style="color:#F78C6C">7</span><span style="color:#D6DEEB">: </span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">];	</span></span>
+<span class="line"><span style="color:#C792EA">	assign</span><span style="color:#C5E478"> out</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">23</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">16</span><span style="color:#D6DEEB">] </span><span style="color:#7FDBCA">=</span><span style="color:#C5E478"> in</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">15</span><span style="color:#D6DEEB">: </span><span style="color:#F78C6C">8</span><span style="color:#D6DEEB">];	</span></span>
+<span class="line"><span style="color:#C792EA">	assign</span><span style="color:#C5E478"> out</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">15</span><span style="color:#D6DEEB">: </span><span style="color:#F78C6C">8</span><span style="color:#D6DEEB">] </span><span style="color:#7FDBCA">=</span><span style="color:#C5E478"> in</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">23</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">16</span><span style="color:#D6DEEB">];	</span></span>
+<span class="line"><span style="color:#C792EA">	assign</span><span style="color:#C5E478"> out</span><span style="color:#D6DEEB">[ </span><span style="color:#F78C6C">7</span><span style="color:#D6DEEB">: </span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#7FDBCA">=</span><span style="color:#C5E478"> in</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">31</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">24</span><span style="color:#D6DEEB">];	</span></span>
+<span class="line"></span></code></pre>
+<h2 id="14-vector-gates">#14 Vector gates</h2>
+<p><img src="../../media/44f708e1ca0b401a463e7a64.png" alt="" loading="lazy" decoding="async" /></p>
+<ul>
+<li>bitwise 연산은 <code>&amp;, |</code>으로 연산자 하나로 사용
+<ul>
+<li>마스크, 비트 조작, ALU 연산 등에 사용</li>
+</ul>
+</li>
+<li>logical 연산은 <code>&amp;&amp;, ||</code>으로 연산자 2개 사용
+<ul>
+<li>if 조건, enable 신호 등에 사용</li>
+</ul>
+</li>
+</ul>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">module</span><span style="color:#D6DEEB"> top_module(</span></span>
+<span class="line"><span style="color:#C792EA">	input</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">2</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">a</span><span style="color:#D6DEEB">, </span></span>
+<span class="line"><span style="color:#C792EA">	input</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">2</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">b</span><span style="color:#D6DEEB">, </span></span>
+<span class="line"><span style="color:#C792EA">	output</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">2</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">out_or_bitwise</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">	output</span><span style="color:#C5E478"> out_or_logical</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">	output</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">5</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">out_not</span></span>
+<span class="line"><span style="color:#D6DEEB">);</span></span>
+<span class="line"><span style="color:#D6DEEB">	</span></span>
+<span class="line"><span style="color:#C792EA">	assign</span><span style="color:#C5E478"> out_or_bitwise</span><span style="color:#7FDBCA"> =</span><span style="color:#C5E478"> a</span><span style="color:#7FDBCA"> |</span><span style="color:#C5E478"> b</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">	assign</span><span style="color:#C5E478"> out_or_logical</span><span style="color:#7FDBCA"> =</span><span style="color:#C5E478"> a</span><span style="color:#7FDBCA"> ||</span><span style="color:#C5E478"> b</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">	assign</span><span style="color:#C5E478"> out_not</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">2</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#7FDBCA">=</span><span style="color:#7FDBCA"> ~</span><span style="color:#C5E478">a</span><span style="color:#D6DEEB">;	</span></span>
+<span class="line"><span style="color:#C792EA">	assign</span><span style="color:#C5E478"> out_not</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">5</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">3</span><span style="color:#D6DEEB">] </span><span style="color:#7FDBCA">=</span><span style="color:#7FDBCA"> ~</span><span style="color:#C5E478">b</span><span style="color:#D6DEEB">;	</span></span>
+<span class="line"><span style="color:#D6DEEB">	</span></span>
+<span class="line"><span style="color:#C792EA">endmodule</span></span>
+<span class="line"></span></code></pre>
+<h2 id="15-four-input-gates">#15 Four-input gates</h2>
+<p><img src="../../media/702f67ae8bee46856b777419.png" alt="" loading="lazy" decoding="async" /></p>
+<ul>
+<li>Reduction operator 사용하기!!!</li>
+</ul>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">module</span><span style="color:#D6DEEB"> top_module( </span></span>
+<span class="line"><span style="color:#C792EA">    input</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">3</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">in</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    output</span><span style="color:#C5E478"> out_and</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    output</span><span style="color:#C5E478"> out_or</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    output</span><span style="color:#C5E478"> out_xor</span></span>
+<span class="line"><span style="color:#D6DEEB">);</span></span>
+<span class="line"><span style="color:#D6DEEB">    </span></span>
+<span class="line"><span style="color:#C792EA">    assign</span><span style="color:#C5E478"> out_and</span><span style="color:#7FDBCA"> =</span><span style="color:#7FDBCA"> &amp;</span><span style="color:#C5E478">in</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">    assign</span><span style="color:#C5E478"> out_or</span><span style="color:#7FDBCA">  =</span><span style="color:#7FDBCA"> |</span><span style="color:#C5E478">in</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">    assign</span><span style="color:#C5E478"> out_xor</span><span style="color:#7FDBCA"> =</span><span style="color:#D6DEEB"> ^</span><span style="color:#C5E478">in</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">endmodule</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>Reduction operator는 각 벡터를 1bit로 줄여줌.</li>
+<li>즉, 아래와 같은 연산.</li>
+</ul>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">assign</span><span style="color:#C5E478"> out_and</span><span style="color:#7FDBCA"> =</span><span style="color:#C5E478"> in</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">3</span><span style="color:#D6DEEB">] </span><span style="color:#7FDBCA">&amp;</span><span style="color:#C5E478"> in</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">2</span><span style="color:#D6DEEB">] </span><span style="color:#7FDBCA">&amp;</span><span style="color:#C5E478"> in</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">1</span><span style="color:#D6DEEB">] </span><span style="color:#7FDBCA">&amp;</span><span style="color:#C5E478"> in</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">]; </span></span>
+<span class="line"><span style="color:#C792EA">assign</span><span style="color:#C5E478"> out_or</span><span style="color:#7FDBCA">  =</span><span style="color:#C5E478"> in</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">3</span><span style="color:#D6DEEB">] </span><span style="color:#7FDBCA">|</span><span style="color:#C5E478"> in</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">2</span><span style="color:#D6DEEB">] </span><span style="color:#7FDBCA">|</span><span style="color:#C5E478"> in</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">1</span><span style="color:#D6DEEB">] </span><span style="color:#7FDBCA">|</span><span style="color:#C5E478"> in</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">]; </span></span>
+<span class="line"><span style="color:#C792EA">assign</span><span style="color:#C5E478"> out_xor</span><span style="color:#7FDBCA"> =</span><span style="color:#C5E478"> in</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">3</span><span style="color:#D6DEEB">] ^ </span><span style="color:#C5E478">in</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">2</span><span style="color:#D6DEEB">] ^ </span><span style="color:#C5E478">in</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">1</span><span style="color:#D6DEEB">] ^ </span><span style="color:#C5E478">in</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">];</span></span>
+<span class="line"></span></code></pre>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/HDLBits-1115-Vectors-1">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

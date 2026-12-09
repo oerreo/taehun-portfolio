@@ -1,0 +1,13 @@
+{
+  "slug": "Technical-Interview-3-Digital-Logic-Circuit",
+  "title": "[Technical Interview #3] Digital Logic Circuit\n",
+  "date": "2026-05-13T11:08:10.817Z",
+  "originalUrl": "https://velog.io/@oerreo/Technical-Interview-3-Digital-Logic-Circuit",
+  "series": "Technical Interview",
+  "tags": [
+    "Technical Interview"
+  ],
+  "thumbnail": "",
+  "markdown": "## 1) 조합 논리회로와 순차 논리 회로의 차이는?\n- Combinational logic은 현재의 입력으로만 출력이 정해지지만 Sequential logic의 경우 현재 입력과 이전 상태에 의해 출력이 정해집니다.\n- 따라서, 연산 로직은 보통 컴비네이셔널 로직, F/F이나 FSM 같은 상태 저장 및 제어 로직은 시퀀셜 로직으로 설계합니다.\n\n## 2) 래치와 플립플롭의 차이는?\n- 래치는 enable이 들어올 때 입력이 출력으로 나오는 level-sensitive 소자이고, 플립플롭은 clock의 엣지에서만 입력을 저장하는 edge-sensitive 소자입니다.\n- 보통 래치는 타이밍 문제를 야기할 수 있어, synchronous design을 위해 FF을 사용합니다.\n\n## 3) Setup Time과 Hold Time이 무엇인가?\n- Setup Time은 클럭 엣지 이전에 입력 데이터가 도착해야 하는 최소 시간이며, Hold Time은 클럭 엣지 이후 입력 데이터가 변하지 않고 유지돼야 하는 최소 시간입니다.\n- 각 시간을 지키지 않으면 violation이 일어날 수 있습니다.\n\n## 4) Setup Violation이란?\n- Setup time이 만족되지 않아 발생합니다. 클럭 엣지 이전에 데이터가 충분히 일찍 입력되지 않아 잘못된 값이 저장될 수 있습니다.\n- 보통 조합논리 delay가 너무 길거나 clock의 주기가 너무 짧을 때 발생합니다. 파이프라인과 크리티컬 패스 최적화가 필요합니다.\n\n## 5) Hold violation이란?\n- Hold time이 만족되지 않아 발생합니다. 클럭 엣지 이후 데이터가 충분히 유지 되지 않아 잘못된 값이 저장될 수 있습니다.\n- setup violation과 달리 클럭 주파수나 주기로는 해결하기 어려우며, data path에 딜레이를 추가하거나 클럭 skew를 조정해야 합니다.\n\n## 6) MUX가 무엇인가?\n- MUX는 Multiplexer로 선택 시그널을 통해 여러 입력 중 하나를 선택해서 출력할 수 있는 Combinational logic 입니다.\n- 데이터 path 선택이나 bus arbitration 등에 주로 사용됩니다.\n\n## 7) Decoder와 Encoder의 차이는?\n- 인코더는 2^n개의 입력 중 하나를 n비트로 압축하는 것이고, 디코더는 반대로 n비트 입력을 2^n개의 값 중 하나로 복원하는 것입니다.\n- 우선순위 판단이나 메모리 주소해석에 쓰입니다.\n\n> - 디코더: 위치(주소) 2비트면 2^2개 즉 4개의 값 중에 하나 선택할 수 있음.\n\n> - 인코더: 4개 있으면 이걸 00번 01번 10번 11번처럼 위치로 기억할 수 있음.(보통 1의 위치로 판단함)\n\n> - priority encoder 우선순위 인코더란?\n    - 여러 입력 값 중 1이 여러 개라면, 가장 중요한 1의 비트 위치를 인코딩합니다.\n\n## 8) Full Adder와 Half Adder의 차이는?\n- Half Adder는 두 비트 입력에 대한 sum과 carry를 계산하지만, Full Adder는 이전 비트에서 연산된 carry-in과 두 비트 입력에 대해 sum과 carry-out을 계산합니다.\n- ALU, MAC 등에 사용됩니다.\n\n## 9) FSM이란?\n- FSM은 Finite State Machine으로 유한한 상태를 정의하는 제어 로직입니다. input과 current state에 따라 next state와 output을 결정합니다.\n- 주로 프로토콜 제어, control path, 연산 순서 제어 등에 쓰입니다.\n\n## 10) Mealy FSM과 Moore FSM의 차이는?\n- 밀리 머신은 현재 상태에 입력까지 반영하지만, 무어 머신은 현재 상태만 반영합니다.\n- 밀리는 빠르지만 glitch 가능성이 있고, 무어는 안정적이지만, 상태를 정의하는 데에 한계가 있습니다.",
+  "html": ""
+}

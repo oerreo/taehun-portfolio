@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[DA Study #2] 24.11.18~11.24 | oerreo.log</title><meta name="description" content="R vs Python R 통계를 위해 만들어진 언어 데이터 분석의 도구가 잘 갖춰짐. → DataFrame Python 다양한 용도로 만들어진 언어 pandas R의 이점인 DataFrame을 가져옴. numpy 기반에 기능 추가 외부 데이터 읽고 쓰기 정리된 데이터 새로운 파일에 저장 데이터 시각화 Pandas DataFrame Row ">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[DA Study #2] 24.11.18~11.24</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2024-11-25T02:46:47.280Z">2024년 11월 25일</time></div>
+</header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=Study%20-%20Python%20Data%20Analysis">Study - Python Data Analysis</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a href="../../post/Python-Study1-24.10.713/">[Python Study #1] 24.10.07~27</a></li><li><a href="../../post/Python-Study-2-24.10.1420/">[Python Study #2] 24.10.07~27</a></li><li><a href="../../post/Python-Study-3-24.10.2811.03/">[Python Study #3] 24.10.28~11.03</a></li><li><a href="../../post/Python-Study-3-24.11.0411.10/">[Python Study #4] 24.11.04~11.10</a></li><li><a href="../../post/Python-Study-4-24.11.0411.10/">[Python Study #5] 24.11.04~11.10</a></li><li><a href="../../post/Python-Study-5-24.11.1111.17/">[Python Study #6] 24.11.11~11.17</a></li><li><a href="../../post/DA-Study-1-24.11.1111.17/">[DA Study #1] 24.11.11~11.17</a></li><li><a aria-current="page" href="../../post/DA-Study-2-24.11.1811.24/">[DA Study #2] 24.11.18~11.24</a></li><li><a href="../../post/DA-Study-3-24.11.2512.01/">[DA Study #3] 24.11.25~12.01</a></li></ol></details>
+<span class="series-pages">8/9 <a href="../../post/DA-Study-1-24.11.1111.17/" aria-label="시리즈 이전 글">‹</a> <a href="../../post/DA-Study-3-24.11.2512.01/" aria-label="시리즈 다음 글">›</a></span></div></section>
+
+<aside class="toc"><details><summary>목차</summary><ul><li data-level="2"><a href="#r-vs-python">R vs Python</a></li><li data-level="2"><a href="#pandas">Pandas</a></li><li data-level="3"><a href="#dataframe">DataFrame</a></li><li data-level="3"><a href="#from-list-of-lists-array-of-arrays-list-of-series">From list of lists, array of arrays, list of series</a></li><li data-level="3"><a href="#from-dict-of-lists-dict-of-arrays-dict-of-series">From dict of lists, dict of arrays, dict of series</a></li><li data-level="3"><a href="#from-list-of-dicts">From list of dicts</a></li><li data-level="3"><a href="#%EC%98%88%EC%A0%9C">예제</a></li><li data-level="3"><a href="#%EB%8D%B0%EC%9D%B4%ED%84%B0-%ED%83%80%EC%9E%85-%ED%99%95%EC%9D%B8">데이터 타입 확인</a></li><li data-level="3"><a href="#%ED%8C%8C%EC%9D%BC%EB%A1%9C-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%9D%BD%EA%B8%B0">파일로 데이터 읽기</a></li><li data-level="3"><a href="#%EC%98%88%EC%A0%9C-1">예제</a></li><li data-level="2"><a href="#dataframe-indexing">DataFrame Indexing</a></li><li data-level="3"><a href="#%EC%98%88%EC%A0%9C-2">예제</a></li><li data-level="3"><a href="#boolean-indexing">Boolean Indexing</a></li><li data-level="3"><a href="#%EC%98%88%EC%A0%9C-3">예제</a></li><li data-level="3"><a href="#integer-indexing">Integer Indexing</a></li><li data-level="3"><a href="#%EC%A0%95%EB%A6%AC">정리</a></li><li data-level="2"><a href="#dataframe-%EB%B3%80%ED%98%95">DataFrame 변형</a></li><li data-level="3"><a href="#%EC%98%88%EC%A0%9C-4">예제</a></li><li data-level="3"><a href="#indexcolumn-%EC%84%A4%EC%A0%95%ED%95%98%EA%B8%B0">index/column 설정하기</a></li><li data-level="3"><a href="#%EC%98%88%EC%A0%9C-5">예제</a></li></ul></details></aside>
+<div class="prose"><h3 id="r-vs-python">R vs Python</h3>
+<ul>
+<li>R
+<ul>
+<li>통계를 위해 만들어진 언어</li>
+<li>데이터 분석의 도구가 잘 갖춰짐. → DataFrame</li>
+</ul>
+</li>
+<li>Python
+<ul>
+<li>다양한 용도로 만들어진 언어</li>
+<li>pandas
+<ul>
+<li>R의 이점인 DataFrame을 가져옴.</li>
+<li>numpy 기반에 기능 추가</li>
+<li>외부 데이터 읽고 쓰기</li>
+<li>정리된 데이터 새로운 파일에 저장</li>
+<li>데이터 시각화</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="pandas">Pandas</h3>
+<h4 id="dataframe">DataFrame</h4>
+<ul>
+<li>Row / Index : 행
+<ul>
+<li>레코드</li>
+</ul>
+</li>
+<li>Column : 열
+<ul>
+<li>데이터의 특징</li>
+</ul>
+</li>
+</ul>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> pandas </span><span style="color:#C792EA;font-style:italic">as</span><span style="color:#D6DEEB"> pd</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">two_dimensional_list </span><span style="color:#C792EA">=</span><span style="color:#D9F5DD"> [[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">dongwook</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">50</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">86</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">sineui</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">89</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">31</span><span style="color:#D9F5DD">]]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">my_df </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> pd.</span><span style="color:#B2CCD6">DataFrame</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">two_dimensional_list</span><span style="color:#D9F5DD">,</span><span style="color:#D7DBE0"> columns</span><span style="color:#C792EA">=</span><span style="color:#D9F5DD">[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">name</span><span style="color:#D9F5DD">'</span><span style="color:#82AAFF">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">en_score</span><span style="color:#D9F5DD">'</span><span style="color:#82AAFF">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">math_score</span><span style="color:#D9F5DD">'</span><span style="color:#D9F5DD">],</span><span style="color:#D7DBE0"> index</span><span style="color:#C792EA">=</span><span style="color:#D9F5DD">[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">a</span><span style="color:#D9F5DD">'</span><span style="color:#82AAFF">,</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">b</span><span style="color:#D9F5DD">'</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">my_df</span></span>
+<span class="line"></span></code></pre>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>name</th>
+<th>en_score</th>
+<th>math_score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a</td>
+<td>dongwook</td>
+<td>50</td>
+<td>86</td>
+</tr>
+<tr>
+<td>b</td>
+<td>sineui</td>
+<td>89</td>
+<td>31</td>
+</tr>
+</tbody>
+</table>
+<h4 id="from-list-of-lists-array-of-arrays-list-of-series"><strong>From list of lists, array of arrays, list of series</strong></h4>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> numpy </span><span style="color:#C792EA;font-style:italic">as</span><span style="color:#D6DEEB"> np</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> pandas </span><span style="color:#C792EA;font-style:italic">as</span><span style="color:#D6DEEB"> pd</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">two_dimensional_list </span><span style="color:#C792EA">=</span><span style="color:#D9F5DD"> [[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">dongwook</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">50</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">86</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">sineui</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">89</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">31</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">ikjoong</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">68</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">91</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">yoonsoo</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">88</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">75</span><span style="color:#D9F5DD">]]</span></span>
+<span class="line"><span style="color:#D6DEEB">two_dimensional_array </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> np.</span><span style="color:#B2CCD6">array</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">two_dimensional_list</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">list_of_series </span><span style="color:#C792EA">=</span><span style="color:#D9F5DD"> [</span></span>
+<span class="line"><span style="color:#D6DEEB">    pd.</span><span style="color:#B2CCD6">Series</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">dongwook</span><span style="color:#D9F5DD">'</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">50</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">86</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">), </span></span>
+<span class="line"><span style="color:#D6DEEB">    pd.</span><span style="color:#B2CCD6">Series</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">sineui</span><span style="color:#D9F5DD">'</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">89</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">31</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">), </span></span>
+<span class="line"><span style="color:#D6DEEB">    pd.</span><span style="color:#B2CCD6">Series</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">ikjoong</span><span style="color:#D9F5DD">'</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">68</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">91</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">), </span></span>
+<span class="line"><span style="color:#D6DEEB">    pd.</span><span style="color:#B2CCD6">Series</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">yoonsoo</span><span style="color:#D9F5DD">'</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">88</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">75</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D9F5DD">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 아래 셋은 모두 동일합니다</span></span>
+<span class="line"><span style="color:#D6DEEB">df1 </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> pd.</span><span style="color:#B2CCD6">DataFrame</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">two_dimensional_list</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">df2 </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> pd.</span><span style="color:#B2CCD6">DataFrame</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">two_dimensional_array</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">df3 </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> pd.</span><span style="color:#B2CCD6">DataFrame</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">list_of_series</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">df1</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#F78C6C">          0</span><span style="color:#F78C6C">   1</span><span style="color:#F78C6C">   2</span></span>
+<span class="line"><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">  dongwook  </span><span style="color:#F78C6C">50</span><span style="color:#F78C6C">  86</span></span>
+<span class="line"><span style="color:#F78C6C">1</span><span style="color:#D6DEEB">    sineui  </span><span style="color:#F78C6C">89</span><span style="color:#F78C6C">  31</span></span>
+<span class="line"><span style="color:#F78C6C">2</span><span style="color:#D6DEEB">   ikjoong  </span><span style="color:#F78C6C">68</span><span style="color:#F78C6C">  91</span></span>
+<span class="line"><span style="color:#F78C6C">3</span><span style="color:#D6DEEB">   yoonsoo  </span><span style="color:#F78C6C">88</span><span style="color:#F78C6C">  75</span></span>
+<span class="line"></span></code></pre>
+<h4 id="from-dict-of-lists-dict-of-arrays-dict-of-series"><strong>From dict of lists, dict of arrays, dict of series</strong></h4>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> numpy </span><span style="color:#C792EA;font-style:italic">as</span><span style="color:#D6DEEB"> np</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> pandas </span><span style="color:#C792EA;font-style:italic">as</span><span style="color:#D6DEEB"> pd</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">names </span><span style="color:#C792EA">=</span><span style="color:#D9F5DD"> [</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">dongwook</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">sineui</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">ikjoong</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">yoonsoo</span><span style="color:#D9F5DD">'</span><span style="color:#D9F5DD">]</span></span>
+<span class="line"><span style="color:#D6DEEB">english_scores </span><span style="color:#C792EA">=</span><span style="color:#D9F5DD"> [</span><span style="color:#F78C6C">50</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">89</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">68</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">88</span><span style="color:#D9F5DD">]</span></span>
+<span class="line"><span style="color:#D6DEEB">math_scores </span><span style="color:#C792EA">=</span><span style="color:#D9F5DD"> [</span><span style="color:#F78C6C">86</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">31</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">91</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">75</span><span style="color:#D9F5DD">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">dict1 </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> {</span></span>
+<span class="line"><span style="color:#D9F5DD">    '</span><span style="color:#ECC48D">name</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">: names, </span></span>
+<span class="line"><span style="color:#D9F5DD">    '</span><span style="color:#ECC48D">english_score</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">: english_scores, </span></span>
+<span class="line"><span style="color:#D9F5DD">    '</span><span style="color:#ECC48D">math_score</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">: math_scores</span></span>
+<span class="line"><span style="color:#D6DEEB">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">dict2 </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> {</span></span>
+<span class="line"><span style="color:#D9F5DD">    '</span><span style="color:#ECC48D">name</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">: np.</span><span style="color:#B2CCD6">array</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">names</span><span style="color:#D6DEEB">), </span></span>
+<span class="line"><span style="color:#D9F5DD">    '</span><span style="color:#ECC48D">english_score</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">: np.</span><span style="color:#B2CCD6">array</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">english_scores</span><span style="color:#D6DEEB">), </span></span>
+<span class="line"><span style="color:#D9F5DD">    '</span><span style="color:#ECC48D">math_score</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">: np.</span><span style="color:#B2CCD6">array</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">math_scores</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">dict3 </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> {</span></span>
+<span class="line"><span style="color:#D9F5DD">    '</span><span style="color:#ECC48D">name</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">: pd.</span><span style="color:#B2CCD6">Series</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">names</span><span style="color:#D6DEEB">), </span></span>
+<span class="line"><span style="color:#D9F5DD">    '</span><span style="color:#ECC48D">english_score</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">: pd.</span><span style="color:#B2CCD6">Series</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">english_scores</span><span style="color:#D6DEEB">), </span></span>
+<span class="line"><span style="color:#D9F5DD">    '</span><span style="color:#ECC48D">math_score</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">: pd.</span><span style="color:#B2CCD6">Series</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">math_scores</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 아래 셋은 모두 동일합니다</span></span>
+<span class="line"><span style="color:#D6DEEB">df1 </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> pd.</span><span style="color:#B2CCD6">DataFrame</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">dict1</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">df2 </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> pd.</span><span style="color:#B2CCD6">DataFrame</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">dict2</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">df3 </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> pd.</span><span style="color:#B2CCD6">DataFrame</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">dict3</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">df1</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">       name  english_score  math_score</span></span>
+<span class="line"><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">  dongwook             </span><span style="color:#F78C6C">50</span><span style="color:#F78C6C">          86</span></span>
+<span class="line"><span style="color:#F78C6C">1</span><span style="color:#D6DEEB">    sineui             </span><span style="color:#F78C6C">89</span><span style="color:#F78C6C">          31</span></span>
+<span class="line"><span style="color:#F78C6C">2</span><span style="color:#D6DEEB">   ikjoong             </span><span style="color:#F78C6C">68</span><span style="color:#F78C6C">          91</span></span>
+<span class="line"><span style="color:#F78C6C">3</span><span style="color:#D6DEEB">   yoonsoo             </span><span style="color:#F78C6C">88</span><span style="color:#F78C6C">          75</span></span>
+<span class="line"></span></code></pre>
+<h4 id="from-list-of-dicts"><strong>From list of dicts</strong></h4>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> numpy </span><span style="color:#C792EA;font-style:italic">as</span><span style="color:#D6DEEB"> np</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> pandas </span><span style="color:#C792EA;font-style:italic">as</span><span style="color:#D6DEEB"> pd</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">my_list </span><span style="color:#C792EA">=</span><span style="color:#D9F5DD"> [</span></span>
+<span class="line"><span style="color:#D6DEEB">    {</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">name</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">: </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">dongwook</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">english_score</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">: </span><span style="color:#F78C6C">50</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">math_score</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">: </span><span style="color:#F78C6C">86</span><span style="color:#D6DEEB">},</span></span>
+<span class="line"><span style="color:#D6DEEB">    {</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">name</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">: </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">sineui</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">english_score</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">: </span><span style="color:#F78C6C">89</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">math_score</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">: </span><span style="color:#F78C6C">31</span><span style="color:#D6DEEB">},</span></span>
+<span class="line"><span style="color:#D6DEEB">    {</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">name</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">: </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">ikjoong</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">english_score</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">: </span><span style="color:#F78C6C">68</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">math_score</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">: </span><span style="color:#F78C6C">91</span><span style="color:#D6DEEB">},</span></span>
+<span class="line"><span style="color:#D6DEEB">    {</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">name</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">: </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">yoonsoo</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">english_score</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">: </span><span style="color:#F78C6C">88</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">math_score</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">: </span><span style="color:#F78C6C">75</span><span style="color:#D6DEEB">}</span></span>
+<span class="line"><span style="color:#D9F5DD">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">df </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> pd.</span><span style="color:#B2CCD6">DataFrame</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">my_list</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">df</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">   english_score  math_score      name</span></span>
+<span class="line"><span style="color:#F78C6C">0</span><span style="color:#F78C6C">             50</span><span style="color:#F78C6C">          86</span><span style="color:#D6DEEB">  dongwook</span></span>
+<span class="line"><span style="color:#F78C6C">1</span><span style="color:#F78C6C">             89</span><span style="color:#F78C6C">          31</span><span style="color:#D6DEEB">    sineui</span></span>
+<span class="line"><span style="color:#F78C6C">2</span><span style="color:#F78C6C">             68</span><span style="color:#F78C6C">          91</span><span style="color:#D6DEEB">   ikjoong</span></span>
+<span class="line"><span style="color:#F78C6C">3</span><span style="color:#F78C6C">             88</span><span style="color:#F78C6C">          75</span><span style="color:#D6DEEB">   yoonsoo</span></span>
+<span class="line"></span></code></pre>
+<h4 id="예제">예제</h4>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> pandas </span><span style="color:#C792EA;font-style:italic">as</span><span style="color:#D6DEEB"> pd</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">celebrities </span><span style="color:#C792EA">=</span><span style="color:#D9F5DD"> [</span></span>
+<span class="line"><span style="color:#D9F5DD">    [</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">Taylor Swift</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">December 13, 1989</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">Singer-songwriter</span><span style="color:#D9F5DD">'</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#D9F5DD">    [</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">Aaron Sorkin</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">June 9, 1961</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">Screenwriter</span><span style="color:#D9F5DD">'</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#D9F5DD">    [</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">Harry Potter</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">July 31, 1980</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">Wizard</span><span style="color:#D9F5DD">'</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#D9F5DD">    [</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">Ji-Sung Park</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">February 25, 1981</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">Footballer</span><span style="color:#D9F5DD">'</span><span style="color:#D9F5DD">]</span></span>
+<span class="line"><span style="color:#D9F5DD">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">df </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> pd.</span><span style="color:#B2CCD6">DataFrame</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">celebrities</span><span style="color:#D9F5DD">,</span><span style="color:#D7DBE0"> columns</span><span style="color:#C792EA">=</span><span style="color:#D9F5DD">[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">name</span><span style="color:#D9F5DD">'</span><span style="color:#82AAFF">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">birthday</span><span style="color:#D9F5DD">'</span><span style="color:#82AAFF">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">occupation</span><span style="color:#D9F5DD">'</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">df </span><span style="color:#637777;font-style:italic"># 테스트 코드</span></span>
+<span class="line"></span></code></pre>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>name</strong></th>
+<th><strong>birthday</strong></th>
+<th><strong>occupation</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0</strong></td>
+<td>Taylor Swift</td>
+<td>December 13, 1989</td>
+<td>Singer-songwriter</td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td>Aaron Sorkin</td>
+<td>June 9, 1961</td>
+<td>Screenwriter</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>Harry Potter</td>
+<td>July 31, 1980</td>
+<td>Wizard</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>Ji-Sung Park</td>
+<td>February 25, 1981</td>
+<td>Footballer</td>
+</tr>
+</tbody>
+</table>
+<h4 id="데이터-타입-확인">데이터 타입 확인</h4>
+<ul>
+<li>dtypes 사용</li>
+</ul>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> pandas </span><span style="color:#C792EA;font-style:italic">as</span><span style="color:#D6DEEB"> pd</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">two_dimensional_list </span><span style="color:#C792EA">=</span><span style="color:#D9F5DD"> [[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">dongwook</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">50</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">86</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">sineui</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">89</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">31</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">ikjoong</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">68</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">91</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">yoonsoo</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">88</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">75</span><span style="color:#D9F5DD">]]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">my_df </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> pd.</span><span style="color:#B2CCD6">DataFrame</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">two_dimensional_list</span><span style="color:#D9F5DD">,</span><span style="color:#D7DBE0"> columns</span><span style="color:#C792EA">=</span><span style="color:#D9F5DD">[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">name</span><span style="color:#D9F5DD">'</span><span style="color:#82AAFF">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">english_score</span><span style="color:#D9F5DD">'</span><span style="color:#82AAFF">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">math_score</span><span style="color:#D9F5DD">'</span><span style="color:#D9F5DD">],</span><span style="color:#D7DBE0"> index</span><span style="color:#C792EA">=</span><span style="color:#D9F5DD">[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">a</span><span style="color:#D9F5DD">'</span><span style="color:#82AAFF">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">b</span><span style="color:#D9F5DD">'</span><span style="color:#82AAFF">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">c</span><span style="color:#D9F5DD">'</span><span style="color:#82AAFF">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">d</span><span style="color:#D9F5DD">'</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">my_df.dtypes</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">name             </span><span style="color:#C5E478">object</span></span>
+<span class="line"><span style="color:#D6DEEB">english_score     int64</span></span>
+<span class="line"><span style="color:#D6DEEB">math_score        int64</span></span>
+<span class="line"><span style="color:#D6DEEB">dtype: </span><span style="color:#C5E478">object</span></span>
+<span class="line"></span></code></pre>
+<table>
+<thead>
+<tr>
+<th><strong>dtype</strong></th>
+<th><strong>설명</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>int64</code></strong></td>
+<td><strong>정수</strong></td>
+</tr>
+<tr>
+<td><strong><code>float64</code></strong></td>
+<td><strong>소수</strong></td>
+</tr>
+<tr>
+<td><strong><code>object</code></strong></td>
+<td><strong>텍스트</strong></td>
+</tr>
+<tr>
+<td><strong><code>bool</code></strong></td>
+<td><strong>불린(참과 거짓)</strong></td>
+</tr>
+<tr>
+<td><strong><code>datetime64</code></strong></td>
+<td><strong>날짜와 시간</strong></td>
+</tr>
+<tr>
+<td><strong><code>category</code></strong></td>
+<td><strong>카테고리</strong></td>
+</tr>
+</tbody>
+</table>
+<h4 id="파일로-데이터-읽기">파일로 데이터 읽기</h4>
+<ul>
+<li>csv  읽기
+<ul>
+<li>csv의 첫번째 줄이 헤더로 들어감
+<ul>
+<li>이거 안 할 거면 header = none 필요</li>
+</ul>
+</li>
+<li>index_col = 0으로 하면 컬럼 0이 인덱스로 들어감.</li>
+</ul>
+</li>
+</ul>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> pandas </span><span style="color:#C792EA;font-style:italic">as</span><span style="color:#D6DEEB"> pd</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">df </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> pd.</span><span style="color:#B2CCD6">read_csv</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">컴퓨터에 저장한 CSV 파일 경로</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">df </span><span style="color:#637777;font-style:italic"># 테스트 코드</span></span>
+<span class="line"></span></code></pre>
+<h4 id="예제-1">예제</h4>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> pandas </span><span style="color:#C792EA;font-style:italic">as</span><span style="color:#D6DEEB"> pd</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">df </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> pd.</span><span style="color:#B2CCD6">read_csv</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">data/mega_millions.csv</span><span style="color:#D9F5DD">'</span><span style="color:#D9F5DD">,</span><span style="color:#D7DBE0"> index_col</span><span style="color:#C792EA">=</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">df </span><span style="color:#637777;font-style:italic"># 테스트 코드</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">############################################################</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> pandas </span><span style="color:#C792EA;font-style:italic">as</span><span style="color:#D6DEEB"> pd</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">df </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> pd.</span><span style="color:#B2CCD6">read_csv</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">data/mega_millions.csv</span><span style="color:#D9F5DD">'</span><span style="color:#D9F5DD">,</span><span style="color:#D7DBE0"> index_col</span><span style="color:#C792EA">=</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">Draw Date</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">df </span><span style="color:#637777;font-style:italic"># 테스트 코드</span></span>
+<span class="line"></span></code></pre>
+<h3 id="dataframe-indexing">DataFrame Indexing</h3>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">df.loc[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">row명</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">column명</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">]</span></span>
+<span class="line"><span style="color:#D6DEEB">df.loc[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">row명</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">,:] </span><span style="color:#637777;font-style:italic"># 한 줄 받아오면 자료형은 Series</span></span>
+<span class="line"><span style="color:#D6DEEB">df.loc[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">row명</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">]</span></span>
+<span class="line"><span style="color:#D6DEEB">df[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">컬럼명</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">]</span></span>
+<span class="line"><span style="color:#D6DEEB">df.loc[:,</span><span style="color:#D9F5DD">[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">컬럼1</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">컬럼2</span><span style="color:#D9F5DD">'</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">]</span></span>
+<span class="line"><span style="color:#D6DEEB">df.loc[:,</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">컬럼1</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">:</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">컬럼5</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">]</span></span>
+<span class="line"></span></code></pre>
+<h4 id="예제-2">예제</h4>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> pandas </span><span style="color:#C792EA;font-style:italic">as</span><span style="color:#D6DEEB"> pd</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">df </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> pd.</span><span style="color:#B2CCD6">read_csv</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">data/broadcast.csv</span><span style="color:#D9F5DD">'</span><span style="color:#D9F5DD">,</span><span style="color:#D7DBE0"> index_col</span><span style="color:#C792EA">=</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">df.loc[</span><span style="color:#F78C6C">2016</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">KBS</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">]</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> pandas </span><span style="color:#C792EA;font-style:italic">as</span><span style="color:#D6DEEB"> pd</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">df </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> pd.</span><span style="color:#B2CCD6">read_csv</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">data/broadcast.csv</span><span style="color:#D9F5DD">'</span><span style="color:#D9F5DD">,</span><span style="color:#D7DBE0"> index_col</span><span style="color:#C792EA">=</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">df.loc[:,</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">JTBC</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">] </span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> pandas </span><span style="color:#C792EA;font-style:italic">as</span><span style="color:#D6DEEB"> pd</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">df </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> pd.</span><span style="color:#B2CCD6">read_csv</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">data/broadcast.csv</span><span style="color:#D9F5DD">'</span><span style="color:#D9F5DD">,</span><span style="color:#D7DBE0"> index_col</span><span style="color:#C792EA">=</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">df[:, </span><span style="color:#D9F5DD">[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">SBS</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">JTBC</span><span style="color:#D9F5DD">'</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">]</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> pandas </span><span style="color:#C792EA;font-style:italic">as</span><span style="color:#D6DEEB"> pd</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">df </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> pd.</span><span style="color:#B2CCD6">read_csv</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">data/broadcast.csv</span><span style="color:#D9F5DD">'</span><span style="color:#D9F5DD">,</span><span style="color:#D7DBE0"> index_col</span><span style="color:#C792EA">=</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">df.loc[</span><span style="color:#F78C6C">2012</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">2017</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">KBS</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">:</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">SBS</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">]</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>카드사 고객 분석</li>
+</ul>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> pandas </span><span style="color:#C792EA;font-style:italic">as</span><span style="color:#D6DEEB"> pd</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">samsong_df </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> pd.</span><span style="color:#B2CCD6">read_csv</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">data/samsong.csv</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">hyundee_df </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> pd.</span><span style="color:#B2CCD6">read_csv</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">data/hyundee.csv</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">combined_df </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> pd.</span><span style="color:#B2CCD6">DataFrame</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">{</span></span>
+<span class="line"><span style="color:#D9F5DD">    '</span><span style="color:#ECC48D">day</span><span style="color:#D9F5DD">'</span><span style="color:#82AAFF">: samsong_df</span><span style="color:#D6DEEB">[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">요일</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">]</span><span style="color:#82AAFF">,  </span><span style="color:#637777;font-style:italic"># 'day': samsong_df.loc[:,'요일'], </span></span>
+<span class="line"><span style="color:#D9F5DD">    '</span><span style="color:#ECC48D">samsong</span><span style="color:#D9F5DD">'</span><span style="color:#82AAFF">: samsong_df</span><span style="color:#D6DEEB">[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">문화생활비</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">]</span><span style="color:#82AAFF">, </span></span>
+<span class="line"><span style="color:#D9F5DD">    '</span><span style="color:#ECC48D">hyundee</span><span style="color:#D9F5DD">'</span><span style="color:#82AAFF">: hyundee_df</span><span style="color:#D6DEEB">[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">문화생활비</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">]</span></span>
+<span class="line"><span style="color:#82AAFF">}</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">combined_df</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">   day  samsong  hyundee</span></span>
+<span class="line"><span style="color:#F78C6C">0</span><span style="color:#82AAFF">  MON</span><span style="color:#F78C6C">     4308</span><span style="color:#F78C6C">     5339</span></span>
+<span class="line"><span style="color:#F78C6C">1</span><span style="color:#82AAFF">  TUE</span><span style="color:#F78C6C">     7644</span><span style="color:#F78C6C">     3524</span></span>
+<span class="line"><span style="color:#F78C6C">2</span><span style="color:#82AAFF">  WED</span><span style="color:#F78C6C">     5674</span><span style="color:#F78C6C">     5364</span></span>
+<span class="line"><span style="color:#F78C6C">3</span><span style="color:#82AAFF">  THU</span><span style="color:#F78C6C">     8621</span><span style="color:#F78C6C">     9942</span></span>
+<span class="line"><span style="color:#F78C6C">4</span><span style="color:#82AAFF">  FRI</span><span style="color:#F78C6C">    23052</span><span style="color:#F78C6C">    33511</span></span>
+<span class="line"><span style="color:#F78C6C">5</span><span style="color:#82AAFF">  SAT</span><span style="color:#F78C6C">    15330</span><span style="color:#F78C6C">    19397</span></span>
+<span class="line"><span style="color:#F78C6C">6</span><span style="color:#82AAFF">  SUN</span><span style="color:#F78C6C">    19030</span><span style="color:#F78C6C">    19925</span></span>
+<span class="line"></span></code></pre>
+<h4 id="boolean-indexing">Boolean Indexing</h4>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">df.loc[: </span><span style="color:#D9F5DD">[</span><span style="color:#FF5874">True</span><span style="color:#D6DEEB">, </span><span style="color:#FF5874">True</span><span style="color:#D6DEEB">, </span><span style="color:#FF5874">False</span><span style="color:#D6DEEB">, </span><span style="color:#FF5874">True</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">]</span></span>
+<span class="line"><span style="color:#D6DEEB">df.loc[my_df[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">컬럼1</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">] </span><span style="color:#C792EA">&gt;</span><span style="color:#F78C6C"> 5</span><span style="color:#D6DEEB">] </span><span style="color:#637777;font-style:italic"># row에 조건으로 들어감.</span></span>
+<span class="line"></span></code></pre>
+<h4 id="예제-3">예제</h4>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> pandas </span><span style="color:#C792EA;font-style:italic">as</span><span style="color:#D6DEEB"> pd</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">df </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> pd.</span><span style="color:#B2CCD6">read_csv</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">data/broadcast.csv</span><span style="color:#D9F5DD">'</span><span style="color:#D9F5DD">,</span><span style="color:#D7DBE0"> index_col</span><span style="color:#C792EA">=</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">boolean_KBS </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> df[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">KBS</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">] </span><span style="color:#C792EA">&gt;</span><span style="color:#F78C6C"> 30</span></span>
+<span class="line"><span style="color:#D6DEEB">df.loc[boolean_KBS, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">KBS</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">]</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># df.loc[df['KBS']&gt;30,'KBS']</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#F78C6C">2011</span><span style="color:#F78C6C">    35.951</span></span>
+<span class="line"><span style="color:#F78C6C">2012</span><span style="color:#F78C6C">    36.163</span></span>
+<span class="line"><span style="color:#F78C6C">2013</span><span style="color:#F78C6C">    31.989</span></span>
+<span class="line"><span style="color:#F78C6C">2014</span><span style="color:#F78C6C">    31.210</span></span>
+<span class="line"><span style="color:#D6DEEB">Name: </span><span style="color:#82AAFF">KBS</span><span style="color:#D6DEEB">, dtype: float64</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> pandas </span><span style="color:#C792EA;font-style:italic">as</span><span style="color:#D6DEEB"> pd</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">df </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> pd.</span><span style="color:#B2CCD6">read_csv</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">data/broadcast.csv</span><span style="color:#D9F5DD">'</span><span style="color:#D9F5DD">,</span><span style="color:#D7DBE0"> index_col</span><span style="color:#C792EA">=</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">df.loc[df[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">SBS</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">] </span><span style="color:#C792EA">&lt;</span><span style="color:#D6DEEB"> df[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">TV CHOSUN</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">], </span><span style="color:#D9F5DD">[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">SBS</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">TV CHOSUN</span><span style="color:#D9F5DD">'</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">]</span></span>
+<span class="line"></span></code></pre>
+<h4 id="integer-indexing">Integer Indexing</h4>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">df.iloc[</span><span style="color:#D9F5DD">[</span><span style="color:#F78C6C">1</span><span style="color:#D6DEEB">,</span><span style="color:#F78C6C">3</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">,</span><span style="color:#D9F5DD">[</span><span style="color:#F78C6C">2</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">4</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">]</span></span>
+<span class="line"></span></code></pre>
+<h4 id="정리">정리</h4>
+<table>
+<thead>
+<tr>
+<th><strong>이름으로 인덱싱하기</strong></th>
+<th><strong>기본 형태</strong></th>
+<th><strong>단축 형태</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>하나의 row 이름</strong></td>
+<td><strong><code>df.loc["row4"]</code></strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>row 이름의 리스트</strong></td>
+<td><strong><code>df.loc[["row4", "row5", "row3"]]</code></strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>row 이름의 리스트 슬라이싱</strong></td>
+<td><strong><code>df.loc["row2":"row5"]</code></strong></td>
+<td><strong><code>df["row2":"row5"]</code></strong></td>
+</tr>
+<tr>
+<td><strong>하나의 column 이름</strong></td>
+<td><strong><code>df.loc[:, "col1"]</code></strong></td>
+<td><strong><code>df["col1"]</code></strong></td>
+</tr>
+<tr>
+<td><strong>column 이름의 리스트</strong></td>
+<td><strong><code>df.loc[:, ["col4", "col6", "col3"]]</code></strong></td>
+<td><strong><code>df[["col4", "col6", "col3"]]</code></strong></td>
+</tr>
+<tr>
+<td><strong>column 이름의 리스트 슬라이싱</strong></td>
+<td><strong><code>df.loc[:, "col2":"col5"]</code></strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th><strong>위치로 인덱싱하기</strong></th>
+<th><strong>기본 형태</strong></th>
+<th><strong>단축 형태</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>하나의 row 위치</strong></td>
+<td><strong><code>df.iloc[8]</code></strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>row 위치의 리스트</strong></td>
+<td><strong><code>df.iloc[[4, 5, 3]]</code></strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>row 위치의 리스트 슬라이싱</strong></td>
+<td><strong><code>df.iloc[2:5]</code></strong></td>
+<td><strong><code>df[2:5]</code></strong></td>
+</tr>
+<tr>
+<td><strong>하나의 column 위치</strong></td>
+<td><strong><code>df.iloc[:, 3]</code></strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>column 위치의 리스트</strong></td>
+<td><strong><code>df.iloc[:, [3, 5, 6]]</code></strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>column 위치의 리스트 슬라이싱</strong></td>
+<td><strong><code>df.iloc[:, 3:7]</code></strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="dataframe-변형">DataFrame 변형</h3>
+<ul>
+<li>수정
+<ul>
+<li>조건, 슬라이싱 하여 한 번에 변경도 가능.</li>
+</ul>
+</li>
+</ul>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">df.loc[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">변경할 위치</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">] </span><span style="color:#C792EA">=</span><span style="color:#D9F5DD"> '</span><span style="color:#ECC48D">변경할 값</span><span style="color:#D9F5DD">'</span><span style="color:#637777;font-style:italic">  # iloc도 가능</span></span>
+<span class="line"><span style="color:#D6DEEB">df[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">변경할 위치</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">] </span><span style="color:#C792EA">=</span><span style="color:#D9F5DD"> '</span><span style="color:#ECC48D">변경할 값</span><span style="color:#D9F5DD">'</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>추가</li>
+</ul>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># 로우 추가</span></span>
+<span class="line"><span style="color:#D6DEEB">df.loc[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">추가할 로우명</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">] </span><span style="color:#C792EA">=</span><span style="color:#D9F5DD"> [</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">컬럼 값 1</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">,</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">컬럼 값 2</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#82AAFF">...</span><span style="color:#D9F5DD">]</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 컬럼 추가</span></span>
+<span class="line"><span style="color:#D6DEEB">df[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">새 컬럼명</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">] </span><span style="color:#C792EA">=</span><span style="color:#D9F5DD"> '</span><span style="color:#ECC48D">새로운 컬럼에 들어갈 값</span><span style="color:#D9F5DD">'</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>삭제
+<ul>
+<li><code>axis=’index’</code>
+<ul>
+<li>row 삭제</li>
+</ul>
+</li>
+<li><code>axis=’columns’</code>
+<ul>
+<li>column 삭제</li>
+</ul>
+</li>
+<li><code>inplace=False</code>
+<ul>
+<li>원형 DataFrame은 유지</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">df.</span><span style="color:#B2CCD6">drop</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">로우/컬럼명</span><span style="color:#D9F5DD">'</span><span style="color:#D9F5DD">,</span><span style="color:#D7DBE0"> axis</span><span style="color:#C792EA">=</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">index/columns</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">df.</span><span style="color:#B2CCD6">drop</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">리스트로 넣으면 여러 개 삭제 가능</span><span style="color:#D9F5DD">'</span><span style="color:#D9F5DD">],</span><span style="color:#D7DBE0"> axis</span><span style="color:#C792EA">=</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">index/columns</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span></code></pre>
+<h4 id="예제-4">예제</h4>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> pandas </span><span style="color:#C792EA;font-style:italic">as</span><span style="color:#D6DEEB"> pd</span></span>
+<span class="line"><span style="color:#D6DEEB">df </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> pd.</span><span style="color:#B2CCD6">read_csv</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">data/body_imperial1.csv</span><span style="color:#D9F5DD">'</span><span style="color:#D9F5DD">,</span><span style="color:#D7DBE0"> index_col</span><span style="color:#C792EA">=</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 데이터 고치기</span></span>
+<span class="line"><span style="color:#D6DEEB">df.loc[</span><span style="color:#F78C6C">1</span><span style="color:#D6DEEB">,</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">Weight (Pound)</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">] </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 200</span></span>
+<span class="line"><span style="color:#D6DEEB">df.</span><span style="color:#B2CCD6">drop</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">21</span><span style="color:#D9F5DD">,</span><span style="color:#D7DBE0"> axis</span><span style="color:#C792EA"> =</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">index</span><span style="color:#D9F5DD">"</span><span style="color:#D9F5DD">,</span><span style="color:#D7DBE0"> inplace</span><span style="color:#C792EA"> =</span><span style="color:#FF5874"> True</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">df.loc[</span><span style="color:#F78C6C">20</span><span style="color:#D6DEEB">] </span><span style="color:#C792EA">=</span><span style="color:#D9F5DD"> [</span><span style="color:#F78C6C">70</span><span style="color:#D6DEEB">,</span><span style="color:#F78C6C">200</span><span style="color:#D9F5DD">]</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># df.loc[20] = {'Height (Inch)' : 70,'Weight (Pound)' : 200}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 테스트 코드</span></span>
+<span class="line"><span style="color:#D6DEEB">df</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># 데이터 읽기</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> pandas </span><span style="color:#C792EA;font-style:italic">as</span><span style="color:#D6DEEB"> pd</span></span>
+<span class="line"><span style="color:#D6DEEB">df </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> pd.</span><span style="color:#B2CCD6">read_csv</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">data/body_imperial2.csv</span><span style="color:#D9F5DD">'</span><span style="color:#D9F5DD">,</span><span style="color:#D7DBE0"> index_col</span><span style="color:#C792EA">=</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 데이터 고치기</span></span>
+<span class="line"><span style="color:#D6DEEB">df[</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">비만도</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">] </span><span style="color:#C792EA">=</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">정상</span><span style="color:#D9F5DD">"</span></span>
+<span class="line"><span style="color:#D6DEEB">df.loc[:</span><span style="color:#F78C6C">10</span><span style="color:#D6DEEB">,</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">Gender</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">] </span><span style="color:#C792EA">=</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">Male</span><span style="color:#D9F5DD">"</span></span>
+<span class="line"><span style="color:#D6DEEB">df.loc[</span><span style="color:#F78C6C">11</span><span style="color:#D6DEEB">:,</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">Gender</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">] </span><span style="color:#C792EA">=</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">Female</span><span style="color:#D9F5DD">"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 정답 출력</span></span>
+<span class="line"><span style="color:#D6DEEB">df</span></span>
+<span class="line"></span></code></pre>
+<h4 id="indexcolumn-설정하기">index/column 설정하기</h4>
+<ul>
+<li><code>inplace=True</code>
+<ul>
+<li>원형 DataFrame 변경</li>
+</ul>
+</li>
+<li>인덱스를 다른 컬럼으로 바꿀 때에는 겹치는 값이 없는 걸로 할 것.</li>
+</ul>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">df.</span><span style="color:#B2CCD6">rename</span><span style="color:#D6DEEB">(</span><span style="color:#D7DBE0">columns</span><span style="color:#C792EA">=</span><span style="color:#82AAFF">{</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">원래 컬럼명</span><span style="color:#D9F5DD">'</span><span style="color:#82AAFF"> : </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">바꿀 컬럼명</span><span style="color:#D9F5DD">'</span><span style="color:#82AAFF">}</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">df.index.name </span><span style="color:#C792EA">=</span><span style="color:#D9F5DD"> '</span><span style="color:#ECC48D">바꿀 인덱스명</span><span style="color:#D9F5DD">'</span></span>
+<span class="line"><span style="color:#D6DEEB">df.</span><span style="color:#B2CCD6">set_index</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">컬럼명</span><span style="color:#D9F5DD">'</span><span style="color:#D9F5DD">,</span><span style="color:#D7DBE0"> inplace</span><span style="color:#C792EA">=</span><span style="color:#FF5874">True</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span></code></pre>
+<h4 id="예제-5">예제</h4>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> pandas </span><span style="color:#C792EA;font-style:italic">as</span><span style="color:#D6DEEB"> pd</span></span>
+<span class="line"><span style="color:#D6DEEB">    </span></span>
+<span class="line"><span style="color:#D6DEEB">df </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> pd.</span><span style="color:#B2CCD6">read_csv</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">data/toeic.csv</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">df[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">합격여부</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">] </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> (df[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">LC</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">] </span><span style="color:#C792EA">&gt;=</span><span style="color:#F78C6C"> 250</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">&amp;</span><span style="color:#D6DEEB"> (df[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">RC</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">] </span><span style="color:#C792EA">&gt;=</span><span style="color:#F78C6C"> 250</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">&amp;</span><span style="color:#D6DEEB"> (df[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">LC</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">] </span><span style="color:#C792EA">+</span><span style="color:#D6DEEB"> df[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">RC</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">] </span><span style="color:#C792EA">&gt;=</span><span style="color:#F78C6C"> 600</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">df</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">########################</span></span>
+<span class="line"><span style="color:#D6DEEB">pass_total </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> df[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">LC</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">] </span><span style="color:#C792EA">+</span><span style="color:#D6DEEB"> df[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">RC</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">] </span><span style="color:#C792EA">&gt;=</span><span style="color:#F78C6C"> 600</span></span>
+<span class="line"><span style="color:#D6DEEB">pass_both </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> (df[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">LC</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">] </span><span style="color:#C792EA">&gt;=</span><span style="color:#F78C6C"> 250</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">&amp;</span><span style="color:#D6DEEB"> (df[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">RC</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">] </span><span style="color:#C792EA">&gt;=</span><span style="color:#F78C6C"> 250</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">df[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">합격 여부</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">] </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> pass_total </span><span style="color:#C792EA">&amp;</span><span style="color:#D6DEEB"> pass_both</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> pandas </span><span style="color:#C792EA;font-style:italic">as</span><span style="color:#D6DEEB"> pd</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">df </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> pd.</span><span style="color:#B2CCD6">read_csv</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">data/Puzzle_before.csv</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">df[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">A</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">] </span><span style="color:#C792EA">*=</span><span style="color:#F78C6C"> 2</span></span>
+<span class="line"><span style="color:#D6DEEB">df[df.loc[:, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">B</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">:</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">E</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">] </span><span style="color:#C792EA">&lt;</span><span style="color:#F78C6C"> 80</span><span style="color:#D6DEEB">] </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 0</span></span>
+<span class="line"><span style="color:#D6DEEB">df[df.loc[:, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">B</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">:</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">E</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">] </span><span style="color:#C792EA">&gt;=</span><span style="color:#F78C6C"> 80</span><span style="color:#D6DEEB">] </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 1</span></span>
+<span class="line"><span style="color:#D6DEEB">df.loc[</span><span style="color:#F78C6C">2</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">F</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">] </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 99</span></span>
+<span class="line"><span style="color:#D6DEEB">df</span></span>
+<span class="line"></span></code></pre>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/DA-Study-2-24.11.1811.24">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

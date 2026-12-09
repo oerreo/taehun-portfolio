@@ -1,0 +1,13 @@
+{
+  "slug": "AI-Study-7-ML-Data-Concepts",
+  "title": "[AI Study #7] ML - Data Concepts",
+  "date": "2026-04-17T11:32:37.386Z",
+  "originalUrl": "https://velog.io/@oerreo/AI-Study-7-ML-Data-Concepts",
+  "series": "ML - Data",
+  "tags": [
+    "AI"
+  ],
+  "thumbnail": "https://velog.velcdn.com/images/oerreo/post/f15de622-e32d-4afe-b0d6-76d8fbbe60b1/image.png",
+  "markdown": "## Sample & Feature\n\n![](https://velog.velcdn.com/images/oerreo/post/f15de622-e32d-4afe-b0d6-76d8fbbe60b1/image.png)\n\n\n> Sample\n\n- 데이터를 셀 수 있는 단위로 구분할 때, 동시에 입력되는 x_train 묶음?\n\n> Feature\n\n- 종속 변수 y 를 예측하기 위한 각각의 독립 변수 x",
+  "html": ""
+}

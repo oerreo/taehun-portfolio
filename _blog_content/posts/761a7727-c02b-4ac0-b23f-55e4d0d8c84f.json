@@ -1,0 +1,14 @@
+{
+  "slug": "CC-3-GCC-G",
+  "title": "[C/C++ #3] GCC / G++",
+  "date": "2026-04-27T16:49:53.334Z",
+  "originalUrl": "https://velog.io/@oerreo/CC-3-GCC-G",
+  "series": "C/C++",
+  "tags": [
+    "GCC",
+    "g"
+  ],
+  "thumbnail": "",
+  "markdown": "# GCC\n- GNU Compiler Comllection (GNU C Compiler) \n- 최적화 수행\n  - 자동 레지스터 할당\n  - 반복적인 코드 제거\n  - 상수 곱셈 최적화\n  \n```bash\ngcc file.c -o output\n```\n\n## 실무\n- 경고 많이 띄우기\n\n```bash\ngcc -Wall -Wextra -Werror main.c -o main\n```\n\n- 입출력 리디렉션\n  - 표준 입력 대신할 파일\n  - 출력 결과 저장할 파일\n\n```bash\n./main < input.txt > output.txt\n```\n\n- 여러 파일 컴파일\n\n```bash\ngcc main.c util.c -o program\n\n./program # 실행\n```\n\n## Makefile 예시\n\n- make 파일\n\n```bash\nall: main\n\nmain: main.o util.o\n\tgcc main.o util.o -o main\n\nmain.o: main.c\n\tgcc -c main.c\n\nutil.o: util.c\n\tgcc -c util.c\n\nclean:\n\trm -f *.o main\n```\n\n- 사용\n\n```bash\nmake       # 빌드\nmake clean # 정리\n```\n\n# G++\n- C++용 컴파일러\n\n```bash\ng++ file.cpp -o output\n```\n\n# GCC vs G++\n|GCC|G++|\n|:---:|:---:|\n|.c, .cpp을 각각 C와 C++로 컴파일|.c, .cpp을 모두 C++로 컴파일|\n|C라이브러리와 링크|C++ 라이브러리에 링크|\n|미리 정의된 매크로가 거의 없음|몇 가지 추가 매크로 존재|\n\n\n\n",
+  "html": ""
+}

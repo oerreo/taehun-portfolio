@@ -1,0 +1,13 @@
+{
+  "slug": "Technical-Interview-1-Setup-Time-Violation",
+  "title": "[Technical Interview #1] Setup Time Violation",
+  "date": "2026-04-23T05:16:02.489Z",
+  "originalUrl": "https://velog.io/@oerreo/Technical-Interview-1-Setup-Time-Violation",
+  "series": "Technical Interview",
+  "tags": [
+    "Technical Interview"
+  ],
+  "thumbnail": "",
+  "markdown": "# ❓\n- **Setup time(설정 시간)과 Hold time(유지 시간)의 개념에 대해 설명하고,**\n- **만약 실제 설계 과정에서 Setup time violation이 발생했다면 이를 해결하기 위해 적용할 수 있는 설계적 방안들을 구체적으로 말씀해 주세요.**\n\n# 💬\n> ## 최종 답안\n### Setup time은 \n클럭의 유효 엣지(Rising Edge) 이전에 데이터가 안정적으로 유지되어야 하는 최소 시간이며,\n### Hold time은\n엣지 이후 유지되어야 하는 최소 시간을 말합니다. \n### 그리고, Setup Violation은\n데이터 패스의 지연이 길어 데이터가 요구되는 시간**(Data Required Time)** 내에 도착하지 못할 때 발생합니다.\n- 이를 해결하기 위해 크게 세 가지 관점에서 접근해보겠습니다.\n### 첫째, **설계 최적화**입니다.\nLogic Depth를 줄이는 로직 최적화를 진행하거나, **Pipelining**을 도입하여 Critical Path를 분할함으로써 한 사이클 내의 지연 시간을 단축합니다. 이때 발생하는 Latency와 면적 증가의 Trade-off를 고려해야 합니다.\n### 둘째, **클럭 및 타이밍 제어**입니다.\n클럭 주기를 늘려 마진을 확보하거나, 가까운 FF의 Clock Skew Margin을 사용하는 **Useful Skew**를 적용해 클럭 도착 시점을 조정할 수 있습니다. \n### 셋째, **물리적 최적화**입니다. \nP&R 단계에서 배치 최적화를 수행하거나, 셀 사이징을 조정하여 속도를 개선할 수 있을 것입니다.\n\n\n\n## 번외 1. Hold Time Violation\n- 원인: 데이터가 클럭 엣지 이후 빠르게 바뀐 것.\n  - 데이터가 **너무 빨리 도착해서 덮어씀**\n  - 클럭 edge 직후 바로 데이터가 바뀜\n  1. combinational logic 거의 없음 (wire만 있으면 그럼)\n  2. positive skew\n  3. fast cell (drive strength 과도)\n  \n## 번외 2. Skew\n- Synchronous(동기식) 디지털 회로에서 **동일한 클럭이 구성 요소들(FF 등)에 서로 다른 시간에 도달**하는 현상\n- 한 마디로, 가장 빨리 도달하는 clock과 가장 늦게 도달하는 clock의 차이\n  - 원인: clock path, 물리적 거리, 배선 지연, 온도 차이, 전압 등\n  - Negative Skew: Capture Clock(저장) < Launch Clock(생성)\n    - Setup Time 불리\n    - Hold Time 유리\n  - Positive Skew: Capture Clock(저장) > Launch Clock(생성)\n    - Setup Time 유리\n    - Hold Time 불리\n\n## 번외 3. Slack\n- \" 어느 정도의 **timing margin**이 있는가 \"\n  - **timing constraint**를 만족하는지 여부를 slack으로 판단\n  - Negative Slack: 신호가 도착해야 할 기한보다 **늦게 도착**\n  **→ Violation**\n  - Positive Slack: 신호가 도착해야 할 기한보다 **일찍 도착(여유 시간)**\n  \n\n",
+  "html": ""
+}

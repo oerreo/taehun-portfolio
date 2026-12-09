@@ -1,0 +1,15 @@
+{
+  "slug": "Semiconductor-Industry-Process",
+  "title": "[Semiconductor] Industry Process",
+  "date": "2026-04-20T16:23:10.643Z",
+  "originalUrl": "https://velog.io/@oerreo/Semiconductor-Industry-Process",
+  "series": "Semiconductor",
+  "tags": [
+    "Industry",
+    "Semiconductor",
+    "business"
+  ],
+  "thumbnail": "https://velog.velcdn.com/images/oerreo/post/ce84aa8b-8cc8-46bb-be50-f8e27a7531e6/image.png",
+  "markdown": "- 직접 제작한 PPT 사용\n\n![](https://velog.velcdn.com/images/oerreo/post/020364bc-a0b8-4937-adad-1da4b7a8cc08/image.png)\n\n# Industry Flow\n![](https://velog.velcdn.com/images/oerreo/post/a921fb4d-f21e-434e-bff9-02d1519e7aa7/image.png)\n\n- 반도체 산업의 밸류체인\n\n# Business Process(Flow)\n![](https://velog.velcdn.com/images/oerreo/post/c513e654-6afd-40e5-9111-c0e1c8c12325/image.png)\n\n# Foundry Engagement\n![](https://velog.velcdn.com/images/oerreo/post/ec973603-f00a-4ebc-89cf-b1d870c14acc/image.png)\n\n- Turnkey 방식에 설명 이전에 Business 진행 시 사용하는 Foundry Engagement 용어에 대해 먼저 정리함.\n\n- Gate Count: 대략적인 회로 규모\n- Memory/IP: 사용할 SRAM 크기, 인터페이스 IP(PCIe, DDR5 등) 종류.\n\n  **→** 게이트 수랑 메모리로 면적 산출함\n\n- Target Performance: 동작 주파수 (예: 2.5GHz).\n- Package Type: 칩의 크기와 핀 수, 열 방출 방식.\n- Expected Volume: 양산 시 월별/연간 생산 예상 수량\n\n![](https://velog.velcdn.com/images/oerreo/post/78c65cf1-0ed2-48f0-b7fa-501035497327/image.png)\n\n- Unit Price (양산 단가): 웨이퍼 한 장당 가격 또는 칩 한 개당 가격.\n- Schedule: RTL Hand-off부터 Tape-out, 그리고 첫 샘플(Engineering Sample)이 나오는 날짜.\n- NRE (초기 개발비): 제품의 초기 개발비용이며 이후 제품 양산 유지 비용은 포함하지 않음.\n\n- Mask Fee: 실리콘에 회로를 그릴 때 사용하는 '판' 제작 비용. (공정이 미세화될수록 기하급수적으로 상승, 수십~수백억 원).\n- Engineering Labor Fee: 디자인하우스 인력들이 RTL부터 GDS까지 설계해주는 용역비.\n- IP Royalty/License: 외부 업체(ARM, Synopsys 등)의 IP를 칩에 넣기 위해 지불하는 사용료.\n\n\n# Turnkey\n\n![](https://velog.velcdn.com/images/oerreo/post/3864a794-b103-43b9-93c6-674c0b7c6cb2/image.png)\n\n1. 팹리스가 공정과 실적을 고려해 디자인 하우스 선정\n2. 기술 유출 방지 위해 상호 비밀유지계약을 체결\n3. 목표 성능, 면적, 수량 포함한 RFQ 발송\n4. 디자인하우스와 파운드리가 NRE, 웨이퍼 단가 협의\n5. 디자인하우스가 최종 견적과 개발 일정이 담긴 Quotation을 팹리스에 보냄\n6. 계약 체결 후 팹리스가 PO 구매주문서를 발행하고 NRE 지급\n7. 디자인하우스가 파운드리에 마스크 비용 지불 등으로 일부 NRE 전달\n8. 파운드리가 PDK(Process Design Kit, 공정 라이브러리) 제공하고, Wafer Slot 예약\n\n",
+  "html": ""
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[Technical Interview #3] Digital Logic Circuit
+ | oerreo.log</title><meta name="description" content="1) 조합 논리회로와 순차 논리 회로의 차이는? Combinational logic은 현재의 입력으로만 출력이 정해지지만 Sequential logic의 경우 현재 입력과 이전 상태에 의해 출력이 정해집니다. 따라서, 연산 로직은 보통 컴비네이셔널 로직, F/F이나 FSM 같은 상태 저장 및 제어 로직은 시퀀셜 로직으로 설계합니다. 2) ">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[Technical Interview #3] Digital Logic Circuit
+</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2026-05-13T11:08:10.817Z">2026년 5월 13일</time></div>
+<ul class="tags" aria-label="태그"><li><a href="../../?tag=Technical%20Interview">Technical Interview</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=Technical%20Interview">Technical Interview</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a href="../../post/Technical-Interview-1-Setup-Time-Violation/">[Technical Interview #1] Setup Time Violation</a></li><li><a href="../../post/Technical-Interview-2-CDC-Metastability/">[Technical Interview #2] CDC - Metastability</a></li><li><a aria-current="page" href="../../post/Technical-Interview-3-Digital-Logic-Circuit/">[Technical Interview #3] Digital Logic Circuit
+</a></li><li><a href="../../post/Technical-Interview-4-Computer-Structure/">[Technical Interview #4] Computer Structure</a></li><li><a href="../../post/Technical-Interview-5-Micro-electronics-MOSFET/">[Technical Interview #5] Micro electronics - MOSFET</a></li><li><a href="../../post/Technical-Interview-6-System-on-Chip/">[Technical Interview #6] System-on-Chip</a></li><li><a href="../../post/Technical-Interview-7-AI/">[Technical Interview #7] AI</a></li><li><a href="../../post/Technical-Interview-8-NPU/">[Technical Interview #8] NPU</a></li><li><a href="../../post/Technical-Interview-9-FPGA/">[Technical Interview #9] FPGA</a></li><li><a href="../../post/Technical-Interview-10-RTL/">[Technical Interview #10] RTL</a></li><li><a href="../../post/Technical-Interview-11-HW-SW-Co-design-Verification/">[Technical Interview #11] HW-SW Co-design / Verification</a></li></ol></details>
+<span class="series-pages">3/11 <a href="../../post/Technical-Interview-2-CDC-Metastability/" aria-label="시리즈 이전 글">‹</a> <a href="../../post/Technical-Interview-4-Computer-Structure/" aria-label="시리즈 다음 글">›</a></span></div></section>
+
+<aside class="toc"><details><summary>목차</summary><ul><li data-level="2"><a href="#1-%EC%A1%B0%ED%95%A9-%EB%85%BC%EB%A6%AC%ED%9A%8C%EB%A1%9C%EC%99%80-%EC%88%9C%EC%B0%A8-%EB%85%BC%EB%A6%AC-%ED%9A%8C%EB%A1%9C%EC%9D%98-%EC%B0%A8%EC%9D%B4%EB%8A%94">1) 조합 논리회로와 순차 논리 회로의 차이는?</a></li><li data-level="2"><a href="#2-%EB%9E%98%EC%B9%98%EC%99%80-%ED%94%8C%EB%A6%BD%ED%94%8C%EB%A1%AD%EC%9D%98-%EC%B0%A8%EC%9D%B4%EB%8A%94">2) 래치와 플립플롭의 차이는?</a></li><li data-level="2"><a href="#3-setup-time%EA%B3%BC-hold-time%EC%9D%B4-%EB%AC%B4%EC%97%87%EC%9D%B8%EA%B0%80">3) Setup Time과 Hold Time이 무엇인가?</a></li><li data-level="2"><a href="#4-setup-violation%EC%9D%B4%EB%9E%80">4) Setup Violation이란?</a></li><li data-level="2"><a href="#5-hold-violation%EC%9D%B4%EB%9E%80">5) Hold violation이란?</a></li><li data-level="2"><a href="#6-mux%EA%B0%80-%EB%AC%B4%EC%97%87%EC%9D%B8%EA%B0%80">6) MUX가 무엇인가?</a></li><li data-level="2"><a href="#7-decoder%EC%99%80-encoder%EC%9D%98-%EC%B0%A8%EC%9D%B4%EB%8A%94">7) Decoder와 Encoder의 차이는?</a></li><li data-level="2"><a href="#8-full-adder%EC%99%80-half-adder%EC%9D%98-%EC%B0%A8%EC%9D%B4%EB%8A%94">8) Full Adder와 Half Adder의 차이는?</a></li><li data-level="2"><a href="#9-fsm%EC%9D%B4%EB%9E%80">9) FSM이란?</a></li><li data-level="2"><a href="#10-mealy-fsm%EA%B3%BC-moore-fsm%EC%9D%98-%EC%B0%A8%EC%9D%B4%EB%8A%94">10) Mealy FSM과 Moore FSM의 차이는?</a></li></ul></details></aside>
+<div class="prose"><h3 id="1-조합-논리회로와-순차-논리-회로의-차이는">1) 조합 논리회로와 순차 논리 회로의 차이는?</h3>
+<ul>
+<li>Combinational logic은 현재의 입력으로만 출력이 정해지지만 Sequential logic의 경우 현재 입력과 이전 상태에 의해 출력이 정해집니다.</li>
+<li>따라서, 연산 로직은 보통 컴비네이셔널 로직, F/F이나 FSM 같은 상태 저장 및 제어 로직은 시퀀셜 로직으로 설계합니다.</li>
+</ul>
+<h3 id="2-래치와-플립플롭의-차이는">2) 래치와 플립플롭의 차이는?</h3>
+<ul>
+<li>래치는 enable이 들어올 때 입력이 출력으로 나오는 level-sensitive 소자이고, 플립플롭은 clock의 엣지에서만 입력을 저장하는 edge-sensitive 소자입니다.</li>
+<li>보통 래치는 타이밍 문제를 야기할 수 있어, synchronous design을 위해 FF을 사용합니다.</li>
+</ul>
+<h3 id="3-setup-time과-hold-time이-무엇인가">3) Setup Time과 Hold Time이 무엇인가?</h3>
+<ul>
+<li>Setup Time은 클럭 엣지 이전에 입력 데이터가 도착해야 하는 최소 시간이며, Hold Time은 클럭 엣지 이후 입력 데이터가 변하지 않고 유지돼야 하는 최소 시간입니다.</li>
+<li>각 시간을 지키지 않으면 violation이 일어날 수 있습니다.</li>
+</ul>
+<h3 id="4-setup-violation이란">4) Setup Violation이란?</h3>
+<ul>
+<li>Setup time이 만족되지 않아 발생합니다. 클럭 엣지 이전에 데이터가 충분히 일찍 입력되지 않아 잘못된 값이 저장될 수 있습니다.</li>
+<li>보통 조합논리 delay가 너무 길거나 clock의 주기가 너무 짧을 때 발생합니다. 파이프라인과 크리티컬 패스 최적화가 필요합니다.</li>
+</ul>
+<h3 id="5-hold-violation이란">5) Hold violation이란?</h3>
+<ul>
+<li>Hold time이 만족되지 않아 발생합니다. 클럭 엣지 이후 데이터가 충분히 유지 되지 않아 잘못된 값이 저장될 수 있습니다.</li>
+<li>setup violation과 달리 클럭 주파수나 주기로는 해결하기 어려우며, data path에 딜레이를 추가하거나 클럭 skew를 조정해야 합니다.</li>
+</ul>
+<h3 id="6-mux가-무엇인가">6) MUX가 무엇인가?</h3>
+<ul>
+<li>MUX는 Multiplexer로 선택 시그널을 통해 여러 입력 중 하나를 선택해서 출력할 수 있는 Combinational logic 입니다.</li>
+<li>데이터 path 선택이나 bus arbitration 등에 주로 사용됩니다.</li>
+</ul>
+<h3 id="7-decoder와-encoder의-차이는">7) Decoder와 Encoder의 차이는?</h3>
+<ul>
+<li>인코더는 2^n개의 입력 중 하나를 n비트로 압축하는 것이고, 디코더는 반대로 n비트 입력을 2^n개의 값 중 하나로 복원하는 것입니다.</li>
+<li>우선순위 판단이나 메모리 주소해석에 쓰입니다.</li>
+</ul>
+<blockquote>
+<ul>
+<li>디코더: 위치(주소) 2비트면 2^2개 즉 4개의 값 중에 하나 선택할 수 있음.</li>
+</ul>
+</blockquote>
+<blockquote>
+<ul>
+<li>인코더: 4개 있으면 이걸 00번 01번 10번 11번처럼 위치로 기억할 수 있음.(보통 1의 위치로 판단함)</li>
+</ul>
+</blockquote>
+<blockquote>
+<ul>
+<li>priority encoder 우선순위 인코더란?
+- 여러 입력 값 중 1이 여러 개라면, 가장 중요한 1의 비트 위치를 인코딩합니다.</li>
+</ul>
+</blockquote>
+<h3 id="8-full-adder와-half-adder의-차이는">8) Full Adder와 Half Adder의 차이는?</h3>
+<ul>
+<li>Half Adder는 두 비트 입력에 대한 sum과 carry를 계산하지만, Full Adder는 이전 비트에서 연산된 carry-in과 두 비트 입력에 대해 sum과 carry-out을 계산합니다.</li>
+<li>ALU, MAC 등에 사용됩니다.</li>
+</ul>
+<h3 id="9-fsm이란">9) FSM이란?</h3>
+<ul>
+<li>FSM은 Finite State Machine으로 유한한 상태를 정의하는 제어 로직입니다. input과 current state에 따라 next state와 output을 결정합니다.</li>
+<li>주로 프로토콜 제어, control path, 연산 순서 제어 등에 쓰입니다.</li>
+</ul>
+<h3 id="10-mealy-fsm과-moore-fsm의-차이는">10) Mealy FSM과 Moore FSM의 차이는?</h3>
+<ul>
+<li>밀리 머신은 현재 상태에 입력까지 반영하지만, 무어 머신은 현재 상태만 반영합니다.</li>
+<li>밀리는 빠르지만 glitch 가능성이 있고, 무어는 안정적이지만, 상태를 정의하는 데에 한계가 있습니다.</li>
+</ul>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/Technical-Interview-3-Digital-Logic-Circuit">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

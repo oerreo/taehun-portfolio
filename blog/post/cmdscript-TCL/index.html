@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[cmd/script] TCL | oerreo.log</title><meta name="description" content="💡 What is TCL ? 🗨️ Tool Command Language 1. 스크립트 언어 2. EDA tool 자동화 3. 툴 제어용 scripting **↔ Linux CLI: OS 조작** 특징 인터프리터 기반 (컴파일 X) 문자열 중심 단순한 문법, Command Only 자동화에 최적화 💡 Grammer 🗨️ Basic ">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[cmd/script] TCL</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2026-04-23T09:12:45.017Z">2026년 4월 23일</time></div>
+<ul class="tags" aria-label="태그"><li><a href="../../?tag=TCL">TCL</a></li><li><a href="../../?tag=cmd">cmd</a></li><li><a href="../../?tag=script">script</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=Script%20%2F%20Automation">Script / Automation</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a href="../../post/Linux-Basic-Command/">[cmd/script] Linux</a></li><li><a aria-current="page" href="../../post/cmdscript-TCL/">[cmd/script] TCL</a></li><li><a href="../../post/cmdscript-Perl/">[cmd/script] Perl</a></li><li><a href="../../post/Automation-TCL-In-Field/">[Automation] TCL In Field </a></li></ol></details>
+<span class="series-pages">2/4 <a href="../../post/Linux-Basic-Command/" aria-label="시리즈 이전 글">‹</a> <a href="../../post/cmdscript-Perl/" aria-label="시리즈 다음 글">›</a></span></div></section>
+
+<aside class="toc"><details><summary>목차</summary><ul><li data-level="1"><a href="#%F0%9F%92%A1-what-is-tcl-">💡 What is TCL ?</a></li><li data-level="2"><a href="#%F0%9F%97%A8%EF%B8%8F-tool-command-language">🗨️ Tool Command Language</a></li><li data-level="1"><a href="#%F0%9F%92%A1-grammer">💡 Grammer</a></li><li data-level="2"><a href="#%F0%9F%97%A8%EF%B8%8F-basic">🗨️ Basic</a></li><li data-level="2"><a href="#%F0%9F%97%A8%EF%B8%8F-%ED%95%A8%EC%88%98-proc">🗨️ 함수 (proc)</a></li><li data-level="2"><a href="#%F0%9F%97%A8%EF%B8%8F-%ED%8C%8C%EC%9D%BC-%EA%B4%80%EB%A0%A8">🗨️ 파일 관련</a></li><li data-level="1"><a href="#%F0%9F%92%A1-example">💡 Example</a></li><li data-level="2"><a href="#%E2%9C%94%EF%B8%8Fnon-project-batch-%ED%95%A9%EC%84%B1%EA%B5%AC%ED%98%84">✔️Non-Project Batch 합성/구현</a></li><li data-level="2"><a href="#%E2%9C%94%EF%B8%8F%ED%8C%8C%EB%9D%BC%EB%AF%B8%ED%84%B0%ED%99%94%EB%90%9C-%EB%B9%8C%EB%93%9C-toppart-%EB%B3%80%EA%B2%BD">✔️파라미터화된 빌드 (Top/Part 변경)</a></li><li data-level="2"><a href="#%E2%9C%94%EF%B8%8Ftiming-constraints-%EC%83%9D%EC%84%B1">✔️Timing Constraints 생성</a></li><li data-level="2"><a href="#%E2%9C%94%EF%B8%8F%ED%8A%B9%EC%A0%95-%EA%B2%BD%EB%A1%9C-%EB%B6%84%EC%84%9D-path-debugging">✔️특정 경로 분석 (Path Debugging)</a></li><li data-level="2"><a href="#%E2%9C%94%EF%B8%8F%ED%8A%B9%EC%A0%95-%EB%AA%A8%EB%93%88-%EC%9E%90%EC%9B%90-%EC%82%AC%EC%9A%A9%EB%9F%89-%ED%99%95%EC%9D%B8-resource-utilization">✔️특정 모듈 자원 사용량 확인 (Resource Utilization)</a></li><li data-level="2"><a href="#%E2%9C%94%EF%B8%8F%EC%84%A4%EA%B3%84-sanity-check---%ED%81%B4%EB%A1%9D%EB%A6%AC%EC%85%8B-%EC%97%B0%EA%B2%B0-%EA%B2%80%EC%A6%9D">✔️설계 Sanity Check - 클록/리셋 연결 검증</a></li><li data-level="2"><a href="#%E2%9C%94%EF%B8%8F%EC%8B%9C%EB%AE%AC%EB%A0%88%EC%9D%B4%EC%85%98-%EC%8B%A4%ED%96%89--%EC%9E%90%EB%8F%99%ED%99%94">✔️시뮬레이션 실행 / 자동화</a></li><li data-level="2"><a href="#%E2%9C%94%EF%B8%8F%ED%8C%8C%EC%9D%BC-%EB%8C%80%EB%9F%89-%EA%B4%80%EB%A6%AC--%EC%9E%90%EB%8F%99-%EC%88%98%EC%A7%91">✔️파일 대량 관리 / 자동 수집</a></li><li data-level="2"><a href="#%E2%9C%94%EF%B8%8F%EA%B2%B0%EA%B3%BC-%EA%B0%92-%EC%B6%94%EC%B6%9C-data-extraction--%EC%88%98%EC%B9%98%ED%99%94">✔️결과 값 추출 (Data Extraction) → 수치화</a></li><li data-level="2"><a href="#%E2%9C%94%EF%B8%8Fhls-example">✔️HLS Example</a></li><li data-level="1"><a href="#%F0%9F%92%A1-keypoint">💡 Keypoint</a></li><li data-level="2"><a href="#%F0%9F%94%8E-tcl-vs-perl">🔎 TCL vs Perl</a></li><li data-level="2"><a href="#%F0%9F%94%8E-python-vs-perl-vs-tcl">🔎 Python vs Perl vs TCL</a></li><li data-level="2"><a href="#%F0%9F%93%A2-%EC%8B%A4%EB%AC%B4-%ED%8F%AC%EC%9D%B8%ED%8A%B8">📢 실무 포인트</a></li><li data-level="3"><a href="#gui-%EC%9D%98%EC%A1%B4%EC%84%B1-%ED%83%88%ED%94%BC">&quot;GUI 의존성 탈피&quot;</a></li><li data-level="3"><a href="#%EC%9E%AC%ED%98%84%EC%84%B1-%ED%99%95%EB%B3%B4">&quot;재현성 확보&quot;</a></li><li data-level="3"><a href="#%ED%99%9C%EC%9A%A9">&quot;활용&quot;</a></li></ul></details></aside>
+<div class="prose"><h2 id="💡-what-is-tcl-">💡 What is TCL ?</h2>
+<h3 id="🗨️-tool-command-language">🗨️ Tool Command Language</h3>
+<ol>
+<li>스크립트 언어</li>
+<li>EDA tool 자동화</li>
+<li>툴 제어용 scripting</li>
+</ol>
+<ul>
+<li>
+<p><strong>↔ Linux CLI: OS 조작</strong></p>
+</li>
+<li>
+<p>특징</p>
+<ul>
+<li>인터프리터 기반 (컴파일 X)</li>
+<li>문자열 중심</li>
+<li>단순한 문법, Command Only</li>
+<li>자동화에 최적화</li>
+</ul>
+</li>
+</ul>
+<h2 id="💡-grammer">💡 Grammer</h2>
+<h3 id="🗨️-basic">🗨️ Basic</h3>
+<ul>
+<li><strong>변수</strong>
+<ul>
+<li>sum = a + b에서
+<ul>
+<li>a+b를 한 번에 처리하기 위해 []로 감싸주고, 그 결과값을</li>
+<li>set sum 결과로 저장해줌.</li>
+<li>expr써야 연산 가능</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C5E478;font-style:italic">set</span><span style="color:#ECC48D"> a</span><span style="color:#F78C6C"> 10</span><span style="color:#637777;font-style:italic"> # 변수 할당</span></span>
+<span class="line"><span style="color:#C5E478;font-style:italic">set</span><span style="color:#ECC48D"> b</span><span style="color:#F78C6C"> 20</span></span>
+<span class="line"><span style="color:#C5E478;font-style:italic">set</span><span style="color:#ECC48D"> sum</span><span style="color:#D6DEEB"> [expr </span><span style="color:#C5E478">$a</span><span style="color:#ECC48D"> +</span><span style="color:#C5E478"> $b</span><span style="color:#ECC48D">]</span><span style="color:#637777;font-style:italic"> # expr은 연산 </span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">puts</span><span style="color:#C5E478"> $sum</span><span style="color:#637777;font-style:italic"> # $는 변수 참조</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>
+<p><strong>명령어 치환(우선 실행 후 대체)</strong></p>
+<ul>
+<li><code>명령어 [명령어 값 값]</code></li>
+<li>대괄호<code>[]</code> 안에 있는 명령을 먼저 실행</li>
+<li>그 후에 결과값을 대괄호가 있던 자리에 통째로 갈아끼움.</li>
+</ul>
+</li>
+<li>
+<p><strong>출력</strong></p>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">puts</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">Hello TCL</span><span style="color:#D9F5DD">"</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li><strong>조건문</strong></li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C5E478;font-style:italic">set</span><span style="color:#ECC48D"> a</span><span style="color:#F78C6C"> 10</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">if</span><span style="color:#D6DEEB"> {$a &gt; 5} {  # if문 쓰고 참조 후 비교하기</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">    puts</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">greater</span><span style="color:#D9F5DD">"</span></span>
+<span class="line"><span style="color:#D6DEEB">} else {</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">    puts</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">smaller</span><span style="color:#D9F5DD">"</span></span>
+<span class="line"><span style="color:#D6DEEB">}</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li><strong>반복문</strong>
+<ul>
+<li>for {init} {condition} {Increment/Decrement}</li>
+</ul>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">for</span><span style="color:#D6DEEB"> {</span><span style="color:#C5E478;font-style:italic">set</span><span style="color:#ECC48D"> i</span><span style="color:#F78C6C"> 0</span><span style="color:#ECC48D">}</span><span style="color:#ECC48D"> {</span><span style="color:#C5E478">$i</span><span style="color:#7FDBCA"> &lt;</span><span style="color:#F78C6C"> 5</span><span style="color:#ECC48D">}</span><span style="color:#ECC48D"> {incr</span><span style="color:#ECC48D"> i}</span><span style="color:#ECC48D"> {</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">    puts</span><span style="color:#C5E478"> $i</span></span>
+<span class="line"><span style="color:#D6DEEB">}</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li><strong>리스트</strong>
+<ul>
+<li>{}에 쉼표 없이</li>
+<li>puts [lindex 리스트참조 인덱스]</li>
+<li>lindex</li>
+</ul>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C5E478;font-style:italic">set</span><span style="color:#ECC48D"> mylist</span><span style="color:#ECC48D"> {</span><span style="color:#F78C6C">1</span><span style="color:#F78C6C"> 2</span><span style="color:#F78C6C"> 3</span><span style="color:#F78C6C"> 4</span><span style="color:#ECC48D">}</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">puts</span><span style="color:#D6DEEB"> [lindex </span><span style="color:#C5E478">$mylist</span><span style="color:#ECC48D"> 0]</span><span style="color:#637777;font-style:italic"> # 1 출력</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li><strong>2차원 리스트</strong>
+-set 리스트명 {{리스트} {리스트}}</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># 중첩 리스트 설정</span></span>
+<span class="line"><span style="color:#C5E478;font-style:italic">set</span><span style="color:#ECC48D"> mylist</span><span style="color:#ECC48D"> {{a</span><span style="color:#ECC48D"> b</span><span style="color:#ECC48D"> c}</span><span style="color:#ECC48D"> {d</span><span style="color:#ECC48D"> e</span><span style="color:#ECC48D"> f}}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 0번째 하위 리스트 {a b c}에서 1번째 요소인 'b'를 출력</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">puts</span><span style="color:#D6DEEB"> [lindex </span><span style="color:#C5E478">$mylist</span><span style="color:#F78C6C"> 0</span><span style="color:#ECC48D"> 1]</span></span>
+<span class="line"></span></code></pre>
+<h3 id="🗨️-함수-proc">🗨️ 함수 (proc)</h3>
+<ul>
+<li>proc 함수명 {매개변수 리스트} {...}</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">proc</span><span style="color:#ECC48D"> add</span><span style="color:#ECC48D"> {a</span><span style="color:#ECC48D"> b}</span><span style="color:#ECC48D"> {</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    return</span><span style="color:#D6DEEB"> [expr </span><span style="color:#C5E478">$a</span><span style="color:#ECC48D"> +</span><span style="color:#C5E478"> $b</span><span style="color:#ECC48D">]</span></span>
+<span class="line"><span style="color:#D6DEEB">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">puts</span><span style="color:#D6DEEB"> [add </span><span style="color:#F78C6C">3</span><span style="color:#ECC48D"> 4]</span></span>
+<span class="line"></span></code></pre>
+<h3 id="🗨️-파일-관련">🗨️ 파일 관련</h3>
+<ul>
+<li><strong>파일 실행</strong></li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">tclsh</span><span style="color:#ECC48D"> script.tcl</span></span>
+<span class="line"></span></code></pre>
+<h2 id="💡-example">💡 Example</h2>
+<h3 id="✔️non-project-batch-합성구현">✔️Non-Project Batch 합성/구현</h3>
+<ul>
+<li>📍 **<code>vivado -mode batch -source run.tcl</code>**로 아래 파일 실행
+<ul>
+<li><strong>합성→배치→라우팅→리포트→비트스트림</strong></li>
+<li>Regression Test</li>
+<li>스크립트를 실행해두고 나중에 리포트만 확인할 때</li>
+</ul>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># run.tcl</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 1) 소스 읽기</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">read_verilog</span><span style="color:#ECC48D"> ./rtl/top.v</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">read_verilog</span><span style="color:#ECC48D"> ./rtl/adder.v</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 2) 제약 읽기</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">read_xdc</span><span style="color:#ECC48D"> ./constraint/top.xdc</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 3) 합성</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">synth_design</span><span style="color:#82AAFF"> -top</span><span style="color:#ECC48D"> top</span><span style="color:#82AAFF"> -part</span><span style="color:#ECC48D"> xc7z020clg400-1</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 4) 구현</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">opt_design</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">place_design</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">route_design</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 5) 리포트</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">report_timing_summary</span><span style="color:#82AAFF"> -file</span><span style="color:#ECC48D"> timing.rpt</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">report_utilization</span><span style="color:#82AAFF">     -file</span><span style="color:#ECC48D"> util.rpt</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 6) 비트스트림</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">write_bitstream</span><span style="color:#82AAFF"> -force</span><span style="color:#ECC48D"> top.bit</span></span>
+<span class="line"></span></code></pre>
+<h3 id="✔️파라미터화된-빌드-toppart-변경">✔️파라미터화된 빌드 (Top/Part 변경)</h3>
+<ul>
+<li>
+<p>📍 <strong><code>vivado -mode batch -source build.tcl -tclargs top xc7z020clg400-1</code></strong> 로 아래 파일 실행</p>
+<ul>
+<li><strong>합성→배치→라우팅→리포트→비트스트림</strong></li>
+</ul>
+</li>
+<li>
+<p>📍 <strong><code>$argv</code></strong></p>
+<ul>
+<li>실행 시 입력한 인자값들이 담기는 리스트</li>
+<li>파일 바꿔서 <strong>재사용</strong> 할 때 (여러 버전)
+<ul>
+<li>top_v1.v, top_v2.v</li>
+</ul>
+</li>
+<li>EX) 동일 코드, <strong>다른 보드 자원 소모량 비교</strong></li>
+</ul>
+</li>
+<li>
+<p>PART: Xilinx 칩 이름</p>
+<ul>
+<li>
+<p>EX) xc7z020clg400-1</p>
+<ul>
+<li>xc7z020: 칩 종류</li>
+<li>clg400: 패키지 타입</li>
+<li>-1: 스피드 그레이드 (높을수록 빠른 칩)</li>
+</ul>
+</li>
+<li>
+<p>자원 확인, 타이밍 계산, 핀 맵핑</p>
+</li>
+</ul>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># build.tcl</span></span>
+<span class="line"><span style="color:#C5E478;font-style:italic">set</span><span style="color:#ECC48D"> TOP</span><span style="color:#D6DEEB">  [lindex </span><span style="color:#C5E478">$argv</span><span style="color:#ECC48D"> 0]</span><span style="color:#637777;font-style:italic">  # 0번째 값을 TOP 변수에</span></span>
+<span class="line"><span style="color:#C5E478;font-style:italic">set</span><span style="color:#ECC48D"> PART</span><span style="color:#D6DEEB"> [lindex </span><span style="color:#C5E478">$argv</span><span style="color:#ECC48D"> 1]</span><span style="color:#637777;font-style:italic">  # 1번째 값을 </span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">read_verilog</span><span style="color:#ECC48D"> ./rtl/</span><span style="color:#C5E478">$TOP</span><span style="color:#ECC48D">.v</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">read_xdc</span><span style="color:#ECC48D"> ./constraint/</span><span style="color:#C5E478">$TOP</span><span style="color:#ECC48D">.xdc</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">synth_design</span><span style="color:#82AAFF"> -top</span><span style="color:#C5E478"> $TOP</span><span style="color:#82AAFF"> -part</span><span style="color:#C5E478"> $PART</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">opt_design</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">place_design</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">route_design</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">write_bitstream</span><span style="color:#82AAFF"> -force</span><span style="color:#C5E478"> $TOP</span><span style="color:#ECC48D">.bit</span></span>
+<span class="line"></span></code></pre>
+<h3 id="✔️timing-constraints-생성">✔️Timing Constraints 생성</h3>
+<ul>
+<li>
+<p>📍 <strong><code>create_clock -period 10.000</code></strong></p>
+<ul>
+<li>"이 회로는 100MHz(10ns) 클럭 속도로 돌아가야 해"</li>
+</ul>
+</li>
+<li>
+<p>📍 <strong><code>set_input_delay / set_output_delay</code></strong></p>
+<ul>
+<li>FPGA <strong>외부</strong>의 칩에서 <strong>데이터가 올 때 걸리는 시간</strong>(Input)이랑
+<ul>
+<li><strong><code>2.0</code></strong>: 데이터가 FPGA 외부 칩 → FPGA 핀까지 걸리는 최대 지연 시간 2ns</li>
+<li><strong><code>-clock clk</code></strong>: 이 지연 시간의 기준이 되는 '기준 클럭'</li>
+<li><strong><code>[get_ports data_in]</code></strong>: 외부 data_in 포트로 들어오는 input</li>
+<li>여유시간 <strong>알려줘야</strong> Vivado가 데이터를 안전하게 수신할 수 있게 <strong>Setup/Hold Time 확보함.(내부 path 최적화)</strong></li>
+</ul>
+</li>
+<li><strong>나갈 때 걸리는 시간(Output) 고려</strong>해라.
+<ul>
+<li>FPGA 외부의 Next Device가 데이터를 안정적으로 받기 위해 필요한 최소한의 시간</li>
+<li>보통 <strong>외부 칩의 Setup Time + PCB 보드의 지연 시간</strong></li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<ul>
+<li><strong>인터페이스</strong>(DDR, HDMI 등) 설계 시 이 값을 잘못 설정하면
+데이터는 맞게 들어오는데 <strong>타이밍이 어긋나 '글리치(Glitch)'나 '데이터 깨짐'</strong> 현상이 발생</li>
+<li><strong>Input Delay</strong>: 외부에서 이만큼 늦게 오니까 그걸 감안해서 받아라.</li>
+<li><strong>Output Delay</strong>: 외부에서 이만큼 시간이 필요하니까 그전에 미리 내보내라.</li>
+</ul>
+</blockquote>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># constraint.xdc (또는 TCL로 생성)</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">create_clock</span><span style="color:#82AAFF"> -period</span><span style="color:#F78C6C"> 10.000</span><span style="color:#D6DEEB"> [get_ports </span><span style="color:#ECC48D">clk]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># input delay</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">set_input_delay</span><span style="color:#F78C6C"> 2.0</span><span style="color:#82AAFF"> -clock</span><span style="color:#ECC48D"> clk</span><span style="color:#D6DEEB"> [get_ports </span><span style="color:#ECC48D">data_in]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># output delay</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">set_output_delay</span><span style="color:#F78C6C"> 2.0</span><span style="color:#82AAFF"> -clock</span><span style="color:#ECC48D"> clk</span><span style="color:#D6DEEB"> [get_ports </span><span style="color:#ECC48D">data_out]</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>📍 <strong>직접 생성</strong>
+<ul>
+<li><code>create_clock</code>: 새 클럭 기준 생성</li>
+<li><code>-period 10.000</code>: 주기 10ns</li>
+<li><code>-name sys_clk</code>: 클럭 이름을 'sys_clk'으로</li>
+<li><code>[get_ports clk]</code>: 실제 물리적인 핀과 연결하는 부분
+<ul>
+<li>FPGA <strong>칩 외부에서 clk라는 핀을</strong> 통해 들어오는 신호를 <strong>이 클럭의 소스로</strong> 쓰겠다</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">create_clock</span><span style="color:#82AAFF"> -period</span><span style="color:#F78C6C"> 10.000</span><span style="color:#82AAFF"> -name</span><span style="color:#ECC48D"> sys_clk</span><span style="color:#D6DEEB"> [get_ports </span><span style="color:#ECC48D">clk]</span></span>
+<span class="line"></span></code></pre>
+<h3 id="✔️특정-경로-분석-path-debugging">✔️특정 경로 분석 (Path Debugging)</h3>
+<ul>
+<li>
+<p>📍 "입력 A에서 출력 SUM까지 가는 길 중, 가장 느린 길(Worst Case) 5개를 자세히 보여줘."</p>
+</li>
+<li>
+<p>또는</p>
+</li>
+<li>
+<p>📍 "Setup Time(<code>-delay_type max</code>: 최대 지연) 제약을 만족하기 가장 어려운(지연이 큰) path 10개를 포함한 타이밍 요약 보고서를 보여줘."</p>
+<ul>
+<li>report_timing_summary: 전체적인 타이밍 분석 결과(Setup, Hold, Pulse Width 등) 요약본</li>
+</ul>
+</li>
+<li>
+<p><strong>WNS(Worst Negative Slack) &lt; 0이면 문제 발생</strong></p>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">report_timing</span><span style="color:#82AAFF"> -from</span><span style="color:#D6DEEB"> [get_ports </span><span style="color:#ECC48D">a]</span><span style="color:#82AAFF"> -to</span><span style="color:#D6DEEB"> [get_ports </span><span style="color:#ECC48D">sum]</span><span style="color:#82AAFF"> -max_paths</span><span style="color:#F78C6C"> 5</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 또는</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">report_timing_summary</span><span style="color:#82AAFF"> -delay_type</span><span style="color:#ECC48D"> max</span><span style="color:#82AAFF"> -max_paths</span><span style="color:#F78C6C"> 10</span></span>
+<span class="line"></span></code></pre>
+<h3 id="✔️특정-모듈-자원-사용량-확인-resource-utilization">✔️특정 모듈 자원 사용량 확인 (Resource Utilization)</h3>
+<ul>
+<li>📍 "전체/특정 모듈이 자원을 얼마나 쓰고 있는지 계층별로 분석하여 확인(또는 파일 저장)할게"
+<ul>
+<li><code>-file util_hier.rpt</code>: 이 이름의 파일로 저장해</li>
+<li><strong><code>-hierarchical</code></strong>: 디자인 계층 구조(Module, Entity)별로 구분해</li>
+<li><strong><code>-filter {NAME =~ *adder*}</code></strong>: 'adder'라는 단어가 포함된 모든 인스턴스(모듈)에 대해서만 분석해</li>
+</ul>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">report_utilization</span><span style="color:#82AAFF"> -hierarchical</span><span style="color:#82AAFF"> -file</span><span style="color:#ECC48D"> util_hier.rpt</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 또는</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">report_utilization</span><span style="color:#82AAFF"> -hierarchical</span><span style="color:#82AAFF"> -filter</span><span style="color:#ECC48D"> {NAME</span><span style="color:#ECC48D"> =~</span><span style="color:#7FDBCA"> *</span><span style="color:#ECC48D">adder</span><span style="color:#7FDBCA">*</span><span style="color:#ECC48D">}</span><span style="color:#637777;font-style:italic"> # adder 모듈에 대해 확인</span></span>
+<span class="line"></span></code></pre>
+<blockquote>
+<ul>
+<li>RTL 변경 전/후 resource 비교 가능</li>
+<li><strong>“최적화 근거”</strong></li>
+</ul>
+</blockquote>
+<h3 id="✔️설계-sanity-check---클록리셋-연결-검증">✔️설계 Sanity Check - 클록/리셋 연결 검증</h3>
+<ul>
+<li>📍 "클럭이 끊긴 곳은 없는지, 제약 조건이 빠진 핀은 없는지 점검해줘."</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">check_timing</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">report_clocks</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li><strong>합성을 돌리기 전, 실수(Human Error)</strong> 를 잡아냄
+<ul>
+<li>클럭 입력을 깜빡하고 안 줬을 때 → <code>check_timing</code> → "제약되지 않은 클럭이 있음" 경고</li>
+</ul>
+</li>
+</ul>
+<h3 id="✔️시뮬레이션-실행--자동화">✔️시뮬레이션 실행 / 자동화</h3>
+<ul>
+<li>📍 "소스와 테스트벤치를 읽어서 시뮬레이터를 띄우고, 1000ns 동안 자동으로 돌려라."</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">read_verilog</span><span style="color:#ECC48D"> ./rtl/top.v</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">read_verilog</span><span style="color:#ECC48D"> ./tb/tb_top.v</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">launch_simulation</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">run</span><span style="color:#ECC48D"> 1000ns</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>GUI를 켜서 'Run' 버튼? X
+<ul>
+<li>수십 개의 테스트케이스를 한 번에 돌리는 <strong>Regression Test</strong> 환경을 구축</li>
+</ul>
+</li>
+</ul>
+<h3 id="✔️파일-대량-관리--자동-수집">✔️파일 대량 관리 / 자동 수집</h3>
+<ul>
+<li>📍 "RTL 폴더 안에 있는 모든 .v 파일을 알아서 찾아서 한 번에 읽어라."
+<ul>
+<li><strong><code>glob</code></strong>: 해당 패턴에 맞는 실제 파일 경로들을 리스트로 만들어</li>
+<li><strong><code>glob -recursive ./rtl/**/*.v</code></strong>: rtl 하위 폴더까지 모두 찾아</li>
+</ul>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C5E478;font-style:italic">set</span><span style="color:#ECC48D"> rtl_files</span><span style="color:#D6DEEB"> [glob </span><span style="color:#ECC48D">./rtl/</span><span style="color:#7FDBCA">*</span><span style="color:#ECC48D">.v]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">foreach file </span><span style="color:#C5E478">$rtl_files</span><span style="color:#D6DEEB"> {</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">    read_verilog</span><span style="color:#C5E478"> $file</span></span>
+<span class="line"><span style="color:#D6DEEB">}</span></span>
+<span class="line"></span></code></pre>
+<h3 id="✔️결과-값-추출-data-extraction--수치화">✔️결과 값 추출 (Data Extraction) → 수치화</h3>
+<ul>
+<li>📍 "타이밍 결과값(Slack)을 텍스트가 아닌 '숫자 변수'로 가져와서 화면에 찍어."
+<ul>
+<li>
+<p><strong><code>get_property SLACK [...]</code></strong>: 가져온 경로 객체가 가진 속성 중 'SLACK' 값을 숫자로 가져와</p>
+<ul>
+<li>Slack &gt; 0: 타이밍 만족 (정상)</li>
+<li>Slack &lt; 0: 타이밍 위반 (수정 필요)</li>
+</ul>
+</li>
+<li>
+<p><strong><code>get_timing_paths -max_paths 1</code></strong>: 타이밍 마진이 가장 적은 Worst 경로 단 1개에 대해</p>
+</li>
+</ul>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C5E478;font-style:italic">set</span><span style="color:#ECC48D"> slack</span><span style="color:#D6DEEB"> [get_property </span><span style="color:#ECC48D">SLACK</span><span style="color:#D6DEEB"> [get_timing_paths </span><span style="color:#82AAFF">-max_paths</span><span style="color:#ECC48D"> 1]]</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">puts</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">Worst Slack: </span><span style="color:#C5E478">$slack</span><span style="color:#D9F5DD">"</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li><strong>수치화 및 자동화</strong>
+<ul>
+<li>수많은 합성 중 <strong>합성 성공/실패</strong>를 자동 판별</li>
+<li>추출한 값으로 python 통해서 자동화 가능(알림이나 데이터 분석)</li>
+</ul>
+</li>
+</ul>
+<h3 id="✔️hls-example">✔️HLS Example</h3>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">if</span><span style="color:#D6DEEB"> {$hls_exec == 1} {</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">    # Run Synthesis and Exit</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">    csynth_design</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">} elseif {$hls_exec == 2} {</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">    # Run Synthesis, RTL Simulation and Exit</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">    csynth_design</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">    cosim_design</span></span>
+<span class="line"><span style="color:#D6DEEB">} elseif {$hls_exec == 3} { </span></span>
+<span class="line"><span style="color:#637777;font-style:italic">    # Run Synthesis, RTL Simulation, RTL implementation and Exit</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">    csynth_design</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">    cosim_design</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">    export_design</span></span>
+<span class="line"><span style="color:#D6DEEB">} else {</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">    # Default is to exit after setup</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">    csynth_design</span></span>
+<span class="line"><span style="color:#D6DEEB">}</span></span>
+<span class="line"></span></code></pre>
+<h2 id="💡-keypoint">💡 Keypoint</h2>
+<h3 id="🔎-tcl-vs-perl">🔎 TCL vs Perl</h3>
+<ul>
+<li>TCL은 <strong>EDA 툴 제어 및 자동화</strong>
+<ul>
+<li>Vivado 내부</li>
+</ul>
+</li>
+<li>Perl은 <strong>정규표현식으로 텍스트 처리</strong>
+<ul>
+<li>외부 스크립트</li>
+</ul>
+</li>
+</ul>
+<h3 id="🔎-python-vs-perl-vs-tcl">🔎 Python vs Perl vs TCL</h3>
+<ul>
+<li>TCL
+<ul>
+<li>EDA 툴 제어</li>
+<li>Vivado</li>
+<li><strong>시뮬레이션 / synthesis 실행</strong></li>
+</ul>
+</li>
+<li>Perl
+<ul>
+<li>로그/리포트 텍스트 처리</li>
+<li>OS (Linux)</li>
+<li><strong>Python으로 대체 가능</strong></li>
+<li>legacy script 해석용</li>
+</ul>
+</li>
+<li>Python
+<ul>
+<li>전체 자동화 + 데이터 처리</li>
+<li>OS (Linux)</li>
+</ul>
+</li>
+</ul>
+<h3 id="📢-실무-포인트">📢 실무 포인트</h3>
+<h4 id="gui-의존성-탈피">"GUI 의존성 탈피"</h4>
+<ul>
+<li>Vivado GUI 없이 TCL 스크립트만으로 Full Implementation Flow를 자동화하여 설계 생산성을 높이기</li>
+</ul>
+<h4 id="재현성-확보">"재현성 확보"</h4>
+<ul>
+<li>Batch 모드를 사용해 프로젝트 설정 오류를 방지하고, 어떤 환경에서도 동일한 Bitstream이 생성되도록 설계 프로세스를 구축</li>
+</ul>
+<h4 id="활용">"활용"</h4>
+<ul>
+<li>동일 RTL에 대해 clock period 5ns / 10ns 비교</li>
+<li>TCL로 자동 빌드</li>
+<li>timing / utilization 결과 비교 분석</li>
+</ul>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/cmdscript-TCL">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

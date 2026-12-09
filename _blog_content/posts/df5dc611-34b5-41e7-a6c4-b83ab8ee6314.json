@@ -1,0 +1,13 @@
+{
+  "slug": "Semiconductor-High-Speed-Interface-IP",
+  "title": "[Semiconductor] High-Speed Interface IP",
+  "date": "2026-04-23T06:05:36.291Z",
+  "originalUrl": "https://velog.io/@oerreo/Semiconductor-High-Speed-Interface-IP",
+  "series": "Semiconductor",
+  "tags": [
+    "High-Speed IP"
+  ],
+  "thumbnail": "https://velog.velcdn.com/images/oerreo/post/2ff01a70-669d-4023-8334-7bfa2621c3a4/image.png",
+  "markdown": "![](https://velog.velcdn.com/images/oerreo/post/2b0bf544-b97f-4e46-a7d0-961cb14647c6/image.png)\n\n# IPs\n\n![](https://velog.velcdn.com/images/oerreo/post/388f82a1-6077-4b35-97ae-815f505e4237/image.png)\n\n- Common Mode Rejection\n  - 두 선의 전압 차를 이용해 노이즈를 상쇄\n\n- TMDS (Transition Minimized Differential Signaling)\n  - 전자파(EMI)를 줄이고 데이터 신뢰성을 높이는 인코딩 방식\n- FRL (Fixed Rate Link)\n  - 대역폭 부족 해결\n- DDC (Display Data Channel)\n  - 영상 전송 전, I2C 통신을 통해 모니터의 정보(EDID)를 읽어와 최적의 해상도로 자동 설정\n\n![](https://velog.velcdn.com/images/oerreo/post/abf23987-e25e-4171-8b42-dc418b8e32db/image.png)\n\n- Current Steering\n  - 약 3.5mA의 일정한 전류를 100Ω 종단 저항에 흘려 350mV의 미세한 전압 스윙\n\n\n",
+  "html": ""
+}

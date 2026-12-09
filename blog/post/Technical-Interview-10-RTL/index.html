@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[Technical Interview #10] RTL | oerreo.log</title><meta name="description" content="1) RTL이란? RTL은 register transfer level로 레지스터 사이에서 데이터가 어떻게 이동하고 어떤 컴비네이셔널 로직을 거치는지 HDL 설계하는 것입니다. synthesis를 통해 실제 gate-level 회로로 변환됩니다. 2) `wire`와 `reg`의 차이는? `wire`는 net type 연결선을 말하고 보통 컴">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[Technical Interview #10] RTL</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2026-05-17T08:24:44.554Z">2026년 5월 17일</time></div>
+<ul class="tags" aria-label="태그"><li><a href="../../?tag=Technical%20Interview">Technical Interview</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=Technical%20Interview">Technical Interview</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a href="../../post/Technical-Interview-1-Setup-Time-Violation/">[Technical Interview #1] Setup Time Violation</a></li><li><a href="../../post/Technical-Interview-2-CDC-Metastability/">[Technical Interview #2] CDC - Metastability</a></li><li><a href="../../post/Technical-Interview-3-Digital-Logic-Circuit/">[Technical Interview #3] Digital Logic Circuit
+</a></li><li><a href="../../post/Technical-Interview-4-Computer-Structure/">[Technical Interview #4] Computer Structure</a></li><li><a href="../../post/Technical-Interview-5-Micro-electronics-MOSFET/">[Technical Interview #5] Micro electronics - MOSFET</a></li><li><a href="../../post/Technical-Interview-6-System-on-Chip/">[Technical Interview #6] System-on-Chip</a></li><li><a href="../../post/Technical-Interview-7-AI/">[Technical Interview #7] AI</a></li><li><a href="../../post/Technical-Interview-8-NPU/">[Technical Interview #8] NPU</a></li><li><a href="../../post/Technical-Interview-9-FPGA/">[Technical Interview #9] FPGA</a></li><li><a aria-current="page" href="../../post/Technical-Interview-10-RTL/">[Technical Interview #10] RTL</a></li><li><a href="../../post/Technical-Interview-11-HW-SW-Co-design-Verification/">[Technical Interview #11] HW-SW Co-design / Verification</a></li></ol></details>
+<span class="series-pages">10/11 <a href="../../post/Technical-Interview-9-FPGA/" aria-label="시리즈 이전 글">‹</a> <a href="../../post/Technical-Interview-11-HW-SW-Co-design-Verification/" aria-label="시리즈 다음 글">›</a></span></div></section>
+
+<aside class="toc"><details><summary>목차</summary><ul><li data-level="2"><a href="#1-rtl%EC%9D%B4%EB%9E%80">1) RTL이란?</a></li><li data-level="2"><a href="#2-wire%EC%99%80-reg%EC%9D%98-%EC%B0%A8%EC%9D%B4%EB%8A%94">2) wire와 reg의 차이는?</a></li><li data-level="2"><a href="#3-blocking-assignment-vs-non-blocking-assignment">3) Blocking assignment vs Non-blocking assignment</a></li><li data-level="2"><a href="#4-always-%EC%9D%80-%EC%96%B8%EC%A0%9C-%EC%82%AC%EC%9A%A9">4) always @(*)은 언제 사용?</a></li><li data-level="2"><a href="#5-always-posedge-clk%EC%9D%80-%EC%96%B4%EB%96%A4-%ED%9A%8C%EB%A1%9C%EC%97%90-%EC%82%AC%EC%9A%A9">5) always @(posedge clk)은 어떤 회로에 사용?</a></li><li data-level="2"><a href="#6-latch%EA%B0%80-%EC%9D%98%EB%8F%84%EC%B9%98-%EC%95%8A%EA%B2%8C-%EC%83%9D%EA%B8%B0%EB%8A%94-%EA%B2%BD%EC%9A%B0%EB%8A%94">6) Latch가 의도치 않게 생기는 경우는?</a></li><li data-level="2"><a href="#7-reset%EC%9D%80-%EC%99%9C-%ED%95%84%EC%9A%94%ED%95%9C%EA%B0%80">7) Reset은 왜 필요한가?</a></li><li data-level="2"><a href="#8-synchronous-reset%EA%B3%BC-asynchronous-reset%EC%9D%98-%EC%B0%A8%EC%9D%B4%EB%8A%94">8) Synchronous reset과 Asynchronous reset의 차이는?</a></li><li data-level="2"><a href="#9-fsm%EC%9D%84-rtl%EB%A1%9C-%EC%84%A4%EA%B3%84%ED%95%A0-%EB%95%8C-%EC%A4%91%EC%9A%94%ED%95%9C-%EC%A0%90%EC%9D%80">9) FSM을 RTL로 설계할 때 중요한 점은?</a></li><li data-level="2"><a href="#10-rtl-simulation%EA%B3%BC-synthesis%EC%9D%98-%EC%B0%A8%EC%9D%B4%EB%8A%94">10) RTL Simulation과 Synthesis의 차이는?</a></li></ul></details></aside>
+<div class="prose"><h3 id="1-rtl이란">1) RTL이란?</h3>
+<ul>
+<li>RTL은 register transfer level로 레지스터 사이에서 데이터가 어떻게 이동하고 어떤 컴비네이셔널 로직을 거치는지 HDL 설계하는 것입니다.</li>
+<li>synthesis를 통해 실제 gate-level 회로로 변환됩니다.</li>
+</ul>
+<h3 id="2-wire와-reg의-차이는">2) <code>wire</code>와 <code>reg</code>의 차이는?</h3>
+<ul>
+<li><code>wire</code>는 net type 연결선을 말하고 보통 컴비네이셔널 로직이나 모듈 간 연결에 사용됩니다.</li>
+<li><code>reg</code>는 procedural block 안에서 값을 저장, 할당할 수 있는 변수 타입입니다.</li>
+<li>reg가 실제 F/F을 의미하는 것은 아니면, 때에 따라 조합 논리도 가능</li>
+</ul>
+<h3 id="3-blocking-assignment-vs-non-blocking-assignment">3) Blocking assignment vs Non-blocking assignment</h3>
+<ul>
+<li>Blocking <code>=</code>은 순차적으로 실행 즉시 값이 갱신되고, Non-blocking <code>&lt;=</code>은 우변 값을 먼저 계산 후 현재 time step 끝에서 같은 시간에 동시에 좌변이 갱신됩니다.</li>
+<li>일반적으로 combinational logic에서는 블록킹을 clocked sequential logic에서는 논 블록킹을 사용해 simulation-synthesis mismatch를 줄입니다.</li>
+</ul>
+<h3 id="4-always-은-언제-사용">4) <code>always @(*)</code>은 언제 사용?</h3>
+<ul>
+<li>입력 신호 변화에 즉시 반응하는 combinational logic에 사용합니다.</li>
+<li>모든 조건에서 출력 값을 할당하지 않으면 latch가 생길 수 있습니다.</li>
+</ul>
+<h3 id="5-always-posedge-clk은-어떤-회로에-사용">5) <code>always @(posedge clk)</code>은 어떤 회로에 사용?</h3>
+<ul>
+<li>클럭 상승 엣지에서 동작하는 시퀀셜 로직에서 사용합니다. 즉, F/F 기반 회로를 만들 때 사용합니다.</li>
+</ul>
+<h3 id="6-latch가-의도치-않게-생기는-경우는">6) Latch가 의도치 않게 생기는 경우는?</h3>
+<ul>
+<li>조합논리의 always 블록에서 모든 조건에 대해 출력을 할당하지 않으면 이전 값을 유지해야 해서 래치가 생성될 수 있습니다.</li>
+<li>이러한 의도치 않은 래치는 타이밍 분석과 동작 예측을 어렵게 합니다.</li>
+</ul>
+<h3 id="7-reset은-왜-필요한가">7) Reset은 왜 필요한가?</h3>
+<ul>
+<li>리셋은 레지스터와 FSM을 초기화 하기 위해 사용합니다. Unknown 상태 또한 초기화시킵니다.</li>
+<li>초기값이 불명확하면 시뮬레이션과 실제 하드웨어에서 예측 불가능하게 동작할 수 있습니다.</li>
+</ul>
+<h3 id="8-synchronous-reset과-asynchronous-reset의-차이는">8) Synchronous reset과 Asynchronous reset의 차이는?</h3>
+<ul>
+<li>Synchronous 리셋은 클럭 엣지에서만 reset이 반영되고, asynchronous 리셋은 클럭과 무관하게 리셋이 즉시 반영됩니다.</li>
+<li>동기식은 SW에서 리셋을 HW에 전달 가능한 소프트 리셋이며, 비동기식은 물리적인 초기화에 사용됩니다.</li>
+<li>동기식은 타이밍 관리가 쉽지만, 비동기식은 리셋 해제 타이밍에 주의해야 합니다.</li>
+</ul>
+<h3 id="9-fsm을-rtl로-설계할-때-중요한-점은">9) FSM을 RTL로 설계할 때 중요한 점은?</h3>
+<ul>
+<li>FSM 설계에서는 state 인코딩, nest-state와 output logic, reset state, default case 등을 명확히 해야합니다.</li>
+<li>특히 모든 case를 커버하지 않으면 래치가 발생할 수 있어 안정성이 떨어집니다.</li>
+</ul>
+<h3 id="10-rtl-simulation과-synthesis의-차이는">10) RTL Simulation과 Synthesis의 차이는?</h3>
+<ul>
+<li>RTL 시뮬레이션은 코드가 의도한 대로 동작하는지 검증하는 것이고, Synthesis는 RTL을 실제 게이트 레벨 회로로 변환하는 과정입니다.</li>
+<li>시뮬레이션에서 문제가 없더라도 합성이 불가능하거나, 합성 결과가 다를 수 있어 합성 가능한 코딩 스타일에 신경써야 합니다.</li>
+</ul>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/Technical-Interview-10-RTL">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

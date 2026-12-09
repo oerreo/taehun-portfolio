@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[FPGA] Background | oerreo.log</title><meta name="description" content="ASIC **Application Specific Integrated Circuit** 특정 app에 특화된 하드웨어 전용 하드웨어를 설계하는 경우에는 설계자의 의도에 따라 연산기의 수를 조절할 수 있기 때문에 보통의 경우 전용 하드웨어가 소프트웨어보다 빠름. → 병렬 연산 FPGA **Field Programmable Gate Array">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[FPGA] Background</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2024-11-16T10:31:00.196Z">2024년 11월 16일</time></div>
+<ul class="tags" aria-label="태그"><li><a href="../../?tag=FPGA">FPGA</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=FPGA">FPGA</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a aria-current="page" href="../../post/FPGA-Background/">[FPGA] Background</a></li><li><a href="../../post/AMDXillinx-Zynq7000-SoC/">수정 중 [AMD/Xillinx] Zynq7000 SoC</a></li><li><a href="../../post/AMDXillinx-Zybo-Z7-20/">수정 중 [AMD/Xillinx] Zybo Z7 - 20</a></li><li><a href="../../post/AMDXillinx-Vivado-on-WSL/">[AMD/Xillinx] Vivado on WSL</a></li></ol></details>
+<span class="series-pages">1/4  <a href="../../post/AMDXillinx-Zynq7000-SoC/" aria-label="시리즈 다음 글">›</a></span></div></section>
+<img class="article-cover" src="../../media/0977a09addcb592435dcf571.png" alt="" decoding="async">
+<aside class="toc"><details><summary>목차</summary><ul><li data-level="3"><a href="#asic">ASIC</a></li><li data-level="3"><a href="#fpga">FPGA</a></li><li data-level="3"><a href="#lut">LUT</a></li><li data-level="3"><a href="#clb">CLB</a></li><li data-level="3"><a href="#dsp">DSP</a></li><li data-level="3"><a href="#fpga-storage-element">FPGA Storage Element</a></li></ul></details></aside>
+<div class="prose"><h4 id="asic">ASIC</h4>
+<ul>
+<li><strong>Application Specific Integrated Circuit</strong>
+<ul>
+<li>특정 app에 특화된 하드웨어</li>
+<li>전용 하드웨어를 설계하는 경우에는 설계자의 의도에 따라 연산기의 수를 조절할 수 있기 때문에 보통의 경우 전용 하드웨어가 소프트웨어보다 빠름. → 병렬 연산</li>
+</ul>
+</li>
+</ul>
+<h4 id="fpga">FPGA</h4>
+<ul>
+<li><strong>Field Programmable Gate Array</strong>
+<ul>
+<li>프로그래밍이 가능한 회로</li>
+<li>ASIC 과정에서 백엔드(Back-end)라고 불리우는 반도체 생산 공정을 생략</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>ASIC</th>
+<th>FPGA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>개발 인력</td>
+<td>수 백명</td>
+<td>수 명</td>
+</tr>
+<tr>
+<td>개발 일정</td>
+<td>상대적으로 김</td>
+<td>상대적으로 짧음</td>
+</tr>
+<tr>
+<td>수정 여부</td>
+<td>수정 불가능</td>
+<td>수정 가능</td>
+</tr>
+<tr>
+<td>생산 볼륨</td>
+<td>100만개 이상</td>
+<td>수 개</td>
+</tr>
+</tbody>
+</table>
+<h4 id="lut">LUT</h4>
+<ul>
+<li><strong>Look-up Table</strong>
+<ul>
+<li>FPGA에서 프로그래머블 하게 회로를 구성할 수 있는 핵심 원리</li>
+<li>MUX를 사용하여 LUT에서 출력 선택</li>
+</ul>
+</li>
+</ul>
+<p><img src="../../media/0977a09addcb592435dcf571.png" alt="" loading="lazy" decoding="async" /></p>
+<ul>
+<li>LUT6의 출력은 바로 사용하거나 플립플롭으로 채서 사용 가능</li>
+</ul>
+<p><img src="../../media/cee3547147b15865b59cad17.png" alt="" loading="lazy" decoding="async" /></p>
+<ul>
+<li>슬라이스 Slice
+<ul>
+<li>8개의 로직 생성기 (Look-up tables) (6-input LUT)</li>
+<li>16개의 플립플롭 (Storage elements) (=2x8)</li>
+<li>멀티플렉서 (Wide-function multiplexers)</li>
+<li>캐리 로직 (Carry logic)</li>
+<li>SLICEM (Memory)
+<ul>
+<li>distributed RAM으로 데이터를 저장할 수 있는 기능과 시프트 레지스터 기능을 제공</li>
+<li>SLICEM 타입의 CLB를 CLE_M</li>
+</ul>
+</li>
+<li>SLICEL (Logic)
+<ul>
+<li>SLICEL 타입의 CLB를 CLEL</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h4 id="clb">CLB</h4>
+<ul>
+<li><strong>Configurable Logic Blocks</strong>
+<ul>
+<li>하나의 슬라이스가 있음.</li>
+<li>Flip-Flop (FF)</li>
+<li>Look-up Table (LUT)</li>
+<li>Multiplexer</li>
+<li>Carray chain block</li>
+</ul>
+</li>
+</ul>
+<p><img src="../../media/fbf9341ebf0b813321b0239d.png" alt="" loading="lazy" decoding="async" /></p>
+<h4 id="dsp">DSP</h4>
+<ul>
+<li>Xilinux FPGA의 DSP 블록은 CPU에 있는 **ALU (Arithmetic Logic Unit)**과 같은 역할
+<ul>
+<li>덧셈기/뺅셈기</li>
+<li>곱셈기 (Multiplier)</li>
+<li>덧셈/뺄셈기/누산기 (Accumulator)</li>
+</ul>
+</li>
+</ul>
+<h4 id="fpga-storage-element"><strong>FPGA Storage Element</strong></h4>
+<ul>
+<li><strong>Distributed RAM</strong>
+<ul>
+<li>6-input LUT에 있는 64개의 LUT를 사용하여 64비트 저장</li>
+<li>한 슬라이스에는 8개의 6-input LUT가 있으므로 이를 사용하면 총 512비트의 값을 저장</li>
+</ul>
+</li>
+<li><strong>BRAM (Block RAM)</strong>
+<ul>
+<li>On-Chip 메모리로 FPGA의 fabric 상에 위치하는 dual-port RAM</li>
+<li>dual-port RAM : 한 사이클에 2개의 주소로부터 값을 읽거나 쓰기가 가능</li>
+<li>보통 BRAM 하나는 18K 비트나 36K 비트를 저장 가능</li>
+<li>메모리가 칩 위에 있기 때문에 버스(Bus)를 사용하지 않고 바로 메모리에 접근할 수 있음</li>
+</ul>
+</li>
+</ul>
+<p><img src="../../media/e95f547c447b98c29ca9fd03.png" alt="" loading="lazy" decoding="async" /></p>
+<ul>
+<li><strong>URAM (Ultra RAM)</strong>
+<ul>
+<li>UltraScale+ 이상의 제품군에만 있는 dual-porl On-Chip 메모리</li>
+<li>288K 비트를 저장 가능</li>
+</ul>
+</li>
+</ul>
+<p><img src="../../media/9298b8fca98f64c72fe34122.png" alt="" loading="lazy" decoding="async" /></p>
+<ul>
+<li><strong>Shift Register</strong>
+<ul>
+<li>레지스터들을 연결해둔 것</li>
+<li>영상이나 음성처리에서 필터링을 수행하는 경우 이전의 입력을 사용하는 경우가 많은데 이 경우 이전 값을 효과적으로 저장하고 이를 재사용하기 위해 사용</li>
+</ul>
+</li>
+</ul>
+<p><img src="../../media/9a99253586f3bd4ab09107bb.png" alt="" loading="lazy" decoding="async" /></p>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/FPGA-Background">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

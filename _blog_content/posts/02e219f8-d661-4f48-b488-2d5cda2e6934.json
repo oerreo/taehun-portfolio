@@ -1,0 +1,14 @@
+{
+  "slug": "Semiconductor-MOSFET-Physics",
+  "title": "[Semiconductor] MOSFET Physics",
+  "date": "2026-04-23T05:54:45.632Z",
+  "originalUrl": "https://velog.io/@oerreo/Semiconductor-MOSFET-Physics",
+  "series": "Semiconductor",
+  "tags": [
+    "Mosfet",
+    "Semiconductor Physics"
+  ],
+  "thumbnail": "https://velog.velcdn.com/images/oerreo/post/6fc78d4a-797e-4712-9abb-86dcb3cb3d58/image.png",
+  "markdown": "![](https://velog.velcdn.com/images/oerreo/post/6fc78d4a-797e-4712-9abb-86dcb3cb3d58/image.png)\n\n- NMOS 기준으로 간단하게 다룸.\n\n# MOSFET Operating Region\n![](https://velog.velcdn.com/images/oerreo/post/818a3d2b-9cfd-43b8-bed1-b3368249e14b/image.png)\n\n![](https://velog.velcdn.com/images/oerreo/post/f1e8194f-292c-4040-8df4-88d02db244ee/image.png)\n",
+  "html": ""
+}

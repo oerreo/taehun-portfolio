@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[Sensor/Network] Routing | oerreo.log</title><meta name="description" content="INTERIOR gateway protocol Exterior gateway protocol IGP에는 최적 경로를 결정하는 방식에 따라 Distance Vector (DV), Link State (LS)가 있음. Distance Vector (DV) 목적지까지 가는 최단 경로는 어느 이웃을 통해 가느냐에 따라 달라짐. 그 이웃들 중 가장">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[Sensor/Network] Routing</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2026-04-23T08:03:05.304Z">2026년 4월 23일</time></div>
+<ul class="tags" aria-label="태그"><li><a href="../../?tag=Sensor%20Network">Sensor Network</a></li><li><a href="../../?tag=routing">routing</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=Sensor%2FNetwork">Sensor/Network</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a aria-current="page" href="../../post/SensorNetwork-Routing/">[Sensor/Network] Routing</a></li><li><a href="../../post/SensorNetwork-Steiner-Tree/">[Sensor/Network] Steiner Tree</a></li><li><a href="../../post/SensorNetwork-SPEED-Protocol/">[Sensor/Network] SPEED Protocol</a></li></ol></details>
+<span class="series-pages">1/3  <a href="../../post/SensorNetwork-Steiner-Tree/" aria-label="시리즈 다음 글">›</a></span></div></section>
+<img class="article-cover" src="../../media/0baccb22bc4bb95d5734d054.png" alt="" decoding="async">
+<aside class="toc"><details><summary>목차</summary><ul><li data-level="1"><a href="#distance-vector-dv">Distance Vector (DV)</a></li><li data-level="2"><a href="#rip-routing-information-protocol">RIP (Routing Information Protocol)</a></li><li data-level="1"><a href="#link-state-ls">Link State (LS)</a></li><li data-level="2"><a href="#ospf-open-shortest-path-first">OSPF (Open Shortest Path First)</a></li><li data-level="1"><a href="#comparison-dv-vs-ls">Comparison (DV vs LS)</a></li></ul></details></aside>
+<div class="prose"><p><img src="../../media/0baccb22bc4bb95d5734d054.png" alt="" loading="lazy" decoding="async" /></p>
+<p><img src="../../media/b4a279fecef534387a2e9df1.png" alt="" loading="lazy" decoding="async" /></p>
+<p><img src="../../media/e1eba766d95250a2091fff7b.png" alt="" loading="lazy" decoding="async" /></p>
+<ul>
+<li>
+<p>INTERIOR gateway protocol</p>
+</li>
+<li>
+<p>Exterior gateway protocol</p>
+</li>
+<li>
+<p>IGP에는 최적 경로를 결정하는 방식에 따라 Distance Vector (DV), Link State (LS)가 있음.</p>
+</li>
+</ul>
+<h2 id="distance-vector-dv">Distance Vector (DV)</h2>
+<p><img src="../../media/cf237fde1b90526273387ec2.png" alt="" loading="lazy" decoding="async" /></p>
+<ul>
+<li>
+<p>목적지까지 가는 최단 경로는 어느 이웃을 통해 가느냐에 따라 달라짐.
+그 이웃들 중 가장 비용이 적게 드는 경로를 선택</p>
+</li>
+<li>
+<p>Dx(y): 라우터 x부터 y까지 현재까지 계산된 최단 경로 비용</p>
+</li>
+<li>
+<p>V: 라우터 x에 직접 연결된 이웃 라우터</p>
+</li>
+<li>
+<p>C: x-&gt;v까지 링크 비용</p>
+</li>
+<li>
+<p>정보교환: x가 v로 부터 y까지에 대한 정보 받음.</p>
+</li>
+</ul>
+<h3 id="rip-routing-information-protocol">RIP (Routing Information Protocol)</h3>
+<ul>
+<li>DV 예시</li>
+</ul>
+<p><img src="../../media/0557a82e4e343a6da6229010.png" alt="" loading="lazy" decoding="async" /></p>
+<h2 id="link-state-ls">Link State (LS)</h2>
+<p><img src="../../media/4b2fce8a614fa76654f72d39.png" alt="" loading="lazy" decoding="async" /></p>
+<h3 id="ospf-open-shortest-path-first">OSPF (Open Shortest Path First)</h3>
+<p><img src="../../media/c1e5c3e0176d71a0b0b1e901.png" alt="" loading="lazy" decoding="async" /></p>
+<h2 id="comparison-dv-vs-ls">Comparison (DV vs LS)</h2>
+<p><img src="../../media/9aca73a05aa4bb4cb1b1dc61.png" alt="" loading="lazy" decoding="async" /></p>
+<p><img src="../../media/d8999de207f29736e5d47be2.png" alt="" loading="lazy" decoding="async" /></p>
+<p><img src="../../media/841ecf50d9708d028e1fc20b.png" alt="" loading="lazy" decoding="async" /></p>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/SensorNetwork-Routing">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

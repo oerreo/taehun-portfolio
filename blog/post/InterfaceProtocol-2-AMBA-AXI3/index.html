@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[Interface/Protocol #2] AMBA AXI3 | oerreo.log</title><meta name="description" content="해당 글은 이전 AMBA AXI4와 유사한 부분이 많음. 단순히 AXI3 Spec 분석. 2003, 2004 AMBA AXI Protocol v1.0 Specification ⭐ Valid / Ready Handshake 전송 타이밍 `VALID`와 `READY`가 모두 HIGH(1)가 되는 Rising Edge에 데이터 전송이 일어남. ">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css"><link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[Interface/Protocol #2] AMBA AXI3</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2026-07-22T00:25:59.269Z">2026년 7월 22일</time></div>
+<ul class="tags" aria-label="태그"><li><a href="../../?tag=AXI3">AXI3</a></li><li><a href="../../?tag=protocol">protocol</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=Interface%20%2F%20Protocol">Interface / Protocol</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a href="../../post/InterfaceProtocol-1-AMBA-AXI4-DMA/">[Interface/Protocol #1] AMBA AXI4 &amp; DMA</a></li><li><a aria-current="page" href="../../post/InterfaceProtocol-2-AMBA-AXI3/">[Interface/Protocol #2] AMBA AXI3</a></li></ol></details>
+<span class="series-pages">2/2 <a href="../../post/InterfaceProtocol-1-AMBA-AXI4-DMA/" aria-label="시리즈 이전 글">‹</a> </span></div></section>
+<img class="article-cover" src="../../media/91ffd8fcd05269313b10d2ff.png" alt="" decoding="async">
+<aside class="toc"><details><summary>목차</summary><ul><li data-level="1"><a href="#%E2%AD%90-valid--ready-handshake">⭐ Valid / Ready Handshake</a></li><li data-level="1"><a href="#%F0%9F%93%8Dsignals">📍Signals</a></li><li data-level="2"><a href="#1--global-signals">1.  Global signals</a></li><li data-level="2"><a href="#2---write-address-channel-signalsaw%EC%B1%84%EB%84%90">2.   Write address channel signals(AW채널)</a></li><li data-level="2"><a href="#3---write-data-channel-signalsaw%EC%B1%84%EB%84%90">3.   Write data channel signals(AW채널)</a></li><li data-level="2"><a href="#4---write-response-channel-signalsb%EC%B1%84%EB%84%90">4.   Write response channel signals(B채널)</a></li><li data-level="2"><a href="#5---read-address-channel-signalsar%EC%B1%84%EB%84%90">5.   Read address channel signals(AR채널)</a></li><li data-level="2"><a href="#6---read-data-channel-signalsr%EC%B1%84%EB%84%90">6.   Read data channel signals(R채널)</a></li><li data-level="2"><a href="#7---low-power-interface-signals">7.   Low-power interface signals</a></li><li data-level="1"><a href="#specification-summary">Specification Summary</a></li><li data-level="2"><a href="#chapter-1-introduction">Chapter 1: Introduction</a></li><li data-level="2"><a href="#chapter-2-signal-description">Chapter 2: Signal Description</a></li><li data-level="2"><a href="#chapter-3-channel-handshake">Chapter 3: Channel Handshake</a></li><li data-level="2"><a href="#chapter-4-addressing-options">Chapter 4: Addressing Options</a></li><li data-level="2"><a href="#chapter-5-additional-control-information">Chapter 5: Additional Control Information</a></li><li data-level="2"><a href="#chapter-6-atomic-accesses">Chapter 6: Atomic Accesses</a></li><li data-level="2"><a href="#chapter-7-response-signaling">Chapter 7: Response Signaling</a></li><li data-level="2"><a href="#chapter-8-ordering-model">Chapter 8: Ordering Model</a></li><li data-level="2"><a href="#chapter-9-data-buses">Chapter 9: Data Buses</a></li><li data-level="2"><a href="#chapter-10-unaligned-transfers">Chapter 10: Unaligned Transfers</a></li><li data-level="2"><a href="#chapter-11-clock-and-reset">Chapter 11: Clock and Reset</a></li><li data-level="2"><a href="#chapter-12-low-power-interface">Chapter 12: Low-power Interface</a></li></ul></details></aside>
+<div class="prose"><blockquote>
+<p>해당 글은 이전 AMBA AXI4와 유사한 부분이 많음.
+단순히 AXI3 Spec 분석.</p>
+</blockquote>
+<ul>
+<li>2003, 2004</li>
+<li>AMBA AXI Protocol v1.0 Specification</li>
+</ul>
+<h2 id="⭐-valid--ready-handshake">⭐ Valid / Ready Handshake</h2>
+<ul>
+<li>전송 타이밍
+<ul>
+<li><code>VALID</code>와 <code>READY</code>가 모두 HIGH(1)가 되는 Rising Edge에 데이터 전송이 일어남.</li>
+</ul>
+</li>
+<li>안정성 규칙
+<ul>
+<li>한번 <code>VALID</code>를 HIGH로 올렸다면 → 상대방이 받아들여서 <code>READY</code>를 HIGH로 올릴 때까지</li>
+<li><strong>보내는 정보(주소나 데이터)와 <code>VALID</code> 신호는 절대로 변하거나 중간에 취소되어서는 안 됨.</strong></li>
+</ul>
+</li>
+</ul>
+<hr />
+<p><img src="../../media/91ffd8fcd05269313b10d2ff.png" alt="" loading="lazy" decoding="async" /></p>
+
+<h5 id="①-읽기-트랜잭션-의존성">① 읽기 트랜잭션 의존성</h5>
+<ul>
+<li><strong><code>ARREADY</code> (슬레이브 주소 준비):</strong> <code>ARVALID</code>가 뜰 때까지 기다렸다가 띄워도 되고, 평소에 미리 띄워놓고 있어도 됨.</li>
+<li><strong><code>RVALID</code> (슬레이브 데이터 유효):</strong> 슬레이브가 읽기 데이터를 돌려줄 때는 반드시 주소 핸드셰이크(<code>ARVALID</code>와 <code>ARREADY</code>가 둘 다 HIGH가 되어 <strong>주소 전송이 완료된 상태</strong>)가 일어난 후에<strong>만 <code>RVALID</code>를 띄울 수 있음</strong> (필수 조건)</li>
+</ul>
+
+<hr />
+<p><img src="../../media/dad002960173b0db24fc8ef0.png" alt="" loading="lazy" decoding="async" /></p>
+
+<h5 id="②-쓰기-트랜잭션-의존성-⭐">② 쓰기 트랜잭션 의존성 ⭐</h5>
+<ul>
+<li><strong>마스터의 규칙:</strong> 마스터는 슬레이브가 주소나 데이터를 받을 준비(<code>AWREADY</code> 또는 <code>WREADY</code>)가 되었는지 간을 보면서 <code>AWVALID</code>나 <code>WVALID</code>를 띄우면 안 됨. <strong>준비되면 무조건 먼저 띄워야 함.</strong></li>
+<li><strong>슬레이브의 규칙:</strong> 슬레이브는 <code>AWVALID</code>나 <code>WVALID</code>가 뜨는 것을 보고 나서 <code>AWREADY</code>나 <code>WREADY</code>를 올려도 무방</li>
+<li><strong><code>BVALID</code> (쓰기 완료 응답):</strong> 슬레이브는 반드시 마지막 쓰기 데이터까지 안전하게 수신 완료(<code>WVALID</code>와 <code>WREADY</code>가 모두 HIGH이고 <code>WLAST</code>가 확인됨)된 이후에만 응답(<code>BVALID</code>)을 시작할 수 있음.</li>
+</ul>
+
+<hr />
+<h2 id="📍signals">📍Signals</h2>
+<p>Signal Descriptions</p>
+<ul>
+<li>버스트 모드에서는 알아서 주소 계산함 → 첫 주소랑 버스트 길이만 주면 됨.</li>
+</ul>
+<h3 id="1--global-signals">1.  Global signals</h3>
+<table>
+<thead>
+<tr>
+<th><strong>신호</strong></th>
+<th><strong>소스</strong></th>
+<th><strong>어떤 신호</strong></th>
+<th><strong>설명</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ACLK</strong></td>
+<td>Clock Source</td>
+<td>글로벌 클럭</td>
+<td>모든 신호들은 이 클럭의 라이징 엣지에서 샘플됨.</td>
+</tr>
+<tr>
+<td><strong>ARSETn</strong></td>
+<td>Reset Source</td>
+<td>글로벌 리셋</td>
+<td>active-low</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2---write-address-channel-signalsaw채널">2.   Write address channel signals(AW채널)</h3>
+<table>
+<thead>
+<tr>
+<th><strong>신호</strong></th>
+<th><strong>Bit-width</strong></th>
+<th><strong>소스</strong></th>
+<th><strong>어떤 신호</strong></th>
+<th><strong>설명</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AWID</strong></td>
+<td>4</td>
+<td>Master</td>
+<td>쓰기 주소 ID</td>
+<td>어떤 그룹인지 식별</td>
+</tr>
+<tr>
+<td><strong>AWADDR</strong></td>
+<td>32</td>
+<td></td>
+<td>쓰기 주소</td>
+<td>쓰기 버스트에서 첫 번째 주소</td>
+</tr>
+<tr>
+<td><strong>AWLEN</strong></td>
+<td>4</td>
+<td></td>
+<td>버스트 길이</td>
+<td>transfer 개수 = 몇 개? → AWLEN + 1이 진짜 개수</td>
+</tr>
+<tr>
+<td><strong>AWSIZE</strong></td>
+<td>3</td>
+<td></td>
+<td>버스트 사이즈</td>
+<td>각 transfer 당 몇 바이트? <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mtext>AWSIZE</mtext></msup></mrow><annotation encoding="application/x-tex">2^{\text{AWSIZE}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8413em"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em"><span style="top:-3.063em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">AWSIZE</span></span></span></span></span></span></span></span></span></span></span></span></span></eq> 바이트</td>
+</tr>
+<tr>
+<td><strong>AWBURST</strong></td>
+<td>2</td>
+<td></td>
+<td>버스트 타입</td>
+<td>버스트 주소 어떻게 증가 시킬 것인지(FIXED(고정), INCR(증가), WRAP(순환))</td>
+</tr>
+<tr>
+<td><strong>AWLOCK</strong></td>
+<td>2</td>
+<td></td>
+<td>접근 Lock</td>
+<td>여러 마스터가 공유 메모리 동시 접근 → 세마포어, 락 이런 거</td>
+</tr>
+<tr>
+<td><strong>AWCACHE</strong></td>
+<td>4</td>
+<td></td>
+<td>메모리 데이터 처리</td>
+<td>메모리(캐시 및 버퍼)에 데이터가 어떻게 처리? 버퍼링/캐싱/<strong>Write-through/Write-back</strong></td>
+</tr>
+<tr>
+<td><strong>AWPROT</strong></td>
+<td>3</td>
+<td></td>
+<td>보안 및 권한</td>
+<td>트랜잭션의 올바른 접근인지 보호, Secure/ Privileged/ Instruction</td>
+</tr>
+<tr>
+<td><strong>AWVALID</strong></td>
+<td>1</td>
+<td></td>
+<td>쓰기 주소 Valid</td>
+<td>위 신호들이 유효해. 보낼게. → 1된 이후 핸드셰이크(HS)할 때까지 끄면 안 됨.</td>
+</tr>
+<tr>
+<td><strong>AWREADY</strong></td>
+<td>1</td>
+<td>Slave</td>
+<td>쓰기 주소 Ready</td>
+<td>쓰기 주소 받을 수 있어.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>AWCACHE
+<ul>
+<li>기 요청이 시스템의 캐시 및 메모리 제어기에서 버퍼링(Bufferable)되거나 캐싱(Cacheable)될 수 있는지 등</li>
+</ul>
+</li>
+</ul>
+<hr />
+
+💡
+<p><strong>AWREADY의 Default를 1로 권장</strong></p>
+<ul>
+<li>기본값이 0이면 주소를 보낼 때, 최소 2사이클 소요 → 성능 떨어짐</li>
+<li>단, default가 1이면
+<ul>
+<li>마스터가 주소를 보내면 → 슬레이브는 그때 반드시 준비가 되어있어야 함.</li>
+</ul>
+</li>
+</ul>
+
+---
+<h3 id="3---write-data-channel-signalsaw채널">3.   Write data channel signals(AW채널)</h3>
+<table>
+<thead>
+<tr>
+<th><strong>신호</strong></th>
+<th><strong>Bit-width</strong></th>
+<th><strong>소스</strong></th>
+<th><strong>어떤 신호</strong></th>
+<th><strong>설명</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>WID</strong></td>
+<td>4</td>
+<td>Master</td>
+<td>쓰기 ID</td>
+<td>데이터가 OoO로 올 수 있음 → AWID와 일치하는 WID → 그 주소에 맞는 데이터인지</td>
+</tr>
+<tr>
+<td><strong>WDATA</strong></td>
+<td>32</td>
+<td></td>
+<td>쓰는 데이터</td>
+<td>실제 저장할 데이터 → <strong>Payload(8~1024 bit까지 가능)</strong></td>
+</tr>
+<tr>
+<td><strong>WSTRB</strong></td>
+<td>4</td>
+<td></td>
+<td>바이트 Enable</td>
+<td>Wdata 중에 어떤 바이트가 유효한지</td>
+</tr>
+<tr>
+<td><strong>WLAST</strong></td>
+<td>1</td>
+<td></td>
+<td>마지막 버스트</td>
+<td>이번 버스트의 마지막 데이터야 → 마지막 데이터 보낼 때 1로 만듦.</td>
+</tr>
+<tr>
+<td><strong>WVALID</strong></td>
+<td>1</td>
+<td></td>
+<td>쓰기 Valid</td>
+<td>Wdata랑 Wstrb 유효해. 1클럭 당 HS되면 Wdata가 Slave로 전달</td>
+</tr>
+<tr>
+<td><strong>WREADY</strong></td>
+<td>1</td>
+<td>Slave</td>
+<td>쓰기 Ready</td>
+<td>쓰기 데이터를 메모리나 버퍼에 받을 준비 됐어</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>OoO: Out of Order
+<ul>
+<li>데이터가 입력 순서(트랜잭션 순서)대로 안 오는 거</li>
+</ul>
+</li>
+</ul>
+<hr />
+
+💡
+<p><strong>WREADY의 기본값은 슬레이브가 언제나 단 1사이클 만에 데이터를 처리할 수 있을 때만 1</strong></p>
+<ul>
+<li>버스트의 마지막 데이터를 보낼 때는
+<ul>
+<li>마스터가 반드시 WLAST를 1로 함께 띄워야 함.</li>
+</ul>
+</li>
+</ul>
+<p><strong>WSTRB는 valid 떨어지기 직전 값 유지를 권장</strong></p>
+<ul>
+<li>WVALID가 0일 때, WSTRB는 아무값이나 가질 수 있긴 함.</li>
+</ul>
+
+---
+<h3 id="4---write-response-channel-signalsb채널">4.   Write response channel signals(B채널)</h3>
+<table>
+<thead>
+<tr>
+<th><strong>신호</strong></th>
+<th><strong>Bit-width</strong></th>
+<th><strong>소스</strong></th>
+<th><strong>어떤 신호</strong></th>
+<th><strong>설명</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>BID</strong></td>
+<td>4</td>
+<td>Slave</td>
+<td>쓰기 응답 ID</td>
+<td>어떤 쓰기 트랜잭션인가 → AWID랑 일치해야 함.</td>
+</tr>
+<tr>
+<td>BRESP</td>
+<td>2</td>
+<td></td>
+<td>쓰기 성공 여부/상태</td>
+<td>OKAY(성공) / EXOKAY(공유 메모리 동기화까지 완료) / SLVERR(슬레이브 에러) / DECRR(디코드 에러)</td>
+</tr>
+<tr>
+<td><strong>BVALID</strong></td>
+<td>1</td>
+<td></td>
+<td>쓰기 응답 Valid</td>
+<td>방금 요청한 쓰기에 대한 결과 리포트(BID, BRESP) 보내줄게. 가져가.</td>
+</tr>
+<tr>
+<td><strong>BREADY</strong></td>
+<td>1</td>
+<td>Master</td>
+<td>쓰기 응답 Ready</td>
+<td>쓰기 결과를 알려줘. 들을 준비가 됐어. HS되면 받음.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>OoO: Out of Order
+<ul>
+<li>데이터가 입력 순서(트랜잭션 순서)대로 안 오는 거</li>
+</ul>
+</li>
+<li>SLVERR
+<ul>
+<li>슬레이브에 도달은 했으나, 슬레이브 내부 오류나 잘못된 접근</li>
+</ul>
+</li>
+<li>DECRR
+<ul>
+<li>마스터가 보낸 주소에 대응하는 슬레이브가 시스템 상에 존재하지 않음 → Interconnect가 에러 발생시킴.</li>
+</ul>
+</li>
+</ul>
+<hr />
+
+💡
+<p><strong>WREADY의 기본값은 슬레이브가 언제나 단 1사이클 만에 데이터를 처리할 수 있을 때만 1로</strong></p>
+<p>버스트의 마지막 데이터를 보낼 때는</p>
+<ul>
+<li>마스터가 반드시 WLAST를 1로 함께 띄워야 함.</li>
+</ul>
+<p><strong>WSTRB는 valid 떨어지기 직전 값 유지를 권장</strong></p>
+<ul>
+<li>WVALID가 0일 때, WSTRB는 아무값이나 가질 수 있긴 함.</li>
+</ul>
+
+---
+<h3 id="5---read-address-channel-signalsar채널">5.   Read address channel signals(AR채널)</h3>
+<table>
+<thead>
+<tr>
+<th><strong>신호</strong></th>
+<th><strong>Bit-width</strong></th>
+<th><strong>소스</strong></th>
+<th><strong>어떤 신호</strong></th>
+<th><strong>설명</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ARID</strong></td>
+<td>4</td>
+<td>Master</td>
+<td>읽기 주소 ID</td>
+<td>어떤 그룹인지 식별</td>
+</tr>
+<tr>
+<td><strong>ARADDR</strong></td>
+<td>32</td>
+<td></td>
+<td>읽기 주소</td>
+<td>읽기 버스트에서 첫 번째 주소</td>
+</tr>
+<tr>
+<td><strong>ARLEN</strong></td>
+<td>4</td>
+<td></td>
+<td>버스트 길이</td>
+<td>transfer 개수 = 몇 개? → ARLEN + 1이 진짜 개수</td>
+</tr>
+<tr>
+<td><strong>ARSIZE</strong></td>
+<td>3</td>
+<td></td>
+<td>버스트 사이즈</td>
+<td>각 transfer 당 몇 바이트씩 묶어서 읽어올지 →  <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mtext>AWSIZE</mtext></msup></mrow><annotation encoding="application/x-tex">2^{\text{AWSIZE}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8413em"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em"><span style="top:-3.063em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">AWSIZE</span></span></span></span></span></span></span></span></span></span></span></span></span></eq> 바이트</td>
+</tr>
+<tr>
+<td><strong>ARBURST</strong></td>
+<td>2</td>
+<td></td>
+<td>버스트 타입</td>
+<td>버스트 주소 어떻게 증가 시킬 것인지(FIXED(고정), INCR(증가), WRAP(순환))</td>
+</tr>
+<tr>
+<td><strong>ARLOCK</strong></td>
+<td>2</td>
+<td></td>
+<td>접근 Lock</td>
+<td>여러 마스터가 공유 메모리 동시 접근 → 세마포어, 락 이런 거</td>
+</tr>
+<tr>
+<td><strong>ARCACHE</strong></td>
+<td>4</td>
+<td></td>
+<td>메모리 데이터 처리</td>
+<td>메모리(캐시 및 버퍼)에 데이터가 어떻게 처리? 버퍼링/캐싱/<strong>Write-through/Write-back</strong></td>
+</tr>
+<tr>
+<td><strong>ARPROT</strong></td>
+<td>3</td>
+<td></td>
+<td>보안 및 권한</td>
+<td>트랜잭션의 올바른 접근인지 보호, Secure/ Privileged/ Instruction</td>
+</tr>
+<tr>
+<td><strong>ARVALID</strong></td>
+<td>1</td>
+<td></td>
+<td>읽기 주소 Valid</td>
+<td>위 신호들이 유효해. 보낼게. → 1된 이후 핸드셰이크(HS)할 때까지 끄면 안 됨.</td>
+</tr>
+<tr>
+<td><strong>ARREADY</strong></td>
+<td>1</td>
+<td>Slave</td>
+<td>읽기 주소 Ready</td>
+<td>읽기 주소 받을 수 있어.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>ARCACHE
+<ul>
+<li>읽기 요청이 시스템의 캐시 및 메모리 제어기에서 버퍼링(Bufferable)되거나 캐싱(Cacheable)될 수 있는지 등</li>
+</ul>
+</li>
+</ul>
+<hr />
+
+💡
+<p><strong>ARREADY의 Default 값은 성능 상 1이 좋음.</strong></p>
+<ul>
+<li>AWREADY와 같은 이유</li>
+</ul>
+
+---
+<h3 id="6---read-data-channel-signalsr채널">6.   Read data channel signals(R채널)</h3>
+<table>
+<thead>
+<tr>
+<th><strong>신호</strong></th>
+<th><strong>Bit-width</strong></th>
+<th><strong>소스</strong></th>
+<th><strong>어떤 신호</strong></th>
+<th><strong>설명</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RID</strong></td>
+<td>4</td>
+<td>Slave</td>
+<td>읽기 ID</td>
+<td>데이터가 OoO로 올 수 있음 → AWID와 일치하는 WID → 그 주소에 맞는 데이터인지</td>
+</tr>
+<tr>
+<td><strong>RDATA</strong></td>
+<td>32</td>
+<td></td>
+<td>읽는 데이터</td>
+<td>실제 메모리 등에서 읽어온 데이터 → <strong>Payload(8~1024 bit까지 가능)</strong></td>
+</tr>
+<tr>
+<td><strong>RRESP</strong></td>
+<td>2</td>
+<td></td>
+<td>읽기 응답</td>
+<td>읽기 작업을 처리하는 과정에서 에러가 있었는지, OKAY/EXOKAY/SLVERR/DECERR</td>
+</tr>
+<tr>
+<td><strong>RLAST</strong></td>
+<td>1</td>
+<td></td>
+<td>마지막 버스트</td>
+<td>이번 버스트의 마지막 데이터야 → 마지막 데이터 보낼 때 1로 받음.</td>
+</tr>
+<tr>
+<td><strong>RVALID</strong></td>
+<td>1</td>
+<td></td>
+<td>읽기 Valid</td>
+<td>RData랑 RResp 유효해. 1클럭 당 HS되면 Rdata가 Mater로 전달</td>
+</tr>
+<tr>
+<td><strong>RREADY</strong></td>
+<td>1</td>
+<td>Master</td>
+<td>읽기 Ready</td>
+<td>읽기 데이터를 받아서 처리할 준비가 됐어.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>OKAY
+<ul>
+<li>성공</li>
+</ul>
+</li>
+<li>EXOKAY
+<ul>
+<li>독점 읽기 성공</li>
+</ul>
+</li>
+<li>SLVERR
+<ul>
+<li>슬레이브 내부 에러로 읽기 실패</li>
+</ul>
+</li>
+<li>DECERR
+<ul>
+<li>디코드 에러</li>
+<li>존재하지 않는 주소</li>
+</ul>
+</li>
+</ul>
+<hr />
+
+💡
+<p><strong>AR 채널을 통한 마스터의 읽기 요청이 있을 때만 RVALID를 1로 올려야됨.</strong></p>
+<ul>
+<li>슬레이브에 읽을 수 있는 데이터 소스가 단 하나여서, 항상 읽을 수 있더라도
+<ul>
+<li>임의의 데이터를 밀어 넣으면 안 됨.</li>
+</ul>
+</li>
+<li>버스트의 마지막 데이터를 보낼 때는
+<ul>
+<li>마스터가 반드시 WLAST를 1로 함께 띄워야 함.</li>
+</ul>
+</li>
+</ul>
+<p><strong>RREADY 기본값은 마스터가 읽기 트랜잭션을 시작하고 바로 데이터를 받을 수 있을 때만 1로</strong></p>
+<ul>
+<li>WVALID가 0일 때, WSTRB는 아무값이나 가질 수 있긴 함.</li>
+</ul>
+<p>버스트의 마지막 데이터를 보낼 때는</p>
+<ul>
+<li>마스터가 반드시 WLAST를 1로 함께 띄워야 함.</li>
+</ul>
+
+---
+<h3 id="7---low-power-interface-signals">7.   Low-power interface signals</h3>
+<table>
+<thead>
+<tr>
+<th><strong>신호</strong></th>
+<th><strong>소스</strong></th>
+<th><strong>어떤 신호</strong></th>
+<th><strong>설명</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CSYSREQ</td>
+<td>클럭 컨트롤러</td>
+<td>읽기 ID</td>
+<td>데이터가 OoO로 올 수 있음 → AWID와 일치하는 WID → 그 주소에 맞는 데이터인지</td>
+</tr>
+<tr>
+<td>CSYSACK</td>
+<td>Peripheral device</td>
+<td>읽는 데이터</td>
+<td>실제 저장할 데이터 → <strong>Payload(8~1024 bit까지 가)</strong></td>
+</tr>
+<tr>
+<td>CACTIVE</td>
+<td>Peripheral device</td>
+<td>읽기 응답</td>
+<td>Wdata 중에 어떤 바이트가 유한지</td>
+</tr>
+</tbody>
+</table>
+<h2 id="specification-summary">Specification Summary</h2>
+<h3 id="chapter-1-introduction">Chapter 1: Introduction</h3>
+
+💡
+<p>AMBA AXI는 고성능, 고주파수 시스템 설계를 위한 <strong>버스트 기반(burst-based) 통신 방식</strong>을 정의함.</p>
+<ul>
+<li>읽기/쓰기 주고, 읽기/쓰기 데이터, 쓰기 응답의 5가지 독립적인 채널 아키텍처를 사용하여 데이터 전송과 주소/제어 단계를 분리함</li>
+<li>이를 통해</li>
+<li><strong>multiple outstanding transactions과 out-of-order transaction 처리를 지원</strong>하여 시스템 성능을 크게 향상 가능</li>
+</ul>
+
+<h3 id="chapter-2-signal-description">Chapter 2: Signal Description</h3>
+
+💡
+<p>AXI 프로토콜에서 사용되는 Global 신호(클럭, 리셋)와 5개 개널의 세부 신호, 저전력 인터페이스 신호를 명시함.</p>
+<ul>
+<li>각 채널은 고유의 ID 태그, 주소, 데이터(최대 1024비트), 트랜잭션 제어 정보 및 <strong>VALID/READY 핸드셰이크 신호를 포함함.</strong></li>
+<li>이외에도 트랙잭션의 완료 상태를 나타내는 응답 신호와 주변 기기의 전력을 제어하기 위한 신호들을 다룸.</li>
+</ul>
+
+<h3 id="chapter-3-channel-handshake">Chapter 3: <strong>Channel Handshake</strong></h3>
+
+💡
+<p>데이터와 제어 정보를 전송하기 위해 모든 채널에서 동일하게 적용되는 양방향 valid/ready 핸드셰이크를 설명함.</p>
+<ul>
+<li>정보 제공자가 데이터의 유효함을 알리는 Valid를 assert하고</li>
+<li>수신자가 수용 가능함을 알리는 Ready를 assert할 때</li>
+<li>이때만 실제 전송이 발생함.</li>
+<li>핸드셰이크 종속성 규칙: 데드락 발생을 막기 위해 한 컴포넌트의 VLD 신호는 상대방의 RDY 신호에 의존해서는 안 된다.</li>
+</ul>
+
+<h3 id="chapter-4-addressing-options">Chapter 4: <strong>Addressing Options</strong></h3>
+
+💡
+<p>버스트 트랜잭션의 특성을 결정하는 버스트 길이(1~16회 전송), 전송 크기(최대 데이터 버스 너비), 그리고 버스트 타입에 대해 다룸</p>
+<ul>
+<li>버스트 타입에는 주소가 고정된 Fixed, 주소가 순차적으로 증가하는 Incrementing, 특정 경계에서 주소가 래핑되는 Wrapping 방식이 있음.</li>
+<li>마스터가 첫 번째 주소만 제공하면 슬레이브가 후속 전송의 주소와 사용할 바이트 레인(byte lane)을 직접 계산해야 함.</li>
+</ul>
+
+<h3 id="chapter-5-additional-control-information">Chapter 5: <strong>Additional Control Information</strong></h3>
+
+💡
+<p>시스템 수준의 캐시 및 보호 장치와 연동을 위한 캐시 정보 신호(ARCACHE/AWCACHE)를 정의함</p>
+<ul>
+<li>캐시 정보 신호는 트랜잭션의 버퍼링 및 캐시 가능 여부, 할당(allocate) 속성을 나타내어 시스템 캐시 활용을 최적화함.</li>
+<li>보호 정보 신호는 해당 트랜잭션이 특권(privileged), 보안(secure), 명령어(instruction) 접근 중 어디에 해당하는지 명시하여 불법적인 시스템 접근을 방지함.</li>
+</ul>
+
+<h3 id="chapter-6-atomic-accesses">Chapter 6: <strong>Atomic Accesses</strong></h3>
+
+💡
+<p>다중 마스터 환경에서 원자적 atomic 연산을 구현하기 위해 Exclusive access와 Locked access 매커니즘을 제공함.</p>
+<ul>
+<li>배타적 접근은 버스를 잠그지 않고도 세마포어 연산을 수행할 수 있게 하여 버스 대역폭 낭비를 최소화함.</li>
+<li>잠금 접근은 트랜잭션 시퀀스가 완료될 때까지 특정 마스터가 슬레이브를 독점할 수 있도록 인터커넥트를 통해 제어함.</li>
+</ul>
+
+<h3 id="chapter-7-response-signaling">Chapter 7: <strong>Response Signaling</strong></h3>
+
+💡
+<p>읽기 및 쓰기 트랜잭션 결과를 나타내는 정상 성공(OKAY), 배타적 접근 성공(EXOKAY), 슬레이브 오류(SLVERR), 디코드 오류(DECERR)의 네 가지 응답 유형을 설명함.</p>
+<ul>
+<li><strong>읽기 트랜잭션</strong>은 <strong>버스트 내</strong>의 <strong>개별 전송마다 응답</strong>을 제공할 수 있지만,</li>
+<li><strong>쓰기 트랜잭션</strong>은 <strong>전체 버스트에 대해 단 한번</strong>의 응답만 제공함.</li>
+<li><strong>에러 조건이 발생하더라도</strong> 프로토콜 규칙상 <strong>요청된 수만큼의 데이터 전송은 반드시 모두 완료</strong>되어야 함.</li>
+</ul>
+
+<h3 id="chapter-8-ordering-model">Chapter 8: <strong>Ordering Model</strong></h3>
+
+💡
+<p>트랜잭션 ID 태그를 활용하여 <strong>multiple outstanding transactions과 out-of-order transaction 완료</strong>를 지원하는 AXI의 순서화 모델을 다룸.</p>
+<ul>
+<li>서로 다른 ID를 가진 트랜잭션은 완료 순서에 제한이 없지만,</li>
+<li>동일 ID를 가진 트랜잭션은 반드시 발행된 순서대로 완료되어야 함.</li>
+<li>또한, 슬레이브의 Interleaving depth 설정을 통해 서로 다른 ID를 가진 쓰기 데이터를 교차로 전송하여 시스템 대역폭을 극대화 할 수 있음.</li>
+</ul>
+
+<h3 id="chapter-9-data-buses">Chapter 9: <strong>Data Buses</strong></h3>
+
+💡
+<p>읽기 및 쓰기를 위한 두 개의 독립적인 데이터 버스와 데이터 크기가 버스 폭보다 좁은 Narrow transfer을 처리하는 방식을 설명함.</p>
+<ul>
+<li>쓰기 트랜잭션 시 WSTRB(strobe) 신호를 사용하여 데이터 버스의 어떤 바이트 레인이 유효한 메모리 업데이트 정보를 담고 있는지 정확히 지정함.(특정 바이트만 갱신 가능)</li>
+<li>Byte invariance(바이트 불변성) 엔디안 체계를 사용해 리틀 엔디안/빅 엔디안이 혼합된 메모리 공간에 안전하게 접근 가능하게 하도록 지원함.</li>
+</ul>
+
+<h3 id="chapter-10-unaligned-transfers">Chapter 10: <strong>Unaligned Transfers</strong></h3>
+
+💡
+<p>버스트 트랜잭션의 첫 번째 데이터 전송이 데이터 크기의 경계에 맞춰지지 않은 <strong>비정렬 전송</strong>을 처리하는 방법을 설명함.</p>
+<ul>
+<li>마스터는 하위 주소 라인을 사용하여 비정렬 시작 주소를 알릴 수 있으며, 이 정보는 WSTRB의 제어 정보와 반드시 일치해야함.</li>
+<li>슬레이브 측에서는 마스터의 비정렬 주소 정보에 대해 특별한 조치를 취한 필요 없이 데이터 갱신을 수행 가능</li>
+</ul>
+
+<h3 id="chapter-11-clock-and-reset">Chapter 11: <strong>Clock and Reset</strong></h3>
+
+💡
+<p>AXI 프로토콜이 동작하기 위한 단일 클럭 신호(ACLK)와 active-low 리센 신호(ARESETn)의 요구사항을 정의함.</p>
+<ul>
+<li>모든 입력 신호는 ACLK의 상승 엣지에서 샘플링</li>
+<li>출력 신호의 변경 또한 클럭의 상승 엣지 이후 이뤄져야 함.</li>
+<li>리셋이 진행되는 동안 마스터와 슬레이브 인터페이스는 잘못된 전송을 방지하기 위해</li>
+<li>반드시 모든 VALID를 Low로 유지해야 함.</li>
+</ul>
+
+<h3 id="chapter-12-low-power-interface">Chapter 12: <strong>Low-power Interface</strong></h3>
+
+💡
+<p>시스템을 저전력 상태로 전환하거나 빠져나오기 위한 클럭 제어 인터페이스와 핸드셰이크 과정을 설명함.</p>
+<ul>
+<li>주변 기기는 CACTIVE 신호를 통해 클럭의 필요 여부를 시스템에 알리며,</li>
+<li>시스템 클럭 컨트롤러는 CSYREQ 신호로 저전력 상태를 요청하고</li>
+<li>주변 기기는 CSYSACK 신호로 이에 응답함.</li>
+<li>전원 차단 시퀀스가 필요한 복잡한 기기와 클럭 제어만 필요한 단순 기기 모두 지원함.</li>
+</ul>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/InterfaceProtocol-2-AMBA-AXI3">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

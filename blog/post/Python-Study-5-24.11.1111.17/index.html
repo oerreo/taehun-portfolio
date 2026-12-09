@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[Python Study #6] 24.11.11~11.17 | oerreo.log</title><meta name="description" content="CPU Instruction CPU 동작의 최소 단위 opcode (operation code) 어떤 기능을 활용할 건지 알려주는 추가적인 신호 ALU (arithmetic logic unit Instruction → CPU → 정해진 동작 수행 저장장치 : 데이터와 명령어 저장 Register RAM Hard disk 컴퓨터의 추상화 컴">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[Python Study #6] 24.11.11~11.17</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2024-11-16T10:20:42.514Z">2024년 11월 16일</time></div>
+</header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=Study%20-%20Python%20Data%20Analysis">Study - Python Data Analysis</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a href="../../post/Python-Study1-24.10.713/">[Python Study #1] 24.10.07~27</a></li><li><a href="../../post/Python-Study-2-24.10.1420/">[Python Study #2] 24.10.07~27</a></li><li><a href="../../post/Python-Study-3-24.10.2811.03/">[Python Study #3] 24.10.28~11.03</a></li><li><a href="../../post/Python-Study-3-24.11.0411.10/">[Python Study #4] 24.11.04~11.10</a></li><li><a href="../../post/Python-Study-4-24.11.0411.10/">[Python Study #5] 24.11.04~11.10</a></li><li><a aria-current="page" href="../../post/Python-Study-5-24.11.1111.17/">[Python Study #6] 24.11.11~11.17</a></li><li><a href="../../post/DA-Study-1-24.11.1111.17/">[DA Study #1] 24.11.11~11.17</a></li><li><a href="../../post/DA-Study-2-24.11.1811.24/">[DA Study #2] 24.11.18~11.24</a></li><li><a href="../../post/DA-Study-3-24.11.2512.01/">[DA Study #3] 24.11.25~12.01</a></li></ol></details>
+<span class="series-pages">6/9 <a href="../../post/Python-Study-4-24.11.0411.10/" aria-label="시리즈 이전 글">‹</a> <a href="../../post/DA-Study-1-24.11.1111.17/" aria-label="시리즈 다음 글">›</a></span></div></section>
+
+<aside class="toc"><details><summary>목차</summary><ul><li data-level="2"><a href="#cpu">CPU</a></li><li data-level="2"><a href="#%EC%BB%B4%ED%93%A8%ED%84%B0%EC%9D%98-%EC%84%B1%EB%8A%A5">컴퓨터의 성능</a></li><li data-level="3"><a href="#%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8-%EC%86%8D%EB%8F%84-%EC%98%AC%EB%A6%AC%EA%B8%B0">프로그램 속도 올리기</a></li><li data-level="2"><a href="#%EC%BB%B4%ED%8C%8C%EC%9D%BC%EB%9F%AC%EC%99%80-%EC%9D%B8%ED%84%B0%ED%94%84%EB%A6%AC%ED%84%B0">컴파일러와 인터프리터</a></li><li data-level="2"><a href="#%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C-%EA%B0%9C%EC%9A%94">운영체제 개요</a></li><li data-level="3"><a href="#operating-system">Operating System</a></li><li data-level="2"><a href="#%EB%84%A4%EC%9D%B4%ED%8B%B0%EB%B8%8C-%EC%95%A0%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98%EA%B3%BC-%EC%9B%B9-%EC%95%A0%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98">네이티브 애플리케이션과 웹 애플리케이션</a></li><li data-level="3"><a href="#%ED%94%8C%EB%9E%AB%ED%8F%BC-platform">플랫폼 Platform</a></li><li data-level="3"><a href="#native-application">Native application</a></li><li data-level="3"><a href="#web-application">Web application</a></li><li data-level="3"><a href="#%EC%9B%B9-%ED%99%9C%EC%9A%A9">웹 활용</a></li></ul></details></aside>
+<div class="prose"><h3 id="cpu">CPU</h3>
+<ul>
+<li>Instruction
+<ul>
+<li>CPU 동작의 최소 단위</li>
+</ul>
+</li>
+<li>opcode (operation code)
+<ul>
+<li>어떤 기능을 활용할 건지 알려주는 추가적인 신호</li>
+</ul>
+</li>
+<li>ALU (arithmetic logic unit</li>
+<li>Instruction → CPU → 정해진 동작 수행</li>
+<li>저장장치 : 데이터와 명령어 저장
+<ul>
+<li>Register</li>
+<li>RAM</li>
+<li>Hard disk</li>
+</ul>
+</li>
+<li>컴퓨터의 추상화
+<ul>
+<li>컴파일러
+<ul>
+<li>프로그래밍 언어를 CPU가 이해할 수 있는 Instruction(머신 코드)으로 바꿔줌.</li>
+</ul>
+</li>
+<li>어셈블러
+<ul>
+<li>어셈블리 언어를 머신코드로 바꿔줌.</li>
+<li>좀 더 Low level</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>64-bit vs 32-bit
+<ul>
+<li>Instruction의 자릿수</li>
+</ul>
+</li>
+</ul>
+<h3 id="컴퓨터의-성능">컴퓨터의 성능</h3>
+<ul>
+<li>CPU의 성능 지표
+<ul>
+<li>Clock Speed (Clock Rate)</li>
+<li>CPI (Cycles per instruction) : 낮을수록 좋음.</li>
+<li>IPC (Instructions per cycle) : 높을수록 좋음.</li>
+<li>IPS (Instructions per second)
+<ul>
+<li>Clock Speed * IPC</li>
+</ul>
+</li>
+<li>멀티 코어 (Multi-Core)</li>
+</ul>
+</li>
+</ul>
+<h4 id="프로그램-속도-올리기">프로그램 속도 올리기</h4>
+<ol>
+<li>실행 코드를 짧게
+<ul>
+<li>컴퓨터에 가까운 언어</li>
+<li>좋은 알고리즘</li>
+<li>좋은 컴파일러</li>
+</ul>
+</li>
+<li>머신 코드 실행 속도를 빠르게
+<ul>
+<li>파이프 라인</li>
+<li>예측</li>
+<li>Make the common case fast</li>
+</ul>
+</li>
+</ol>
+<h3 id="컴파일러와-인터프리터">컴파일러와 인터프리터</h3>
+<ul>
+<li>application, app
+<ul>
+<li>실제 사용자, 소비자가 직접 사용하는 응용 프로그램</li>
+</ul>
+</li>
+<li>컴파일러
+<ul>
+<li>바로바로 확인 불가능</li>
+<li>빠르게 개발할 수 없음.</li>
+</ul>
+</li>
+<li>인터프리터
+<ul>
+<li>실시간 코드 번역(실행)</li>
+<li>개발 속도가 빨라짐.</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>컴파일러</strong></th>
+<th><strong>인터프리터</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>개발 편의성</strong></td>
+<td><strong>코드를 수정하고 실행하려면 컴파일을 다시 해야 한다. 👎</strong></td>
+<td><strong>코드를 수정하고 즉시 실행할 수 있다. 👍</strong></td>
+</tr>
+<tr>
+<td><strong>실행 속도</strong></td>
+<td><strong>빠르다. 👍</strong></td>
+<td><strong>느리다. 👎</strong></td>
+</tr>
+<tr>
+<td><strong>보안</strong></td>
+<td><strong>프로그램의 코드가 유출되지 않는다. 👍</strong></td>
+<td><strong>프로그램의 코드가 유출될 수 있다. 👎</strong></td>
+</tr>
+<tr>
+<td><strong>파일 용량</strong></td>
+<td><strong>프로그램의 실행 파일 전체를 전송해야 하므로, 용량이 크다. 👎</strong></td>
+<td><strong>프로그램의 코드만 전송하면 실행이 되므로, 용량이 작다. 👍</strong></td>
+</tr>
+<tr>
+<td><strong>프로그래밍 언어</strong></td>
+<td><strong>C, C++처럼 비교적 저수준에 가까운 언어</strong></td>
+<td><strong>Python, Ruby처럼 비교적 고수준에 가까운 언어</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="운영체제-개요">운영체제 개요</h3>
+<h4 id="operating-system">Operating System</h4>
+<ol>
+<li>입력과 출력 관리</li>
+<li>저장과 불러오기
+<ol>
+<li>volatile vs non-volatile</li>
+<li>fast &amp; small vs slow &amp; large</li>
+<li>read only vs read &amp; write</li>
+</ol>
+</li>
+<li>병렬 실행</li>
+</ol>
+<ul>
+<li>용도
+<ul>
+<li>데스크톱/랩톱</li>
+<li>모바일</li>
+<li>서버</li>
+<li>임베디드</li>
+</ul>
+</li>
+<li>Real-time operating system, RTOS
+<ul>
+<li>임베디드에서 사용</li>
+</ul>
+</li>
+</ul>
+<h3 id="네이티브-애플리케이션과-웹-애플리케이션">네이티브 애플리케이션과 웹 애플리케이션</h3>
+<h4 id="플랫폼-platform">플랫폼 Platform</h4>
+<ul>
+<li>프로그램이 실행되는 하드웨어, 소프트웨어 환경
+<ul>
+<li>애플리케이션의 플랫폼은 운영체제</li>
+<li>운영체제의 플랫폼은 하드웨어</li>
+</ul>
+</li>
+<li>플랫폼 의존성 Platform Dependency
+<ul>
+<li>각 플랫폼에 맞게 프로그램을 만들어야 함.</li>
+</ul>
+</li>
+<li>플랫폼 파편화 문제의 해결
+<ul>
+<li>크로스 플랫폼 : 여러 OS, CPU 등에서 동일하게 실행할 수 있는 환경
+<ol>
+<li>가상 머신
+<ul>
+<li>이식성과 범용성</li>
+</ul>
+</li>
+<li>웹
+<ul>
+<li>반응형 웹 디자인</li>
+<li>국제 표준을 통한 플랫폼 파편화 해결</li>
+</ul>
+</li>
+</ol>
+</li>
+</ul>
+</li>
+</ul>
+<h4 id="native-application">Native application</h4>
+<ul>
+<li>OS에 바로 올려서 사용</li>
+<li>OS와 기기에 내장된 여러 기능 활용 가능</li>
+<li>App store나 Play store 등 마켓을 이용한 배포
+<ul>
+<li>버그 등 수정 시 반영하는데 상대적으로 오래 걸림</li>
+</ul>
+</li>
+</ul>
+<h4 id="web-application">Web application</h4>
+<ul>
+<li>Browser를 거쳐서 OS에 맞닿아 있음.</li>
+<li>수정 사항이 있으면 실시간 반영</li>
+</ul>
+<h4 id="웹-활용">웹 활용</h4>
+<ul>
+<li>Single-page App</li>
+<li>Hybrid Web App
+<ul>
+<li>네이티브 앱의 일부를 Web 사이트로 대체</li>
+<li>네이티브 앱을 업데이트 하지 않아도, 웹 앱으로 일부분을 변경할 수 있음.</li>
+</ul>
+</li>
+<li>Progressive Web App, PWA
+<ul>
+<li>네이티브 앱과 웹 앱의 장점 결합</li>
+<li>설치 없이 실행 가능</li>
+<li>주소만 입력하면 접근 가능</li>
+<li>실시간 업데이트</li>
+<li>인터넷 없이 실행 가능</li>
+</ul>
+</li>
+</ul>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/Python-Study-5-24.11.1111.17">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[C/C++ #4] GDB | oerreo.log</title><meta name="description" content="💡What is GDB? GNU Debugger 실행 파일을 분석하고 디버깅할 수 있도록 해주는 도구(on Linux) Debugging with gdb 컴파일 시 디버그 모드 `-g` 옵션 실행한 후에 아래 명령어로 확인">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[C/C++ #4] GDB</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2026-04-28T14:01:15.202Z">2026년 4월 28일</time></div>
+<ul class="tags" aria-label="태그"><li><a href="../../?tag=debugging">debugging</a></li><li><a href="../../?tag=gdb">gdb</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=C%2FC%2B%2B">C/C++</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a href="../../post/CC-1-Basic-C/">[C/C++ #1] Basic C++</a></li><li><a href="../../post/CC-2-C-Coding-Test/">[C/C++ #2] C++ Coding Test</a></li><li><a href="../../post/CC-3-GCC-G/">[C/C++ #3] GCC / G++</a></li><li><a aria-current="page" href="../../post/CC-4-GDB/">[C/C++ #4] GDB</a></li></ol></details>
+<span class="series-pages">4/4 <a href="../../post/CC-3-GCC-G/" aria-label="시리즈 이전 글">‹</a> </span></div></section>
+
+<aside class="toc"><details><summary>목차</summary><ul><li data-level="1"><a href="#%F0%9F%92%A1what-is-gdb">💡What is GDB?</a></li><li data-level="1"><a href="#debugging-with-gdb">Debugging with gdb</a></li></ul></details></aside>
+<div class="prose"><h2 id="💡what-is-gdb">💡What is GDB?</h2>
+<ul>
+<li>GNU Debugger</li>
+<li>실행 파일을 분석하고 디버깅할 수 있도록 해주는 도구(on Linux)</li>
+</ul>
+<h2 id="debugging-with-gdb">Debugging with gdb</h2>
+<ul>
+<li>컴파일 시 디버그 모드 <code>-g</code> 옵션</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">gcc</span><span style="color:#82AAFF"> -g</span><span style="color:#ECC48D"> main.c</span><span style="color:#82AAFF"> -o</span><span style="color:#ECC48D"> main</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">gdb</span><span style="color:#ECC48D"> ./main</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>실행한 후에 아래 명령어로 확인</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">list</span><span style="color:#637777;font-style:italic"> # 현재 위치에서 소스 파일의 내용을 10줄, list 2, 15 : 소스 파일의2 ~ 15 까지 보여줌</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">run</span><span style="color:#637777;font-style:italic"> # 프로그램 시작(있으면 break까지)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">run</span><span style="color:#ECC48D"> arg</span><span style="color:#637777;font-style:italic"> # 새로운 인수를 갖고 시작. </span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># arg: *나 […]포함 가능. 쉘의 사용까지 확장 가능. “&lt;”,“&gt;” , “&gt;&gt;”같은 입출력 방향 재지정 기호 가능</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">break</span><span style="color:#637777;font-style:italic"> # 멈출 지점 설정(특정 줄이나 함수)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">break</span><span style="color:#ECC48D"> function</span><span style="color:#7FDBCA">**</span><span style="color:#637777;font-style:italic"> # 현재 파일 안의 함수 function에 설정</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">break</span><span style="color:#ECC48D"> file:function</span><span style="color:#637777;font-style:italic"> # file안의 function에 설정</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">watch</span><span style="color:#ECC48D"> 변수명</span><span style="color:#637777;font-style:italic"> # 감시, 이벤트 발생 시에 자동 중단(변수 값이 바뀔 때 자동 중단)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">until</span><span style="color:#637777;font-style:italic"> # 실행중 line까지 실행</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">clear</span><span style="color:#637777;font-style:italic"> # break point 삭제</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">delete</span><span style="color:#637777;font-style:italic"> # break point나 자동 출력문 삭제</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">next이나</span><span style="color:#ECC48D"> n</span><span style="color:#637777;font-style:italic"> # 다음 행 수행(어셈블리도) 서브루틴 호출 가능(한 번에)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">next</span><span style="color:#ECC48D"> n</span><span style="color:#637777;font-style:italic"> # n번 next</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">step이나</span><span style="color:#ECC48D"> s</span><span style="color:#637777;font-style:italic"> # 한 줄씩 실행. 함수를 포함하고 있으면 함수 내부로 들어가서 한 줄씩 실행.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C5E478;font-style:italic">print</span><span style="color:#ECC48D"> 변수명</span><span style="color:#637777;font-style:italic"> # 변수 값 확인</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">x/s</span><span style="color:#ECC48D"> 포인터</span><span style="color:#637777;font-style:italic">	# 문자열(포인터) 출력</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">continue나</span><span style="color:#ECC48D"> cont</span><span style="color:#637777;font-style:italic"> # breakpoint까지 실행</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">display</span><span style="color:#637777;font-style:italic"> # 현재 display된 명령의 목록 확인</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">bt</span><span style="color:#637777;font-style:italic"> # 함수 호출 스택 추적 (backtrace)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C5E478;font-style:italic">kill</span><span style="color:#637777;font-style:italic"> # 디버깅 중인 프로그램의 실행 취소</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">help</span><span style="color:#637777;font-style:italic"> # 도움말</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">quit</span><span style="color:#637777;font-style:italic"> # gdb 종료</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">info</span><span style="color:#ECC48D"> args</span><span style="color:#637777;font-style:italic"> # 현재 함수의 인자 보기</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">info</span><span style="color:#ECC48D"> locals</span><span style="color:#637777;font-style:italic"> # 현재 함수 내 지역변수 보기</span></span>
+<span class="line"></span></code></pre>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/CC-4-GDB">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

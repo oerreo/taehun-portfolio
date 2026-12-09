@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[Technical Interview #8] NPU | oerreo.log</title><meta name="description" content="1) NPU란? Neural Processing Unit으로 딥러닝 연산을 전용 하드웨어 가속기입니다. CPU나 GPU보다 특정 AI 연산에 최적화되어 전성비와 면적 효율성이 좋습니다. 주로 Matrix에 대한 연산을 가속합니다. 2) CPU, GPU, NPU의 차이는? CPU는 범용 제어나 순차적인 처리에 강하고, GPU는 대규모 병렬 ">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[Technical Interview #8] NPU</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2026-05-16T11:33:59.878Z">2026년 5월 16일</time></div>
+<ul class="tags" aria-label="태그"><li><a href="../../?tag=Technical%20Interview">Technical Interview</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=Technical%20Interview">Technical Interview</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a href="../../post/Technical-Interview-1-Setup-Time-Violation/">[Technical Interview #1] Setup Time Violation</a></li><li><a href="../../post/Technical-Interview-2-CDC-Metastability/">[Technical Interview #2] CDC - Metastability</a></li><li><a href="../../post/Technical-Interview-3-Digital-Logic-Circuit/">[Technical Interview #3] Digital Logic Circuit
+</a></li><li><a href="../../post/Technical-Interview-4-Computer-Structure/">[Technical Interview #4] Computer Structure</a></li><li><a href="../../post/Technical-Interview-5-Micro-electronics-MOSFET/">[Technical Interview #5] Micro electronics - MOSFET</a></li><li><a href="../../post/Technical-Interview-6-System-on-Chip/">[Technical Interview #6] System-on-Chip</a></li><li><a href="../../post/Technical-Interview-7-AI/">[Technical Interview #7] AI</a></li><li><a aria-current="page" href="../../post/Technical-Interview-8-NPU/">[Technical Interview #8] NPU</a></li><li><a href="../../post/Technical-Interview-9-FPGA/">[Technical Interview #9] FPGA</a></li><li><a href="../../post/Technical-Interview-10-RTL/">[Technical Interview #10] RTL</a></li><li><a href="../../post/Technical-Interview-11-HW-SW-Co-design-Verification/">[Technical Interview #11] HW-SW Co-design / Verification</a></li></ol></details>
+<span class="series-pages">8/11 <a href="../../post/Technical-Interview-7-AI/" aria-label="시리즈 이전 글">‹</a> <a href="../../post/Technical-Interview-9-FPGA/" aria-label="시리즈 다음 글">›</a></span></div></section>
+
+<aside class="toc"><details><summary>목차</summary><ul><li data-level="2"><a href="#1-npu%EB%9E%80">1) NPU란?</a></li><li data-level="2"><a href="#2-cpu-gpu-npu%EC%9D%98-%EC%B0%A8%EC%9D%B4%EB%8A%94">2) CPU, GPU, NPU의 차이는?</a></li><li data-level="2"><a href="#3-npu%EC%97%90%EC%84%9C-mac%EA%B0%80-%EC%A4%91%EC%9A%94%ED%95%9C-%EC%9D%B4%EC%9C%A0%EB%8A%94">3) NPU에서 MAC가 중요한 이유는?</a></li><li data-level="2"><a href="#4-ai-%EB%AA%A8%EB%8D%B8%EC%97%90%EC%84%9C-%EB%B3%91%EB%AA%A9%EC%9D%80">4) AI 모델에서 병목은?</a></li><li data-level="2"><a href="#5-npu%EC%97%90%EC%84%9C-quantization%EC%9D%84-%EC%82%AC%EC%9A%A9%ED%95%98%EB%8A%94-%EC%9D%B4%EC%9C%A0%EB%8A%94">5) NPU에서 Quantization을 사용하는 이유는?</a></li><li data-level="2"><a href="#6-%EC%98%A8%EB%94%94%EB%B0%94%EC%9D%B4%EC%8A%A4-ai%EC%97%90%EC%84%9C-npu%EA%B0%80-%EC%A4%91%EC%9A%94%ED%95%98%EB%8A%94-%EC%9D%B4%EC%9C%A0%EB%8A%94">6) 온디바이스 AI에서 NPU가 중요하는 이유는?</a></li><li data-level="2"><a href="#7-weight-stationary%EC%99%80-output-stationary%EC%9D%98-%EC%B0%A8%EC%9D%B4%EB%8A%94">7) Weight Stationary와 Output Stationary의 차이는?</a></li><li data-level="2"><a href="#8-npu-%EC%84%A4%EA%B3%84%EC%97%90%EC%84%9C-memory-bandwidth%EA%B0%80-%EC%A4%91%EC%9A%94%ED%95%9C-%EC%9D%B4%EC%9C%A0%EB%8A%94">8) NPU 설계에서 Memory bandwidth가 중요한 이유는?</a></li><li data-level="2"><a href="#9-softmax-%EC%97%B0%EC%82%B0%EC%9D%B4-hw-%EA%B5%AC%ED%98%84%EC%97%90%EC%84%9C-%EA%B9%8C%EB%8B%A4%EB%A1%9C%EC%9A%B4-%EC%9D%B4%EC%9C%A0%EB%8A%94">9) Softmax 연산이 HW 구현에서 까다로운 이유는?</a></li><li data-level="2"><a href="#10-ai-%EA%B0%80%EC%86%8D%EA%B8%B0%EC%97%90%EC%84%9C-ppa-%EC%B5%9C%EC%A0%81%ED%99%94%EB%9E%80">10) AI 가속기에서 PPA 최적화란?</a></li></ul></details></aside>
+<div class="prose"><h3 id="1-npu란">1) NPU란?</h3>
+<ul>
+<li>Neural Processing Unit으로 딥러닝 연산을 전용 하드웨어 가속기입니다.</li>
+<li>CPU나 GPU보다 특정 AI 연산에 최적화되어 전성비와 면적 효율성이 좋습니다.</li>
+<li>주로 Matrix에 대한 연산을 가속합니다.</li>
+</ul>
+<h3 id="2-cpu-gpu-npu의-차이는">2) CPU, GPU, NPU의 차이는?</h3>
+<ul>
+<li>CPU는 범용 제어나 순차적인 처리에 강하고,</li>
+<li>GPU는 대규모 병렬 연산에 강한 범용 칩이고,</li>
+<li>NPU는 신경망 연산에 특화된 구조입니다.</li>
+<li>AI Inference에서는 MAC array, on-chip memory, data reuse 구조를 가진 NPU가 효율적입니다.</li>
+</ul>
+<h3 id="3-npu에서-mac가-중요한-이유는">3) NPU에서 MAC가 중요한 이유는?</h3>
+<ul>
+<li>MAC는 Multiply-accumulate 연산으로, 신경망의 컨볼루션이나 행렬곱의 핵심입니다.</li>
+<li>딥러닝 연산량의 대부분이 MAC로 구성되어 NPU의 성능과 직결됩니다.</li>
+</ul>
+<h3 id="4-ai-모델에서-병목은">4) AI 모델에서 병목은?</h3>
+<ul>
+<li>Matrix Multiplication, Convolution, Softmax, Normalization, Activation, Memory Access 등이 있습니다.</li>
+<li>주로 많은 곱셈, 나눗셈, 로그, 지수 연산 등이 원인이 됩니다.</li>
+<li>또한, 실제로는 연산량뿐만 아니라 memory bandwitdh와 data 이동이 병목이 됩니다.</li>
+</ul>
+<h3 id="5-npu에서-quantization을-사용하는-이유는">5) NPU에서 Quantization을 사용하는 이유는?</h3>
+<ul>
+<li>웨이트와 activation의 bit width를 줄여 연산 유닛과 메모리 사용량을 줄이기 위해 사용합니다.</li>
+<li>전력, 면적, bandwidth를 줄이면서 추론 성능을 높일 수 있습니다.</li>
+</ul>
+<h3 id="6-온디바이스-ai에서-npu가-중요하는-이유는">6) 온디바이스 AI에서 NPU가 중요하는 이유는?</h3>
+<ul>
+<li>온디바이스 AI는 클라우드가 아닌 엣지 디바이스에서 AI inference를 수행하는 방식입니다. 레이턴시, 전력 소모, 보안 등에서 NPU 기반 가속이 중요합니다.</li>
+</ul>
+<h3 id="7-weight-stationary와-output-stationary의-차이는">7) Weight Stationary와 Output Stationary의 차이는?</h3>
+<ul>
+<li>Weight Stationary는 웨이트를 PE(Processing Element) 내부에 고정해 재사용 하는 것이고,</li>
+<li>Output Stationary는 partial sum을 PE 내부에 유지해 누적 결과를 재사용하는 것입니다.</li>
+<li>NPU dataflow에서 메모리 엑세스를 줄이기 위해 어떤 데이터를 고정할지 잘 결정해야합니다.</li>
+</ul>
+<h3 id="8-npu-설계에서-memory-bandwidth가-중요한-이유는">8) NPU 설계에서 Memory bandwidth가 중요한 이유는?</h3>
+<ul>
+<li>NPU는 대량의 파라미터와 input/output data를 반복적으로 읽고 써야 합니다.</li>
+<li>이때 메모리 대역폭이 부족하면 데이터 이동 병목으로 연산기는 쉬게 되고 throughput이 떨어집니다.</li>
+<li>따라서, 온-칩 버퍼, 타일링, data reuse, DMA 최적화가 중요합니다.</li>
+</ul>
+<h3 id="9-softmax-연산이-hw-구현에서-까다로운-이유는">9) Softmax 연산이 HW 구현에서 까다로운 이유는?</h3>
+<ul>
+<li>소프트맥스는 exponential, summation, dividion이 포함되어 하드웨어 리소스와 레이턴시가 큽니다.</li>
+<li>특히, FXP 도메인에서는 오버플로우나 정밀도에 따라 정확도가 크게 변동합니다</li>
+</ul>
+<h3 id="10-ai-가속기에서-ppa-최적화란">10) AI 가속기에서 PPA 최적화란?</h3>
+<ul>
+<li>AI accelerator에서 PPA 최적화는 추론 정확도를 유지하면서 전성비와 면적효율성을 높이는 설계 최적화를 말합니다.</li>
+<li>최적화 방법에는 양자화, 연산 근사화, 데이터 재사용, 파이프라인 설계 등이 있습니다.</li>
+</ul>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/Technical-Interview-8-NPU">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

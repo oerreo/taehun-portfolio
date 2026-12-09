@@ -1,0 +1,1145 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>블로그 | oerreo.log</title><meta name="description" content="반도체 산업, FPGA 및 디지털 회로설계에 관한 기술 블로그">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="assets/blog.css">
+<script src="assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="./"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+
+<main id="main" class="blog-wrap blog-home">
+<section class="profile"><div class="profile-top"><img class="avatar" src="assets/avatar.webp" width="122" height="122" alt=""><div><h1>oerreo</h1><p>반도체 · FPGA · 디지털 회로설계</p></div></div>
+<div class="profile-links"><a href="https://github.com/oerreo">GitHub</a><a href="../">포트폴리오</a></div></section>
+<nav class="home-tabs" aria-label="블로그 탐색"><a href="./" data-tab="posts" aria-current="page">글</a><a href="?view=series" data-tab="series">시리즈</a><a href="?view=about" data-tab="about">소개</a></nav>
+<div id="posts-panel" class="feed">
+<aside class="tag-list" aria-label="태그 목록"><h2>태그 목록</h2><a href="./" data-tag="" aria-current="true">전체보기 <span>(186)</span></a>
+<a href="?tag=Semicon%20Insights" data-tag="Semicon Insights">Semicon Insights <span>(65)</span></a><a href="?tag=AI" data-tag="AI">AI <span>(19)</span></a><a href="?tag=Technical%20Interview" data-tag="Technical Interview">Technical Interview <span>(11)</span></a><a href="?tag=Verilog" data-tag="Verilog">Verilog <span>(6)</span></a><a href="?tag=VerilogHDL" data-tag="VerilogHDL">VerilogHDL <span>(5)</span></a><a href="?tag=RTL" data-tag="RTL">RTL <span>(4)</span></a><a href="?tag=FPGA" data-tag="FPGA">FPGA <span>(3)</span></a><a href="?tag=git" data-tag="git">git <span>(3)</span></a><a href="?tag=script" data-tag="script">script <span>(3)</span></a><a href="?tag=AMD" data-tag="AMD">AMD <span>(2)</span></a><a href="?tag=C%2B%2B" data-tag="C++">C++ <span>(2)</span></a><a href="?tag=cmd" data-tag="cmd">cmd <span>(2)</span></a><a href="?tag=github" data-tag="github">github <span>(2)</span></a><a href="?tag=protocol" data-tag="protocol">protocol <span>(2)</span></a><a href="?tag=Sensor%20Network" data-tag="Sensor Network">Sensor Network <span>(2)</span></a><a href="?tag=systemverilog" data-tag="systemverilog">systemverilog <span>(2)</span></a><a href="?tag=TCL" data-tag="TCL">TCL <span>(2)</span></a><a href="?tag=Zynq7000" data-tag="Zynq7000">Zynq7000 <span>(2)</span></a><a href="?tag=algorithm" data-tag="algorithm">algorithm <span>(1)</span></a><a href="?tag=AMBA%20AXI4" data-tag="AMBA AXI4">AMBA AXI4 <span>(1)</span></a><a href="?tag=automation" data-tag="automation">automation <span>(1)</span></a><a href="?tag=AXI3" data-tag="AXI3">AXI3 <span>(1)</span></a><a href="?tag=AXI4" data-tag="AXI4">AXI4 <span>(1)</span></a><a href="?tag=business" data-tag="business">business <span>(1)</span></a><a href="?tag=cli" data-tag="cli">cli <span>(1)</span></a><a href="?tag=coding%20test" data-tag="coding test">coding test <span>(1)</span></a><a href="?tag=command" data-tag="command">command <span>(1)</span></a><a href="?tag=data%20structure" data-tag="data structure">data structure <span>(1)</span></a><a href="?tag=debugging" data-tag="debugging">debugging <span>(1)</span></a><a href="?tag=dma" data-tag="dma">dma <span>(1)</span></a><a href="?tag=g" data-tag="g">g <span>(1)</span></a><a href="?tag=GCC" data-tag="GCC">GCC <span>(1)</span></a><a href="?tag=gdb" data-tag="gdb">gdb <span>(1)</span></a><a href="?tag=git%20flow" data-tag="git flow">git flow <span>(1)</span></a><a href="?tag=GITHUB-FLOW" data-tag="GITHUB-FLOW">GITHUB-FLOW <span>(1)</span></a><a href="?tag=High-Speed%20IP" data-tag="High-Speed IP">High-Speed IP <span>(1)</span></a><a href="?tag=HLS" data-tag="HLS">HLS <span>(1)</span></a><a href="?tag=Industry" data-tag="Industry">Industry <span>(1)</span></a><a href="?tag=linux" data-tag="linux">linux <span>(1)</span></a><a href="?tag=Mosfet" data-tag="Mosfet">Mosfet <span>(1)</span></a><a href="?tag=OS" data-tag="OS">OS <span>(1)</span></a><a href="?tag=Perl" data-tag="Perl">Perl <span>(1)</span></a><a href="?tag=PLL" data-tag="PLL">PLL <span>(1)</span></a><a href="?tag=routing" data-tag="routing">routing <span>(1)</span></a><a href="?tag=Semicon%20Insight" data-tag="Semicon Insight">Semicon Insight <span>(1)</span></a><a href="?tag=Semiconductor" data-tag="Semiconductor">Semiconductor <span>(1)</span></a><a href="?tag=Semiconductor%20Physics" data-tag="Semiconductor Physics">Semiconductor Physics <span>(1)</span></a><a href="?tag=SensorNetwork" data-tag="SensorNetwork">SensorNetwork <span>(1)</span></a><a href="?tag=shared%20resource" data-tag="shared resource">shared resource <span>(1)</span></a><a href="?tag=speed" data-tag="speed">speed <span>(1)</span></a><a href="?tag=Steiner%20Tree" data-tag="Steiner Tree">Steiner Tree <span>(1)</span></a><a href="?tag=Xillinx" data-tag="Xillinx">Xillinx <span>(1)</span></a><a href="?tag=Zynq7020" data-tag="Zynq7020">Zynq7020 <span>(1)</span></a></aside>
+<div class="list-tools"><label for="search">글 검색</label><input id="search" type="search" placeholder="검색어를 입력하세요" autocomplete="off"></div>
+<div id="active-filter" class="active-filter" hidden><span id="filter-label"></span> <a href="./">필터 지우기</a></div>
+<div id="post-list"><article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-113-Indias-Five-ATMP-Plants-Silicon-InP-Photonics-Foundry/">[Semicon Insights #113] India&#39;s Five ATMP Plants, Silicon-InP Photonics Foundry</a></h2>
+<p class="excerpt">📅 2026.09.23 (Wed) 💡Today Keyword India ATMP Production Silicon-InP Open Foundry Wide-and-Slow Micro-VCSEL Agentic AI CPU Demand 📢SEMICON INDIA 2026: India Starts Packaging Chips as Ecosy</p>
+<p class="post-date"><time datetime="2026-10-08T05:21:29.241Z">2026년 10월 8일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-112-Qualcomms-2nm-Video-Flagship-CXMTs-G5-DRAM/">[Semicon Insights #112] Qualcomm&#39;s 2nm Video Flagship, CXMT&#39;s G5 DRAM</a></h2>
+<p class="excerpt">📅 2026.09.22 (Tue) 💡Today Keyword Snapdragon 8 Elite Extreme Gen 6 CXMT G5 DRAM Integrated Optics Platform AI Substrate Capacity 📢Snapdragon 8 Elite Extreme Gen 6 &amp; Snapdragon 8 Elite Gen</p>
+<p class="post-date"><time datetime="2026-10-08T05:20:02.059Z">2026년 10월 8일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-111-Chinas-DUV-Path-to-3nm-SK-Hynixs-Silicon-Valley-Bet/">[Semicon Insights #111] China&#39;s DUV Path to 3nm, SK Hynix&#39;s Silicon Valley Bet</a></h2>
+<p class="excerpt">📅 2026.09.21 (Mon) 💡Today Keyword China DUV Sub-3nm GAA SK Hynix Ventures CVC Google TPU Payback Speed SEMICON Taiwan Materials 📢Exclusive: China&#39;s CAS Institute Charts DUV Route to 3nm G</p>
+<p class="post-date"><time datetime="2026-09-21T09:32:03.900Z">2026년 9월 21일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-110-CXMTs-NAND-Push-Solidigms-New-York-Fab-Bet/">[Semicon Insights #110] CXMT&#39;s NAND Push, Solidigm&#39;s New York Fab Bet</a></h2>
+<p class="excerpt">📅 2026.09.18 (Fri) 💡Today Keyword CXMT Flash Memory Entry Solidigm US NAND Fab Forge Nano Taiwan Production Global DRAM Revenue Surge 📢Exclusive: China&#39;s CXMT Eyes Flash-Memory Push Amid </p>
+<p class="post-date"><time datetime="2026-09-21T09:11:52.802Z">2026년 9월 21일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-109-SEMICON-Indias-Equipment-Wave-Huaweis-Capacity-Crunch/">[Semicon Insights #109] SEMICON India&#39;s Equipment Wave, Huawei&#39;s Capacity Crunch</a></h2>
+<p class="excerpt">📅 2026.09.17 (Thu) 💡Today Keyword SEMICON India Equipment Wave Huawei Ascend Capacity Crunch Japan-US $19B Logic Fab India Chip Investment Gap 📢Applied Materials to Invest $5bn in India a</p>
+<p class="post-date"><time datetime="2026-09-21T08:22:25.764Z">2026년 9월 21일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-108-onsemis-Silicon-as-Package-Microns-Long-Term-Supply-Lock-in/">[Semicon Insights #108] onsemi&#39;s Silicon-as-Package, Micron&#39;s Long-Term Supply Lock-in</a></h2>
+<p class="excerpt">📅 2026.09.16 (Wed) 💡Today Keyword Embedded Power Platform Micron Supply Agreements 12-inch High-NA EUV Mask Qualcomm HBC Memory Race 📢onsemi Introduces the Embedded Power Platform, a Brea</p>
+<p class="post-date"><time datetime="2026-09-21T08:20:46.697Z">2026년 9월 21일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-107-MediaTeks-2nm-Debut-Huaweis-Optical-Standard-Challenge/">[Semicon Insights #107] MediaTek&#39;s 2nm Debut, Huawei&#39;s Optical Standard Challenge</a></h2>
+<p class="excerpt">📅 2026.09.15 (Tue) 💡Today Keyword MediaTek 2nm Mobile Chip Huawei Near-Package Optics Samsung Backs Nvidia Rival AI Safety Industry Divide 📢MediaTek Debuts Dimensity 9600 Pro, First Phone</p>
+<p class="post-date"><time datetime="2026-09-21T08:20:20.450Z">2026년 9월 21일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-106-Amodeis-Pacing-Call-Rattles-Chip-Stocks-Broadcom-Holds-Firm/">[Semicon Insights #106] Amodei&#39;s Pacing Call Rattles Chip Stocks, Broadcom Holds Firm</a></h2>
+<p class="excerpt">📅 2026.09.14 (Mon) 💡Today Keyword AI Pacing Debate Market Impact Broadcom AI Revenue Reaffirmed Trump-Huang AI Infrastructure Call HBM ECC Overhead Research 📢Broadcom CEO Addresses Anthro</p>
+<p class="post-date"><time datetime="2026-09-21T08:10:21.576Z">2026년 9월 21일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-105-Chinas-AI-Chip-Prices-Surge-Foxconns-AI-Pivot-Complete/">[Semicon Insights #105] China&#39;s AI Chip Prices Surge, Foxconn&#39;s AI Pivot Complete</a></h2>
+<p class="excerpt">📅 2026.09.11 (Fri) 💡Today Keyword China AI Chip Price Surge Foxconn AI Server Dominance Fabless Chipmaker Revenue Boom CXMT Shanghai Fab Tender 📢Exclusive: China&#39;s AI Chipmakers Raise Pri</p>
+<p class="post-date"><time datetime="2026-09-21T08:08:40.194Z">2026년 9월 21일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-104-ADIs-Physical-Intelligence-Bet-Intels-9m-Packaging-Milestone/">[Semicon Insights #104] ADI&#39;s Physical Intelligence Bet, Intel&#39;s 9μm Packaging Milestone</a></h2>
+<p class="excerpt">📅 2026.09.10 (Thu) 💡Today Keyword ADI-Alif Physical Intelligence Intel Foveros Direct Volume Production NVIDIA-Palantir Supply Chain AI TSMC Taichung 1.4nm Fabs 📢Analog Devices to Acquire</p>
+<p class="post-date"><time datetime="2026-09-21T08:08:06.080Z">2026년 9월 21일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-103-MediaTek-NVIDIAs-3.5B-Bet-Memorys-CHIPS-Act-Twist/">[Semicon Insights #103] MediaTek-NVIDIA&#39;s $3.5B Bet, Memory&#39;s CHIPS Act Twist</a></h2>
+<p class="excerpt">📅 2026.09.09 (Wed) 💡Today Keyword MediaTek-Nvidia Convertible Bond Memory Chips Act Policy Shift CPO Manufacturing Funding AI Chip Sector Divergence 📢Nvidia Invests $3.5 Billion in MediaT</p>
+<p class="post-date"><time datetime="2026-09-21T08:07:37.265Z">2026년 9월 21일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-102-Qualcomms-60B-Amazon-Deal-Marvells-Switzerland-Strategy/">[Semicon Insights #102] Qualcomm&#39;s $60B Amazon Deal, Marvell&#39;s &quot;Switzerland&quot; Strategy</a></h2>
+<p class="excerpt">📅 2026.09.08 (Tue) 💡Today Keyword Qualcomm-Amazon AI Chip Deal Marvell Multi-Hyperscaler Trust Global Chip Sales Record Intel Server CPU Shortage Rally 📢Qualcomm Strikes AI Chip Deal With</p>
+<p class="post-date"><time datetime="2026-09-21T08:07:10.903Z">2026년 9월 21일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-101-Huaweis-3D-LogicFolding-Chip-HBM-Squeezes-Below-10-Day-Stock/">[Semicon Insights #101] Huawei&#39;s 3D LogicFolding Chip, HBM Squeezes Below 10-Day Stock</a></h2>
+<p class="excerpt">📅 2026.09.07 (Mon) 💡Today Keyword Huawei LogicFolding 3D Chip HBM Inventory Below 10 Days SK Hynix eSSD In-House Design Infineon Dresden Full Capacity 📢Huawei Kirin 9050 Pro Launches: Log</p>
+<p class="post-date"><time datetime="2026-09-21T08:06:29.914Z">2026년 9월 21일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-100-Quantum-Sensing-Cracks-Hybrid-Bonding-CXMT-Sues-the-Pentagon/">[Semicon Insights #100] Quantum Sensing Cracks Hybrid Bonding, CXMT Sues the Pentagon</a></h2>
+<p class="excerpt">💡Today Keyword Quantum Sensing Metrology CXMT Pentagon Lawsuit CXL 3.2 DDR6 Expansion Supply Chain Decoupling Risk 📢SEMICON Taiwan 2026: QuantumDiamonds Cracks the Hybrid Bonding Blind Spo</p>
+<p class="post-date"><time datetime="2026-09-05T13:10:14.074Z">2026년 9월 5일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-99-Chip-Tariff-Phase-Two-Confirmed-Memory-Stocks-Enter-Bear-Market/">[Semicon Insights #99] Chip Tariff Phase Two Confirmed, Memory Stocks Enter Bear Market</a></h2>
+<p class="excerpt">💡Today Keyword Chip Tariff Phase Two Memory Stock Bear Market SK Hynix-Kioxia Tie-up HBM X-ray Inspection 📢Chip Tariff Phase Two Confirmed: Build in America or Pay, Lutnick Announces ✔️발표 </p>
+<p class="post-date"><time datetime="2026-09-05T13:03:58.420Z">2026년 9월 5일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-98-Broadcoms-230B-AI-Roadmap-SEMICON-Taiwans-Optical-Pivot/">[Semicon Insights #98] Broadcom&#39;s $230B AI Roadmap, SEMICON Taiwan&#39;s Optical Pivot</a></h2>
+<p class="excerpt">💡Today Keyword Broadcom AI Revenue Surge SEMICON Taiwan Optical Interconnect WFE Forecast Raised to $220B Micro LED CPO Module 📢Broadcom Inc. Announces Third Quarter Fiscal Year 2026 Finan</p>
+<p class="post-date"><time datetime="2026-09-05T13:03:04.836Z">2026년 9월 5일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-97-imecs-CFET-Breakthrough-Memory-Squeeze-Hits-Smartphones/">[Semicon Insights #97] imec&#39;s CFET Breakthrough, Memory Squeeze Hits Smartphones</a></h2>
+<p class="excerpt">💡Today Keyword imec CFET Backside Contact Smartphone Market Memory Squeeze Taiwan-US Chip Cooperation HBF Memory Architecture Research 📢Advancing the CFET-Based Device Roadmap: Novel Integ</p>
+<p class="post-date"><time datetime="2026-09-05T13:02:37.316Z">2026년 9월 5일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-96-NVIDIAs-NVHBM-Reshapes-Memory-Design-Samsung-Grabs-Early-Lead/">[Semicon Insights #96] NVIDIA&#39;s NVHBM Reshapes Memory Design, Samsung Grabs Early Lead</a></h2>
+<p class="excerpt">💡Today Keyword NVIDIA NVHBM Architecture Samsung 8-Layer HBM4E SK Hynix Optical HBM Korea Chip Stock Jitters 📢NVIDIA Expands NVLink Fusion With New NVHBM Memory ✔️발표 기업: NVIDIA, Annapurna </p>
+<p class="post-date"><time datetime="2026-09-05T13:01:56.897Z">2026년 9월 5일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-95-NVIDIAs-AI-Buying-Spree-Meets-Antitrust-Caution/">[Semicon Insights #95] NVIDIA&#39;s AI Buying Spree Meets Antitrust Caution</a></h2>
+<p class="excerpt">💡Today Keyword Chip-Containing Product Tariffs NVIDIA Antitrust Retreat NVIDIA-Hugging Face Deal Rebellions Inference Talks 📢Trump Administration Weighs Tariffs on Products Containing Semi</p>
+<p class="post-date"><time datetime="2026-09-05T13:01:29.697Z">2026년 9월 5일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-91-NVIDIAs-Feynman-Skips-2nm-for-TSMC-A16-SMICs-Margin-Rebound/">[Semicon Insights #94] NVIDIA&#39;s Feynman Skips 2nm for TSMC A16, SMIC&#39;s Margin Rebound</a></h2>
+<p class="excerpt">💡Today Keyword NVIDIA Feynman A16 Process SMIC Foundry Margin Rebound Smartphone Shipment Record Drop AI Earnings Week Ahead 📢NVIDIA&#39;s Next-Gen &#39;Feynman&#39; GPUs to Be Built With TSMC&#39;s 1.6nm</p>
+<p class="post-date"><time datetime="2026-09-05T12:59:53.550Z">2026년 9월 5일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-94-Marvells-Google-Mega-Deal-SK-Hynixs-US-Packaging-Plant/">[Semicon Insights #93] Marvell&#39;s Google Mega-Deal, SK Hynix&#39;s US Packaging Plant</a></h2>
+<p class="excerpt">💡Today Keyword Marvell-Google $120B Deal SK Hynix US HBM Packaging Qualcomm HBC Memory Alliance Vanguard Fab Fire 📢Marvell Technology, Inc. Reports Second Quarter of Fiscal Year 2027 Finan</p>
+<p class="post-date"><time datetime="2026-09-05T12:58:56.116Z">2026년 9월 5일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-93-NVIDIAs-96B-Quarter-Samsungs-Record-Buyback/">[Semicon Insights #92] NVIDIA&#39;s $96B Quarter, Samsung&#39;s Record Buyback</a></h2>
+<p class="excerpt">💡Today Keyword NVIDIA Record Q2 Revenue Zero China Compute Guidance Samsung Shareholder Return YMTC NAND IPO Threat 📢NVIDIA Announces Financial Results for Second Quarter Fiscal 2027 ✔️발표 </p>
+<p class="post-date"><time datetime="2026-09-05T12:58:35.843Z">2026년 9월 5일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-92-NVIDIAs-H200-Trickles-Into-China-Foundry-Order-Cracks-Open/">[Semicon Insights #91] NVIDIA&#39;s H200 Trickles Into China, Foundry Order Cracks Open</a></h2>
+<p class="excerpt">💡Today Keyword Nvidia H200 China Resumption India Chip-Design Access Push AMD Workforce MoU Mexico Foundry Order Rebalancing 📢Nvidia H200 Chips Enter China at 13% of Quota; Beijing, Not Wa</p>
+<p class="post-date"><time datetime="2026-09-05T12:58:02.740Z">2026년 9월 5일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-90-Marvell-Google-12.2B-Chip-Pact-Cerebras-CS-4-Launch/">[Semicon Insights #90] Marvell-Google $12.2B Chip Pact, Cerebras CS-4 Launch</a></h2>
+<p class="excerpt">💡Today Keyword Marvell-Google Custom Chip Deal Cerebras CS-4 Inference Chip TSMC 2027 Capex Forecast SK Hynix US Fab Scouting 📢Marvell Gives Google Option to Buy $12.2 Billion Stake in Cus</p>
+<p class="post-date"><time datetime="2026-08-24T01:15:10.979Z">2026년 8월 24일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-89-Metas-DDR4-Recycling-Trick-Memory-Squeezes-Smartphones/">[Semicon Insights #89] Meta&#39;s DDR4 Recycling Trick, Memory Squeezes Smartphones</a></h2>
+<p class="excerpt">💡Today Keyword CXL Memory Recycling TSMC Revenue Share Dilution Taiwan Memory Chip Boom Smartphone Chip Cost Squeeze 📢Meta Recycles DDR4 Memory: Can Others Follow? ✔️발표 기업: Meta, Marvell ✔</p>
+<p class="post-date"><time datetime="2026-08-24T00:27:23.839Z">2026년 8월 24일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-88-HANMIs-91M-Plant-8-Microns-10B-Research-Hub/">[Semicon Insights #88] HANMI&#39;s $91M Plant 8, Micron&#39;s $10B Research Hub</a></h2>
+<p class="excerpt">💡Today Keyword HANMI HBM Bonder Capacity Micron Research Labs Taiwan Memory-Led Growth Semiconductor Equipment Leadership 📢HANMI Semiconductor to Invest in Its Largest-Ever 8th Production </p>
+<p class="post-date"><time datetime="2026-08-24T00:18:42.797Z">2026년 8월 24일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-87-Bond-Yields-Slam-Chip-Stocks-Coherents-SiC-Cooling-Push/">[Semicon Insights #87] Bond Yields Slam Chip Stocks, Coherent&#39;s SiC Cooling Push</a></h2>
+<p class="excerpt">💡Today Keyword Global Bond Yield Shock SiC Thermal Substrate CMP Slurry Patent Win Memory Stocks Sell-off 📢Chip Stocks Get Hit as Global Bond Anxiety Builds ✔️발표 기업: SanDisk, Western Digit</p>
+<p class="post-date"><time datetime="2026-08-24T00:18:00.629Z">2026년 8월 24일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-86-NVIDIAs-500B-Financing-Platform-Coppers-Scaling-Limit/">[Semicon Insights #86] NVIDIA&#39;s $500B Financing Platform, Copper&#39;s Scaling Limit</a></h2>
+<p class="excerpt">💡Today Keyword NVIDIA AI Compute Financing Copper Interconnect Wall Equipment Stocks Rally AI Infrastructure Asset Class 📢NVIDIA Partners With Apollo, BlackRock, Blackstone, Brookfield, Go</p>
+<p class="post-date"><time datetime="2026-08-23T23:57:17.580Z">2026년 8월 24일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-85-Intels-20B-Raise-Samsungs-2nm-HBM-Foundry-Gambit/">[Semicon Insights #85] Intel&#39;s $20B Raise, Samsung&#39;s 2nm HBM Foundry Gambit</a></h2>
+<p class="excerpt">💡Today Keyword Intel $20B Stock Offering Samsung 2nm HBM Foundry Cerebras Cloud Revenue Surge Intel Memory Comeback 📢Intel Announces Upsize and Pricing of $20 Billion Common Stock Offering</p>
+<p class="post-date"><time datetime="2026-08-23T23:56:50.672Z">2026년 8월 24일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-84-Indias-Largest-AI-Cluster-Navers-Ocean-Data-Center-Bet/">[Semicon Insights #84] India&#39;s Largest AI Cluster, Naver&#39;s Ocean Data Center Bet</a></h2>
+<p class="excerpt">💡Today Keyword India Largest GPU Cluster Wave-Powered Offshore AI Data Center Broadcom AI Chip Growth QLC NAND for AI Storage 📢L&amp;T Deploys India&#39;s First 10,000-GPU Unified AI Cluster for T</p>
+<p class="post-date"><time datetime="2026-08-23T23:56:14.223Z">2026년 8월 24일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-83-Koreas-Gwangju-Chip-Belt-NXP-Eyes-Ambarella/">[Semicon Insights #83] Korea&#39;s Gwangju Chip Belt, NXP Eyes Ambarella</a></h2>
+<p class="excerpt">💡Today Keyword Korea Gwangju Chip Belt NXP-Ambarella Vision M&amp;A Agentic AI Chip Design US Polysilicon Tariffs 📢South Korea&#39;s Lee Wants Military Airbase Relocated by Mid-2028 for Chip Clust</p>
+<p class="post-date"><time datetime="2026-08-23T23:55:39.055Z">2026년 8월 24일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-82-AMDs-Silicon-Etched-Inference-Chip-Record-QLC-NAND-Density/">[Semicon Insights #82] AMD&#39;s Silicon-Etched Inference Chip, Record QLC NAND Density</a></h2>
+<p class="excerpt">💡Today Keyword AMD Model-Etched Inference Chip Record QLC NAND Density AI Fabric Switch Ramp Memory Bottleneck Redesign 📢AMD Acquires Taalas to Advance AI Workload Optimization ✔️발표 기업: AM</p>
+<p class="post-date"><time datetime="2026-08-11T09:37:51.818Z">2026년 8월 11일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-81-Sony-TSMC-Image-Sensor-JV-Apple-Tests-Chinese-Memory/">[Semicon Insights #81] Sony-TSMC Image Sensor JV, Apple Tests Chinese Memory</a></h2>
+<p class="excerpt">💡Today Keyword Sony-TSMC Image Sensor JV Apple Tests CXMT Memory TSMC Record July Revenue Korea Chip Fund 📢Sony, TSMC to Invest $6.4 Billion in Joint Image Sensor Plant in Kumamoto ✔️발표 기업</p>
+<p class="post-date"><time datetime="2026-08-11T09:36:03.310Z">2026년 8월 11일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-80-Record-Q2-Chip-Sales-Optics-Moves-Closer-to-the-Chip/">[Semicon Insights #80] Record Q2 Chip Sales, Optics Moves Closer to the Chip</a></h2>
+<p class="excerpt">💡Today Keyword Record Q2 Global Chip Sales 2.5D/3D Optical I/O MEMS Switching Tech Custom AI Accelerator Growth 📢Worldwide Chip Sales in June Increase 123.6% Year-to-Year, 9.7% Month-to-Mo</p>
+<p class="post-date"><time datetime="2026-08-11T09:35:18.335Z">2026년 8월 11일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-79-Arms-AGI-CPU-Surge-NVIDIA-Backs-Ilya-Sutskevers-SSI/">[Semicon Insights #79] Arm&#39;s AGI CPU Surge, NVIDIA Backs Ilya Sutskever&#39;s SSI</a></h2>
+<p class="excerpt">💡Today Keyword Arm AGI CPU Demand NVIDIA-SSI Vera Rubin Deal AI Chip Stack Earnings European Chip Workforce Gap 📢Arm Delivers Record First-Quarter Revenue, AGI CPU Demand Tops $2 Billion ✔</p>
+<p class="post-date"><time datetime="2026-08-11T09:34:58.468Z">2026년 8월 11일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-78-Samsung-SK-Hynix-Test-Chinese-Equipment-Chip-Rally-Continues/">[Semicon Insights #78] Samsung-SK Hynix Test Chinese Equipment, Chip Rally Continues</a></h2>
+<p class="excerpt">💡Today Keyword Chinese Chip Equipment Testing Semiconductor Stock Rally CXMT HBM Technology Gap Global Chip Sales Record 📢Samsung, SK Hynix Test Chinese Chip Tools Amid U.S. Export Curbs R</p>
+<p class="post-date"><time datetime="2026-08-11T09:34:30.700Z">2026년 8월 11일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-77-Samsung-Broadcom-200B-Pact-Koreas-AI-Factory-Buildout/">[Semicon Insights #77] Samsung-Broadcom $200B Pact, Korea&#39;s AI Factory Buildout</a></h2>
+<p class="excerpt">💡Today Keyword Chinese Chip Equipment Testing Semiconductor Stock Rally CXMT HBM Technology Gap Global Chip Sales Record 📢Samsung and Broadcom Sign MOU Worth Over $200 Billion, Spanning HB</p>
+<p class="post-date"><time datetime="2026-08-11T09:33:22.131Z">2026년 8월 11일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-76-Chip-Stock-Rebound-Amazons-220B-AI-Capex/">[Semicon Insights #76] Chip Stock Rebound, Amazon&#39;s $220B AI Capex</a></h2>
+<p class="excerpt">💡Today Keyword Chip Stock Rebound Amazon $220B Capex Hike TSMC Arizona Moat AI Memory Cost Surge 📢Intel and AMD Soar 13%, Taiwan Semiconductor Rallies 7% as AI-Chip Stocks Bounce Hard ✔️발표</p>
+<p class="post-date"><time datetime="2026-08-11T09:32:53.302Z">2026년 8월 11일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+
+<h2><a href="post/Semicon-Insights-75-Intels-Rare-x86-License-Big-Techs-AI-Capex-Strain/">[Semicon Insights #75] Intel&#39;s Rare x86 License, Big Tech&#39;s AI Capex Strain</a></h2>
+<p class="excerpt">💡Today Keyword Intel x86 RTL Licensing AI Capex Cash Flow Strain AMD Data Center Capacity Deal EU AI Gigafactories 📢Intel Grants Rare Atom Chip Access to Five-Month-Old Startup RosaicLabs </p>
+<p class="post-date"><time datetime="2026-08-02T05:17:34.038Z">2026년 8월 2일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+
+<h2><a href="post/Semicon-Insights-74-Amkors-1.5B-Nvidia-Deal-TSMCs-2027-Price-Hikes/">[Semicon Insights #74] Amkor&#39;s $1.5B Nvidia Deal, TSMC&#39;s 2027 Price Hikes</a></h2>
+<p class="excerpt">💡Today Keyword Amkor-Nvidia Packaging Deal TSMC 2027 Price Hikes Intel Foundry External Revenue Gap Monolithic 3D-DRAM Research 📢Q2 &#39;26 Foundry/OSAT Earnings: Amkor and Nvidia Sign $1.5B A</p>
+<p class="post-date"><time datetime="2026-08-02T05:15:20.610Z">2026년 8월 2일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+
+<h2><a href="post/Semicon-Insights-73-SK-Hynix-Record-Q2-Kumamoto-Earthquake-Hits-TSMC-Fab/">[Semicon Insights #73] SK Hynix Record Q2, Kumamoto Earthquake Hits TSMC Fab</a></h2>
+<p class="excerpt">💡Today Keyword SK Hynix Record Q2 Earnings HBM4 Mass Production Kumamoto Earthquake TSMC China Advanced Packaging Investment 📢SK Hynix Announces 2Q26 Financial Results ✔️발표 기업: SK hynix ✔️</p>
+<p class="post-date"><time datetime="2026-08-02T05:07:13.785Z">2026년 8월 2일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+
+<h2><a href="post/Semicon-Insights-72-Chinas-DUV-Breakthrough-Kospi-Circuit-Breaker/">[Semicon Insights #72] China&#39;s DUV Breakthrough, Kospi Circuit Breaker</a></h2>
+<p class="excerpt">💡Today Keyword China Domestic DUV Lithography CXMT Shanghai Debut Surge Kospi Circuit Breaker Nvidia Round-Tripping Concerns 📢China Begins Making Homegrown DUV Chipmaking Tools, The Inform</p>
+<p class="post-date"><time datetime="2026-08-02T05:05:29.886Z">2026년 8월 2일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+
+<h2><a href="post/Semicon-Insights-71-Indias-Semicon-2.0-Japans-National-AI-Factory/">[Semicon Insights #71] India&#39;s Semicon 2.0, Japan&#39;s National AI Factory</a></h2>
+<p class="excerpt">💡Today Keyword India Semicon 2.0 Japan National AI Infrastructure Hybrid Bonding Manufacturing Readiness Server DRAM Price Surge 📢India&#39;s Semicon 2.0: Rs 1.27 Lakh Crore Boost for Chip Man</p>
+<p class="post-date"><time datetime="2026-08-02T04:54:33.208Z">2026년 8월 2일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-70-Samsung-Onyang-HBM-Groundbreaking-Intel-SK-Hynix-Ohio-Talks/">[Semicon Insights #70] Samsung Onyang HBM Groundbreaking, Intel-SK Hynix Ohio Talks</a></h2>
+<p class="excerpt">💡Today Keyword Samsung Onyang HBM Fab Intel-SK Hynix Ohio Partnership DRAM Price Surge Spillover AI Chip Bearish Bets 📢&quot;Expected Production Impact of Around 2.6 Trillion Won&quot;···Samsung HBM</p>
+<p class="post-date"><time datetime="2026-07-25T14:54:43.154Z">2026년 7월 25일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-69-AMDs-Zen-6-AI-Launch-Intel-Xeon-Memory-Upgrade/">[Semicon Insights #69] AMD&#39;s Zen 6 AI Launch, Intel Xeon Memory Upgrade</a></h2>
+<p class="excerpt">💡Today Keyword AMD Helios Rackscale Launch Intel 18A Yield Improvement Cloud-Enhanced ADAS Intel Q2 Earnings Day 📢AMD Advancing AI 2026 Opens With Zen 6 Venice, Helios, and Open AI Rack Be</p>
+<p class="post-date"><time datetime="2026-07-25T14:53:56.413Z">2026년 7월 25일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+
+<h2><a href="post/Semicon-Insights-68-AMD-Microsoft-AI-Rack-Deal-Silicon-Spin-Qubit-Scaling/">[Semicon Insights #68] AMD-Microsoft AI Rack Deal, Silicon Spin Qubit Scaling</a></h2>
+<p class="excerpt">💡Today Keyword AMD Helios Rackscale AI Silicon Spin Qubit Scaling Record Equipment Sales Forecast Samsung Foldable Materials 📢Microsoft to Deploy Next-Gen AMD Instinct and AMD EPYC Process</p>
+<p class="post-date"><time datetime="2026-07-25T13:46:33.334Z">2026년 7월 25일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Interface / Protocol" data-tags="[&quot;AXI3&quot;,&quot;protocol&quot;]">
+<a class="card-cover" href="post/InterfaceProtocol-2-AMBA-AXI3/" tabindex="-1" aria-hidden="true"><img src="media/91ffd8fcd05269313b10d2ff.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/InterfaceProtocol-2-AMBA-AXI3/">[Interface/Protocol #2] AMBA AXI3</a></h2>
+<p class="excerpt">해당 글은 이전 AMBA AXI4와 유사한 부분이 많음. 단순히 AXI3 Spec 분석. 2003, 2004 AMBA AXI Protocol v1.0 Specification ⭐ Valid / Ready Handshake 전송 타이밍 `VALID`와 `READY`가 모두 HIGH(1)가 되는 Rising Edge에 데이터 전송이 일어남. </p>
+<p class="post-date"><time datetime="2026-07-22T00:25:59.269Z">2026년 7월 22일</time> <span aria-hidden="true">·</span> <a href="?series=Interface%20%2F%20Protocol">Interface / Protocol</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+
+<h2><a href="post/Semicon-Insights-67-CXMTs-Mega-IPO-Silicon-Photonics-Mass-Production/">[Semicon Insights #67] CXMT&#39;s Mega IPO, Silicon Photonics Mass Production</a></h2>
+<p class="excerpt">💡Today Keyword CXMT Record IPO Silicon Photonics Mass Production CoWoS Capacity Crunch China DRAM Self-Sufficiency 📢China&#39;s CXMT Chipmaker Eyes IPO to Challenge Samsung, SK Hynix, Micron ✔</p>
+<p class="post-date"><time datetime="2026-07-21T08:51:20.546Z">2026년 7월 21일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+
+<h2><a href="post/Semicon-Insights-66-Chip-Stock-Rebound-Post-Quantum-SoC-Security-Record-Thermal-Material-yotn5rgq/">[Semicon Insights #66] Chip Stock Rebound, Post-Quantum SoC Security, Record Thermal Material</a></h2>
+<p class="excerpt">💡Today Keyword Semiconductor Stock Rebound Post-Quantum eFPGA IP Record Thermal Conductivity Material Chiplet Platform Startup 📢AMD, Micron, SK Hynix Climb as Semiconductor Complex Attempt</p>
+<p class="post-date"><time datetime="2026-07-21T08:49:48.048Z">2026년 7월 21일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+<a class="card-cover" href="post/Semicon-Insights-65-AI-Chip-Sell-off-Foundry-Pricing-Power-2D-Transistor-Milestone/" tabindex="-1" aria-hidden="true"><img src="media/413c8ced26369343f6ff7a6e.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-65-AI-Chip-Sell-off-Foundry-Pricing-Power-2D-Transistor-Milestone/">[Semicon Insights #65] AI Chip Sell-off, Foundry Pricing Power, 2D Transistor Milestone</a></h2>
+<p class="excerpt">💡Today Keyword AI Chip Stock Selloff Foundry Price Hikes 2D Transistor Breakthrough Rapidus 2nm Challenge 📢Tech Stocks Lead Steep Global Selloff as Investors Lose Faith in AI Chip Trade ✔️</p>
+<p class="post-date"><time datetime="2026-07-19T12:53:31.848Z">2026년 7월 19일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-64-TSMCs-100B-US-Bet-Korea-Chip-Stock-Volatility/" tabindex="-1" aria-hidden="true"><img src="media/f5a3d94ffdc1fd52180d3b82.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-64-TSMCs-100B-US-Bet-Korea-Chip-Stock-Volatility/">[Semicon Insights #64] TSMC&#39;s $100B US Bet, Korea Chip Stock Volatility</a></h2>
+<p class="excerpt">💡Today Keyword TSMC $100B US Investment Record AI Chip Profit Korea Chip Stock Selloff EU Semiconductor Ecosystem 📢TSMC Boosts 2026 Expansion Budget, Adds $100B to U.S. Investment ✔️발표 기업:</p>
+<p class="post-date"><time datetime="2026-07-19T12:52:37.284Z">2026년 7월 19일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-63-ASML-Guidance-Raise-Samsung-Foundry-Turns-Profitable/" tabindex="-1" aria-hidden="true"><img src="media/dd4f98425ab37ceab4de2bcb.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-63-ASML-Guidance-Raise-Samsung-Foundry-Turns-Profitable/">[Semicon Insights #63] ASML Guidance Raise, Samsung Foundry Turns Profitable</a></h2>
+<p class="excerpt">💡Today Keyword ASML EUV Capacity Expansion Samsung Foundry Profitability Samsung Giheung DRAM Fab Intel Ireland Investment 📢ASML Sharply Raises Guidance for Second Time This Year: EUV Capa</p>
+<p class="post-date"><time datetime="2026-07-19T12:48:38.479Z">2026년 7월 19일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-62-Intels-HBM-Challenger-Taiwan-Supply-Chain-Upcycle/" tabindex="-1" aria-hidden="true"><img src="media/4858dd9f40fc980adb706760.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-62-Intels-HBM-Challenger-Taiwan-Supply-Chain-Upcycle/">[Semicon Insights #62] Intel&#39;s HBM Challenger, Taiwan Supply Chain Upcycle</a></h2>
+<p class="excerpt">💡Today Keyword Intel XBM/ZAM Memory DDR5 9600 AI Server Taiwan Supply Chain Upcycle China Memory Chip Profit Surge 📢Intel Challenges HBM Leaders with XBM and ZAM in a Bid to Reshape AI Mem</p>
+<p class="post-date"><time datetime="2026-07-19T12:47:44.959Z">2026년 7월 19일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-61-SK-Hynix-Record-Plunge-TSMC-Q2-Record-Revenue/" tabindex="-1" aria-hidden="true"><img src="media/5e1b93e0ff83ad2acde53f81.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-61-SK-Hynix-Record-Plunge-TSMC-Q2-Record-Revenue/">[Semicon Insights #61] SK Hynix Record Plunge, TSMC Q2 Record Revenue</a></h2>
+<p class="excerpt">💡Today Keyword Memory Chip Crisis TSMC Record Revenue AI Inference Chip Funding Data Center DC Power 📢Global Smartphone Shipments in Second Quarter Hit Lowest in 13 Years on Memory Chip Cr</p>
+<p class="post-date"><time datetime="2026-07-19T12:44:12.043Z">2026년 7월 19일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-60-SK-Hynix-Nasdaq-Debut-Micron-250B-Investment/" tabindex="-1" aria-hidden="true"><img src="media/7a68159dc69dc00fd35edca0.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-60-SK-Hynix-Nasdaq-Debut-Micron-250B-Investment/">[Semicon Insights #60] SK Hynix Nasdaq Debut, Micron $250B Investment</a></h2>
+<p class="excerpt">💡Today Keyword SK Hynix Nasdaq Debut Micron $250B US Investment Automotive Memory Supply AI Rack Architecture Delay 📢SK Hynix&#39;s $28 Billion Nasdaq Listing Would Be the Second-Biggest Share</p>
+<p class="post-date"><time datetime="2026-07-11T09:11:05.767Z">2026년 7월 11일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-59-SK-Hynix-Nasdaq-Listing-Foundry-Access-Ecosystem/" tabindex="-1" aria-hidden="true"><img src="media/a8ba2ace6ce1d586f85b69ed.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-59-SK-Hynix-Nasdaq-Listing-Foundry-Access-Ecosystem/">[Semicon Insights #59] SK Hynix Nasdaq Listing, Foundry Access Ecosystem</a></h2>
+<p class="excerpt">💡Today Keyword SK Hynix Nasdaq ADR CXL Memory Delay Open Foundry Access Nexperia-ASML Trade Friction 📢SK Hynix&#39;s $28 Billion Nasdaq Listing Would Be the Second-Biggest Share Sale Ever ✔️발표</p>
+<p class="post-date"><time datetime="2026-07-11T09:06:27.892Z">2026년 7월 11일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-58-Warping-IP-Fab-Right-Strategy-CoWoS-Expansion/" tabindex="-1" aria-hidden="true"><img src="media/2693fc3642b73a59865e193a.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-58-Warping-IP-Fab-Right-Strategy-CoWoS-Expansion/">[Semicon Insights #58] Warping IP, Fab Right Strategy, CoWoS Expansion</a></h2>
+<p class="excerpt">💡Today Keyword Distortion Correction IP Fab Right Strategy CoWoS Packaging Equipment HBM4 Platform Integration 📢TAKUMI Starts Licensing New Warping IPs &quot;TW270&quot; and &quot;TW290&quot; ✔️발표 기업: TAKUMI </p>
+<p class="post-date"><time datetime="2026-07-11T09:04:39.737Z">2026년 7월 11일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-57-Samsung-Record-Earnings-Apple-Broadcom-Chip-Deal/" tabindex="-1" aria-hidden="true"><img src="media/d27c1e400718c92d633c252d.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-57-Samsung-Record-Earnings-Apple-Broadcom-Chip-Deal/">[Semicon Insights #57] Samsung Record Earnings, Apple-Broadcom Chip Deal</a></h2>
+<p class="excerpt">💡Today Keyword Samsung Record Q2 Profit Apple-Broadcom Custom Chip Camera Post-Processing IP Power Semiconductor Fab 📢Samsung Q2 2026 Profit Crushes Records on AI Boom, Overtakes NVIDIA an</p>
+<p class="post-date"><time datetime="2026-07-11T09:03:47.611Z">2026년 7월 11일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-56-AI-Chip-Foundry-A14-Chiplet/" tabindex="-1" aria-hidden="true"><img src="media/a9e4d1b081b02ec5340363cd.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-56-AI-Chip-Foundry-A14-Chiplet/">[Semicon Insights #56] AI Chip Foundry, A14 Chiplet</a></h2>
+<p class="excerpt">💡Today Keyword 2nm AI Chip Foundry A14 Chiplet Automotive Memory Supply OSAT Expansion 📢US Media: Samsung and Anthropic Discuss Collaboration on 2nm AI Chips and Advanced Packaging ✔️발표 기업</p>
+<p class="post-date"><time datetime="2026-07-11T08:57:35.988Z">2026년 7월 11일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-55-APV-Codec-TSMC-Foundry-Investment/" tabindex="-1" aria-hidden="true"><img src="media/bdfe9da6064a9491ef3012d5.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-55-APV-Codec-TSMC-Foundry-Investment/">[Semicon Insights #55] APV Codec, TSMC Foundry Investment</a></h2>
+<p class="excerpt">💡Today Keyword APV Codec Neuromorphic Edge AI AI Networking IP TSMC Arizona Investment 📢Chips&amp;Media Signs APV Codec IP Licensing Deal with North American Big Tech, Establishing the &#39;Second</p>
+<p class="post-date"><time datetime="2026-07-05T05:02:38.477Z">2026년 7월 5일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-54-Foundry-Roadmap-GPU-IP-Licensing/" tabindex="-1" aria-hidden="true"><img src="media/2fa06994561457f9a4d01563.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-54-Foundry-Roadmap-GPU-IP-Licensing/">[Semicon Insights #54] Foundry Roadmap, GPU IP Licensing</a></h2>
+<p class="excerpt">💡Today Keyword 1.4nm Foundry Licensable GPU IP DRAM/Packaging Equipment Glass-Core CPO 📢Samsung Reaffirms 1.4nm Mass Production in 2029, Sets SF1.4+ for 2030 ✔️발표 기업: Samsung Electronics (</p>
+<p class="post-date"><time datetime="2026-07-05T04:37:41.347Z">2026년 7월 5일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-53-AI-Inference-ASIC-Advanced-Packaging-CDC-Sign-off/" tabindex="-1" aria-hidden="true"><img src="media/e8907c50d13dfe6653bbc854.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-53-AI-Inference-ASIC-Advanced-Packaging-CDC-Sign-off/">[Semicon Insights #53] AI Inference ASIC, Advanced Packaging, CDC Sign-off</a></h2>
+<p class="excerpt">💡Today Keyword AI Inference ASIC 2.5D Packaging CDC Sign-off Automotive Interface 📢Etched Emerges From Stealth With Working Chip, $800M Raised, and Over $1B in Customer Contracts ✔️발표 기업: </p>
+<p class="post-date"><time datetime="2026-07-01T12:41:48.858Z">2026년 7월 1일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-52-Korea-Mega-Fab-Physical-AI-Edge-NPU/" tabindex="-1" aria-hidden="true"><img src="media/9a9a21a54566b60c63598dc8.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-52-Korea-Mega-Fab-Physical-AI-Edge-NPU/">[Semicon Insights #52] Korea Mega Fab, Physical AI, Edge NPU</a></h2>
+<p class="excerpt">💡Today Keyword AI Memory Belt Physical AI Edge AI NPU Semiconductor Equipment Foundry 2.0 📢Samsung Electronics, SK Hynix to invest in two new fabrication sites in South Korea, government s</p>
+<p class="post-date"><time datetime="2026-06-30T13:25:21.125Z">2026년 6월 30일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-51-Sub-1nm-AI-Packaging-Edge-FPGA/" tabindex="-1" aria-hidden="true"><img src="media/01f2d362c519d2895a1efb98.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-51-Sub-1nm-AI-Packaging-Edge-FPGA/">[Semicon Insights #51] Sub-1nm, AI Packaging, Edge FPGA</a></h2>
+<p class="excerpt">💡Today Keyword Sub-1nm Transistor DRAM Epitaxy Advanced Packaging Edge AI FPGA AI Power Solution 📢IBM unveils tech for chip smaller than 1 nanometer in AI computing push ✔️발표 기업: IBM ✔️발표 </p>
+<p class="post-date"><time datetime="2026-06-30T13:24:31.309Z">2026년 6월 30일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-50-AI-Memory-Contracts-UFS-5.0-Automotive-Foundry/" tabindex="-1" aria-hidden="true"><img src="media/7cb9358b5850c1db9a3bc4b6.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-50-AI-Memory-Contracts-UFS-5.0-Automotive-Foundry/">[Semicon Insights #50] AI Memory Contracts, UFS 5.0, Automotive Foundry</a></h2>
+<p class="excerpt">💡Today Keyword AI Memory Contract UFS 5.0 Automotive Semiconductor RF-SOI Packaging Physical AI 📢Micron joins rivals pitching AI deals as cure for memory&#39;s boom-bust cycle ✔️발표 기업: Micron,</p>
+<p class="post-date"><time datetime="2026-06-27T03:17:10.525Z">2026년 6월 27일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+<a class="card-cover" href="post/Semicon-Insights-49-AI-Processor-Data-Center-CPU-Power-Semiconductor/" tabindex="-1" aria-hidden="true"><img src="media/29fd0a90a3a53cc2d4d1a2b6.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-49-AI-Processor-Data-Center-CPU-Power-Semiconductor/">[Semicon Insights #49] AI Processor, Data Center CPU, Power Semiconductor</a></h2>
+<p class="excerpt">💡Today Keyword AI Inference ASIC Data Center CPU HBM GaN/SiC Automotive SoC 📢OpenAI and Broadcom Unveil LLM-Optimized Intelligence Processor ✔️발표 기업: OpenAI, Broadcom ✔️발표 일자: 26.06.24 ✔️발</p>
+<p class="post-date"><time datetime="2026-06-27T03:14:31.393Z">2026년 6월 27일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-48-Korea-Chip-Cluster-AI-Inference-CPU/" tabindex="-1" aria-hidden="true"><img src="media/b41a75710a777fc18c9d9b3e.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-48-Korea-Chip-Cluster-AI-Inference-CPU/">[Semicon Insights #48] Korea Chip Cluster, AI Inference CPU</a></h2>
+<p class="excerpt">💡Today Keyword Semiconductor Cluster HBM AI Inference Smart Fab 📢South Korea&#39;s government discussing major new chip investments with Samsung, SK Hynix ✔️발표 기업: Samsung Electronics, SK hyni</p>
+<p class="post-date"><time datetime="2026-06-24T06:27:08.500Z">2026년 6월 24일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+<a class="card-cover" href="post/Semicon-Insights-47-AI-Chip-MA-Semiconductor-Robotics-AI-PC-Memory-tz62izec/" tabindex="-1" aria-hidden="true"><img src="media/78e88fcf44aa855f05ec359e.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-47-AI-Chip-MA-Semiconductor-Robotics-AI-PC-Memory-tz62izec/">[Semicon Insights #47] AI Chip M&amp;A, Semiconductor Robotics, AI PC Memory</a></h2>
+<p class="excerpt">💡Today Keyword AI Chip M&amp;A Semiconductor Robotics AI PC Memory Chiplet Scalability Mobile Interface 📢Qualcomm nearing deal for AI chip startup Modular, Bloomberg News reports ✔️발표 기업: Qual</p>
+<p class="post-date"><time datetime="2026-06-24T06:23:29.511Z">2026년 6월 24일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-46-Edge-AI-300mm-Wafer-AI-Memory-Deal/" tabindex="-1" aria-hidden="true"><img src="media/1945313b00361c98085ba5b5.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-46-Edge-AI-300mm-Wafer-AI-Memory-Deal/">[Semicon Insights #46] Edge AI, 300mm Wafer, AI Memory Deal</a></h2>
+<p class="excerpt">💡Today Keyword Edge AI 300mm Wafer HBM Semiconductor Equipment AI Memory 📢Synaptics Highlights Coral Board Edge AI Applications at Google I/O 2026 ✔️발표 기업: Synaptics, Google Research ✔️발표 </p>
+<p class="post-date"><time datetime="2026-06-24T06:18:51.405Z">2026년 6월 24일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-45-Intel-Foundry-XR-SoC-CPO-Supply-Chain/" tabindex="-1" aria-hidden="true"><img src="media/dd71fcd6d28e14aa25085712.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-45-Intel-Foundry-XR-SoC-CPO-Supply-Chain/">[Semicon Insights #45] Intel Foundry, XR SoC, CPO Supply Chain</a></h2>
+<p class="excerpt">💡Today Keyword Intel Foundry Advanced Packaging XR SoC CPO Semiconductor Materials 📢Intel, 전 SK하이닉스 CEO 이석희 영입…첨단 패키징 강화 ✔️발표 기업: Intel ✔️발표 일자: 26.06.18 ✔️발표 기술 분야: Foundry, Advanced Pack</p>
+<p class="post-date"><time datetime="2026-06-19T22:26:44.984Z">2026년 6월 20일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Interface / Protocol" data-tags="[&quot;AMBA AXI4&quot;,&quot;AXI4&quot;,&quot;dma&quot;,&quot;protocol&quot;]">
+<a class="card-cover" href="post/InterfaceProtocol-1-AMBA-AXI4-DMA/" tabindex="-1" aria-hidden="true"><img src="media/9ffdc46ef958bf362af87e0f.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/InterfaceProtocol-1-AMBA-AXI4-DMA/">[Interface/Protocol #1] AMBA AXI4 &amp; DMA</a></h2>
+<p class="excerpt">📍 AXI4 심화 AXI4 src to dst로 데이터를 잘 전송하려면 VALID/READY 핸드쉐이킹이 필요함. 준비 됐어? → 준비됐어. 🔗사진 출처 [마스터 → 슬레이브 READ] 1. M→S 읽고자하는 데이터의 주소를 먼저 보냄(VALID 1 설정하고, READY 1 될 때까지 기다림.) → 주소 채널 2. S→M 데이터 보냄(</p>
+<p class="post-date"><time datetime="2026-06-18T15:03:00.689Z">2026년 6월 19일</time> <span aria-hidden="true">·</span> <a href="?series=Interface%20%2F%20Protocol">Interface / Protocol</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-44-Broadcom-AI-ASIC-Memory-Growth-AI-Infrastructure/" tabindex="-1" aria-hidden="true"><img src="media/28b69c6ad9d38b4dcab0127d.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-44-Broadcom-AI-ASIC-Memory-Growth-AI-Infrastructure/">[Semicon Insights #44] Broadcom AI ASIC, Memory Growth, AI Infrastructure</a></h2>
+<p class="excerpt">💡Today Keyword AI ASIC Broadcom Memory Expansion AI Infrastructure 📢Broadcom, AI 칩 성장 기대 속 주가 반등 ✔️발표 기업: Broadcom ✔️발표 일자: 26.06.18 ✔️발표 기술 분야: AI ASIC, Networking, Advanced Packaging ✔️핵</p>
+<p class="post-date"><time datetime="2026-06-18T14:57:15.091Z">2026년 6월 18일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-43-Memory-Expansion-AI-Supply-Chain-Semiconductor-Demand/" tabindex="-1" aria-hidden="true"><img src="media/5b2cfddc8c00332908fd2935.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-43-Memory-Expansion-AI-Supply-Chain-Semiconductor-Demand/">[Semicon Insights #43] Memory Expansion, AI Supply Chain, Semiconductor Demand</a></h2>
+<p class="excerpt">💡Today Keyword HBM Memory Supercycle AI Supply Chain Semiconductor Demand 📢SK하이닉스, 미국 상장 거래소로 Nasdaq 선택 추진 ✔️발표 기업: SK hynix ✔️발표 일자: 26.06.12 ✔️발표 기술 분야: HBM, AI Memory, Capital Market ✔️</p>
+<p class="post-date"><time datetime="2026-06-17T07:04:43.593Z">2026년 6월 17일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-42-HBM4E-AI-Foundry-Semiconductor-Supercycle/" tabindex="-1" aria-hidden="true"><img src="media/80de17c8e01c8cbe7832a379.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-42-HBM4E-AI-Foundry-Semiconductor-Supercycle/">[Semicon Insights #42] HBM4E, AI Foundry, Semiconductor Supercycle</a></h2>
+<p class="excerpt">💡Today Keyword HBM4E AI Infrastructure Foundry Capacity WFE Supercycle 📢TSMC, 5월 매출 전년 대비 30% 증가…AI 수요 지속 ✔️발표 기업: TSMC ✔️발표 일자: 26.06.11 ✔️발표 기술 분야: Foundry, AI Semiconductor, Advanced Pr</p>
+<p class="post-date"><time datetime="2026-06-17T07:04:00.710Z">2026년 6월 17일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-41-Samsung-Foundry-Power-Semiconductor/" tabindex="-1" aria-hidden="true"><img src="media/aad86705d6b25719123a543a.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-41-Samsung-Foundry-Power-Semiconductor/">[Semicon Insights #41] Samsung Foundry, Power Semiconductor</a></h2>
+<p class="excerpt">💡Today Keyword AI ASIC Foundry Diversification Power Semiconductor Space-grade Packaging 📢Google in talks with Samsung to make part of next-gen chip, The Information reports ✔️발표 기업: Googl</p>
+<p class="post-date"><time datetime="2026-06-15T06:50:39.618Z">2026년 6월 15일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-40-SK-hynix-Nasdaq-TSMC-Shortages/" tabindex="-1" aria-hidden="true"><img src="media/65cea555f083f4c05d908498.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-40-SK-hynix-Nasdaq-TSMC-Shortages/">[Semicon Insights #40] SK hynix Nasdaq, TSMC Shortages</a></h2>
+<p class="excerpt">💡Today Keyword HBM Foundry Capacity AI Power Memory Cycle 📢SK하이닉스, 미국 상장 거래소로 Nasdaq 선택 추진 ✔️발표 기업: SK hynix ✔️발표 일자: 26.06.12 ✔️발표 기술 분야: HBM, AI Memory, Capital Market ✔️핵심 내용 1️⃣ SK하이닉스</p>
+<p class="post-date"><time datetime="2026-06-13T07:23:45.612Z">2026년 6월 13일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-39-Google-Samsung-2nm-TSMC-Price/" tabindex="-1" aria-hidden="true"><img src="media/c93ba3713288d2dbd5047f47.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-39-Google-Samsung-2nm-TSMC-Price/">[Semicon Insights #39] Google-Samsung 2nm, TSMC Price</a></h2>
+<p class="excerpt">💡Today Keyword 2nm Foundry AI ASIC HBM Advanced Packaging 📢Google, 차세대 AI 칩 일부 생산 위해 삼성전자와 협의 ✔️발표 기업: Google, Samsung Electronics, MediaTek ✔️발표 일자: 26.06.11 ✔️발표 기술 분야: AI ASIC, 2nm Foun</p>
+<p class="post-date"><time datetime="2026-06-13T07:22:08.550Z">2026년 6월 13일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-38-SK-hynix-ADR-NVIDIA-AI-Factory/" tabindex="-1" aria-hidden="true"><img src="media/f3a32a5b66aa3046e4e32fd4.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-38-SK-hynix-ADR-NVIDIA-AI-Factory/">[Semicon Insights #38] SK hynix ADR, NVIDIA AI Factory</a></h2>
+<p class="excerpt">💡Today Keyword HBM AI Factory Foundry Chiplet 📢SK하이닉스, 8월 미국 ADR 상장 추진 ✔️발표 기업: SK hynix ✔️발표 일자: 26.06.10 ✔️발표 기술 분야: HBM, AI Memory, Capital Market ✔️핵심 내용 1️⃣ SK하이닉스가 미국 ADR(주식예탁증서) 상장을</p>
+<p class="post-date"><time datetime="2026-06-13T07:18:38.442Z">2026년 6월 13일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-37-NVIDIA-AI-Factory-SK-hynix-HBM/" tabindex="-1" aria-hidden="true"><img src="media/4c7d1050e6021a9483e40c22.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-37-NVIDIA-AI-Factory-SK-hynix-HBM/">[Semicon Insights #37] NVIDIA AI Factory, SK hynix HBM</a></h2>
+<p class="excerpt">💡Today Keyword NVIDIA AI Factory SK hynix HBM Intel Foundry AI Infrastructure UCIe Ecosystem Silicon Shield 📢NVIDIA-SK그룹, AI 팩토리 구축 위한 다년간 전략 협력 체결 ✔️**발표 기업**: NVIDIA, SK Group, SK hynix </p>
+<p class="post-date"><time datetime="2026-06-10T13:06:19.189Z">2026년 6월 10일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-36-Intel-Foundry-Google-TPU/" tabindex="-1" aria-hidden="true"><img src="media/92ad7350f37812876c8a827c.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-36-Intel-Foundry-Google-TPU/">[Semicon Insights #36] Intel Foundry, Google TPU</a></h2>
+<p class="excerpt">💡Today Keyword Intel Foundry Google TPU AI Supply Chain Diversification HBM5 UCIe 3.0 Chiplet Ecosystem 📢Google, Intel Foundry에 차세대 TPU 300만 개 이상 생산 주문 ✔️**발표 기업**: Google / Intel ✔️**발표 일</p>
+<p class="post-date"><time datetime="2026-06-10T13:00:51.392Z">2026년 6월 10일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-35-AI-Supply-Chain-UCIe-IP/" tabindex="-1" aria-hidden="true"><img src="media/b0965516e039f6a25e737406.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-35-AI-Supply-Chain-UCIe-IP/">[Semicon Insights #35] AI Supply Chain, UCIe IP</a></h2>
+<p class="excerpt">💡Today Keyword AI Supply Chain TSMC Capacity Broadcom AI ASIC HBM Demand UCIe IP Chiplet Ecosystem 📢TSMC CEO, “AI 수요 둔화 조짐 없다”… 공급 병목 방지 총력 ✔️**발표 기업**: TSMC ✔️**발표 일자**: 26.06.04 ✔️**발표 기</p>
+<p class="post-date"><time datetime="2026-06-10T12:59:18.646Z">2026년 6월 10일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-34-Broadcom-AI-ASIC-RTX-Spark-Custom-Silicon/" tabindex="-1" aria-hidden="true"><img src="media/700cc060613afc4e122f52ba.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-34-Broadcom-AI-ASIC-RTX-Spark-Custom-Silicon/">[Semicon Insights #34] Broadcom AI ASIC, RTX Spark, Custom Silicon</a></h2>
+<p class="excerpt">💡Today Keyword Broadcom AI ASIC Custom Silicon AI Datacenter RTX Spark China AI Export Control Advanced Clocking IP 📢Broadcom, AI 칩 매출 전망에도 시장 기대치 하회… AI ASIC 시장 주목 ✔️**발표 기업**: Broadcom ✔</p>
+<p class="post-date"><time datetime="2026-06-06T05:35:09.635Z">2026년 6월 6일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-33-Chipflation-HBM-Shortage/" tabindex="-1" aria-hidden="true"><img src="media/ce5b154f02ced2349a963a5a.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-33-Chipflation-HBM-Shortage/">[Semicon Insights #33] Chipflation, HBM Shortage </a></h2>
+<p class="excerpt">💡Today Keyword Chipflation HBM Shortage AI Memory HBM4 AI Infrastructure Foundry Ecosystem 📢Morgan Stanley, AI發 메모리 가격 급등이 ‘Chipflation’ 확산 초래 경고 ✔️**발표 기관**: Morgan Stanley ✔️**발표 일자**: 2</p>
+<p class="post-date"><time datetime="2026-06-06T05:32:21.772Z">2026년 6월 6일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insight&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-32-HBM-Wafer-Capacity/" tabindex="-1" aria-hidden="true"><img src="media/c3c8aea4d41c40f510454312.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-32-HBM-Wafer-Capacity/">[Semicon Insights #32] HBM, Wafer Capacity</a></h2>
+<p class="excerpt">💡Today Keyword HBM AI Memory Wafer Capacity Foundry Ecosystem DTCO Silicon Intelligence 📢SK하이닉스, 향후 5년간 웨이퍼 생산능력 2배 확대 계획 발표 ✔️**발표 기업**: SK hynix ✔️**발표 일자**: 26.06.02 ✔️**발표 기술 분야**: HBM</p>
+<p class="post-date"><time datetime="2026-06-03T03:23:10.308Z">2026년 6월 3일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-31/" tabindex="-1" aria-hidden="true"><img src="media/03401d7e10555203518d04c2.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-31/">[Semicon Insights #31] AI PC, NVIDIA Ecosystem</a></h2>
+<p class="excerpt">💡Today Keyword AI PC Edge AI Custom AI ASIC UCIe Chiplet NVIDIA Ecosystem 📢NVIDIA, AI PC용 ‘RTX Spark’ 슈퍼칩 공개 ✔️**발표 기업**: NVIDIA ✔️**발표 일자**: 26.06.01 ✔️**발표 기술 분야**: AI PC, Edge AI, CPU-G</p>
+<p class="post-date"><time datetime="2026-06-03T03:21:56.822Z">2026년 6월 3일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-30-UCIe-Chiplet/" tabindex="-1" aria-hidden="true"><img src="media/45da90c63d403987ffc2425b.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-30-UCIe-Chiplet/">[Semicon Insights #30] UCIe, Chiplet</a></h2>
+<p class="excerpt">💡Today Keyword UCIe Chiplet Ecosystem AI ASIC Advanced Packaging Energy-efficient AI Glass Substrate 📢MediaTek, TSMC CoWoS와 Intel EMIB 패키징 동시 지원 선언 ✔️**발표 기업**: MediaTek ✔️**발표 일자**: 26.05</p>
+<p class="post-date"><time datetime="2026-06-01T04:49:26.372Z">2026년 6월 1일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-29-HBM4E-Glass-Core-Substrate/" tabindex="-1" aria-hidden="true"><img src="media/8b34b1d55fd26a312aa9a862.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-29-HBM4E-Glass-Core-Substrate/">[Semicon Insights #29] HBM4E, Glass Core Substrate</a></h2>
+<p class="excerpt">💡Today Keyword HBM4E AI Memory Energy-efficient AI Chip Glass Core Substrate Samsung Foundry EDA Multi-Die Design 📢삼성전자, 12단 HBM4E 샘플 글로벌 고객사에 출하 ✔️**발표 기업**: Samsung Electronics ✔️**발표 일자</p>
+<p class="post-date"><time datetime="2026-05-30T03:18:42.499Z">2026년 5월 30일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+<a class="card-cover" href="post/Semicon-Insights-28-LPDDR-AI-GPU-/" tabindex="-1" aria-hidden="true"><img src="media/c6b83d4455dfed1af9621f5c.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-28-LPDDR-AI-GPU-/">[Semicon Insights #28] LPDDR AI GPU, ...</a></h2>
+<p class="excerpt">💡Today Keyword LPDDR AI GPU RISC-V Verification AI Supply Chain Edge AI Trend Advanced Packaging 📢Intel, HBM 대신 LPDDR5X 기반 AI GPU 구조 채택 ✔️**발표 기업**: Intel ✔️**발표 일자**: 26.05.21 ✔️**발표 기술 분</p>
+<p class="post-date"><time datetime="2026-05-28T03:52:36.575Z">2026년 5월 28일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-27/" tabindex="-1" aria-hidden="true"><img src="media/8ed0201198de09541a1bd7ca.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-27/">[Semicon Insights #27] LPDDR AI GPU, Chiplet</a></h2>
+<p class="excerpt">💡Today Keyword LPDDR AI GPU RISC-V Ecosystem Chiplet Verification AI Packaging Bottleneck Edge AI Expansion 📢Intel, HBM 대신 LPDDR5X 기반 AI GPU 구조 채택 ✔️**발표 기업**: Intel ✔️**발표 일자**: 26.05.21 </p>
+<p class="post-date"><time datetime="2026-05-27T15:20:16.033Z">2026년 5월 28일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-26-High-NA-EUV-Timing-AI-Capacity-Bottleneck/" tabindex="-1" aria-hidden="true"><img src="media/0e01878b18b7e0eb93ad3028.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-26-High-NA-EUV-Timing-AI-Capacity-Bottleneck/">[Semicon Insights #26] High-NA EUV Timing, AI Capacity Bottleneck</a></h2>
+<p class="excerpt">💡Today Keyword China Semiconductor Export High-NA EUV Timing Chiplet Workflow AI Capacity Bottleneck AI-driven Foundry Growth 📢중국 1분기 반도체 수출액 70% 이상 증가 ✔️**발표 기관**: 중국 세관총서 / 아이지웨이 인용 ✔️**</p>
+<p class="post-date"><time datetime="2026-05-26T07:51:12.994Z">2026년 5월 26일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-25-HBM4-Ramp-up-AI-Power-Delivery/" tabindex="-1" aria-hidden="true"><img src="media/b207544cea234828f049a6fb.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-25-HBM4-Ramp-up-AI-Power-Delivery/">[Semicon Insights #25] HBM4 Ramp-up, AI Power Delivery</a></h2>
+<p class="excerpt">💡Today Keyword HBM4 Ramp-up AI Power Delivery Advanced Packaging Collaboration Semiconductor Materials On-device AI Commercialization 📢Micron, HBM4 양산 램프업 순항…HBM4E는 내년 양산 계획 ✔️**발표 기업**: M</p>
+<p class="post-date"><time datetime="2026-05-25T16:43:38.938Z">2026년 5월 26일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Verilog / SystemVerilog" data-tags="[&quot;Verilog&quot;,&quot;systemverilog&quot;]">
+
+<h2><a href="post/Verilog-SystemVerilog-2-Modules/">[Verilog/SystemVerilog #2] Modules</a></h2>
+<p class="excerpt">✅ 1. Combinational Logic 1) MUX 모든 출력 할당 우선순위 MUX인지 일반 MUX인지 구분 Verilog SystemVerilog assign문 말고, always_comb 사용함. 2:1 같이 한 줄 코딩은 assign 사용 2) Decoder Verilog latch 방지용으로 `i_en`이 0인 상황에서의 de</p>
+<p class="post-date"><time datetime="2026-05-25T09:38:07.839Z">2026년 5월 25일</time> <span aria-hidden="true">·</span> <a href="?series=Verilog%20%2F%20SystemVerilog">Verilog / SystemVerilog</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-24/" tabindex="-1" aria-hidden="true"><img src="media/573d3e8b12561834a7832116.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-24/">[Semicon Insights #24] 3D IC &amp; Advanced Packaging, Open-Standard AI Chips</a></h2>
+<p class="excerpt">💡Today Keyword 3D IC &amp; Advanced Packaging Open-Standard AI Chips RISC-V Sovereign AI Automotive Functional Safety FPGA-Assisted Verification 📢 [imec·IC-Link, TSMC 3DFabric Alliance 합류][1] </p>
+<p class="post-date"><time datetime="2026-05-22T12:30:21.664Z">2026년 5월 22일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-23-AI-Supply-Chain-UCIe-Chiplet-Interconnect/" tabindex="-1" aria-hidden="true"><img src="media/c0988171c35a0d449dad0067.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-23-AI-Supply-Chain-UCIe-Chiplet-Interconnect/">[Semicon Insights #23] AI Supply Chain, UCIe &amp; Chiplet Interconnect</a></h2>
+<p class="excerpt">💡Today Keyword AI Supply Chain Competition Open-Source RISC-V Expansion UCIe &amp; Chiplet Interconnect Automotive Functional Safety AI-Assisted Chip Design 📢 [TrendForce, “AI 수요로 첨단 패키징 경쟁 격화</p>
+<p class="post-date"><time datetime="2026-05-21T13:02:01.118Z">2026년 5월 21일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-22-Automotive-SoC-Edge-AI-Semiconductor/" tabindex="-1" aria-hidden="true"><img src="media/89a65d074f439ced846104a1.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-22-Automotive-SoC-Edge-AI-Semiconductor/">[Semicon Insights #22] Automotive SoC, Edge AI Semiconductor</a></h2>
+<p class="excerpt">💡Today Keyword AI Packaging Bottleneck Automotive SoC Interconnect RISC-V AI Expansion Edge AI Semiconductor HW-Assisted Verification 📢 [TrendForce, “AI 수요로 첨단 패키징 경쟁 심화” 분석][1] ✔️**발표 기관*</p>
+<p class="post-date"><time datetime="2026-05-20T07:38:40.730Z">2026년 5월 20일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-21-AI-Supply-Chain-Bottleneck-AI-era-Verification/" tabindex="-1" aria-hidden="true"><img src="media/dd27a48a082b7947859ecab8.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-21-AI-Supply-Chain-Bottleneck-AI-era-Verification/">[Semicon Insights #21] AI Supply Chain Bottleneck, AI-era Verification</a></h2>
+<p class="excerpt">💡Today Keyword AI Supply Chain Bottleneck CoWoS &amp; Advanced Packaging RISC-V Datacenter Expansion Chiplet Architecture AI-era Verification 📢 [AI 수요 폭증으로 첨단 패키징 공급망 병목 심화][1] ✔️**발표 매체**: De</p>
+<p class="post-date"><time datetime="2026-05-19T07:37:00.827Z">2026년 5월 19일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-20-AI-Infrastructure-HBM-Bottleneck-Edge-AI-SoC/" tabindex="-1" aria-hidden="true"><img src="media/43b91a625342e7d152dafbcc.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-20-AI-Infrastructure-HBM-Bottleneck-Edge-AI-SoC/">[Semicon Insights #20] AI Infrastructure, HBM Bottleneck, Edge AI SoC</a></h2>
+<p class="excerpt">💡Today Keyword AI Infrastructure Supercycle HBM Bottleneck RISC-V Ecosystem Expansion Edge AI SoC Verification Complexity 📢 [IDC, “2026 반도체 시장 1.29조 달러” 전망 발표][1] ✔️**발표 기관**: IDC ✔️**발표 일</p>
+<p class="post-date"><time datetime="2026-05-18T12:17:47.372Z">2026년 5월 18일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Technical Interview" data-tags="[&quot;Technical Interview&quot;]">
+
+<h2><a href="post/Technical-Interview-11-HW-SW-Co-design-Verification/">[Technical Interview #11] HW-SW Co-design / Verification</a></h2>
+<p class="excerpt">1) HW/SW Co-design이란? 하드웨어 소프트웨어 코-디자인은 시스템을 하드웨어와 소프트웨어로 나뉘어 전체 성능과 효율을 최적화하는 것입니다. 가속의 효과가 뛰어난 반복 연산이나 병목 연산은 병렬 수행 등 최적화에 뛰어난 하드웨어로 가속하고, 제어와 유연성이 필요한 부분은 소프트웨어로 처리합니다. 2) PS와 PL의 차이는? PS</p>
+<p class="post-date"><time datetime="2026-05-17T08:30:39.255Z">2026년 5월 17일</time> <span aria-hidden="true">·</span> <a href="?series=Technical%20Interview">Technical Interview</a></p>
+</article>
+<article class="post-row" data-series="Technical Interview" data-tags="[&quot;Technical Interview&quot;]">
+
+<h2><a href="post/Technical-Interview-10-RTL/">[Technical Interview #10] RTL</a></h2>
+<p class="excerpt">1) RTL이란? RTL은 register transfer level로 레지스터 사이에서 데이터가 어떻게 이동하고 어떤 컴비네이셔널 로직을 거치는지 HDL 설계하는 것입니다. synthesis를 통해 실제 gate-level 회로로 변환됩니다. 2) `wire`와 `reg`의 차이는? `wire`는 net type 연결선을 말하고 보통 컴</p>
+<p class="post-date"><time datetime="2026-05-17T08:24:44.554Z">2026년 5월 17일</time> <span aria-hidden="true">·</span> <a href="?series=Technical%20Interview">Technical Interview</a></p>
+</article>
+<article class="post-row" data-series="Technical Interview" data-tags="[&quot;Technical Interview&quot;]">
+
+<h2><a href="post/Technical-Interview-9-FPGA/">[Technical Interview #9] FPGA</a></h2>
+<p class="excerpt">1) FPGA란? Programmable Logic 디바이스로 LUT, FF, BRAM, DSP 등을 이용해 디지털 회로를 커스터마이징 할 수 있습니다. 유연하고 빠르게 검증 가능, 프로토타이핑과 가속기 개발에 많이 사용 2) FPGA와 ASIC의 차이는 FPGA는 프로그래밍 가능한 범용 하드웨어이고, ASIC은 특정 목적에 맞게 제작되는</p>
+<p class="post-date"><time datetime="2026-05-16T12:14:00.494Z">2026년 5월 16일</time> <span aria-hidden="true">·</span> <a href="?series=Technical%20Interview">Technical Interview</a></p>
+</article>
+<article class="post-row" data-series="Technical Interview" data-tags="[&quot;Technical Interview&quot;]">
+
+<h2><a href="post/Technical-Interview-8-NPU/">[Technical Interview #8] NPU</a></h2>
+<p class="excerpt">1) NPU란? Neural Processing Unit으로 딥러닝 연산을 전용 하드웨어 가속기입니다. CPU나 GPU보다 특정 AI 연산에 최적화되어 전성비와 면적 효율성이 좋습니다. 주로 Matrix에 대한 연산을 가속합니다. 2) CPU, GPU, NPU의 차이는? CPU는 범용 제어나 순차적인 처리에 강하고, GPU는 대규모 병렬 </p>
+<p class="post-date"><time datetime="2026-05-16T11:33:59.878Z">2026년 5월 16일</time> <span aria-hidden="true">·</span> <a href="?series=Technical%20Interview">Technical Interview</a></p>
+</article>
+<article class="post-row" data-series="Technical Interview" data-tags="[&quot;Technical Interview&quot;]">
+
+<h2><a href="post/Technical-Interview-7-AI/">[Technical Interview #7] AI</a></h2>
+<p class="excerpt">1) 머신러닝, 딥러닝의 차이는? 머신러닝은 데이터로 규칙을 학습하는 것이고, 딥러닝은 이보다 좀 더 세분화된 신경망 기반의 머신러닝 방법입니다. 2) Neural Network의 기본 구조는? Neural Network는 Input layer, Hidden layer, Output layer로 구성됩니다. 각 층에서는 weight에 의한</p>
+<p class="post-date"><time datetime="2026-05-16T10:36:35.437Z">2026년 5월 16일</time> <span aria-hidden="true">·</span> <a href="?series=Technical%20Interview">Technical Interview</a></p>
+</article>
+<article class="post-row" data-series="Technical Interview" data-tags="[&quot;Technical Interview&quot;]">
+
+<h2><a href="post/Technical-Interview-6-System-on-Chip/">[Technical Interview #6] System-on-Chip</a></h2>
+<p class="excerpt">1) 시스템 반도체란? 시스템 반도체는 연산, 제어, 신호 처리 등 특정 기능을 수행하는 비메모리 반도체입니다. CPU, GPU, NPU, MCU 등이 있습니다. 2) 메모리 반도체와 시스템 반도체의 차이는? 데이터를 읽고 쓰고 저장하는 메모리 반도체와 달리 시스템 반도체는 그 데이터를 처리하거나 제어합니다. 메모리 반도체에는 DRAM, </p>
+<p class="post-date"><time datetime="2026-05-15T09:05:38.275Z">2026년 5월 15일</time> <span aria-hidden="true">·</span> <a href="?series=Technical%20Interview">Technical Interview</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-19-TSMC-2030-Applied-Materials-RISC-V-IP/" tabindex="-1" aria-hidden="true"><img src="media/be4920c2ea4cd4be4f04373e.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-19-TSMC-2030-Applied-Materials-RISC-V-IP/">[Semicon Insights #19] TSMC 2030, Applied Materials, RISC-V IP</a></h2>
+<p class="excerpt">💡Today Keyword AI-driven Semiconductor Growth Advanced Packaging Equipment RISC-V Out-of-Order Core Semiconductor Materials AI Optical Network 📢 [TSMC, “2030년 글로벌 반도체 시장 1.5조 달러” 전망][1] ✔️</p>
+<p class="post-date"><time datetime="2026-05-15T04:31:27.960Z">2026년 5월 15일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Technical Interview" data-tags="[&quot;Technical Interview&quot;]">
+
+<h2><a href="post/Technical-Interview-5-Micro-electronics-MOSFET/">[Technical Interview #5] Micro electronics - MOSFET</a></h2>
+<p class="excerpt">1) MOSFET이란? MOSFET은 트랜지스터의 일종으로 gate 전압으로 source-drain 전류를 제어하는 소자입니다. 도핑에 따라 NMOS(풀다운)와 PMOS(풀업)가 있으며, 두 소자는 현대 반도체의 핵심인 CMOS를 이룹니다. 2) **NMOS와 PMOS의 동작 차이는?** NMOS는 gate에 높은 전압이 걸리면 켜지고 P</p>
+<p class="post-date"><time datetime="2026-05-14T15:37:24.621Z">2026년 5월 15일</time> <span aria-hidden="true">·</span> <a href="?series=Technical%20Interview">Technical Interview</a></p>
+</article>
+<article class="post-row" data-series="Technical Interview" data-tags="[&quot;Technical Interview&quot;]">
+
+<h2><a href="post/Technical-Interview-4-Computer-Structure/">[Technical Interview #4] Computer Structure</a></h2>
+<p class="excerpt">1) CPU의 기본 구성 요소는? CPU는 ALU, Control Unit, Register File Program Counter, Data path 등으로 구성됩니다. 보통 Instruction Fetch, Decode, Execute, Memory Access, Write Back의 총 5단계로 이뤄져있습니다. 2) ALU의 역할은? </p>
+<p class="post-date"><time datetime="2026-05-14T15:05:55.739Z">2026년 5월 15일</time> <span aria-hidden="true">·</span> <a href="?series=Technical%20Interview">Technical Interview</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-18/" tabindex="-1" aria-hidden="true"><img src="media/5cd3ef73a0e4fcca7e76ea6f.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-18/">[Semicon Insights #18] Silicon Photonics, AI Interconnect Bottle neck, Open Chiplet/RISC-V</a></h2>
+<p class="excerpt">💡Today Keyword Silicon Photonics Manufacturing AI Optical Interconnect Open Chiplet Architecture RISC-V HPC Ecosystem AI Supply Chain Bottleneck 📢 Tower Semiconductor, AI 데이터센터용 Silicon Ph</p>
+<p class="post-date"><time datetime="2026-05-14T13:53:16.677Z">2026년 5월 14일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Technical Interview" data-tags="[&quot;Technical Interview&quot;]">
+
+<h2><a href="post/Technical-Interview-3-Digital-Logic-Circuit/">[Technical Interview #3] Digital Logic Circuit
+</a></h2>
+<p class="excerpt">1) 조합 논리회로와 순차 논리 회로의 차이는? Combinational logic은 현재의 입력으로만 출력이 정해지지만 Sequential logic의 경우 현재 입력과 이전 상태에 의해 출력이 정해집니다. 따라서, 연산 로직은 보통 컴비네이셔널 로직, F/F이나 FSM 같은 상태 저장 및 제어 로직은 시퀀셜 로직으로 설계합니다. 2) </p>
+<p class="post-date"><time datetime="2026-05-13T11:08:10.817Z">2026년 5월 13일</time> <span aria-hidden="true">·</span> <a href="?series=Technical%20Interview">Technical Interview</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-17-EMIB-HBM-Packaging-Silicon-Photonics/" tabindex="-1" aria-hidden="true"><img src="media/5df6d67995336dd5c4587976.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-17-EMIB-HBM-Packaging-Silicon-Photonics/">[Semicon Insights #17] EMIB HBM Packaging, Silicon Photonics</a></h2>
+<p class="excerpt">💡Today Keyword Intel EMIB Packaging HBM4 Advanced Packaging Silicon Photonics OPA AI Memory Infrastructure Safety-Critical RISC-V Ecosystem 📢 [Intel·SK hynix, EMIB 기반 HBM 패키징 협력 가능성 부상][1]</p>
+<p class="post-date"><time datetime="2026-05-13T02:30:13.483Z">2026년 5월 13일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-16/" tabindex="-1" aria-hidden="true"><img src="media/990815babe486c1c335a1286.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-16/">[Semicon Insights #16] eMRAM, AI photonics, Safety-Ready RISC-V</a></h2>
+<p class="excerpt">💡Today Keyword 8nm eMRAM Edge AI SoC LPDDR5/LPDDR4X Memory Subsystem IP AI Photonics Infrastructure Vision AI Embedded Software Safety-Ready RISC-V Toolchain 📢 [SEMIFIVE·ICY Tech, 8nm eMRA</p>
+<p class="post-date"><time datetime="2026-05-12T05:25:41.291Z">2026년 5월 12일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-15-AI-Data-Center-ASIC-HBM-DDR6DRAM/" tabindex="-1" aria-hidden="true"><img src="media/cd4a39a4ac677847860e54ea.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-15-AI-Data-Center-ASIC-HBM-DDR6DRAM/">[Semicon Insights #15] AI Data Center ASIC, HBM, DDR6/DRAM</a></h2>
+<p class="excerpt">💡Today Keyword AI Data-Center ASIC 4nm AI Accelerator HBM Hybrid Bonding DDR6 Memory Substrate Silicon-to-System AI Infrastructure 📢ADTechnology, 미국 팹리스와 4나노 AI 데이터센터 칩 개발 계약 체결 ✔️**발표 기업*</p>
+<p class="post-date"><time datetime="2026-05-11T05:05:43.248Z">2026년 5월 11일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-14-Next-Gen-NPU-IPO-RISC-V-Vector-Extensions-AX65/" tabindex="-1" aria-hidden="true"><img src="media/742722aeb146bd3b2eeac2a4.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-14-Next-Gen-NPU-IPO-RISC-V-Vector-Extensions-AX65/">[Semicon Insights #14] Next-Gen NPU IPO, RISC-V Vector Extensions (AX65) </a></h2>
+<p class="excerpt">💡Today Keyword Next-Gen NPU IPO RISC-V Vector Extensions (AX65) HBM4 Quality Testing Super Power Rail (A13) AI-Driven IC Design 📢국내 AI 팹리스 4인방, 2세대 NPU 출격 및 2026년 IPO 시험대 진입 ✔️발표 기업: 리벨리온,</p>
+<p class="post-date"><time datetime="2026-05-08T13:46:25.102Z">2026년 5월 8일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-13-Agentic-AI-HW-Stack-Embodied-AI-PQC/" tabindex="-1" aria-hidden="true"><img src="media/b5e3a6be5cd4c48ec7a42fcd.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-13-Agentic-AI-HW-Stack-Embodied-AI-PQC/">[Semicon Insights #13] Agentic AI HW Stack, Embodied AI, PQC</a></h2>
+<p class="excerpt">💡Today Keyword Agentic AI Hardware Physical AI (Embodied AI) RISC-V Production Readiness Heterogeneous Chiplet Integration Post-Quantum Cryptography (PQC) 📢Supermicro-Verda, OCP EMEA 서밋에서 </p>
+<p class="post-date"><time datetime="2026-05-07T06:00:42.004Z">2026년 5월 7일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-12-NPU-Mass-Production-AI-Driven-IC-Layout/" tabindex="-1" aria-hidden="true"><img src="media/339bf2e27ea8bbdd50705be8.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-12-NPU-Mass-Production-AI-Driven-IC-Layout/">[Semicon Insights #12] NPU Mass Production, AI-Driven IC Layout</a></h2>
+<p class="excerpt">💡Today Keyword AI-Driven IC Layout RISC-V CPU for HPC NPU Mass Production (DX-M1) Agentic AI &amp; CPU Synergy PCIe 6.0 &amp; UCIe 2.0 IP 📢UNIST-경북대팀, AI 활용해 반도체 설계 시간 수 주에서 &#39;하루&#39;로 단축 ✔️발표 기업: UNIS</p>
+<p class="post-date"><time datetime="2026-05-06T14:31:54.737Z">2026년 5월 6일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-11-Agentic-AI-CPU-Resurgence-PQC/" tabindex="-1" aria-hidden="true"><img src="media/1837df30085ed190f09a409c.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-11-Agentic-AI-CPU-Resurgence-PQC/">[Semicon Insights #11] Agentic AI &amp; CPU Resurgence, PQC</a></h2>
+<p class="excerpt">💡Today Keyword Agentic AI &amp; CPU Resurgence Physical AI (Sense-Think-Act) Post-Quantum Cryptography (PQC) IP NPU-Vision Integration RISC-V Automotive Ecosystem 📢에이전트 AI 시대의 도래: &#39;소외됐던 CPU&#39;의 </p>
+<p class="post-date"><time datetime="2026-05-05T04:16:50.051Z">2026년 5월 5일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-10-RISC-V-Server-Physical-AI/" tabindex="-1" aria-hidden="true"><img src="media/85a0cb8ce715bd8f64ce8f94.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-10-RISC-V-Server-Physical-AI/">[Semicon Insights #10] RISC-V Server, Physical AI</a></h2>
+<p class="excerpt">💡Today Keyword Production-Ready RISC-V Physical AI Computing (MIPS S8200) Unified C-GPU Architecture Agentic AI Hardware Stack Automotive Functional Safety 📢MIPS, 자율형 엣지를 위한 소프트웨어 우선 RISC-</p>
+<p class="post-date"><time datetime="2026-05-04T09:46:45.338Z">2026년 5월 4일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Verilog / SystemVerilog" data-tags="[&quot;VerilogHDL&quot;,&quot;systemverilog&quot;]">
+
+<h2><a href="post/Verilog-SystemVerilog-1/">[Verilog/SystemVerilog #1] Basics &amp; Verification</a></h2>
+<p class="excerpt">설계 스타일 재정립을 위해 처음으로 돌아가서 기초부터 할 예정. VerilogHDL 기반으로 정리 후, SystemVerilog와의 차이점을 기술할 예정. 🔎Vivado Simulator ✅ RTL Simulation Flow 1) Compile: 소스 컴파일 Verilog/SystemVerilog 소스 코드를 시뮬레이터가 이해할 수 있</p>
+<p class="post-date"><time datetime="2026-05-04T08:28:48.642Z">2026년 5월 4일</time> <span aria-hidden="true">·</span> <a href="?series=Verilog%20%2F%20SystemVerilog">Verilog / SystemVerilog</a></p>
+</article>
+<article class="post-row" data-series="FPGA" data-tags="[]">
+<a class="card-cover" href="post/AMDXillinx-Vivado-on-WSL/" tabindex="-1" aria-hidden="true"><img src="media/8ee4165396d500b88a8796f6.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/AMDXillinx-Vivado-on-WSL/">[AMD/Xillinx] Vivado on WSL</a></h2>
+<p class="excerpt">💡나중에 내가 환경 바뀌었을 때, 다시 설치하기에 용이하라고 정리하는 것. 가독성 떨어질 수 있음. 🔗참고 - 위키독스 🔗참고 - 유튜브 1. WSL 다운로드 Ubuntu 22.04 LTS로 받음. 2. Vivado 다운로드 WSL에서 사용하기에 24.01이 안정된 거 같아서 그걸로 받음 WSL이라 Linux용 Bin 파일로 받아야됨</p>
+<p class="post-date"><time datetime="2026-05-02T10:58:57.224Z">2026년 5월 2일</time> <span aria-hidden="true">·</span> <a href="?series=FPGA">FPGA</a></p>
+</article>
+<article class="post-row" data-series="Git" data-tags="[&quot;GITHUB-FLOW&quot;,&quot;git&quot;,&quot;git flow&quot;,&quot;github&quot;]">
+<a class="card-cover" href="post/Git-3-Git-Flow-vs-GitHub-Flow/" tabindex="-1" aria-hidden="true"><img src="media/ee769bca7c1694b6385bd1c8.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Git-3-Git-Flow-vs-GitHub-Flow/">[Git #3] Git Flow vs GitHub Flow</a></h2>
+<p class="excerpt">사진 출처 1 사진 출처 2 💡 Git Branch 전략 프로젝트의 특성에 따라 적절한 브랜치 배포 전략을 채택함. 보통 프로젝트 규모에 따른 안정성이나 유연성으로 판단함. Branch 이름 1️⃣ Git Flow 2️⃣ GitHub Flow 개인이나 소규모 프로젝트에 용이함. 간단하고 빠름 하나의 Base 브랜치인 main이나 mast</p>
+<p class="post-date"><time datetime="2026-05-02T08:12:18.167Z">2026년 5월 2일</time> <span aria-hidden="true">·</span> <a href="?series=Git">Git</a></p>
+</article>
+<article class="post-row" data-series="Git" data-tags="[&quot;git&quot;]">
+
+<h2><a href="post/Git-2-Git-Workflow/">[Git #2] Git Workflow</a></h2>
+<p class="excerpt">💡 일반적인 Workflow 1. repo 생성 GUI로 하거나 CLI로 하거나 2. 클론 SSH로 레포지토리 클론해옴 3. 작업 후 commit/push 💻 WSL에서 사용하기 📍repo 먼저 생성 1. GitHub에서 repo 생성 2. WSL에서 📍WSL에서 먼저 생성 1. WSL에서 디렉토리 생성 2. git 초기화 3. G</p>
+<p class="post-date"><time datetime="2026-05-02T07:02:04.603Z">2026년 5월 2일</time> <span aria-hidden="true">·</span> <a href="?series=Git">Git</a></p>
+</article>
+<article class="post-row" data-series="Git" data-tags="[&quot;git&quot;,&quot;github&quot;]">
+
+<h2><a href="post/Git-1-Git-GitHub/">[Git #1] Git? GitHub?</a></h2>
+<p class="excerpt">💡Concepts **Fork** GitHub에서 다른 사람의 저장소를 내 GitHub 계정으로 복사하는 것 **Clone** 원격 저장소(GitHub의 저장소, 서버)를 로컬 컴퓨터로 다운로드하는 것 보통 **origin**이 서버임 GitHub에 있는 레포를 내 로컬 컴퓨터로 가져오고 거기서 작업 가능 물론 최신 현황이 계속 반영되는</p>
+<p class="post-date"><time datetime="2026-05-01T15:33:58.401Z">2026년 5월 2일</time> <span aria-hidden="true">·</span> <a href="?series=Git">Git</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+<a class="card-cover" href="post/Semicon-Insights-9-Arm-AGI-CPU-LPDDR6-Physical-AI/" tabindex="-1" aria-hidden="true"><img src="media/d37fa0166441a07c0590b1a9.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-9-Arm-AGI-CPU-LPDDR6-Physical-AI/">[Semicon Insights #9] Arm AGI CPU, LPDDR6, Physical AI</a></h2>
+<p class="excerpt">💡Today Keyword Agentic AI Infrastructure LPDDR6 Data Center Expansion Heterogeneous Chiplet Integration 📢Arm, 에이전틱 AI 시대를 겨냥한 데이터센터 전용 ‘Arm AGI CPU’ 공개 ✔️발표 기업: Arm ✔️발표 일자: 26.03.25 ✔️발표 </p>
+<p class="post-date"><time datetime="2026-05-01T08:56:43.597Z">2026년 5월 1일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-8-Cyber-Resilient-RISC-V-Chiplet/" tabindex="-1" aria-hidden="true"><img src="media/2be2df058af6fe50f80d9ec0.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-8-Cyber-Resilient-RISC-V-Chiplet/">[Semicon Insights #8] Cyber-Resilient RISC-V, Chiplet</a></h2>
+<p class="excerpt">💡Today Keyword Cyber-Resilient RISC-V SoC eFPGA Chiplet Die-to-Die Interconnect Automotive NPU 📢Codasip, 보안 강화 SoC 집중을 위한 로우엔드 RISC-V 사업 매각 ✔️발표 기업: Codasip ✔️발표 일자: 26.04.13 (최근 1개월 내 주요 </p>
+<p class="post-date"><time datetime="2026-04-30T12:51:30.772Z">2026년 4월 30일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="HLS" data-tags="[&quot;HLS&quot;]">
+<a class="card-cover" href="post/HLS-1-Concepts/" tabindex="-1" aria-hidden="true"><img src="media/6c6b5c1e1db663e2b4c124ac.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/HLS-1-Concepts/">[HLS #1] High-Level Synthesis</a></h2>
+<p class="excerpt">앞으로 정리할 HLS 내용은 아래를 기반으로 함. **Catapult HLS** **HLS Blue Book** **HLS Libs** **Parallel Programming for FPGAs - The HLS Book** **Vivado Design Suite User Guide: High-Level Synthesis (UG902)**</p>
+<p class="post-date"><time datetime="2026-04-29T06:49:59.306Z">2026년 4월 29일</time> <span aria-hidden="true">·</span> <a href="?series=HLS">HLS</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-7-Agentic-AI-CPU-Demand/" tabindex="-1" aria-hidden="true"><img src="media/d94340cddc895f41577d451a.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-7-Agentic-AI-CPU-Demand/">[Semicon Insights #7] Agentic AI &amp; CPU Demand</a></h2>
+<p class="excerpt">💡Today Keyword Agentic AI &amp; CPU Demand RISC-V Automotive Platform Custom RISC-V Controller NPU-Radar Fusion AI-Driven Verification 📢인텔, &#39;Agentic AI&#39; 확산에 따른 데이터센터 내 CPU 비중 확대 전망 ✔️발표 기업: In</p>
+<p class="post-date"><time datetime="2026-04-29T05:09:06.293Z">2026년 4월 29일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="C/C++" data-tags="[&quot;debugging&quot;,&quot;gdb&quot;]">
+
+<h2><a href="post/CC-4-GDB/">[C/C++ #4] GDB</a></h2>
+<p class="excerpt">💡What is GDB? GNU Debugger 실행 파일을 분석하고 디버깅할 수 있도록 해주는 도구(on Linux) Debugging with gdb 컴파일 시 디버그 모드 `-g` 옵션 실행한 후에 아래 명령어로 확인</p>
+<p class="post-date"><time datetime="2026-04-28T14:01:15.202Z">2026년 4월 28일</time> <span aria-hidden="true">·</span> <a href="?series=C%2FC%2B%2B">C/C++</a></p>
+</article>
+<article class="post-row" data-series="Technical Interview" data-tags="[&quot;Technical Interview&quot;]">
+<a class="card-cover" href="post/Technical-Interview-2-CDC-Metastability/" tabindex="-1" aria-hidden="true"><img src="media/05ef61e81a97148324a75171.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Technical-Interview-2-CDC-Metastability/">[Technical Interview #2] CDC - Metastability</a></h2>
+<p class="excerpt">❓ **Clock Domain Crossing(CDC) 상황에서 발생할 수 있는 Metastability(메타스테이빌리티) 현상에 대해 설명하고,** **이를 방지하기 위해 2-FF Synchronizer 외에 Multi-bit signal을 동기화하는 방법에는 어떤 것들이 있는지 말씀해 주세요.** 💬 ## 최종 답안 ### CDC는 </p>
+<p class="post-date"><time datetime="2026-04-28T12:48:55.902Z">2026년 4월 28일</time> <span aria-hidden="true">·</span> <a href="?series=Technical%20Interview">Technical Interview</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-6-Physical-AI-SoC-RISC-V-UCIe/" tabindex="-1" aria-hidden="true"><img src="media/72f5a98fad6a588106ceb689.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-6-Physical-AI-SoC-RISC-V-UCIe/">[Semicon Insights #6] Physical AI SoC, RISC-V, UCIe</a></h2>
+<p class="excerpt">💡Today Keyword Physical AI SoC RISC-V &amp; MIPS Integration eFPGA for Hardware Security UCIe Die-to-Die Connectivity 📢Arteris, MIPS와 협력하여 RISC-V 기반 Physical AI SoC 개발 가속화 ✔️발표 기업: Arteris, MI</p>
+<p class="post-date"><time datetime="2026-04-28T10:18:55.077Z">2026년 4월 28일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-5-RISC-V-Server-Chip-1nm/" tabindex="-1" aria-hidden="true"><img src="media/a435ddc3116d6ed53f0bc2fe.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-5-RISC-V-Server-Chip-1nm/">[Semicon Insights #5] RISC-V Server Chip,  1nm</a></h2>
+<p class="excerpt">💡Today Keyword RISC-V Server-grade CPU A13/A14 Logic Process NPU-GPU Convergence Chiplet Interconnect IP Agentic AI Hardware 📢Alibaba, 중국 최고 성능 AI 모델 최적화 RISC-V 서버 칩 인도 ✔️발표 기업: Alibaba (T</p>
+<p class="post-date"><time datetime="2026-04-28T09:59:20.430Z">2026년 4월 28일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="C/C++" data-tags="[&quot;GCC&quot;,&quot;g&quot;]">
+
+<h2><a href="post/CC-3-GCC-G/">[C/C++ #3] GCC / G++</a></h2>
+<p class="excerpt">GCC GNU Compiler Comllection (GNU C Compiler) 최적화 수행 자동 레지스터 할당 반복적인 코드 제거 상수 곱셈 최적화 실무 경고 많이 띄우기 입출력 리디렉션 표준 입력 대신할 파일 출력 결과 저장할 파일 여러 파일 컴파일 Makefile 예시 make 파일 사용 G++ C++용 컴파일러 GCC vs G++</p>
+<p class="post-date"><time datetime="2026-04-27T16:49:53.334Z">2026년 4월 28일</time> <span aria-hidden="true">·</span> <a href="?series=C%2FC%2B%2B">C/C++</a></p>
+</article>
+<article class="post-row" data-series="C/C++" data-tags="[&quot;C++&quot;,&quot;algorithm&quot;,&quot;coding test&quot;,&quot;data structure&quot;]">
+
+<h2><a href="post/CC-2-C-Coding-Test/">[C/C++ #2] C++ Coding Test</a></h2>
+<p class="excerpt">🔗**출처**: **코딩 테스트 합격자 되기 - C++편(박경록)** ⌛시간 복잡도 알고리즘의 성능 측정 구현된 코드 동작에 대해 절대 시간 측정 연산 횟수 측정 Worst Case에 대해. BigO 표기법: 점근적 표기 N 차원 배열 탐색: $O(N^2)$ 이진탐색트리: $O(logN)$ 매번 탐색 대상 절반 입력 값 크기 → 추측 알</p>
+<p class="post-date"><time datetime="2026-04-27T16:40:08.723Z">2026년 4월 28일</time> <span aria-hidden="true">·</span> <a href="?series=C%2FC%2B%2B">C/C++</a></p>
+</article>
+<article class="post-row" data-series="C/C++" data-tags="[&quot;C++&quot;]">
+
+<h2><a href="post/CC-1-Basic-C/">[C/C++ #1] Basic C++</a></h2>
+<p class="excerpt">참고: 판다코딩: 하루 10분 C++ 참고하며 AI 활용해서 공부함. C랑 python이랑 섞어 놓은 느낌 빠르고 메모리 관리하기 좋은 C OOP나 편리성을 높인 python Lab#0 Hello, C++! OOP: 실행 시간에 어떠한 결정 내리기 가능. Lab#1 Variable and Data type Rule 수로 시작하면 안 되고,</p>
+<p class="post-date"><time datetime="2026-04-27T16:38:51.511Z">2026년 4월 28일</time> <span aria-hidden="true">·</span> <a href="?series=C%2FC%2B%2B">C/C++</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[]">
+<a class="card-cover" href="post/Semicon-Insights-4-RISC-V-NPU/" tabindex="-1" aria-hidden="true"><img src="media/4d4fced35e7c490365d7159b.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-4-RISC-V-NPU/">[Semicon Insights #4] RISC-V, NPU</a></h2>
+<p class="excerpt">💡Today Keyword RISC-V Ecosystem Expansion Nvidia&#39;s Agentic AI-CPU Strategy Memory-Centric AI Inference FPGA-based RISC-V Prototyping AI-Driven Chip Verification 📢Nvidia, SiFive 투자를 통해 NVLi</p>
+<p class="post-date"><time datetime="2026-04-27T10:13:42.518Z">2026년 4월 27일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-3-Analog-In-memory-Computing-PCRAM-Automotive/" tabindex="-1" aria-hidden="true"><img src="media/9534a7bc2990eae1b5fed077.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-3-Analog-In-memory-Computing-PCRAM-Automotive/">[Semicon Insights #3] Analog In-memory Computing, PCRAM, Automotive</a></h2>
+<p class="excerpt">💡Today Keyword Analog In-memory Computing Vertical PCRAM Integration Automotive Physical AI SoC 📢TSMC, 로직 공정 통합형 수직 구조 PCRAM 특허 및 설계 기술 공개 ✔️발표 기업: TSMC ✔️발표 일자: 26.04.25 (특허 분석 보고서 업데이트 기</p>
+<p class="post-date"><time datetime="2026-04-27T09:57:46.346Z">2026년 4월 27일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-2-Agentic-AI-EDA-Zeus-GPU-UWB/" tabindex="-1" aria-hidden="true"><img src="media/d617edd12e2fec76e076eb44.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-2-Agentic-AI-EDA-Zeus-GPU-UWB/">[Semicon Insights #2] Agentic AI-EDA, Zeus GPU, UWB</a></h2>
+<p class="excerpt">💡Today Keyword **Agentic AI-EDA** **Zeus GPU Tape-out** **Integrated UWB-Radar** 📢Siemens, TSMC와 AI 기반 설계 자동화 협력 강화 및 차세대 노드 지원 ✔️**발표 기업**: Siemens EDA, TSMC ✔️**발표 일자**: 26.04.24 ✔️**발표 </p>
+<p class="post-date"><time datetime="2026-04-25T04:14:04.159Z">2026년 4월 25일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Semicon Insights" data-tags="[&quot;Semicon Insights&quot;]">
+<a class="card-cover" href="post/Semicon-Insights-1-AI-%EA%B0%80%EC%86%8D%ED%99%94%EB%A5%BC-%EC%9C%84%ED%95%9C-%ED%9A%8C%EB%A1%9C-%EC%84%A4%EA%B3%84-%EC%9E%90%EB%8F%99%ED%99%94%EC%99%80-%EC%B0%A8%EC%84%B8%EB%8C%80-%EA%B3%B5%EC%A0%95-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%EC%9D%98-%EB%B6%80%EC%83%81/" tabindex="-1" aria-hidden="true"><img src="media/bd41d670b125a12e8d0f641e.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semicon-Insights-1-AI-%EA%B0%80%EC%86%8D%ED%99%94%EB%A5%BC-%EC%9C%84%ED%95%9C-%ED%9A%8C%EB%A1%9C-%EC%84%A4%EA%B3%84-%EC%9E%90%EB%8F%99%ED%99%94%EC%99%80-%EC%B0%A8%EC%84%B8%EB%8C%80-%EA%B3%B5%EC%A0%95-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%EC%9D%98-%EB%B6%80%EC%83%81/">[Semicon Insights #1] Agentic AI-EDA, TSMC A13(1.3nm) process</a></h2>
+<p class="excerpt">💡Today Keyword **Super Power Rail(BSPDN)** **Agentic AI-EDA** **1.6nm(A16) 공정** **1.3nm(A13) 공정 공개** 📢Synopsys, TSMC A16/A14 공정용 AI 기반 설계 흐름 및 IP 확장 발표 ✔️**발표 기업**: Synopsys, TSMC ✔️**발표 일</p>
+<p class="post-date"><time datetime="2026-04-25T03:05:14.842Z">2026년 4월 25일</time> <span aria-hidden="true">·</span> <a href="?series=Semicon%20Insights">Semicon Insights</a></p>
+</article>
+<article class="post-row" data-series="Script / Automation" data-tags="[&quot;TCL&quot;,&quot;automation&quot;,&quot;script&quot;]">
+
+<h2><a href="post/Automation-TCL-In-Field/">[Automation] TCL In Field </a></h2>
+<p class="excerpt">📢 Example In Field 💡 Clock Period 변경 → 타이밍 한계 파악 🗨️ **언제** **목표 주파수(예: 100 MHz → 200 MHz)** 올릴 때 설계 초기 **“이 구조로 몇 MHz까지 가려나?”** 감 잡을 때 🗨️ **TCL (파라미터 스윕)** 🗨️ **무엇을 발견** 특정 주기(예: 6ns)부터</p>
+<p class="post-date"><time datetime="2026-04-24T08:36:54.074Z">2026년 4월 24일</time> <span aria-hidden="true">·</span> <a href="?series=Script%20%2F%20Automation">Script / Automation</a></p>
+</article>
+<article class="post-row" data-series="Script / Automation" data-tags="[&quot;Perl&quot;,&quot;cmd&quot;,&quot;script&quot;]">
+
+<h2><a href="post/cmdscript-Perl/">[cmd/script] Perl</a></h2>
+<p class="excerpt">💡 What is Perl ? 🗨️ Practical Extraction and Report Language 1. **텍스트 처리 + 자동화**에 강한 스크립트 언어 2. 로그 분석 (EDA, 서버 로그) 3. 파일 변환/가공 4. 자동화 스크립트 5. **레거시 시스템 유지보수** 특징 정규표현식 강력 시스템 명령 실행 가능 빠른 프</p>
+<p class="post-date"><time datetime="2026-04-23T12:37:43.120Z">2026년 4월 23일</time> <span aria-hidden="true">·</span> <a href="?series=Script%20%2F%20Automation">Script / Automation</a></p>
+</article>
+<article class="post-row" data-series="Script / Automation" data-tags="[&quot;TCL&quot;,&quot;cmd&quot;,&quot;script&quot;]">
+
+<h2><a href="post/cmdscript-TCL/">[cmd/script] TCL</a></h2>
+<p class="excerpt">💡 What is TCL ? 🗨️ Tool Command Language 1. 스크립트 언어 2. EDA tool 자동화 3. 툴 제어용 scripting **↔ Linux CLI: OS 조작** 특징 인터프리터 기반 (컴파일 X) 문자열 중심 단순한 문법, Command Only 자동화에 최적화 💡 Grammer 🗨️ Basic </p>
+<p class="post-date"><time datetime="2026-04-23T09:12:45.017Z">2026년 4월 23일</time> <span aria-hidden="true">·</span> <a href="?series=Script%20%2F%20Automation">Script / Automation</a></p>
+</article>
+<article class="post-row" data-series="Sensor/Network" data-tags="[&quot;SensorNetwork&quot;,&quot;speed&quot;]">
+<a class="card-cover" href="post/SensorNetwork-SPEED-Protocol/" tabindex="-1" aria-hidden="true"><img src="media/457c38efd2e72f46f5e27671.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/SensorNetwork-SPEED-Protocol/">[Sensor/Network] SPEED Protocol</a></h2>
+<p class="excerpt">Motivation SPEED protocol SNGF Stateless Non-Deterministic SPEED 프로토콜의 라우팅 엔진 각 홉마다 요구되는 전송 속도를 만족시키는 노드를 확률적으로 선택 현재 노드 i가 이웃 노드 j로 패킷을 보낼 때의 전송 속도를 위와 같이 정의함. Forwarding Candidate Set 노드는 </p>
+<p class="post-date"><time datetime="2026-04-23T08:19:36.148Z">2026년 4월 23일</time> <span aria-hidden="true">·</span> <a href="?series=Sensor%2FNetwork">Sensor/Network</a></p>
+</article>
+<article class="post-row" data-series="Sensor/Network" data-tags="[&quot;Sensor Network&quot;,&quot;Steiner Tree&quot;]">
+<a class="card-cover" href="post/SensorNetwork-Steiner-Tree/" tabindex="-1" aria-hidden="true"><img src="media/01db57a719879cd50ed01c73.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/SensorNetwork-Steiner-Tree/">[Sensor/Network] Steiner Tree</a></h2>
+<p class="excerpt">Greedy Algorithm 다익스트라 알고리즘도 탐욕 알고리즘의 종류 Steiner Tree Multicast Routing</p>
+<p class="post-date"><time datetime="2026-04-23T08:09:26.322Z">2026년 4월 23일</time> <span aria-hidden="true">·</span> <a href="?series=Sensor%2FNetwork">Sensor/Network</a></p>
+</article>
+<article class="post-row" data-series="Sensor/Network" data-tags="[&quot;Sensor Network&quot;,&quot;routing&quot;]">
+<a class="card-cover" href="post/SensorNetwork-Routing/" tabindex="-1" aria-hidden="true"><img src="media/0baccb22bc4bb95d5734d054.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/SensorNetwork-Routing/">[Sensor/Network] Routing</a></h2>
+<p class="excerpt">INTERIOR gateway protocol Exterior gateway protocol IGP에는 최적 경로를 결정하는 방식에 따라 Distance Vector (DV), Link State (LS)가 있음. Distance Vector (DV) 목적지까지 가는 최단 경로는 어느 이웃을 통해 가느냐에 따라 달라짐. 그 이웃들 중 가장</p>
+<p class="post-date"><time datetime="2026-04-23T08:03:05.304Z">2026년 4월 23일</time> <span aria-hidden="true">·</span> <a href="?series=Sensor%2FNetwork">Sensor/Network</a></p>
+</article>
+<article class="post-row" data-series="OS" data-tags="[&quot;OS&quot;,&quot;shared resource&quot;]">
+<a class="card-cover" href="post/OS-Shared-Resource/" tabindex="-1" aria-hidden="true"><img src="media/937853d374265756689dca19.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/OS-Shared-Resource/">[OS] Shared Resource</a></h2>
+<p class="excerpt">자체 제작 PPT Critical Section Race condition 공유 자원을 둘 이상의 스레드 혹은 프로세스가 읽거나 쓰면서 결과값이 의도와 달라질 수 있는 문제 동기화가 필요함. Mutex &amp; Spin Lock 자원을 사용하려는 스레드나 프로세스가 Lock을 획득함. Lock을 획득 못한 다른 프로세스들은 Wait. 사용을 마</p>
+<p class="post-date"><time datetime="2026-04-23T07:51:22.493Z">2026년 4월 23일</time> <span aria-hidden="true">·</span> <a href="?series=OS">OS</a></p>
+</article>
+<article class="post-row" data-series="Semiconductor" data-tags="[&quot;High-Speed IP&quot;]">
+<a class="card-cover" href="post/Semiconductor-High-Speed-Interface-IP/" tabindex="-1" aria-hidden="true"><img src="media/81fedb0234eafd01e6bdd47c.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semiconductor-High-Speed-Interface-IP/">[Semiconductor] High-Speed Interface IP</a></h2>
+<p class="excerpt">IPs Common Mode Rejection 두 선의 전압 차를 이용해 노이즈를 상쇄 TMDS (Transition Minimized Differential Signaling) 전자파(EMI)를 줄이고 데이터 신뢰성을 높이는 인코딩 방식 FRL (Fixed Rate Link) 대역폭 부족 해결 DDC (Display Data Channe</p>
+<p class="post-date"><time datetime="2026-04-23T06:05:36.291Z">2026년 4월 23일</time> <span aria-hidden="true">·</span> <a href="?series=Semiconductor">Semiconductor</a></p>
+</article>
+<article class="post-row" data-series="Semiconductor" data-tags="[&quot;PLL&quot;]">
+<a class="card-cover" href="post/Semiconductor-PLL/" tabindex="-1" aria-hidden="true"><img src="media/cfaface9345eaa9c14659916.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semiconductor-PLL/">[Semiconductor] PLL</a></h2>
+<p class="excerpt">### Phase Detector PFD 이외에도 RF 통신 시스템에 사용되는 Mixer-based, 디지털 PLL인 JK Flip-flop 등이 있음. **위상 노이즈(Phase Noise)** 출력 신호의 위상 불확실성 PMS value &amp; Jitter for Jitter **가능하면 P를 작게** 유지하여 PFD 비교 주파수를 높게 </p>
+<p class="post-date"><time datetime="2026-04-23T06:01:42.518Z">2026년 4월 23일</time> <span aria-hidden="true">·</span> <a href="?series=Semiconductor">Semiconductor</a></p>
+</article>
+<article class="post-row" data-series="Semiconductor" data-tags="[&quot;Mosfet&quot;,&quot;Semiconductor Physics&quot;]">
+<a class="card-cover" href="post/Semiconductor-MOSFET-Physics/" tabindex="-1" aria-hidden="true"><img src="media/6b1c0274dc39b524cedc47c4.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semiconductor-MOSFET-Physics/">[Semiconductor] MOSFET Physics</a></h2>
+<p class="excerpt">NMOS 기준으로 간단하게 다룸. MOSFET Operating Region</p>
+<p class="post-date"><time datetime="2026-04-23T05:54:45.632Z">2026년 4월 23일</time> <span aria-hidden="true">·</span> <a href="?series=Semiconductor">Semiconductor</a></p>
+</article>
+<article class="post-row" data-series="Technical Interview" data-tags="[&quot;Technical Interview&quot;]">
+
+<h2><a href="post/Technical-Interview-1-Setup-Time-Violation/">[Technical Interview #1] Setup Time Violation</a></h2>
+<p class="excerpt">❓ **Setup time(설정 시간)과 Hold time(유지 시간)의 개념에 대해 설명하고,** **만약 실제 설계 과정에서 Setup time violation이 발생했다면 이를 해결하기 위해 적용할 수 있는 설계적 방안들을 구체적으로 말씀해 주세요.** 💬 ## 최종 답안 Setup time은 클럭의 유효 엣지(Rising Edg</p>
+<p class="post-date"><time datetime="2026-04-23T05:16:02.489Z">2026년 4월 23일</time> <span aria-hidden="true">·</span> <a href="?series=Technical%20Interview">Technical Interview</a></p>
+</article>
+<article class="post-row" data-series="Semiconductor" data-tags="[&quot;Industry&quot;,&quot;Semiconductor&quot;,&quot;business&quot;]">
+<a class="card-cover" href="post/Semiconductor-Industry-Process/" tabindex="-1" aria-hidden="true"><img src="media/8b93dae1c6831f9cd836cedf.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/Semiconductor-Industry-Process/">[Semiconductor] Industry Process</a></h2>
+<p class="excerpt">직접 제작한 PPT 사용 Industry Flow 반도체 산업의 밸류체인 Business Process(Flow) Foundry Engagement Turnkey 방식에 설명 이전에 Business 진행 시 사용하는 Foundry Engagement 용어에 대해 먼저 정리함. Gate Count: 대략적인 회로 규모 Memory/IP: 사</p>
+<p class="post-date"><time datetime="2026-04-20T16:23:10.643Z">2026년 4월 21일</time> <span aria-hidden="true">·</span> <a href="?series=Semiconductor">Semiconductor</a></p>
+</article>
+<article class="post-row" data-series="FPGA" data-tags="[&quot;AMD&quot;,&quot;FPGA&quot;,&quot;Zynq7000&quot;]">
+<a class="card-cover" href="post/AMDXillinx-Zybo-Z7-20/" tabindex="-1" aria-hidden="true"><img src="media/c3d6643d9fe2dbae4c255946.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/AMDXillinx-Zybo-Z7-20/">수정 중 [AMD/Xillinx] Zybo Z7 - 20</a></h2>
+<p class="excerpt">💡Concepts **FPGA**: Digilent의 **Zybo Z7 - 20** **SoC**: **Zynq-7000 AP SoC** Zynq-7000 관련 내용은 이전 글을 참고하기 바람. Digilent와 AMD에서 제공하는 Reference Manual 기반으로 작성함. 1️⃣Zybo Z7 Reference Manual 2️⃣Z</p>
+<p class="post-date"><time datetime="2026-04-20T14:50:58.164Z">2026년 4월 20일</time> <span aria-hidden="true">·</span> <a href="?series=FPGA">FPGA</a></p>
+</article>
+<article class="post-row" data-series="FPGA" data-tags="[&quot;AMD&quot;,&quot;FPGA&quot;,&quot;Xillinx&quot;,&quot;Zynq7000&quot;,&quot;Zynq7020&quot;]">
+<a class="card-cover" href="post/AMDXillinx-Zynq7000-SoC/" tabindex="-1" aria-hidden="true"><img src="media/c4d1895b33a789a4f33268b2.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/AMDXillinx-Zynq7000-SoC/">수정 중 [AMD/Xillinx] Zynq7000 SoC</a></h2>
+<p class="excerpt">💡Concepts **SoC**: **Zynq-7000 AP SoC** 내용 추가 Digilent와 AMD에서 제공하는 Reference Manual 기반으로 작성함. 1️⃣Zybo Z7 Reference Manual 2️⃣Zynq 7000 SoC Technical Reference Manual(UG585) 3️⃣Zynq-7000 SoC</p>
+<p class="post-date"><time datetime="2026-04-18T04:59:39.885Z">2026년 4월 18일</time> <span aria-hidden="true">·</span> <a href="?series=FPGA">FPGA</a></p>
+</article>
+<article class="post-row" data-series="Script / Automation" data-tags="[&quot;cli&quot;,&quot;command&quot;,&quot;linux&quot;]">
+
+<h2><a href="post/Linux-Basic-Command/">[cmd/script] Linux</a></h2>
+<p class="excerpt">💡 What is Linux ? 🗨️ CLI로 GUI에 비해 적은 리소스를 사용 1. Linux kernel : 하드웨어와 프로세스를 잇는 핵심 인터페이스. 리눅스 자체라고 봐도 무방. 두 가지 관리 리소스 사이에서 최대한 효과적으로 통신. 메모리 관리, 프로세스 관리, 장치 드라이버, 시스템 호출 및 보안 기능 수행. 2. CLI로 </p>
+<p class="post-date"><time datetime="2026-04-17T20:02:47.688Z">2026년 4월 18일</time> <span aria-hidden="true">·</span> <a href="?series=Script%20%2F%20Automation">Script / Automation</a></p>
+</article>
+<article class="post-row" data-series="Deep Learning" data-tags="[&quot;AI&quot;]">
+<a class="card-cover" href="post/AI-Study-20-DL-Concepts/" tabindex="-1" aria-hidden="true"><img src="media/fd1b16a63527c7239e78b7a3.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/AI-Study-20-DL-Concepts/">[AI Study #20] DL - Concepts
+</a></h2>
+<p class="excerpt">&lt;aside&gt; 💡 논문리뷰 참고! @nochesita님 Velog &lt;/aside&gt; Term &lt;aside&gt; 💡 ML에서 부터 자주 쓰이는 기본 개념 / 용어는 ML - Concepts참고 &lt;/aside&gt; Aritificial Neural Network, ANN (인공 신경망) Layer : ML이나 DL에서 각 단계 Input Layer</p>
+<p class="post-date"><time datetime="2026-04-17T17:50:39.554Z">2026년 4월 18일</time> <span aria-hidden="true">·</span> <a href="?series=Deep%20Learning">Deep Learning</a></p>
+</article>
+<article class="post-row" data-series="ML - Classification" data-tags="[&quot;AI&quot;]">
+<a class="card-cover" href="post/AI-Study-19-ML-One-Hot-Encoding/" tabindex="-1" aria-hidden="true"><img src="media/f35aa6b3ea59e72c86421c3e.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/AI-Study-19-ML-One-Hot-Encoding/">[AI Study #19] ML - One-Hot Encoding</a></h2>
+<p class="excerpt">Term 선택해야 하는 선택지의 개수만큼의 차원을 가지면서, 각 선택지의 인덱스에 해당하는 원소에는 1, 나머지 원소는 0의 값을 가지도록 하는 표현 방법 Example 1. 강아지, 고양이, 냉장고라는 3개의 선택지가 있다고 가정 2. 각 선택지에 순차적으로 정수 인덱스를 부여 1. 강아지는 0번 인덱스, 고양이는 1번 인덱스, 냉장고는</p>
+<p class="post-date"><time datetime="2026-04-17T17:46:08.429Z">2026년 4월 18일</time> <span aria-hidden="true">·</span> <a href="?series=ML%20-%20Classification">ML - Classification</a></p>
+</article>
+<article class="post-row" data-series="ML - Classification" data-tags="[&quot;AI&quot;]">
+
+<h2><a href="post/AI-Study-18-ML-nn.Module/">[AI Study #18] ML - nn.Module
+</a></h2>
+<p class="excerpt">Modeling nn.Module로 구현하기 `nn.Linear()`의 결과를 `nn.Sigmoid()`를 거치게하면 로지스틱 회귀의 가설식이 됨. `nn.Sequential()` : nn.Module 층을 차례로 쌓을 수 있도록 함. + 여러 함수들을 연결해주는 역할 여기서는 Linear()와 Sigmoid를 연결해줌. Loss BCE </p>
+<p class="post-date"><time datetime="2026-04-17T17:45:02.421Z">2026년 4월 18일</time> <span aria-hidden="true">·</span> <a href="?series=ML%20-%20Classification">ML - Classification</a></p>
+</article>
+<article class="post-row" data-series="ML - Classification" data-tags="[&quot;AI&quot;]">
+
+<h2><a href="post/AI-Study-17-ML-Softmax-Regression/">[AI Study #17] ML - Softmax Regression</a></h2>
+<p class="excerpt">Concepts Multi-Class Classification 다중 클래스 분류(Multi-Class Classification) : 3개 이상의 선택지 중에서 1개 얘도 이름은 회귀지만 분류. Hypothesis $$ softmax(z)=[\frac{e^{z_{1}}}{\sum_{j=1}^{3} e^{z_{j}}}\ \frac{e^{z</p>
+<p class="post-date"><time datetime="2026-04-17T17:44:15.770Z">2026년 4월 18일</time> <span aria-hidden="true">·</span> <a href="?series=ML%20-%20Classification">ML - Classification</a></p>
+</article>
+<article class="post-row" data-series="ML - Classification" data-tags="[&quot;AI&quot;]">
+<a class="card-cover" href="post/AI-Study-16-ML-Logistic-Regression/" tabindex="-1" aria-hidden="true"><img src="media/3fee05655fdccd0b35c5eaf1.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/AI-Study-16-ML-Logistic-Regression/">[AI Study #16] ML - Logistic Regression</a></h2>
+<p class="excerpt">Concepts Classification 이진 분류(Binary Classification) : 둘 중 하나를 결정하는 문제(1/0) 로지스틱 회귀는 알고리즘의 이름은 회귀이지만 실제로는 분류 작업에 사용 Hypothesis Sigmoid Function $$ H(x) = sigmoid(Wx + b) = \frac{1}{1 + e^{-(</p>
+<p class="post-date"><time datetime="2026-04-17T17:39:52.421Z">2026년 4월 18일</time> <span aria-hidden="true">·</span> <a href="?series=ML%20-%20Classification">ML - Classification</a></p>
+</article>
+<article class="post-row" data-series="ML - Classification" data-tags="[&quot;AI&quot;]">
+<a class="card-cover" href="post/AI-Study-15-ML-Classification/" tabindex="-1" aria-hidden="true"><img src="media/ba0e5887941afbcba6db7bcf.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/AI-Study-15-ML-Classification/">[AI Study #15] ML - Classification</a></h2>
+<p class="excerpt">Binary Classification 이진 분류 둘 중 하나를 결정하는 문제(1/0) **Multi-class Classification** 다중 클래스 분류 3개 이상의 선택지 중에서 1개 **Multi-label Classification** 다중 레이블 분류 Logistic VS Softmax Cost Function간의 관계 소프</p>
+<p class="post-date"><time datetime="2026-04-17T17:38:11.972Z">2026년 4월 18일</time> <span aria-hidden="true">·</span> <a href="?series=ML%20-%20Classification">ML - Classification</a></p>
+</article>
+<article class="post-row" data-series="ML - Regression" data-tags="[&quot;AI&quot;]">
+
+<h2><a href="post/AI-Study-14-ML-Regression-Module-in-pytorch/">[AI Study #14] ML - Regression Module in pytorch</a></h2>
+<p class="excerpt">**Modeling** `import torch.nn as nn model = nn.Linear(input_dim, output_dim)` 알아서 식 구현해줌→Hypothesis에 사용 임의의 가중치와 편향이 저장 + 두 값 모두 학습의 대상이므로 requires_grad=True `print(list(model.parameters()))</p>
+<p class="post-date"><time datetime="2026-04-17T17:36:06.463Z">2026년 4월 18일</time> <span aria-hidden="true">·</span> <a href="?series=ML%20-%20Regression">ML - Regression</a></p>
+</article>
+<article class="post-row" data-series="ML - Regression" data-tags="[&quot;AI&quot;]">
+
+<h2><a href="post/AI-Study-13-ML-Multivariable-Linear-regression/">[AI Study #13] ML - Multivariable Linear regression</a></h2>
+<p class="excerpt">Concepts Hypothesis Vector equation $$ H(x) = w_{1}x_{1} + w_{2}x_{2} + w_{3}x_{3}+b $$ 두 벡터의 내적(dot/inner product)으로 생각 $$ \left(\begin{array}{c}x_{11}\ x_{12}\ x_{13}\ \\x_{21}\ x_{22}\ x_</p>
+<p class="post-date"><time datetime="2026-04-17T17:34:22.357Z">2026년 4월 18일</time> <span aria-hidden="true">·</span> <a href="?series=ML%20-%20Regression">ML - Regression</a></p>
+</article>
+<article class="post-row" data-series="ML - Regression" data-tags="[&quot;AI&quot;]">
+
+<h2><a href="post/AI-Study-12-ML-Linear-Regression/">[AI Study #12] ML - Linear Regression</a></h2>
+<p class="excerpt">Concepts Hypothesis The equation of a straight line $$ y = Wx + b $$ $$ H(x) = Wx+b $$ Loss Function MSE $$ cost(W, b) = \frac{1}{n} \sum_{i=1}^{n} \left[y_{i} - H(x_{i})\right]^2 $$ Optimiz</p>
+<p class="post-date"><time datetime="2026-04-17T17:30:58.685Z">2026년 4월 18일</time> <span aria-hidden="true">·</span> <a href="?series=ML%20-%20Regression">ML - Regression</a></p>
+</article>
+<article class="post-row" data-series="ML - Data" data-tags="[&quot;AI&quot;]">
+
+<h2><a href="post/AI-Study-11-ML-Data-Snooping-Bias/">[AI Study #11] ML - Data Snooping Bias</a></h2>
+<p class="excerpt">Data Snooping Bias 데이터 스누핑 편향 데이터를 반복적으로 탐색하고 분석하여 얻은 결과를 바탕으로 모델을 구축함으로써 발생하는 통계적 편향 데이터를 과도하게 탐색한 결과, 실제로는 존재하지 않는 패턴을 발견하게 되어 모델이 잘못된 결론을 도출하게 되는 현상 평가 시 문제가 됨 → 과적합의 원인 발생 이유 1. 모델 선택 및 </p>
+<p class="post-date"><time datetime="2026-04-17T17:29:37.866Z">2026년 4월 18일</time> <span aria-hidden="true">·</span> <a href="?series=ML%20-%20Data">ML - Data</a></p>
+</article>
+<article class="post-row" data-series="ML - Data" data-tags="[&quot;AI&quot;]">
+
+<h2><a href="post/AI-Study-10-ML-Custom-Dataset/">[AI Study #10] ML - Custom Dataset
+</a></h2>
+<p class="excerpt">Concept Custom Dataset Dataset을 직접 정의해서 사용 Class로 구현 torch.utils.data.Dataset 상속 overriding이 필요한 기본 메소드 len(dataset)을 했을 때 데이터셋의 크기를 리턴할 **len** dataset[i]을 했을 때 i번째 샘플을 가져오도록 하는 인덱싱을 위한 **g</p>
+<p class="post-date"><time datetime="2026-04-17T17:28:28.858Z">2026년 4월 18일</time> <span aria-hidden="true">·</span> <a href="?series=ML%20-%20Data">ML - Data</a></p>
+</article>
+<article class="post-row" data-series="ML - Data" data-tags="[&quot;AI&quot;]">
+<a class="card-cover" href="post/AI-Study-9-ML-Mini-Batch-and-Data-Load/" tabindex="-1" aria-hidden="true"><img src="media/d17f69a2d3ccdbdcdc7d54f0.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/AI-Study-9-ML-Mini-Batch-and-Data-Load/">[AI Study #9] ML - Mini Batch and Data Load</a></h2>
+<p class="excerpt">Mini Batch and Batch Size Concepts Mini Batch (미니 배치) : 전체 데이터를 더 작게 나누어서 학습하기 위한 단위 방대한 양의 데이터 → 전체 데이터에 대해서 GD 수행은 매우 느리고+많은 계산량 미니 배치만큼만 가져가서 그에 대한 대한 비용(cost)을 계산하고, GD를 수행→ 그 다음 미니 배치 반</p>
+<p class="post-date"><time datetime="2026-04-17T17:27:36.606Z">2026년 4월 18일</time> <span aria-hidden="true">·</span> <a href="?series=ML%20-%20Data">ML - Data</a></p>
+</article>
+<article class="post-row" data-series="ML - Data" data-tags="[]">
+<a class="card-cover" href="post/AI-Study-8-ML-Splitting-Data/" tabindex="-1" aria-hidden="true"><img src="media/912a274765f7d85471a2279a.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/AI-Study-8-ML-Splitting-Data/">[AI Study #8] ML - Splitting Data
+</a></h2>
+<p class="excerpt">**Supervised Learning** Splitting Input &amp; Output using **zip()** 동일한 개수를 가지는 시퀀스 자료형에서 각 순서에 등장하는 원소들끼리 묶어주는 역할 ```python X, y = zip([&#39;a&#39;, 1], [&#39;b&#39;, 2], [&#39;c&#39;, 3]) ``` ```python 리스트의 리스트 또는 행</p>
+<p class="post-date"><time datetime="2026-04-17T11:37:39.856Z">2026년 4월 17일</time> <span aria-hidden="true">·</span> <a href="?series=ML%20-%20Data">ML - Data</a></p>
+</article>
+<article class="post-row" data-series="ML - Data" data-tags="[&quot;AI&quot;]">
+<a class="card-cover" href="post/AI-Study-7-ML-Data-Concepts/" tabindex="-1" aria-hidden="true"><img src="media/27a4e2e9ca9aff6d3ec121d4.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/AI-Study-7-ML-Data-Concepts/">[AI Study #7] ML - Data Concepts</a></h2>
+<p class="excerpt">Sample &amp; Feature Sample 데이터를 셀 수 있는 단위로 구분할 때, 동시에 입력되는 x_train 묶음? Feature 종속 변수 y 를 예측하기 위한 각각의 독립 변수 x</p>
+<p class="post-date"><time datetime="2026-04-17T11:32:37.386Z">2026년 4월 17일</time> <span aria-hidden="true">·</span> <a href="?series=ML%20-%20Data">ML - Data</a></p>
+</article>
+<article class="post-row" data-series="Machine Learning" data-tags="[&quot;AI&quot;]">
+<a class="card-cover" href="post/AI-Study-6-ML-Loss-Function/" tabindex="-1" aria-hidden="true"><img src="media/c0d9f7379a9f3a42c176ea72.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/AI-Study-6-ML-Loss-Function/">[AI Study #6] ML - Loss Function</a></h2>
+<p class="excerpt">Mean Squared Error, MSE (평균 제곱 오차) $$ cost(W, b) = \frac{1}{n} \sum_{i=1}^{n} \left[y_{i} - H(x_{i})\right]^2 $$ Cross Entropy, CE (크로스 엔트로피) 1개의 데이터에 대해 y = 실제값, k = 클래스 개수 $y_j$ = 실제 값 원-핫</p>
+<p class="post-date"><time datetime="2026-04-17T11:30:31.148Z">2026년 4월 17일</time> <span aria-hidden="true">·</span> <a href="?series=Machine%20Learning">Machine Learning</a></p>
+</article>
+<article class="post-row" data-series="Machine Learning" data-tags="[&quot;AI&quot;]">
+<a class="card-cover" href="post/AI-Study-5-ML-Hypothesis-Activation-Function/" tabindex="-1" aria-hidden="true"><img src="media/e16e5b1cae66894cd2a2235e.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/AI-Study-5-ML-Hypothesis-Activation-Function/">[AI Study #5] ML - Hypothesis &amp; Activation Function</a></h2>
+<p class="excerpt">&lt;aside&gt; 💡 활성화 함수에 대해서는 아래 페이지 참조! Non-Linear Activation Function &lt;/aside&gt; Linear $$ H(x) = Wx + b $$ Sigmoid !!Caution!! Hypothesis : 로지스틱 회귀에서의 시그모이드는 특정 클래스의 확률을 예측하는 데 초점 Activation Func</p>
+<p class="post-date"><time datetime="2026-04-17T11:28:19.071Z">2026년 4월 17일</time> <span aria-hidden="true">·</span> <a href="?series=Machine%20Learning">Machine Learning</a></p>
+</article>
+<article class="post-row" data-series="Machine Learning" data-tags="[&quot;AI&quot;]">
+
+<h2><a href="post/AI-Study-4-ML-Operating-Vector-and-Matrix/">[AI Study #4] ML - Operating Vector and Matrix</a></h2>
+<p class="excerpt">Ex) Mutivariable Linear Regression Equation $$ y = w_1x_1 + w_2x_2 + w_3x_3 + ... + w_nx_n + b $$ Inner product of Input Vector and Weight Vector $$ H(X) = XW + B $$ $$ \left[ \begin{array}{</p>
+<p class="post-date"><time datetime="2026-04-17T11:23:20.167Z">2026년 4월 17일</time> <span aria-hidden="true">·</span> <a href="?series=Machine%20Learning">Machine Learning</a></p>
+</article>
+<article class="post-row" data-series="Machine Learning" data-tags="[&quot;AI&quot;]">
+
+<h2><a href="post/AI-Study-3-ML-Autograd/">[AI Study #3] ML - Autograd</a></h2>
+<p class="excerpt">Autograd (자동미분) Concepts required_grad = True : Tensor에 대한 기울기를 저장한다는 의미 .backward() : 해당 수식에서 `required_grad = True` 로 선언된 Tensor에 대한 기울기를 계산 임의의 Tensor의 Attribute인 `.grad`에 미분한 값이 저장됨. Exa</p>
+<p class="post-date"><time datetime="2026-04-17T11:21:23.329Z">2026년 4월 17일</time> <span aria-hidden="true">·</span> <a href="?series=Machine%20Learning">Machine Learning</a></p>
+</article>
+<article class="post-row" data-series="Machine Learning" data-tags="[&quot;AI&quot;]">
+<a class="card-cover" href="post/AI-Study-2-Concepts/" tabindex="-1" aria-hidden="true"><img src="media/d288e0200305546d7133d252.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/AI-Study-2-Concepts/">[AI Study #2] ML - Concepts</a></h2>
+<p class="excerpt">&lt;aside&gt; 💡 Gradient 등 미분 관련은 Autograd 참조(backward, zero_grad 등) &lt;/aside&gt; Term ⇒ 여기도 용어 정리되어 있음. Hyperparameter 하이퍼 파라미터 (초매개변수) : 값에 따라 모델의 성능에 영향을 주는 매개변수 사용자가 직접 정해줄 수 있는 변수(매개변수와 달리) 학습률(</p>
+<p class="post-date"><time datetime="2026-04-17T11:15:41.923Z">2026년 4월 17일</time> <span aria-hidden="true">·</span> <a href="?series=Machine%20Learning">Machine Learning</a></p>
+</article>
+<article class="post-row" data-series="Machine Learning" data-tags="[&quot;AI&quot;]">
+<a class="card-cover" href="post/AI-Study-ML-Workflow/" tabindex="-1" aria-hidden="true"><img src="media/d3a2443137d544a919351b22.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/AI-Study-ML-Workflow/">[AI Study #1] ML - Workflow</a></h2>
+<p class="excerpt">학부연구생 시절 공부한 AI 내용. 위키독스, 유튜브, 여러 서적 등을 참고함. **Machine Learning Workflow** 1. **Acquisition** (수집) 데이터 수집(data set) In NLP : 자연어 데이터를 말뭉치 or 코퍼스(corpus) → 조사나 연구 목적에 의해서 특정 도메인으로부터 수집된 텍스트 집</p>
+<p class="post-date"><time datetime="2026-04-17T11:13:13.718Z">2026년 4월 17일</time> <span aria-hidden="true">·</span> <a href="?series=Machine%20Learning">Machine Learning</a></p>
+</article>
+<article class="post-row" data-series="Verilog / SystemVerilog" data-tags="[&quot;Verilog&quot;]">
+
+<h2><a href="post/Verilog-Key-Point-1/">[Verilog KeyPoint #1] assign vs always vs generate</a></h2>
+<p class="excerpt">1. assign continuous assignment 단순 combinational 연결에 사용 항상 활성 (continuous) **wire**에만 사용 상태 없음 한 줄 **데이터 흐름** 표현 단순 연산일 때 bit slicing / concatenation일 때 간단한 mux일 때 2. always @(*) combination</p>
+<p class="post-date"><time datetime="2026-04-16T10:58:55.023Z">2026년 4월 16일</time> <span aria-hidden="true">·</span> <a href="?series=Verilog%20%2F%20SystemVerilog">Verilog / SystemVerilog</a></p>
+</article>
+<article class="post-row" data-series="Verilog Coding Test" data-tags="[&quot;RTL&quot;,&quot;Verilog&quot;,&quot;VerilogHDL&quot;]">
+<a class="card-cover" href="post/HDLBits-1619-Vectors-2/" tabindex="-1" aria-hidden="true"><img src="media/d43bddf4f496989506f76547.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/HDLBits-1619-Vectors-2/">[HDLBits #16~19] Vectors - 2</a></h2>
+<p class="excerpt">#16 Vector concatenation operator 두 벡터의 비트를 붙임. concatenation은 최종 길이를 알아야 함. 그래서 각 요소가 몇 비트인지 확실해야 함. unsized constant는 안됨. ```{1, 2, 3}```은 안 되고, ```{4&#39;d1, 4&#39;d2, 4&#39;d3}```은 됨. EX: Byte Swap </p>
+<p class="post-date"><time datetime="2026-04-16T10:55:10.089Z">2026년 4월 16일</time> <span aria-hidden="true">·</span> <a href="?series=Verilog%20Coding%20Test">Verilog Coding Test</a></p>
+</article>
+<article class="post-row" data-series="Verilog Coding Test" data-tags="[&quot;RTL&quot;,&quot;Verilog&quot;,&quot;VerilogHDL&quot;]">
+
+<h2><a href="post/HDLBits-1115-Vectors-1/">[HDLBits #11~15] Vectors - 1</a></h2>
+<p class="excerpt">#11 Vectors 벡터 선언: n-bits에 대해 [n-1:0]으로 선언 #12 Vectors in more detail Declaring Vectors 벡터는 유사한 시그널들을 묶어둔 것. 예를 들어, wire로 선언 시 n개의 wire를 그룹으로 하는 벡터인 것. Endian을 다르게 선언할 수 있지만, 하나로 통일하는 게 좋음. </p>
+<p class="post-date"><time datetime="2026-04-11T11:56:32.307Z">2026년 4월 11일</time> <span aria-hidden="true">·</span> <a href="?series=Verilog%20Coding%20Test">Verilog Coding Test</a></p>
+</article>
+<article class="post-row" data-series="Verilog Coding Test" data-tags="[&quot;RTL&quot;,&quot;Verilog&quot;,&quot;VerilogHDL&quot;]">
+<a class="card-cover" href="post/HDLBits-510-Basics-2/" tabindex="-1" aria-hidden="true"><img src="media/56ca6f9f97718e1e28a9c8f8.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/HDLBits-510-Basics-2/">[HDLBits #5~10] Basics - 2</a></h2>
+<p class="excerpt">#5 Inverter NOT gate ~ 사용 #6 AND gate &amp; 사용 #7 NOR gate NOT + OR | 사용 후 ~ 사용 #8 XNOR gate NOT + XOR XOR은 bitwise로 다르면 1, 같으면 0 #9 Declaring wires 필요한 중간 wire 신호들을 선언하고 사용 위처럼 in, out port를 제외</p>
+<p class="post-date"><time datetime="2025-07-14T10:23:33.166Z">2025년 7월 14일</time> <span aria-hidden="true">·</span> <a href="?series=Verilog%20Coding%20Test">Verilog Coding Test</a></p>
+</article>
+<article class="post-row" data-series="Verilog Coding Test" data-tags="[&quot;RTL&quot;,&quot;Verilog&quot;,&quot;VerilogHDL&quot;]">
+<a class="card-cover" href="post/HDLBits-14-Basics-1/" tabindex="-1" aria-hidden="true"><img src="media/d8fc0584e4f1569e05c95d3b.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/HDLBits-14-Basics-1/">[HDLBits #1~4] Basics - 1</a></h2>
+<p class="excerpt">#1 Getting Started 학습 방법, 채점 기준 등 설명 1만 drive하도록 output 설정 #2 Output Zero no input, only 1 output output is 0 (constant) #3 Simple wire In verilog, wire is directional (방향성을 가짐) from (usuall</p>
+<p class="post-date"><time datetime="2025-07-14T10:21:09.061Z">2025년 7월 14일</time> <span aria-hidden="true">·</span> <a href="?series=Verilog%20Coding%20Test">Verilog Coding Test</a></p>
+</article>
+<article class="post-row" data-series="Study - Python Data Analysis" data-tags="[]">
+
+<h2><a href="post/DA-Study-3-24.11.2512.01/">[DA Study #3] 24.11.25~12.01</a></h2>
+<p class="excerpt">Pandas 큰 Data 다루기 큰 DataFrame 큰 Series 예제 실습 : 수강신청 실습 : 강의실 배정 I 실습 : 강의실 배정 II 데이터 시각화 목적 이상점 outlier를 쉽게 파악 가능 리포팅에 도움이 됨. %Matplotlib inline 선 그래프 예제 막대 그래프 예제 파이 그래프 예제 pie에서 중요한 건 Seri</p>
+<p class="post-date"><time datetime="2024-12-02T14:26:04.400Z">2024년 12월 2일</time> <span aria-hidden="true">·</span> <a href="?series=Study%20-%20Python%20Data%20Analysis">Study - Python Data Analysis</a></p>
+</article>
+<article class="post-row" data-series="Study - Python Data Analysis" data-tags="[]">
+
+<h2><a href="post/DA-Study-2-24.11.1811.24/">[DA Study #2] 24.11.18~11.24</a></h2>
+<p class="excerpt">R vs Python R 통계를 위해 만들어진 언어 데이터 분석의 도구가 잘 갖춰짐. → DataFrame Python 다양한 용도로 만들어진 언어 pandas R의 이점인 DataFrame을 가져옴. numpy 기반에 기능 추가 외부 데이터 읽고 쓰기 정리된 데이터 새로운 파일에 저장 데이터 시각화 Pandas DataFrame Row </p>
+<p class="post-date"><time datetime="2024-11-25T02:46:47.280Z">2024년 11월 25일</time> <span aria-hidden="true">·</span> <a href="?series=Study%20-%20Python%20Data%20Analysis">Study - Python Data Analysis</a></p>
+</article>
+<article class="post-row" data-series="Study - Python Data Analysis" data-tags="[]">
+
+<h2><a href="post/DA-Study-1-24.11.1111.17/">[DA Study #1] 24.11.11~11.17</a></h2>
+<p class="excerpt">데이터 사이언스 가치 있는 문제를 찾아내고 데이터를 이용해 해결 프로세스 1. 문제 정의 1. 목표 설정 2. 기간 설정 3. 평가 방법 설정 4. 필요한 데이터 설정 2. 데이터 수집 1. 웹 크롤링 2. 자료 수집 3. 파일 읽고 쓰기 3. 데이터 정제 1. 데이터 관찰 2. 데이터 오류 제거 3. 데이터 정리 4. 데이터 분석 1. </p>
+<p class="post-date"><time datetime="2024-11-18T00:58:28.270Z">2024년 11월 18일</time> <span aria-hidden="true">·</span> <a href="?series=Study%20-%20Python%20Data%20Analysis">Study - Python Data Analysis</a></p>
+</article>
+<article class="post-row" data-series="FPGA" data-tags="[&quot;FPGA&quot;]">
+<a class="card-cover" href="post/FPGA-Background/" tabindex="-1" aria-hidden="true"><img src="media/0977a09addcb592435dcf571.png" alt="" loading="lazy" decoding="async"></a>
+<h2><a href="post/FPGA-Background/">[FPGA] Background</a></h2>
+<p class="excerpt">ASIC **Application Specific Integrated Circuit** 특정 app에 특화된 하드웨어 전용 하드웨어를 설계하는 경우에는 설계자의 의도에 따라 연산기의 수를 조절할 수 있기 때문에 보통의 경우 전용 하드웨어가 소프트웨어보다 빠름. → 병렬 연산 FPGA **Field Programmable Gate Array</p>
+<p class="post-date"><time datetime="2024-11-16T10:31:00.196Z">2024년 11월 16일</time> <span aria-hidden="true">·</span> <a href="?series=FPGA">FPGA</a></p>
+</article>
+<article class="post-row" data-series="Study - Python Data Analysis" data-tags="[]">
+
+<h2><a href="post/Python-Study-5-24.11.1111.17/">[Python Study #6] 24.11.11~11.17</a></h2>
+<p class="excerpt">CPU Instruction CPU 동작의 최소 단위 opcode (operation code) 어떤 기능을 활용할 건지 알려주는 추가적인 신호 ALU (arithmetic logic unit Instruction → CPU → 정해진 동작 수행 저장장치 : 데이터와 명령어 저장 Register RAM Hard disk 컴퓨터의 추상화 컴</p>
+<p class="post-date"><time datetime="2024-11-16T10:20:42.514Z">2024년 11월 16일</time> <span aria-hidden="true">·</span> <a href="?series=Study%20-%20Python%20Data%20Analysis">Study - Python Data Analysis</a></p>
+</article>
+<article class="post-row" data-series="Study - Python Data Analysis" data-tags="[]">
+
+<h2><a href="post/Python-Study-4-24.11.0411.10/">[Python Study #5] 24.11.04~11.10</a></h2>
+<p class="excerpt">객체 지향 프로그래밍 실습 가변 타입 객체 한 번 생성한 인스턴스의 속성 변경 가능 리스트, 딕셔너리, 직접 작성한 클래스 불변 타입 객체 한 번 생성한 인스턴스의 속성 변경 불가 bool, int, float, tuple, str 절차 지향 프로그래밍 프로그램 안에서 서로 관련된 동작들만을 묶어서 관리 (객체 지향은 데이터도 묶음) | </p>
+<p class="post-date"><time datetime="2024-11-11T01:36:57.144Z">2024년 11월 11일</time> <span aria-hidden="true">·</span> <a href="?series=Study%20-%20Python%20Data%20Analysis">Study - Python Data Analysis</a></p>
+</article>
+<article class="post-row" data-series="Study - Python Data Analysis" data-tags="[]">
+
+<h2><a href="post/Python-Study-3-24.11.0411.10/">[Python Study #4] 24.11.04~11.10</a></h2>
+<p class="excerpt">리스트 요소 인덱싱 슬라이싱 `list.append(n), len(list), del list[i], list.insert(i, n)` `new = sorted(list, reverse=True), list.sort()` 예제 ```python greetings = [&quot;안녕&quot;, &quot;니하오&quot;, &quot;곤니찌와&quot;, &quot;올라&quot;, &quot;싸와디캅&quot;, &quot;헬로&quot;,</p>
+<p class="post-date"><time datetime="2024-11-08T02:12:54.386Z">2024년 11월 8일</time> <span aria-hidden="true">·</span> <a href="?series=Study%20-%20Python%20Data%20Analysis">Study - Python Data Analysis</a></p>
+</article>
+<article class="post-row" data-series="Study - Python Data Analysis" data-tags="[]">
+
+<h2><a href="post/Python-Study-3-24.10.2811.03/">[Python Study #3] 24.10.28~11.03</a></h2>
+<p class="excerpt">**프로그래밍 언어 제대로 사용하기** 프로그래밍 언어 스펙트럼 High Level에 가까울수록 사용자 친화적, Low Level에 가까울수록 기계(컴퓨터) 친화적 자세한 언어(Low) : 어셈블리어, C 단점: 코드를 작성하거나 고치는 게 힘들고 오래 걸린다. 장점: 프로그램을 만들기만 하면 컴퓨터가 실행하는 속도는 매우 빠르다. 성능이</p>
+<p class="post-date"><time datetime="2024-11-03T12:26:30.262Z">2024년 11월 3일</time> <span aria-hidden="true">·</span> <a href="?series=Study%20-%20Python%20Data%20Analysis">Study - Python Data Analysis</a></p>
+</article>
+<article class="post-row" data-series="Study - Python Data Analysis" data-tags="[]">
+
+<h2><a href="post/Python-Study-2-24.10.1420/">[Python Study #2] 24.10.07~27</a></h2>
+<p class="excerpt">**프로그래밍의 다양한 분야** 컴퓨터 사이언스 기본 객체 지향 프로그래밍 알고리즘 자료구조 컴퓨터 구조, 운영체제, 컴파일러 웹 개발, 데이터 베이스, 네트워크 소프트웨어 공학 기획, 제작, 테스트, 출시, 사후 관리 기획 : 어떤 것을 만들까 개발 : 기획한 것을 만듦 테스트 : 개발이 기획대로 잘 되었는지 확인 배포 : 개발된 제품/</p>
+<p class="post-date"><time datetime="2024-10-25T08:25:20.853Z">2024년 10월 25일</time> <span aria-hidden="true">·</span> <a href="?series=Study%20-%20Python%20Data%20Analysis">Study - Python Data Analysis</a></p>
+</article>
+<article class="post-row" data-series="Study - Python Data Analysis" data-tags="[]">
+
+<h2><a href="post/Python-Study1-24.10.713/">[Python Study #1] 24.10.07~27</a></h2>
+<p class="excerpt">프로그래밍 입문자 가이드 트렌드 이해하기 직접 코딩해보기(서비스/플랫폼) 개발자 되기 HTML, CSS, JS 등 FE 언어들 클라이언트와 서버의 개념 서버 브라우저로 코드잇 웹사이트에 접속하려고 할 때 HTML 코드를 보내 준다. 음악 스트리밍 서비스를 구독하면 결제일에 맞춰 자동으로 결제를 실행한다. 작성한 음식 리뷰를 배달 앱의 데이</p>
+<p class="post-date"><time datetime="2024-10-25T08:24:10.484Z">2024년 10월 25일</time> <span aria-hidden="true">·</span> <a href="?series=Study%20-%20Python%20Data%20Analysis">Study - Python Data Analysis</a></p>
+</article></div><p id="no-results" class="notice" hidden>검색 결과가 없어요.</p><p id="result-status" class="visually-hidden" aria-live="polite"></p>
+</div>
+<section id="series-panel" aria-label="시리즈" class="series-grid" hidden><a class="series-tile" href="?series=Semicon%20Insights"><strong>Semicon Insights</strong><span>113개의 글</span></a><a class="series-tile" href="?series=Technical%20Interview"><strong>Technical Interview</strong><span>11개의 글</span></a><a class="series-tile" href="?series=Study%20-%20Python%20Data%20Analysis"><strong>Study - Python Data Analysis</strong><span>9개의 글</span></a><a class="series-tile" href="?series=Machine%20Learning"><strong>Machine Learning</strong><span>6개의 글</span></a><a class="series-tile" href="?series=ML%20-%20Classification"><strong>ML - Classification</strong><span>5개의 글</span></a><a class="series-tile" href="?series=ML%20-%20Data"><strong>ML - Data</strong><span>5개의 글</span></a><a class="series-tile" href="?series=FPGA"><strong>FPGA</strong><span>4개의 글</span></a><a class="series-tile" href="?series=C%2FC%2B%2B"><strong>C/C++</strong><span>4개의 글</span></a><a class="series-tile" href="?series=Script%20%2F%20Automation"><strong>Script / Automation</strong><span>4개의 글</span></a><a class="series-tile" href="?series=Semiconductor"><strong>Semiconductor</strong><span>4개의 글</span></a><a class="series-tile" href="?series=Verilog%20Coding%20Test"><strong>Verilog Coding Test</strong><span>4개의 글</span></a><a class="series-tile" href="?series=Verilog%20%2F%20SystemVerilog"><strong>Verilog / SystemVerilog</strong><span>3개의 글</span></a><a class="series-tile" href="?series=Git"><strong>Git</strong><span>3개의 글</span></a><a class="series-tile" href="?series=Sensor%2FNetwork"><strong>Sensor/Network</strong><span>3개의 글</span></a><a class="series-tile" href="?series=ML%20-%20Regression"><strong>ML - Regression</strong><span>3개의 글</span></a><a class="series-tile" href="?series=Interface%20%2F%20Protocol"><strong>Interface / Protocol</strong><span>2개의 글</span></a><a class="series-tile" href="?series=HLS"><strong>HLS</strong><span>1개의 글</span></a><a class="series-tile" href="?series=OS"><strong>OS</strong><span>1개의 글</span></a><a class="series-tile" href="?series=Deep%20Learning"><strong>Deep Learning</strong><span>1개의 글</span></a></section>
+<section id="about-panel" class="about" hidden><h2>소개</h2><p>반도체 산업 소식과 FPGA·RTL 설계, 그리고 공부한 기술을 기록합니다.</p><p><a href="https://velog.io/@oerreo/posts">Velog 원본 아카이브</a> · <a href="../">포트폴리오</a></p></section>
+</main>
+<footer class="site-footer"><a href="./">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

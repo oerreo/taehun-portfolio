@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[HDLBits #16~19] Vectors - 2 | oerreo.log</title><meta name="description" content="#16 Vector concatenation operator 두 벡터의 비트를 붙임. concatenation은 최종 길이를 알아야 함. 그래서 각 요소가 몇 비트인지 확실해야 함. unsized constant는 안됨. ```{1, 2, 3}```은 안 되고, ```{4&#39;d1, 4&#39;d2, 4&#39;d3}```은 됨. EX: Byte Swap ">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[HDLBits #16~19] Vectors - 2</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2026-04-16T10:55:10.089Z">2026년 4월 16일</time></div>
+<ul class="tags" aria-label="태그"><li><a href="../../?tag=RTL">RTL</a></li><li><a href="../../?tag=Verilog">Verilog</a></li><li><a href="../../?tag=VerilogHDL">VerilogHDL</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=Verilog%20Coding%20Test">Verilog Coding Test</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a href="../../post/HDLBits-14-Basics-1/">[HDLBits #1~4] Basics - 1</a></li><li><a href="../../post/HDLBits-510-Basics-2/">[HDLBits #5~10] Basics - 2</a></li><li><a href="../../post/HDLBits-1115-Vectors-1/">[HDLBits #11~15] Vectors - 1</a></li><li><a aria-current="page" href="../../post/HDLBits-1619-Vectors-2/">[HDLBits #16~19] Vectors - 2</a></li></ol></details>
+<span class="series-pages">4/4 <a href="../../post/HDLBits-1115-Vectors-1/" aria-label="시리즈 이전 글">‹</a> </span></div></section>
+<img class="article-cover" src="../../media/d43bddf4f496989506f76547.png" alt="" decoding="async">
+<aside class="toc"><details><summary>목차</summary><ul><li data-level="1"><a href="#16-vector-concatenation-operator">#16 Vector concatenation operator</a></li><li data-level="3"><a href="#ex-byte-swap">EX: Byte Swap</a></li><li data-level="1"><a href="#17-vector-reversal-1">#17 Vector reversal 1</a></li><li data-level="1"><a href="#18-replication-operator">#18 Replication operator</a></li><li data-level="1"><a href="#19-more-replication">#19 More replication</a></li></ul></details></aside>
+<div class="prose"><h2 id="16-vector-concatenation-operator">#16 Vector concatenation operator</h2>
+<ul>
+<li>두 벡터의 비트를 붙임.</li>
+</ul>
+<pre class="blog-code shiki night-owl" data-language="text"><code>{3'b111, 3'b000} =&gt; 6'b111000
+{1'b1, 1'b0, 3'b101} =&gt; 5'b10101
+{4'ha, 4'd10} =&gt; 8'b10101010     // 4'ha와 4'd10는 둘다 4'b1010임.
+</code></pre>
+<ul>
+<li>concatenation은 최종 길이를 알아야 함.
+<ul>
+<li>그래서 각 요소가 몇 비트인지 확실해야 함.</li>
+<li>unsized constant는 안됨.</li>
+</ul>
+</li>
+<li><code>{1, 2, 3}</code>은 안 되고, <code>{4'd1, 4'd2, 4'd3}</code>은 됨.</li>
+</ul>
+<h4 id="ex-byte-swap">EX: Byte Swap</h4>
+<ul>
+<li>아래 둘 다 같은 결과</li>
+</ul>
+<pre class="blog-code shiki night-owl" data-language="text"><code>assign out[15:0] = {in[7:0], in[15:8]};
+</code></pre>
+<ul>
+<li><code>in = 16'h1234</code>라면 <code>{in[7:0], in[15:8]} = 16'h3412</code>인 것.</li>
+<li>오른쪽에서 새 벡터 생성</li>
+</ul>
+<pre class="blog-code shiki night-owl" data-language="text"><code>assign {out[7:0], out[15:8]} = in;
+</code></pre>
+<ul>
+<li>
+<p>받는 쪽 여러 조각에 한 번에 분배</p>
+</li>
+<li>
+<p>왼쪽에서 재배치</p>
+</li>
+<li>
+<p>하지만, 아래와 같이 out의 bit-width가 16보다 큰 경우</p>
+</li>
+</ul>
+<pre class="blog-code shiki night-owl" data-language="text"><code>assign out = {in[7:0], in[15:8]};
+</code></pre>
+<ul>
+<li>하위 16bit를 제외한 상위 비트가 zero extension됨.
+<ul>
+<li>따라서, 다른 결과가 될 수 있음.</li>
+</ul>
+</li>
+</ul>
+<p><img src="../../media/d43bddf4f496989506f76547.png" alt="" loading="lazy" decoding="async" /></p>
+<pre class="blog-code shiki night-owl" data-language="text"><code>module top_module (
+    input [4:0] a, b, c, d, e, f,
+    output [7:0] w, x, y, z );
+
+    assign {w, x, y, z} = {a, b, c, d, e, f, 2'b11};
+
+endmodule
+</code></pre>
+<h2 id="17-vector-reversal-1">#17 Vector reversal 1</h2>
+<p><img src="../../media/355a4a61637ea2cff1c99129.png" alt="" loading="lazy" decoding="async" /></p>
+<pre class="blog-code shiki night-owl" data-language="text"><code>module top_module(&#32;
+    input [7:0] in,
+    output [7:0] out
+);
+    assign out = {in[0], in[1], in[2], in[3],
+                  in[4], in[5], in[6], in[7]};
+    // assign {out[0],out[1],out[2],out[3],out[4],out[5],out[6],out[7]} = in;
+&#32;&#32;&#32;&#32;
+endmodule
+</code></pre>
+<ul>
+<li>bit-order 변환 (protocol 맞출 때)</li>
+<li>LSB-first ↔ MSB-first 변환</li>
+<li>CRC / shift-based logic</li>
+</ul>
+<pre class="blog-code shiki night-owl" data-language="text"><code>always @(*) begin&#9;
+		for (int i=0; i&lt;8; i++)	// int는 SystemVerilog type.
+			out[i] = in[8-i-1];
+	end
+</code></pre>
+<ul>
+<li>for-loops는 회로의 구조가 아닌 동작을 보여줌.(<em>behaviour</em>, not <em>structure</em>)</li>
+<li>즉, 실제로 같은 회로를 반복(iteration)해서 사용하는 것이 아님.</li>
+<li>반복 연산이 발생한 것처럼 동일한 결과를 산출할 뿐.</li>
+<li>실제로는, <strong>logic synthesizer가 compile time에 iteration을 수행하고 어떤 회로를 생성할지 결정함.</strong>
+<ul>
+<li>Verilog Simualtor는 시뮬 중에 루프 순차적 실행해주긴 함.</li>
+</ul>
+</li>
+</ul>
+<pre class="blog-code shiki night-owl" data-language="text"><code>generate
+		genvar i;
+		for (i=0; i&lt;8; i = i+1) begin: my_block_name
+			assign out[i] = in[8-i-1];
+		end
+	endgenerate
+</code></pre>
+<ul>
+<li>generate-for 루프는 instantiation(인스턴스화)에 사용됨.</li>
+<li>procedural loops와 달리 action에 초점이 아님.</li>
+<li>컴파일 타임에 결정됨.</li>
+<li>위 예시에서,
+<ul>
+<li>먼저 컴파일 시점에 8개의 assign문을 생성함.</li>
+<li>이후, 이를 logic synthesizer를 통해 실행/합성됨.</li>
+</ul>
+</li>
+</ul>
+<h2 id="18-replication-operator">#18 Replication operator</h2>
+<ul>
+<li>같은 벡터를 여러 번 반복해서 이어붙이는 것</li>
+<li><code>{num{vector}}</code></li>
+<li><code>{5{1'b1}}</code> -&gt; <code>{1'b1, ... ,1'b1}</code> -&gt; <code>5'b11111</code></li>
+<li>자동으로 반복해서 concatenation 해주는 것.</li>
+</ul>
+<pre class="blog-code shiki night-owl" data-language="text"><code>{5{1'b1}}           // 5'b11111 (or 5'd31 or 5'h1f)
+{2{a,b,c}}          // {{a,b,c},{a,b,c}}와 {a,b,c,a,b,c}와 같음.
+{3'd5, {2{3'd6}}}   // 9'b101_110_110. 3'b101이랑 3'b110 2개
+</code></pre>
+<p><img src="../../media/426d313af09f3c131500fd6a.png" alt="" loading="lazy" decoding="async" /></p>
+<pre class="blog-code shiki night-owl" data-language="text"><code>module top_module (
+	input [7:0] in,
+	output [31:0] out
+);
+
+	// Concatenate two things together:
+	// 1: {in[7]} repeated 24 times (24 bits)
+	// 2: in[7:0] (8 bits)
+	assign out = { {24{in[7]}}, in };
+&#9;
+endmodule
+</code></pre>
+<ul>
+<li>Sign Extension 문제</li>
+<li>sign bit (the most significant bit)</li>
+<li><code>num{vector}</code>가 아닌 <code>{num{vector}}</code>임에 주의할 것.</li>
+</ul>
+<h2 id="19-more-replication">#19 More replication</h2>
+<p><img src="../../media/f3397f90edfb49e75c250026.png" alt="" loading="lazy" decoding="async" /></p>
+<pre class="blog-code shiki night-owl" data-language="text"><code>module top_module (
+	input a, b, c, d, e,
+	output [24:0] out
+);
+
+	wire [24:0] top, bottom;
+	assign top    = {{5{a}}, {5{b}}, {5{c}}, {5{d}}, {5{e}}};
+	assign bottom = {5{a,b,c,d,e}};
+	assign out = ~top ^ bottom;	// Bitwise XNOR
+
+	// assign out = ~{{5{a}}, {5{b}}, {5{c}}, {5{d}}, {5{e}}} ^ {5{a, b, c, d, e}};
+&#9;
+endmodule
+</code></pre>
+<ul>
+<li>Bitwise XNOR로 <code>~a ^ b</code> 사용</li>
+</ul>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/HDLBits-1619-Vectors-2">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

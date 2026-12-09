@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[Automation] TCL In Field  | oerreo.log</title><meta name="description" content="📢 Example In Field 💡 Clock Period 변경 → 타이밍 한계 파악 🗨️ **언제** **목표 주파수(예: 100 MHz → 200 MHz)** 올릴 때 설계 초기 **“이 구조로 몇 MHz까지 가려나?”** 감 잡을 때 🗨️ **TCL (파라미터 스윕)** 🗨️ **무엇을 발견** 특정 주기(예: 6ns)부터">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[Automation] TCL In Field </h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2026-04-24T08:36:54.074Z">2026년 4월 24일</time></div>
+<ul class="tags" aria-label="태그"><li><a href="../../?tag=TCL">TCL</a></li><li><a href="../../?tag=automation">automation</a></li><li><a href="../../?tag=script">script</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=Script%20%2F%20Automation">Script / Automation</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a href="../../post/Linux-Basic-Command/">[cmd/script] Linux</a></li><li><a href="../../post/cmdscript-TCL/">[cmd/script] TCL</a></li><li><a href="../../post/cmdscript-Perl/">[cmd/script] Perl</a></li><li><a aria-current="page" href="../../post/Automation-TCL-In-Field/">[Automation] TCL In Field </a></li></ol></details>
+<span class="series-pages">4/4 <a href="../../post/cmdscript-Perl/" aria-label="시리즈 이전 글">‹</a> </span></div></section>
+
+<aside class="toc"><details><summary>목차</summary><ul><li data-level="1"><a href="#%F0%9F%93%A2-example-in-field">📢 Example In Field</a></li><li data-level="2"><a href="#%F0%9F%92%A1-clock-period-%EB%B3%80%EA%B2%BD--%ED%83%80%EC%9D%B4%EB%B0%8D-%ED%95%9C%EA%B3%84-%ED%8C%8C%EC%95%85">💡 Clock Period 변경 → 타이밍 한계 파악</a></li><li data-level="2"><a href="#%F0%9F%92%A1-%EC%97%B0%EC%82%B0%EC%9E%90%EA%B5%AC%EC%A1%B0-%EC%84%A0%ED%83%9D%EC%97%90-%EB%94%B0%EB%A5%B8-%ED%83%80%EC%9D%B4%EB%B0%8D%EC%9E%90%EC%9B%90-%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%93%9C%EC%98%A4%ED%94%84">💡 연산자/구조 선택에 따른 타이밍/자원 트레이드오프</a></li><li data-level="2"><a href="#%F0%9F%92%A1-%EB%B9%84%EB%8F%99%EA%B8%B0-%EC%9E%85%EB%A0%A5cdc-%EB%AC%B8%EC%A0%9C-%EC%A0%90%EA%B2%80">💡 비동기 입력/CDC 문제 점검</a></li><li data-level="2"><a href="#%F0%9F%92%A1-%ED%8C%AC%EC%95%84%EC%9B%83%EB%A6%AC%EC%85%8B-%EA%B5%AC%EC%A1%B0%EB%A1%9C-%EC%9D%B8%ED%95%9C-%ED%83%80%EC%9D%B4%EB%B0%8D-%EC%95%85%ED%99%94">💡 팬아웃/리셋 구조로 인한 타이밍 악화</a></li><li data-level="2"><a href="#%F0%9F%92%A1-%EB%B6%88%ED%95%84%EC%9A%94%ED%95%9C-combinational-depth">💡 불필요한 Combinational Depth</a></li><li data-level="2"><a href="#%F0%9F%92%A1-io-%ED%83%80%EC%9D%B4%EB%B0%8D-%EB%AF%B8%EC%8A%A4%EB%A7%A4%EC%B9%98">💡 I/O 타이밍 미스매치</a></li><li data-level="2"><a href="#%F0%9F%92%A1-%EA%B2%B0%EA%B3%BC-%EC%88%98%EC%A7%91%EC%9D%84-python%EA%B3%BC-%EC%97%B0%EA%B3%84">💡 결과 수집을 Python과 연계</a></li><li data-level="2"><a href="#%E2%9C%94%EF%B8%8F-flow">✔️ FLOW</a></li></ul></details></aside>
+<div class="prose"><h2 id="📢-example-in-field">📢 Example In Field</h2>
+<h3 id="💡-clock-period-변경--타이밍-한계-파악">💡 Clock Period 변경 → 타이밍 한계 파악</h3>
+<ul>
+<li>
+<p>🗨️ <strong>언제</strong></p>
+<ul>
+<li><strong>목표 주파수(예: 100 MHz → 200 MHz)</strong> 올릴 때</li>
+<li>설계 초기 <strong>“이 구조로 몇 MHz까지 가려나?”</strong> 감 잡을 때</li>
+</ul>
+</li>
+<li>
+<p>🗨️ <strong>TCL (파라미터 스윕)</strong></p>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C5E478;font-style:italic">set</span><span style="color:#ECC48D"> periods</span><span style="color:#ECC48D"> {</span><span style="color:#F78C6C">10</span><span style="color:#F78C6C"> 8</span><span style="color:#F78C6C"> 6</span><span style="color:#F78C6C"> 5</span><span style="color:#ECC48D">}</span><span style="color:#D6DEEB">  ;# ns</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">f</span><span style="color:#ECC48D">oreach</span><span style="color:#ECC48D"> p</span><span style="color:#C5E478"> $periods</span><span style="color:#ECC48D"> {</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">    create_clock</span><span style="color:#82AAFF"> -period</span><span style="color:#C5E478"> $p</span><span style="color:#D6DEEB"> [get_ports </span><span style="color:#ECC48D">clk]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">    synth_design</span><span style="color:#82AAFF"> -top</span><span style="color:#ECC48D"> top</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">    opt_design</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">    place_design</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">    route_design</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">    report_timing_summary</span><span style="color:#82AAFF"> -file</span><span style="color:#ECC48D"> timing_</span><span style="color:#C5E478">$p</span><span style="color:#ECC48D">.rpt</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">    reset_run</span><span style="color:#ECC48D"> synth_1</span></span>
+<span class="line"><span style="color:#D6DEEB">}</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>
+<p>🗨️ <strong>무엇을 발견</strong></p>
+<ul>
+<li>특정 주기(예: 6ns)부터 Worst Slack &lt; 0 (setup violation)</li>
+<li>report_timing에서 critical path 확인
+<ul>
+<li>예: mult → adder → mux가 한 사이클에 몰림</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>🗨️ <strong>RTL 해결</strong></p>
+<ul>
+<li>파이프라이닝 삽입</li>
+</ul>
+</li>
+</ul>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic">// before</span></span>
+<span class="line"><span style="color:#C792EA">assign</span><span style="color:#C5E478"> y</span><span style="color:#7FDBCA"> =</span><span style="color:#C5E478"> a</span><span style="color:#7FDBCA"> *</span><span style="color:#C5E478"> b</span><span style="color:#7FDBCA"> +</span><span style="color:#C5E478"> c</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic">// after (2-stage)</span></span>
+<span class="line"><span style="color:#C792EA">reg</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">15</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">mult_r</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">always</span><span style="color:#D6DEEB"> @(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#D6DEEB">) </span><span style="color:#C5E478">mult_r</span><span style="color:#7FDBCA"> &lt;=</span><span style="color:#C5E478"> a</span><span style="color:#7FDBCA"> *</span><span style="color:#C5E478"> b</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">always</span><span style="color:#D6DEEB"> @(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#D6DEEB">) </span><span style="color:#C5E478">y</span><span style="color:#7FDBCA"> &lt;=</span><span style="color:#C5E478"> mult_r</span><span style="color:#7FDBCA"> +</span><span style="color:#C5E478"> c</span><span style="color:#D6DEEB">; </span></span>
+<span class="line"></span></code></pre>
+<blockquote>
+<ul>
+<li>🗨️ <strong>결과</strong>
+<ul>
+<li>critical path 분리 → slack 개선 → 목표 주파수 달성</li>
+</ul>
+</li>
+</ul>
+</blockquote>
+<h3 id="💡-연산자구조-선택에-따른-타이밍자원-트레이드오프">💡 연산자/구조 선택에 따른 타이밍/자원 트레이드오프</h3>
+<ul>
+<li>
+<p>🗨️ <strong>언제</strong></p>
+<ul>
+<li><code>*</code> 연산을 DSP로 쓸지, LUT로 풀지 고민할 때</li>
+<li>공유 자원 vs 병렬 자원 선택</li>
+</ul>
+</li>
+<li>
+<p>🗨️ <strong>TCL (옵션 비교)</strong></p>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># DSP 사용 강제/금지 등 전략을 바꿔 두 번 실행</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">set_param</span><span style="color:#ECC48D"> synth.elaboration.rodinMoreOptions</span><span style="color:#ECC48D"> {rt::set_parameter</span><span style="color:#ECC48D"> use_dsp</span><span style="color:#F78C6C"> 1</span><span style="color:#ECC48D">}</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># run 1</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">synth_design</span><span style="color:#82AAFF"> -top</span><span style="color:#ECC48D"> top</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">report_utilization</span><span style="color:#82AAFF"> -file</span><span style="color:#ECC48D"> util_dsp.rpt</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">report_timing_summary</span><span style="color:#82AAFF"> -file</span><span style="color:#ECC48D"> timing_dsp.rpt</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">reset_run</span><span style="color:#ECC48D"> synth_1</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">set_param</span><span style="color:#ECC48D"> synth.elaboration.rodinMoreOptions</span><span style="color:#ECC48D"> {rt::set_parameter</span><span style="color:#ECC48D"> use_dsp</span><span style="color:#F78C6C"> 0</span><span style="color:#ECC48D">}</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># run 2</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">synth_design</span><span style="color:#82AAFF"> -top</span><span style="color:#ECC48D"> top</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">report_utilization</span><span style="color:#82AAFF"> -file</span><span style="color:#ECC48D"> util_lut.rpt</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">report_timing_summary</span><span style="color:#82AAFF"> -file</span><span style="color:#ECC48D"> timing_lut.rpt</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>
+<p>🗨️ <strong>무엇을 발견</strong></p>
+<ul>
+<li><strong>DSP</strong> 사용 시
+<ul>
+<li><strong>타이밍 좋음</strong>, <strong>DSP 자원 증가</strong></li>
+</ul>
+</li>
+<li><strong>LUT</strong> 구현 시
+<ul>
+<li><strong>자원 여유</strong> 있지만 <strong>타이밍 악화</strong></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>🗨️ <strong>RTL 해결</strong></p>
+<ul>
+<li>고속 경로는 DSP 유지, 나머지는 공유</li>
+</ul>
+</li>
+</ul>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic">// 조건에 따라 연산 분리/공유</span></span>
+<span class="line"><span style="color:#C792EA">if</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">fast_path</span><span style="color:#D6DEEB">) </span><span style="color:#C5E478">y_fast</span><span style="color:#7FDBCA"> &lt;=</span><span style="color:#C5E478"> a</span><span style="color:#7FDBCA"> *</span><span style="color:#C5E478"> b</span><span style="color:#D6DEEB">;   </span><span style="color:#637777;font-style:italic">// DSP 유지</span></span>
+<span class="line"><span style="color:#C792EA">else</span><span style="color:#C5E478">           y_slow</span><span style="color:#7FDBCA"> &lt;=</span><span style="color:#C5E478"> a</span><span style="color:#7FDBCA"> *</span><span style="color:#C5E478"> b</span><span style="color:#D6DEEB">;   </span><span style="color:#637777;font-style:italic">// 타이밍 여유 구간</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>
+<ul>
+<li>또는 time-multiplexing</li>
+</ul>
+</li>
+</ul>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">always</span><span style="color:#D6DEEB"> @(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">begin</span></span>
+<span class="line"><span style="color:#C792EA">  if</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">phase</span><span style="color:#7FDBCA">==</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">) </span><span style="color:#C5E478">acc</span><span style="color:#7FDBCA"> &lt;=</span><span style="color:#C5E478"> a</span><span style="color:#7FDBCA">*</span><span style="color:#C5E478">b</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">  else</span><span style="color:#C5E478">          acc</span><span style="color:#7FDBCA"> &lt;=</span><span style="color:#C5E478"> c</span><span style="color:#7FDBCA">*</span><span style="color:#C5E478">d</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">end</span></span>
+<span class="line"></span></code></pre>
+<h3 id="💡-비동기-입력cdc-문제-점검">💡 비동기 입력/CDC 문제 점검</h3>
+<ul>
+<li>
+<p>🗨️ <strong>언제</strong></p>
+<ul>
+<li>외부 입력, 다른 클럭 도메인 신호를 받을 때</li>
+</ul>
+</li>
+<li>
+<p>🗨️ <strong>TCL</strong></p>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">report_cdc</span><span style="color:#82AAFF"> -file</span><span style="color:#ECC48D"> cdc.rpt</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">check_timing</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>
+<p>🗨️ <strong>무엇을 발견</strong></p>
+<ul>
+<li><strong>unsynchronized path</strong> 경고</li>
+<li><strong>Metastability</strong> 위험</li>
+</ul>
+</li>
+<li>
+<p>🗨️ <strong>RTL 해결</strong></p>
+<ul>
+<li>2-stage(2-FF) synchronizer</li>
+<li>필요 시 FIFO/handshake 구조 도입(Multi-bit Signal)</li>
+</ul>
+</li>
+</ul>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">reg</span><span style="color:#C5E478"> sync1</span><span style="color:#D6DEEB">, </span><span style="color:#C5E478">sync2</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">always</span><span style="color:#D6DEEB"> @(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">begin</span></span>
+<span class="line"><span style="color:#C5E478">    sync1</span><span style="color:#7FDBCA"> &lt;=</span><span style="color:#C5E478"> async_in</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C5E478">    sync2</span><span style="color:#7FDBCA"> &lt;=</span><span style="color:#C5E478"> sync1</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">end</span></span>
+<span class="line"></span></code></pre>
+<h3 id="💡-팬아웃리셋-구조로-인한-타이밍-악화">💡 팬아웃/리셋 구조로 인한 타이밍 악화</h3>
+<ul>
+<li>
+<p>🗨️ <strong>언제</strong></p>
+<ul>
+<li>전역 리셋, enable 신호가 넓게 퍼질 때</li>
+</ul>
+</li>
+<li>
+<p>🗨️ <strong>TCL</strong></p>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">report_high_fanout_nets</span><span style="color:#82AAFF"> -file</span><span style="color:#ECC48D"> fanout.rpt</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>
+<p>🗨️ <strong>무엇을 발견</strong></p>
+<ul>
+<li>reset 또는 enable의 <strong>fanout</strong> 과다</li>
+<li>해당 넷이 <strong>critical path에 기여</strong></li>
+</ul>
+</li>
+<li>
+<p>🗨️ <strong>RTL 해결</strong></p>
+<ul>
+<li>리셋 분할 / 로컬화</li>
+<li>enable 신호 파이프라인/복제</li>
+</ul>
+</li>
+</ul>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">reg</span><span style="color:#C5E478"> rst_local</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">always</span><span style="color:#D6DEEB"> @(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#D6DEEB">) </span><span style="color:#C5E478">rst_local</span><span style="color:#7FDBCA"> &lt;=</span><span style="color:#C5E478"> rst_global</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"></span></code></pre>
+<h3 id="💡-불필요한-combinational-depth">💡 불필요한 Combinational Depth</h3>
+<ul>
+<li>
+<p>🗨️ <strong>언제</strong></p>
+<ul>
+<li>복잡한 if/else, case가 많은 데이터패스</li>
+</ul>
+</li>
+<li>
+<p>🗨️ <strong>TCL</strong></p>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">report_timing</span><span style="color:#82AAFF"> -max_paths</span><span style="color:#F78C6C"> 10</span><span style="color:#82AAFF"> -file</span><span style="color:#ECC48D"> timing_detail.rpt</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>
+<p>🗨️ <strong>무엇을 발견</strong></p>
+<ul>
+<li>깊은 <strong>MUX 체인</strong>, <strong>우선순위 인코더</strong>로 인한 지연</li>
+</ul>
+</li>
+<li>
+<p>🗨️ <strong>RTL 해결</strong></p>
+<ul>
+<li>balanced 구조로 재작성</li>
+</ul>
+</li>
+</ul>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic">// before: 깊은 체인</span></span>
+<span class="line"><span style="color:#C792EA">if</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">a</span><span style="color:#D6DEEB">) </span><span style="color:#C5E478">y</span><span style="color:#7FDBCA"> =</span><span style="color:#F78C6C"> x1</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">else</span><span style="color:#C792EA"> if</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">b</span><span style="color:#D6DEEB">) </span><span style="color:#C5E478">y</span><span style="color:#7FDBCA"> =</span><span style="color:#C5E478"> x2</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">else</span><span style="color:#C792EA"> if</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">c</span><span style="color:#D6DEEB">) </span><span style="color:#C5E478">y</span><span style="color:#7FDBCA"> =</span><span style="color:#C5E478"> x3</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic">// after: 병렬 선택</span></span>
+<span class="line"><span style="color:#C792EA">case</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">sel</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#F78C6C">  2'b00</span><span style="color:#D6DEEB">: </span><span style="color:#C5E478">y</span><span style="color:#7FDBCA"> =</span><span style="color:#F78C6C"> x1</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#F78C6C">  2'b01</span><span style="color:#D6DEEB">: </span><span style="color:#C5E478">y</span><span style="color:#7FDBCA"> =</span><span style="color:#C5E478"> x2</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#F78C6C">  2'b10</span><span style="color:#D6DEEB">: </span><span style="color:#C5E478">y</span><span style="color:#7FDBCA"> =</span><span style="color:#C5E478"> x3</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">endcase</span></span>
+<span class="line"></span></code></pre>
+<h3 id="💡-io-타이밍-미스매치">💡 I/O 타이밍 미스매치</h3>
+<ul>
+<li>
+<p>🗨️ <strong>언제</strong></p>
+<ul>
+<li>외부 인터페이스 연결 (ADC, DDR, GPIO 등)</li>
+</ul>
+</li>
+<li>
+<p>🗨️ <strong>TCL (제약)</strong></p>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">set_input_delay</span><span style="color:#F78C6C">  2.0</span><span style="color:#82AAFF"> -clock</span><span style="color:#ECC48D"> clk</span><span style="color:#D6DEEB"> [get_ports </span><span style="color:#ECC48D">data_in]</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">set_output_delay</span><span style="color:#F78C6C"> 2.0</span><span style="color:#82AAFF"> -clock</span><span style="color:#ECC48D"> clk</span><span style="color:#D6DEEB"> [get_ports </span><span style="color:#ECC48D">data_out]</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>
+<p>🗨️ <strong>무엇을 발견</strong></p>
+<ul>
+<li>setup/hold violation at I/O</li>
+</ul>
+</li>
+<li>
+<p>🗨️ <strong>RTL 해결</strong></p>
+<ul>
+<li>입력/출력 레지스터 추가</li>
+</ul>
+</li>
+</ul>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">always</span><span style="color:#D6DEEB"> @(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#D6DEEB">) </span><span style="color:#C5E478">data_in_r</span><span style="color:#7FDBCA"> &lt;=</span><span style="color:#C5E478"> data_in</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">always</span><span style="color:#D6DEEB"> @(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#D6DEEB">) </span><span style="color:#C5E478">data_out</span><span style="color:#7FDBCA">  &lt;=</span><span style="color:#C5E478"> data_out_r</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"></span></code></pre>
+<h3 id="💡-결과-수집을-python과-연계">💡 결과 수집을 Python과 연계</h3>
+<ul>
+<li>
+<p>🗨️ <strong>언제</strong></p>
+<ul>
+<li>TCL로 수치만 뽑고 Python으로 비교</li>
+</ul>
+</li>
+<li>
+<p>🗨️ <strong>TCL (제약)</strong></p>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C5E478;font-style:italic">set</span><span style="color:#ECC48D"> slack</span><span style="color:#D6DEEB"> [get_property </span><span style="color:#ECC48D">SLACK</span><span style="color:#D6DEEB"> [get_timing_paths </span><span style="color:#82AAFF">-max_paths</span><span style="color:#ECC48D"> 1]]</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">puts</span><span style="color:#C5E478"> $slack</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>🗨️ <strong>Python</strong>
+<ul>
+<li>Python에서 여러 실험 결과를 표로 정리 등 시각화</li>
+</ul>
+</li>
+</ul>
+<h3 id="✔️-flow">✔️ FLOW</h3>
+<ul>
+<li>TCL을 <strong>설계를 검증하는 자동화 도구</strong>로 사용</li>
+<li>RTL 수정 → TCL로 반복 실행 → timing/util 분석 → RTL 재수정</li>
+</ul>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/Automation-TCL-In-Field">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

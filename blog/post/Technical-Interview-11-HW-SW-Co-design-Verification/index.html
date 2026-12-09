@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[Technical Interview #11] HW-SW Co-design / Verification | oerreo.log</title><meta name="description" content="1) HW/SW Co-design이란? 하드웨어 소프트웨어 코-디자인은 시스템을 하드웨어와 소프트웨어로 나뉘어 전체 성능과 효율을 최적화하는 것입니다. 가속의 효과가 뛰어난 반복 연산이나 병목 연산은 병렬 수행 등 최적화에 뛰어난 하드웨어로 가속하고, 제어와 유연성이 필요한 부분은 소프트웨어로 처리합니다. 2) PS와 PL의 차이는? PS">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[Technical Interview #11] HW-SW Co-design / Verification</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2026-05-17T08:30:39.255Z">2026년 5월 17일</time></div>
+<ul class="tags" aria-label="태그"><li><a href="../../?tag=Technical%20Interview">Technical Interview</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=Technical%20Interview">Technical Interview</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a href="../../post/Technical-Interview-1-Setup-Time-Violation/">[Technical Interview #1] Setup Time Violation</a></li><li><a href="../../post/Technical-Interview-2-CDC-Metastability/">[Technical Interview #2] CDC - Metastability</a></li><li><a href="../../post/Technical-Interview-3-Digital-Logic-Circuit/">[Technical Interview #3] Digital Logic Circuit
+</a></li><li><a href="../../post/Technical-Interview-4-Computer-Structure/">[Technical Interview #4] Computer Structure</a></li><li><a href="../../post/Technical-Interview-5-Micro-electronics-MOSFET/">[Technical Interview #5] Micro electronics - MOSFET</a></li><li><a href="../../post/Technical-Interview-6-System-on-Chip/">[Technical Interview #6] System-on-Chip</a></li><li><a href="../../post/Technical-Interview-7-AI/">[Technical Interview #7] AI</a></li><li><a href="../../post/Technical-Interview-8-NPU/">[Technical Interview #8] NPU</a></li><li><a href="../../post/Technical-Interview-9-FPGA/">[Technical Interview #9] FPGA</a></li><li><a href="../../post/Technical-Interview-10-RTL/">[Technical Interview #10] RTL</a></li><li><a aria-current="page" href="../../post/Technical-Interview-11-HW-SW-Co-design-Verification/">[Technical Interview #11] HW-SW Co-design / Verification</a></li></ol></details>
+<span class="series-pages">11/11 <a href="../../post/Technical-Interview-10-RTL/" aria-label="시리즈 이전 글">‹</a> </span></div></section>
+
+<aside class="toc"><details><summary>목차</summary><ul><li data-level="2"><a href="#1-hwsw-co-design%EC%9D%B4%EB%9E%80">1) HW/SW Co-design이란?</a></li><li data-level="2"><a href="#2-ps%EC%99%80-pl%EC%9D%98-%EC%B0%A8%EC%9D%B4%EB%8A%94">2) PS와 PL의 차이는?</a></li><li data-level="2"><a href="#3-axi4%EC%99%80-axi4-lite%EC%9D%98-%EC%B0%A8%EC%9D%B4%EB%8A%94">3) AXI4와 AXI4-Lite의 차이는?</a></li><li data-level="2"><a href="#4-dma%EB%A5%BC-%EC%82%AC%EC%9A%A9%ED%95%98%EB%8A%94-%EC%9D%B4%EC%9C%A0%EB%8A%94">4) DMA를 사용하는 이유는?</a></li><li data-level="2"><a href="#5-memory-mapped-io%EB%9E%80">5) Memory-mapped I/O란?</a></li><li data-level="2"><a href="#6-mmio-workflow%EC%97%90-%EB%8C%80%ED%95%B4-%EC%84%A4%EB%AA%85">6) MMIO Workflow에 대해 설명</a></li><li data-level="3"><a href="#mmio-design-flow">MMIO Design Flow</a></li><li data-level="3"><a href="#ps-pl-mmio-workflow">PS-PL MMIO Workflow</a></li><li data-level="2"><a href="#7-csr%EC%9D%98-%EC%9A%A9%EB%8F%84%EB%8A%94">7) CSR의 용도는?</a></li><li data-level="2"><a href="#8-rtl-%EA%B2%80%EC%A6%9D%EC%97%90%EC%84%9C-testbench%EC%9D%98-%EC%97%AD%ED%95%A0%EC%9D%80">8) RTL 검증에서 Testbench의 역할은?</a></li><li data-level="2"><a href="#9-waveform%EC%9D%84-%EB%B6%84%EC%84%9D%ED%95%A0-%EB%95%8C-%EC%A3%BC%EB%A1%9C-%ED%99%95%EC%9D%B8%ED%95%98%EB%8A%94-%EC%8B%A0%ED%98%B8%EB%8A%94">9) Waveform을 분석할 때 주로 확인하는 신호는?</a></li><li data-level="2"><a href="#10-%EA%B8%B0%EB%8A%A5-%EA%B2%80%EC%A6%9D%EA%B3%BC-%EC%84%B1%EB%8A%A5-%EA%B2%80%EC%A6%9D%EC%9D%98-%EC%B0%A8%EC%9D%B4%EB%8A%94">10) 기능 검증과 성능 검증의 차이는?</a></li></ul></details></aside>
+<div class="prose"><h3 id="1-hwsw-co-design이란">1) HW/SW Co-design이란?</h3>
+<ul>
+<li>하드웨어 소프트웨어 코-디자인은 시스템을 하드웨어와 소프트웨어로 나뉘어 전체 성능과 효율을 최적화하는 것입니다.</li>
+<li>가속의 효과가 뛰어난 반복 연산이나 병목 연산은 병렬 수행 등 최적화에 뛰어난 하드웨어로 가속하고, 제어와 유연성이 필요한 부분은 소프트웨어로 처리합니다.</li>
+</ul>
+<h3 id="2-ps와-pl의-차이는">2) PS와 PL의 차이는?</h3>
+<ul>
+<li>PS는 프로세싱 시스템으로 ARM CPU 같은 프로세서 영역이고, PL은 프로그래머블 로직으로 FPGA fabric 영역입니다.</li>
+<li>Zynq SoC에서는 PS가 제어와 소프트웨어 실행을 담당하고, PL이 병렬 하드웨어 가속을 담당합니다.</li>
+</ul>
+<h3 id="3-axi4와-axi4-lite의-차이는">3) AXI4와 AXI4-Lite의 차이는?</h3>
+<ul>
+<li>AXI4-Full은 burst 전송을 지원하는 고성능 메모리맵드 인터페이스이고, AXI4-lite는 단일 전송 기반의 단순한 제어용 인터페이스입니다.</li>
+<li>보통 AXI4는 대용량 데이터 이동에, AXI4 lite CSR 접근에 사용됩니다.</li>
+</ul>
+<h3 id="4-dma를-사용하는-이유는">4) DMA를 사용하는 이유는?</h3>
+<ul>
+<li>DMA를 사용하는 이유는 데이터 전송 병목을 해결하기 위해서입니다.</li>
+<li>DMA는 Direct Memory Access로 프로세서 개입 없이 메모리와 peripheral 또는 가속기 사이에서 데이터를 전송하는 장치입니다.</li>
+<li>이는 고속 인터페이스를 통해 대용량 데이터를 메모리와 직접 주고받으며 데이터 병목을 해결합니다.</li>
+</ul>
+<h3 id="5-memory-mapped-io란">5) Memory-mapped I/O란?</h3>
+<ul>
+<li>메모리맵드 I/O는 하드웨어 장치의 레지스터를 일반 메모리 주소 공간에 매핑하여 메모리 엑세스를 통해 하드웨어를 제어하는 방식입니다.</li>
+<li>보통은 어드레스 에디터를 통해 하드웨어를 매핑하고, 이 정보를 추출하여 소프트웨어 개발에 사용합니다.</li>
+<li>소프트웨어 단에서는</li>
+</ul>
+<h3 id="6-mmio-workflow에-대해-설명">6) MMIO Workflow에 대해 설명</h3>
+<h4 id="mmio-design-flow">MMIO Design Flow</h4>
+<ul>
+<li>우선 PL에서 IP를 생성하면 AXI4 full 또는 lite 인터페이스를 포함할 수 있습니다. 이때 AXI 인터커넥트나 스마트커넥트 IP를 통해 PS의 Master와 PL의 Slave포트를 연결합니다.</li>
+<li>그 후 어드레스 에디터에서 가속기의 주소를 매핑 후 그 정보를 추출해 소프트웨어에서 제어할 수 있습니다.</li>
+<li>주로 CSR의 매핑 주소를 이용해 제어합니다.</li>
+</ul>
+<h4 id="ps-pl-mmio-workflow">PS-PL MMIO Workflow</h4>
+<ul>
+<li>우선, PS에서 MMIO를 통해 CSR에 Control 신호를 보냅니다. 그럼 AXI slave를 통해 CSR에 Start 등의 신호가 설정되고, FSM 제어, 가속기 연산 등 PL이 구동됩니다.</li>
+<li>그 후 가속기의 연산이 완료되면 다시 CSR을 통해 인터럽트 또는 폴링 방식을 통해 PS에서 완료 신호를 읽어오고 그 후에 결과 데이터를 읽어옵니다.</li>
+<li>이때 대량의 데이터는 MMIO 대신 AXI-HP 포트와 DMA를 통해 DDR에 직접 쓰고, MMIO는 AXI-lite로 제어 신호만 관리합니다.</li>
+</ul>
+<h3 id="7-csr의-용도는">7) CSR의 용도는?</h3>
+<ul>
+<li>CSR은 Control and Status Register로 PL의 가속기를 제어하고, 상태를 확인하는 데 사용됩니다.</li>
+<li>Start, Done, interrupt enable 등의 신호를 소프트웨어와 하드웨어가 주고받습니다.</li>
+</ul>
+<h3 id="8-rtl-검증에서-testbench의-역할은">8) RTL 검증에서 Testbench의 역할은?</h3>
+<ul>
+<li>테스트벤치는 DUT에 stimulus를 넣고 출력이 기대값과 일치하는지 검증하는 것입니다.</li>
+<li>설계 오류를 synthesis나 FPGA 구현 전에 찾기 위해 반드시 거쳐야 합니다.</li>
+</ul>
+<h3 id="9-waveform을-분석할-때-주로-확인하는-신호는">9) Waveform을 분석할 때 주로 확인하는 신호는?</h3>
+<ul>
+<li>주로 클럭이나 리셋, CSR과 FSM으로 제어하는 신호와 state들 그리고 데이터와 주소값, 에러 신호들을 확인합니다.</li>
+<li>특히 FSM 전이 레이턴시, 리셋 이후 초기화, 메모리 read/write 등을 중점적으로 확인합니다.</li>
+</ul>
+<h3 id="10-기능-검증과-성능-검증의-차이는">10) 기능 검증과 성능 검증의 차이는?</h3>
+<ul>
+<li>기능 검증은 설계가 Spec대로 올바른 결과를 내는지 확인하는 것이고, 성능 검증은 latency, throughput, bandwidth, resource usage 같은 성능 지표를 확인하는 것입니다.</li>
+<li>기능 + 목표 성능과 PPA</li>
+</ul>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/Technical-Interview-11-HW-SW-Co-design-Verification">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

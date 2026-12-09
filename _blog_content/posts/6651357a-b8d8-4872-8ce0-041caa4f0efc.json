@@ -1,0 +1,13 @@
+{
+  "slug": "Technical-Interview-2-CDC-Metastability",
+  "title": "[Technical Interview #2] CDC - Metastability",
+  "date": "2026-04-28T12:48:55.902Z",
+  "originalUrl": "https://velog.io/@oerreo/Technical-Interview-2-CDC-Metastability",
+  "series": "Technical Interview",
+  "tags": [
+    "Technical Interview"
+  ],
+  "thumbnail": "https://velog.velcdn.com/images/oerreo/post/eac208ef-4e3f-449f-96cf-ac34bd653fde/image.png",
+  "markdown": "# ❓\n- **Clock Domain Crossing(CDC) 상황에서 발생할 수 있는 Metastability(메타스테이빌리티) 현상에 대해 설명하고,**\n- **이를 방지하기 위해 2-FF Synchronizer 외에 Multi-bit signal을 동기화하는 방법에는 어떤 것들이 있는지 말씀해 주세요.**\n\n# 💬\n> ## 최종 답안\n> \n> ### CDC는\n> \n> 서로 다른 클럭 도메인 간 신호가 전달될 때 발생하는 현상입니다.\n> \n> 이때 셋업/홀드 타임을 만족하지 못해 출력이 0과 1 사이의 불안정한 전압 레벨을 갖는\n> \n> ### **Metastability가 발생할 수 있으며,**\n> \n> 이는 시스템의 오동작과 데이터 부정합으로 이어집니다.\n> \n> ### 특히 Multi-bit Signal에서는\n> \n> 각 비트 간의 스큐(Skew) 때문에 2-FF Synchronizer만으로는 데이터의 일관성을 보장할 수 없습니다.\n> \n> 이를 해결하기 위해 데이터의 성격에 따라 세 가지 방식을 적용합니다.\n> \n> ### 첫째, 카운터나 포인터처럼 순차적인 값은 **Gray Code**로\n> \n> 인코딩하여 비트 변화를 최소화한 뒤 동기화합니다.\n> \n> ### 둘째, 데이터 전송 빈도가 낮을 때는 REQ와 ACK 신호를 주고받는 **Handshake**\n> \n> **프로토콜**을 사용하여 데이터가 확실히 래치될 때까지 유지합니다.\n> \n> ### 셋째, 대용량 데이터 스트림의 경우 **Asynchronous FIFO**\n> 를 사용합니다. \n> \n> 내부적으로 Gray Code 포인터와 듀얼 포트 메모리를 활용하여 가장 안전하고 고속으로 데이터를 전달합니다.\n> \n> 입사 후에도 이러한 CDC 이슈를 설계 초기 단계부터 고려하여 시스템의 **MTBF를 극대화하는 신뢰성 있는 설계**를 하겠습니다.\n>\n\n\n\n![](https://velog.velcdn.com/images/oerreo/post/eac208ef-4e3f-449f-96cf-ac34bd653fde/image.png)\n\n\n## 번외 1. CDC 발생 상황\n1. 느린 클럭에서 빠른 클럭으로 제어 신호를 전달할 때\n2. Asynchronous Interface로 IP 블록 간 데이터를 전송할 때\n3. 서로 다른 PLL 기반 클럭 간 제어 신호를 교환할 때\n4. SoC 상의 CPU와 주변 장치 인터페이스 간의 데이터 송수신할 때\n  \n## 번외 2. MTBF(Mean Time Between Failures)\n- 평균 고장 간격: 시스템이 평균적으로 얼마나 오래 버그 없이 동작할 수 있는지\n- Metastability가 실제 시스템에서 얼마나 드물게 발생하는지를 나타내는 지표\n\n## 번외 3. 2-FF Synchronizer\n![](https://velog.velcdn.com/images/oerreo/post/7acbc7a8-cb66-4ebf-8269-fb940e25f718/image.png)\n\n- Single Bit 신호(보통 제어 신호)\n- 첫 번째 FF1\n  - 송신 클럭 도메인의 데이터 신호를\n  - 수신 클럭의 첫 번째 엣지에서 입력받음.\n  - 불안정하더라도 수신 클럭 한 주기 내에 0, 1로 됨.\n- 두 번째 FF2\n  - FF1의 출력 $D_{ms}$가 안정된 후에\n  - 그 다음 수신 클럭의 엣지에서 입력받음.\n  - 이 값은 안정적이고 동기화된 신호일 확률이 높음.\n  \n- **!!빠른 클럭 to 느린 클럭!!**\n  - 그냥 동기화만 하면 위험\n  1. Pulse Stretching: Pulse 늘려서 데이터 유지시켜주기\n  2. Handshake: REQ → sync → ACK → sync\n\n- 모든 CDC를 Handshake, FIFO 같은 고급 CDC로 X → Overhead 커짐.\n  - enable, flag 이런 건 N-FF 쓰기",
+  "html": ""
+}

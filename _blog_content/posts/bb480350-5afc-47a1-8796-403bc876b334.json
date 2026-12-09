@@ -1,0 +1,11 @@
+{
+  "slug": "Semicon-Insights-9-Arm-AGI-CPU-LPDDR6-Physical-AI",
+  "title": "[Semicon Insights #9] Arm AGI CPU, LPDDR6, Physical AI",
+  "date": "2026-05-01T08:56:43.597Z",
+  "originalUrl": "https://velog.io/@oerreo/Semicon-Insights-9-Arm-AGI-CPU-LPDDR6-Physical-AI",
+  "series": "Semicon Insights",
+  "tags": [],
+  "thumbnail": "https://velog.velcdn.com/images/oerreo/post/3666bf34-0a07-49d6-b9f5-79a518cb6459/image.png",
+  "markdown": "![](https://velog.velcdn.com/images/oerreo/post/3666bf34-0a07-49d6-b9f5-79a518cb6459/image.png)\n\n# 💡Today Keyword\n\n- Agentic AI Infrastructure\n\n- LPDDR6 Data Center Expansion\n\n- Heterogeneous Chiplet Integration\n\n\n# 📢[Arm, 에이전틱 AI 시대를 겨냥한 데이터센터 전용 ‘Arm AGI CPU’ 공개](https://www.e4ds.com/sub_view.asp?ch=2&t=0&idx=22210)\n- ✔️발표 기업: Arm\n\n- ✔️발표 일자: 26.03.25\n\n- ✔️발표 기술 분야: AI 인프라 최적화 CPU 설계\n\n- ✔️핵심 내용\n1️⃣ 자율적인 판단과 실행을 수행하는 '**Agentic AI**' 워크로드의 효율적 처리를 위해 설계된 첫 데이터센터용 '**Arm AGI CPU**'를 발표함.\n2️⃣ 단순 연산 능력을 넘어 **대규모 AI 인프라의 경제성과 확장성**을 동시에 확보하기 위해 **메모리 대역폭 제어 및 가상화 로직을 대폭 강화**한 디지털 아키텍처를 적용함.\n3️⃣ 학습보다는 **대규모 추론 서비스에 최적화**된 하드웨어 가속 유닛을 내장하여 **전력 소모 대비 처리량을 기존 서버급 CPU 대비 30% 이상 향상**함.\n\n# 📢[JEDEC, 데이터센터 및 PIM 확장을 포함한 LPDDR6 로드맵 프리뷰](https://www.design-reuse.com/news/202530404-jedec-previews-lpddr6-roadmap-expanding-lpddr-into-data-centers-and-processing-in-memory/)\n- ✔️발표 기업: JEDEC (국제반도체표준협의기구)\n\n- ✔️발표 일자: 26.04.23\n\n- ✔️발표 기술 분야: 차세대 메모리 인터페이스 및 디지털 시스템 설계\n\n- ✔️핵심 내용\n1️⃣ **차세대 저전력 메모리 표준인 LPDDR6의 로드맵**을 공개하며, 모바일 시장을 넘어 데이터센터 및 PIM 지원 기능을 대폭 추가함.\n2️⃣ 메모리 내부에서 일부 연산을 수행하는 **PIM 아키텍처를 표준 규격에 반영**함으로써 AI 가속기 설계 시 **데이터 이동에 따른 병목 현상을 획기적으로 줄일 수** 있는 길을 염.\n3️⃣ 저전력 인터페이스 설계를 통해 **서버 시스템의 대기 전력을 절감**하고 **고대역폭 데이터 처리**가 필요한 디지털 회로 설계자에게 새로운 성능 지표를 제시함.\n\n# 📢[시마테크놀로지스, AI EXPO에서 ‘온디바이스 피지컬 AI’ 전용 가속기 공개](https://www.e4ds.com/sub_view.asp?ch=31&t=0&idx=22452)\n- ✔️발표 기업: 시마테크놀로지스코리아 (Sima Technologies)\n\n- ✔️발표 일자: 26.04.30\n\n- ✔️발표 기술 분야: 온디바이스 NPU 및 임베디드 시스템 설계\n\n- ✔️핵심 내용\n1️⃣ 실제 물리적 환경과의 실시간 상호작용이 필수적인 **'피지컬 AI' 환경에 최적화된 저지연 고성능 NPU 솔루션**을 공개함.\n2️⃣ **엣지 단에서 센서 데이터의 실시간 분석과 액추에이터 제어를 동시에 수행**하는 하드웨어 가속기 아키텍처를 통해 **로보틱스 및 스마트 팩토리용 칩** 설계의 효율을 높임.\n3️⃣ **소프트웨어 에뮬레이션이 아닌 하드웨어 레벨에서의 피지컬 상호작용 검증 솔루션**을 함께 제공하여 팹리스의 개발 리스크를 최소화함.",
+  "html": ""
+}

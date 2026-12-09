@@ -1,0 +1,13 @@
+{
+  "slug": "AI-Study-ML-Workflow",
+  "title": "[AI Study #1] ML - Workflow",
+  "date": "2026-04-17T11:13:13.718Z",
+  "originalUrl": "https://velog.io/@oerreo/AI-Study-ML-Workflow",
+  "series": "Machine Learning",
+  "tags": [
+    "AI"
+  ],
+  "thumbnail": "https://velog.velcdn.com/images/oerreo/post/775a5c75-e13c-41a9-aaac-5c1276000eca/image.png",
+  "markdown": "> 학부연구생 시절 공부한 AI 내용. 위키독스, 유튜브, 여러 서적 등을 참고함.\n\n> **Machine Learning Workflow**\n> \n\n![](https://velog.velcdn.com/images/oerreo/post/775a5c75-e13c-41a9-aaac-5c1276000eca/image.png)\n\n    \n1. **Acquisition** (수집)\n    - 데이터 수집(data set)\n    - In NLP : 자연어 데이터를 말뭉치 or 코퍼스(corpus) → 조사나 연구 목적에 의해서 특정 도메인으로부터 수집된 텍스트 집합\n    \n2. **Inspectionand Exploration** (점검 및 탐색) or **Exploratory Data Analysis, EDA** (탐색적 데이터 분석)\n    - 데이터의 구조, 노이즈 데이터, 머신 러닝 적용을 위해서 데이터를 어떻게 정제해야하는지\n    - 독립 변수, 종속 변수, 변수 유형, 변수의 데이터 타입 등을 점검하며 데이터의 특징과 내재하는 구조적 관계를 파악\n    - 시각화와 간단한 통계 테스트를 진행하기도\n    \n3. **Preprocessing and Cleaning** (전처리 및 정제)\n    - In NLP : 토큰화, 정제, 정규화, 불용어 제거 등\n    - 까다로운 전처리의 경우에는 전처리 과정에서 머신 러닝이 사용되기도\n    \n4. **Modeling and Training** (모델링 및 훈련)\n    - 모델링 : 머신 러닝에 대한 코드를 작성하는 단계\n        - 적절한 머신 러닝 알고리즘을 선택\n    - 훈련 : 전처리가 완료 된 데이터를 ML알고리즘을 통해 기계에게 학습(training)(훈련)\n    - 그 후에 기계는 우리가 원하는 태스크(task)인 기계 번역, 음성 인식, 텍스트 분류 등의 자연어 처리 작업을 수행할 수 있게 됨.\n    - Division of Data set\n        \n        ![Untitled](https://prod-files-secure.s3.us-west-2.amazonaws.com/3d9973c0-47d4-4e7f-b987-d34e14492e4c/0069ff06-9204-41b1-abce-0184fb42d5a6/Untitled.png)\n        \n    - 데이터 중 일부는 테스트용으로 남겨두고 훈련용 데이터만 훈련에 사용해야 함.\n        - 현재 성능 측정 및 과적합(overfitting) 상황 방지\n    - 훈련용, 검증용, 테스트용이 더 좋음.\n        - 훈련용-학습지, 검증용-모의고사, 테스트용-수능 시험\n        - Validation : 훈련용 데이터로 얼마나 제대로 학습이 되었는지 판단.\n            - 모델의 성능을 개선하는데 사용.\n        - Testing : 모델의 최종 성능을 평가하는 데이터\n            - 모델의 성능을 수치화하여 평가하기 위해 사용 = 채점\n    \n5. **Evaluation** (평가)\n    - 기계가 예측한 데이터가 테스트용 데이터의 실제 정답과 얼마나 가까운지를 측정\n    \n6. **Deploment** (배포)\n    - 평가 단계에서 성공적으로 훈련이 된 것으로 판단되면, 완성된 모델을 배포\n    - 완성된 모델에 대한 전체적인 피드백으로 인해 모델을 업데이트 해야하는 상황이 온다면 수집 단계로 돌아갈 수 있음.",
+  "html": ""
+}

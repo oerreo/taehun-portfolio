@@ -1,0 +1,14 @@
+{
+  "slug": "SensorNetwork-Steiner-Tree",
+  "title": "[Sensor/Network] Steiner Tree",
+  "date": "2026-04-23T08:09:26.322Z",
+  "originalUrl": "https://velog.io/@oerreo/SensorNetwork-Steiner-Tree",
+  "series": "Sensor/Network",
+  "tags": [
+    "Sensor Network",
+    "Steiner Tree"
+  ],
+  "thumbnail": "https://velog.velcdn.com/images/oerreo/post/e1828a80-2105-43d2-a06c-5f515a4875db/image.png",
+  "markdown": "![](https://velog.velcdn.com/images/oerreo/post/e1828a80-2105-43d2-a06c-5f515a4875db/image.png)\n\n# Greedy Algorithm\n![](https://velog.velcdn.com/images/oerreo/post/681400a5-ad4f-4499-9182-d380f0b63155/image.png)\n\n- 다익스트라 알고리즘도 탐욕 알고리즘의 종류\n\n# Steiner Tree\n![](https://velog.velcdn.com/images/oerreo/post/9d406c82-214c-4601-bda9-7f4dd21129a3/image.png)\n![](https://velog.velcdn.com/images/oerreo/post/8cf2689c-5e10-45cf-ab99-451c854a5e00/image.png)\n\n\n# Multicast Routing\n![](https://velog.velcdn.com/images/oerreo/post/c664638d-e18b-472a-872b-6890b2b84657/image.png)\n\n![](https://velog.velcdn.com/images/oerreo/post/07a05448-6e17-4edb-baad-bd46c5dc37f8/image.png)\n\n\n![](https://velog.velcdn.com/images/oerreo/post/17e70e65-f246-4273-b18c-32f5f69a5e4f/image.png)\n\n\n",
+  "html": ""
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "AI-Study-15-ML-Classification",
+  "title": "[AI Study #15] ML - Classification",
+  "date": "2026-04-17T17:38:11.972Z",
+  "originalUrl": "https://velog.io/@oerreo/AI-Study-15-ML-Classification",
+  "series": "ML - Classification",
+  "tags": [
+    "AI"
+  ],
+  "thumbnail": "https://velog.velcdn.com/images/oerreo/post/4c9a78c2-9569-4050-85bf-8cccd1dbfc75/image.png",
+  "markdown": "## Binary Classification\n\n> 이진 분류\n\n- 둘 중 하나를 결정하는 문제(1/0)\n\n## **Multi-class Classification**\n\n> 다중 클래스 분류\n\n- 3개 이상의 선택지 중에서 1개\n\n## **Multi-label Classification**\n\n> 다중 레이블 분류\n\n\n## Logistic VS Softmax\n\n> Cost Function간의 관계\n\n- 소프트맥스 함수의 최종 비용 함수 에서 k(클래스 개수)가 2라고 가정하면 결국 로지스틱 회귀의 비용 함수와 같음.\n\n> Logistic\n\n- 시그모이드 함수는 예측값을 0과 1 사이의 값\n- Ex\n    스팸 메일 분류기를 로지스틱 회귀로 구현하였을 때,\n    출력이 0.75이라면 이는 이메일이 스팸일 확률이 75%라는 의미.\n    반대로, 스팸 메일이 아닐 확률은 25%가 됩니다. 이 두 확률의 총 합은 1.\n    \n![](https://velog.velcdn.com/images/oerreo/post/4c9a78c2-9569-4050-85bf-8cccd1dbfc75/image.png)\n\n    \n- 가설\n    - $H(X) = sigmoid(WX + B)$\n\n> Softmax\n\n- 각 클래스. 즉, 각 선택지마다 소수 확률을 할당\n- Ex\n\t선택지의 개수가 3개일때, 3차원 벡터가 소프트맥스(softmax) 함수를 지나 원소의 총 합이 1이 되도록 원소들의 값이 변환\n    \n![](https://velog.velcdn.com/images/oerreo/post/ba60352d-88d3-432d-b2a5-e9f4ea58fbe4/image.png)\n\n    \n- 가설\n    - $H(X) = sigmoid(WX + B)$",
+  "html": ""
+}

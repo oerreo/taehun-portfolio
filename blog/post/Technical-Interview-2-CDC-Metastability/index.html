@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[Technical Interview #2] CDC - Metastability | oerreo.log</title><meta name="description" content="❓ **Clock Domain Crossing(CDC) 상황에서 발생할 수 있는 Metastability(메타스테이빌리티) 현상에 대해 설명하고,** **이를 방지하기 위해 2-FF Synchronizer 외에 Multi-bit signal을 동기화하는 방법에는 어떤 것들이 있는지 말씀해 주세요.** 💬 ## 최종 답안 ### CDC는 ">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css"><link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[Technical Interview #2] CDC - Metastability</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2026-04-28T12:48:55.902Z">2026년 4월 28일</time></div>
+<ul class="tags" aria-label="태그"><li><a href="../../?tag=Technical%20Interview">Technical Interview</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=Technical%20Interview">Technical Interview</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a href="../../post/Technical-Interview-1-Setup-Time-Violation/">[Technical Interview #1] Setup Time Violation</a></li><li><a aria-current="page" href="../../post/Technical-Interview-2-CDC-Metastability/">[Technical Interview #2] CDC - Metastability</a></li><li><a href="../../post/Technical-Interview-3-Digital-Logic-Circuit/">[Technical Interview #3] Digital Logic Circuit
+</a></li><li><a href="../../post/Technical-Interview-4-Computer-Structure/">[Technical Interview #4] Computer Structure</a></li><li><a href="../../post/Technical-Interview-5-Micro-electronics-MOSFET/">[Technical Interview #5] Micro electronics - MOSFET</a></li><li><a href="../../post/Technical-Interview-6-System-on-Chip/">[Technical Interview #6] System-on-Chip</a></li><li><a href="../../post/Technical-Interview-7-AI/">[Technical Interview #7] AI</a></li><li><a href="../../post/Technical-Interview-8-NPU/">[Technical Interview #8] NPU</a></li><li><a href="../../post/Technical-Interview-9-FPGA/">[Technical Interview #9] FPGA</a></li><li><a href="../../post/Technical-Interview-10-RTL/">[Technical Interview #10] RTL</a></li><li><a href="../../post/Technical-Interview-11-HW-SW-Co-design-Verification/">[Technical Interview #11] HW-SW Co-design / Verification</a></li></ol></details>
+<span class="series-pages">2/11 <a href="../../post/Technical-Interview-1-Setup-Time-Violation/" aria-label="시리즈 이전 글">‹</a> <a href="../../post/Technical-Interview-3-Digital-Logic-Circuit/" aria-label="시리즈 다음 글">›</a></span></div></section>
+<img class="article-cover" src="../../media/05ef61e81a97148324a75171.png" alt="" decoding="async">
+<aside class="toc"><details><summary>목차</summary><ul><li data-level="1"><a href="#%E2%9D%93">❓</a></li><li data-level="1"><a href="#%F0%9F%92%AC">💬</a></li><li data-level="2"><a href="#%EC%B5%9C%EC%A2%85-%EB%8B%B5%EC%95%88">최종 답안</a></li><li data-level="3"><a href="#cdc%EB%8A%94">CDC는</a></li><li data-level="3"><a href="#metastability%EA%B0%80-%EB%B0%9C%EC%83%9D%ED%95%A0-%EC%88%98-%EC%9E%88%EC%9C%BC%EB%A9%B0">Metastability가 발생할 수 있으며,</a></li><li data-level="3"><a href="#%ED%8A%B9%ED%9E%88-multi-bit-signal%EC%97%90%EC%84%9C%EB%8A%94">특히 Multi-bit Signal에서는</a></li><li data-level="3"><a href="#%EC%B2%AB%EC%A7%B8-%EC%B9%B4%EC%9A%B4%ED%84%B0%EB%82%98-%ED%8F%AC%EC%9D%B8%ED%84%B0%EC%B2%98%EB%9F%BC-%EC%88%9C%EC%B0%A8%EC%A0%81%EC%9D%B8-%EA%B0%92%EC%9D%80-gray-code%EB%A1%9C">첫째, 카운터나 포인터처럼 순차적인 값은 Gray Code로</a></li><li data-level="3"><a href="#%EB%91%98%EC%A7%B8-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%A0%84%EC%86%A1-%EB%B9%88%EB%8F%84%EA%B0%80-%EB%82%AE%EC%9D%84-%EB%95%8C%EB%8A%94-req%EC%99%80-ack-%EC%8B%A0%ED%98%B8%EB%A5%BC-%EC%A3%BC%EA%B3%A0%EB%B0%9B%EB%8A%94-handshake">둘째, 데이터 전송 빈도가 낮을 때는 REQ와 ACK 신호를 주고받는 Handshake</a></li><li data-level="3"><a href="#%EC%85%8B%EC%A7%B8-%EB%8C%80%EC%9A%A9%EB%9F%89-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%8A%A4%ED%8A%B8%EB%A6%BC%EC%9D%98-%EA%B2%BD%EC%9A%B0-asynchronous-fifo">셋째, 대용량 데이터 스트림의 경우 Asynchronous FIFO</a></li><li data-level="2"><a href="#%EB%B2%88%EC%99%B8-1-cdc-%EB%B0%9C%EC%83%9D-%EC%83%81%ED%99%A9">번외 1. CDC 발생 상황</a></li><li data-level="2"><a href="#%EB%B2%88%EC%99%B8-2-mtbfmean-time-between-failures">번외 2. MTBF(Mean Time Between Failures)</a></li><li data-level="2"><a href="#%EB%B2%88%EC%99%B8-3-2-ff-synchronizer">번외 3. 2-FF Synchronizer</a></li></ul></details></aside>
+<div class="prose"><h2 id="❓">❓</h2>
+<ul>
+<li><strong>Clock Domain Crossing(CDC) 상황에서 발생할 수 있는 Metastability(메타스테이빌리티) 현상에 대해 설명하고,</strong></li>
+<li><strong>이를 방지하기 위해 2-FF Synchronizer 외에 Multi-bit signal을 동기화하는 방법에는 어떤 것들이 있는지 말씀해 주세요.</strong></li>
+</ul>
+<h2 id="💬">💬</h2>
+<blockquote>
+<h3 id="최종-답안">최종 답안</h3>
+<h4 id="cdc는">CDC는</h4>
+<p>서로 다른 클럭 도메인 간 신호가 전달될 때 발생하는 현상입니다.</p>
+<p>이때 셋업/홀드 타임을 만족하지 못해 출력이 0과 1 사이의 불안정한 전압 레벨을 갖는</p>
+<h4 id="metastability가-발생할-수-있으며"><strong>Metastability가 발생할 수 있으며,</strong></h4>
+<p>이는 시스템의 오동작과 데이터 부정합으로 이어집니다.</p>
+<h4 id="특히-multi-bit-signal에서는">특히 Multi-bit Signal에서는</h4>
+<p>각 비트 간의 스큐(Skew) 때문에 2-FF Synchronizer만으로는 데이터의 일관성을 보장할 수 없습니다.</p>
+<p>이를 해결하기 위해 데이터의 성격에 따라 세 가지 방식을 적용합니다.</p>
+<h4 id="첫째-카운터나-포인터처럼-순차적인-값은-gray-code로">첫째, 카운터나 포인터처럼 순차적인 값은 <strong>Gray Code</strong>로</h4>
+<p>인코딩하여 비트 변화를 최소화한 뒤 동기화합니다.</p>
+<h4 id="둘째-데이터-전송-빈도가-낮을-때는-req와-ack-신호를-주고받는-handshake">둘째, 데이터 전송 빈도가 낮을 때는 REQ와 ACK 신호를 주고받는 <strong>Handshake</strong></h4>
+<p><strong>프로토콜</strong>을 사용하여 데이터가 확실히 래치될 때까지 유지합니다.</p>
+<h4 id="셋째-대용량-데이터-스트림의-경우-asynchronous-fifo">셋째, 대용량 데이터 스트림의 경우 <strong>Asynchronous FIFO</strong></h4>
+<p>를 사용합니다.</p>
+<p>내부적으로 Gray Code 포인터와 듀얼 포트 메모리를 활용하여 가장 안전하고 고속으로 데이터를 전달합니다.</p>
+<p>입사 후에도 이러한 CDC 이슈를 설계 초기 단계부터 고려하여 시스템의 <strong>MTBF를 극대화하는 신뢰성 있는 설계</strong>를 하겠습니다.</p>
+</blockquote>
+<p><img src="../../media/05ef61e81a97148324a75171.png" alt="" loading="lazy" decoding="async" /></p>
+<h3 id="번외-1-cdc-발생-상황">번외 1. CDC 발생 상황</h3>
+<ol>
+<li>느린 클럭에서 빠른 클럭으로 제어 신호를 전달할 때</li>
+<li>Asynchronous Interface로 IP 블록 간 데이터를 전송할 때</li>
+<li>서로 다른 PLL 기반 클럭 간 제어 신호를 교환할 때</li>
+<li>SoC 상의 CPU와 주변 장치 인터페이스 간의 데이터 송수신할 때</li>
+</ol>
+<h3 id="번외-2-mtbfmean-time-between-failures">번외 2. MTBF(Mean Time Between Failures)</h3>
+<ul>
+<li>평균 고장 간격: 시스템이 평균적으로 얼마나 오래 버그 없이 동작할 수 있는지</li>
+<li>Metastability가 실제 시스템에서 얼마나 드물게 발생하는지를 나타내는 지표</li>
+</ul>
+<h3 id="번외-3-2-ff-synchronizer">번외 3. 2-FF Synchronizer</h3>
+<p><img src="../../media/b4c6a43127bb53473de7086a.png" alt="" loading="lazy" decoding="async" /></p>
+<ul>
+<li>
+<p>Single Bit 신호(보통 제어 신호)</p>
+</li>
+<li>
+<p>첫 번째 FF1</p>
+<ul>
+<li>송신 클럭 도메인의 데이터 신호를</li>
+<li>수신 클럭의 첫 번째 엣지에서 입력받음.</li>
+<li>불안정하더라도 수신 클럭 한 주기 내에 0, 1로 됨.</li>
+</ul>
+</li>
+<li>
+<p>두 번째 FF2</p>
+<ul>
+<li>FF1의 출력 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mrow><mi>m</mi><mi>s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">D_{ms}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">m</span><span class="mord mathnormal mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em"><span></span></span></span></span></span></span></span></span></span></eq>가 안정된 후에</li>
+<li>그 다음 수신 클럭의 엣지에서 입력받음.</li>
+<li>이 값은 안정적이고 동기화된 신호일 확률이 높음.</li>
+</ul>
+</li>
+<li>
+<p><strong>!!빠른 클럭 to 느린 클럭!!</strong></p>
+<ul>
+<li>그냥 동기화만 하면 위험</li>
+</ul>
+<ol>
+<li>Pulse Stretching: Pulse 늘려서 데이터 유지시켜주기</li>
+<li>Handshake: REQ → sync → ACK → sync</li>
+</ol>
+</li>
+<li>
+<p>모든 CDC를 Handshake, FIFO 같은 고급 CDC로 X → Overhead 커짐.</p>
+<ul>
+<li>enable, flag 이런 건 N-FF 쓰기</li>
+</ul>
+</li>
+</ul>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/Technical-Interview-2-CDC-Metastability">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

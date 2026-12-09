@@ -1,0 +1,13 @@
+{
+  "slug": "Technical-Interview-6-System-on-Chip",
+  "title": "[Technical Interview #6] System-on-Chip",
+  "date": "2026-05-15T09:05:38.275Z",
+  "originalUrl": "https://velog.io/@oerreo/Technical-Interview-6-System-on-Chip",
+  "series": "Technical Interview",
+  "tags": [
+    "Technical Interview"
+  ],
+  "thumbnail": "",
+  "markdown": "## 1) 시스템 반도체란?\n\n- 시스템 반도체는 연산, 제어, 신호 처리 등 특정 기능을 수행하는 비메모리 반도체입니다.\n- CPU, GPU, NPU, MCU 등이 있습니다.\n\n## 2) 메모리 반도체와 시스템 반도체의 차이는?\n\n- 데이터를 읽고 쓰고 저장하는 메모리 반도체와 달리 시스템 반도체는 그 데이터를 처리하거나 제어합니다.\n- 메모리 반도체에는 DRAM, NAND Flash, HBM 등이 있습니다.\n\n## 3) SoC란?\n\n- SoC는 CPU, 메모리 인터페이스, Bus, Peripheral, Accelerator 등을 하나의 칩에 통합한 시스템 반도체를 말합니다.\n- 복잡한 시스템을 작은 면적과 낮은 전력으로 구현할 수 있습니다.\n\n## 4) IP란? 왜 중요한가?\n\n- IP는 재사용 가능한 설계 블록을 말합니다. CPU core, Memory controller, AXI interconnect, Peripheral 등이 있습니다.\n- 검증된 IP를 사용하면 IP 개발과 검증에 걸리는 시간을 아낄 수 있습니다.\n\n## 5) ASIC과 FPGA의 차이는?\n\n- ASIC은 특정 목적에 맞게 제작되는 고정된 회로의 칩이고, FPGA는 사용자가 원하는 회로를 재구성할 수 있습니다.\n- ASIC은 성능, 전력, 면적에서 유리하지만 비용이 많이 들어, 개발 유연성과 검증, 프로토타이핑에 유리한 FPGA를 활용합니다.\n\n## 6) Front-end 설계와 Back-end 설계의 차이는?\n\n- 프론트엔드 설계는 RTL 설계, 기능 검증, 합성 전까지의 논리 설계 중심 단계이고, 백엔드 설계는 P&R, STA 등 물리적인 조건에서 실제 칩이 정상적으로 동작하는지 점검하는 단계입니다.\n\n## 7) RTL 설계는 반도체 개발에서 어떤 단계인가?\n\n- RTL 설계는 하드웨어 동작을 Register와 Combinational logic 수준에서 HDL 언어로 기술하는 단계입니다.\n- 실제 하드웨어 구조를 결정하고, synthesis를 통해 gate-level netlist로 변환됩니다.\n\n## 8) Verification이 왜 중요?\n\n- Verification은 설계가 Spec대로 동작하는 지 확인하는 것입니다.\n- 주문형 반도체 ASIC은 수정하려면 비용이 매우 많이 들기에 tape-out 전에 오류를 최대한 찾아내야 합니다.\n\n## 9) PPA란?\n\n- PPA는 Power, Performance, Area로 반도체 설계의 핵심 지표입니다. 보통 성능과 전력, 면적은 trade-off 관계를 가집니다.\n- 이때, 요구 성능을 만족하면서 전력과 면적을 최소화하는 최적점을 찾아내는 것이 중요합니다.\n\n## 10) Foundry와 Fabless의 차이는?\n\n- 팹리스는 반도체 칩을 설계하고, 파운드리는 설계된 칩을 실제 공정에서 제조합니다.",
+  "html": ""
+}

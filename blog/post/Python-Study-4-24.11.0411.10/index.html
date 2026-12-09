@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[Python Study #5] 24.11.04~11.10 | oerreo.log</title><meta name="description" content="객체 지향 프로그래밍 실습 가변 타입 객체 한 번 생성한 인스턴스의 속성 변경 가능 리스트, 딕셔너리, 직접 작성한 클래스 불변 타입 객체 한 번 생성한 인스턴스의 속성 변경 불가 bool, int, float, tuple, str 절차 지향 프로그래밍 프로그램 안에서 서로 관련된 동작들만을 묶어서 관리 (객체 지향은 데이터도 묶음) | ">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[Python Study #5] 24.11.04~11.10</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2024-11-11T01:36:57.144Z">2024년 11월 11일</time></div>
+</header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=Study%20-%20Python%20Data%20Analysis">Study - Python Data Analysis</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a href="../../post/Python-Study1-24.10.713/">[Python Study #1] 24.10.07~27</a></li><li><a href="../../post/Python-Study-2-24.10.1420/">[Python Study #2] 24.10.07~27</a></li><li><a href="../../post/Python-Study-3-24.10.2811.03/">[Python Study #3] 24.10.28~11.03</a></li><li><a href="../../post/Python-Study-3-24.11.0411.10/">[Python Study #4] 24.11.04~11.10</a></li><li><a aria-current="page" href="../../post/Python-Study-4-24.11.0411.10/">[Python Study #5] 24.11.04~11.10</a></li><li><a href="../../post/Python-Study-5-24.11.1111.17/">[Python Study #6] 24.11.11~11.17</a></li><li><a href="../../post/DA-Study-1-24.11.1111.17/">[DA Study #1] 24.11.11~11.17</a></li><li><a href="../../post/DA-Study-2-24.11.1811.24/">[DA Study #2] 24.11.18~11.24</a></li><li><a href="../../post/DA-Study-3-24.11.2512.01/">[DA Study #3] 24.11.25~12.01</a></li></ol></details>
+<span class="series-pages">5/9 <a href="../../post/Python-Study-3-24.11.0411.10/" aria-label="시리즈 이전 글">‹</a> <a href="../../post/Python-Study-5-24.11.1111.17/" aria-label="시리즈 다음 글">›</a></span></div></section>
+
+<aside class="toc"><details><summary>목차</summary><ul><li data-level="2"><a href="#%EA%B0%9D%EC%B2%B4-%EC%A7%80%ED%96%A5-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D-%EC%8B%A4%EC%8A%B5">객체 지향 프로그래밍 실습</a></li><li data-level="2"><a href="#%ED%8C%8C%EC%9D%B4%EC%8D%AC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8">파이썬 프로그래밍 프로젝트</a></li><li data-level="3"><a href="#%ED%98%B9%EC%8B%9C-%EC%8B%9C%EA%B0%84%EC%9D%B4-%EC%96%B4%EB%96%BB%EA%B2%8C-%EB%90%98%EB%82%98%EC%9A%94">혹시… 시간이 어떻게 되나요?</a></li><li data-level="3"><a href="#%EC%8A%A4%ED%86%B1%EC%9B%8C%EC%B9%98-%EB%A7%8C%EB%93%A4%EA%B8%B0">스톱워치 만들기</a></li><li data-level="3"><a href="#%EC%8B%9C%EA%B3%84-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8">시계 프로그램</a></li><li data-level="2"><a href="#%EC%BB%B4%ED%93%A8%ED%84%B0-%EB%93%A4%EC%97%AC%EB%8B%A4%EB%B3%B4%EA%B8%B0">컴퓨터 들여다보기</a></li><li data-level="2"><a href="#%EB%85%BC%EB%A6%AC-%EC%97%B0%EC%82%B0%EA%B3%BC-%ED%9A%8C%EB%A1%9C-%EC%84%A4%EA%B3%84-%EA%B8%B0%EC%B4%88">논리 연산과 회로 설계 기초</a></li></ul></details></aside>
+<div class="prose"><h3 id="객체-지향-프로그래밍-실습">객체 지향 프로그래밍 실습</h3>
+<ul>
+<li>
+<p>가변 타입 객체</p>
+<ul>
+<li>한 번 생성한 인스턴스의 속성 변경 가능</li>
+<li>리스트, 딕셔너리, 직접 작성한 클래스</li>
+</ul>
+</li>
+<li>
+<p>불변 타입 객체</p>
+<ul>
+<li>한 번 생성한 인스턴스의 속성 변경 불가</li>
+<li>bool, int, float, tuple, str</li>
+</ul>
+</li>
+<li>
+<p>절차 지향 프로그래밍</p>
+<ul>
+<li>프로그램 안에서 서로 관련된 동작들만을 묶어서 관리</li>
+<li>(객체 지향은 데이터도 묶음)</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th><strong>절차 지향 프로그래밍</strong></th>
+<th><strong>객체 지향 프로그래밍</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>프로그램을 만들 때 데이터와 함수를 합칠 수 없다.</strong></td>
+<td><strong>프로그램을 만들 때 데이터와 함수를 합칠 수 있다.</strong></td>
+</tr>
+<tr>
+<td><strong>프로그램을 명령어들을 순서대로 실행하는 것으로 본다.</strong></td>
+<td><strong>프로그램을 객체들이 순서대로 소통하는 과정으로 본다.</strong></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>유용한 함수들</p>
+<ul>
+<li>max, min, sum</li>
+<li>ternary expression
+<ul>
+<li><code>condition_string = "nice" if condition else "not nice”</code></li>
+</ul>
+</li>
+<li>list comprehension
+<ul>
+<li><code>squares = [x**2 for x in int_list]</code></li>
+</ul>
+</li>
+<li>zfill
+<ul>
+<li>문자열을 최소 몇 자리 이상을 가진 문자열로 변환</li>
+<li>모자란 부분은 왼쪽에 “0”을 채워줌.</li>
+<li><code>print("1".zfill(6))</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>모듈 module</p>
+<ul>
+<li><code>from 모듈의 이름 import 불러올 변수/함수/클래스 이름</code></li>
+</ul>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">from</span><span style="color:#D6DEEB"> calculator </span><span style="color:#C792EA;font-style:italic">import</span><span style="color:#C5E478"> sum</span><span style="color:#D6DEEB">, difference, product, square</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">from</span><span style="color:#D6DEEB"> calculator </span><span style="color:#C792EA;font-style:italic">import</span><span style="color:#C792EA"> *</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">from</span><span style="color:#D6DEEB"> random </span><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> randint</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 1 &lt;= N &lt;= 20를 만족하는 랜덤한 정수(난수) N을 리턴한다.</span></span>
+<span class="line"><span style="color:#D6DEEB">x </span><span style="color:#C792EA">=</span><span style="color:#B2CCD6"> randint</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">1</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 20</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">x</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">from</span><span style="color:#D6DEEB"> random </span><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> uniform</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 0 &lt;= N &lt;= 1을 만족하는 랜덤한 소수(난수) N을 리턴한다.</span></span>
+<span class="line"><span style="color:#D6DEEB">x </span><span style="color:#C792EA">=</span><span style="color:#B2CCD6"> uniform</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">0</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 1</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">x</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span></code></pre>
+</li>
+<li>
+<p>메뉴 만들기</p>
+</li>
+</ul>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">class</span><span style="color:#FFCB8B"> MenuItem</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">    # 음식 메뉴를 나타내는 클래스</span></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#C5E478"> __init__</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">self</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">name</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">price</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">        # 여기에 코드를 작성하세요</span></span>
+<span class="line"><span style="color:#8EACE3">        self</span><span style="color:#D6DEEB">.name </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> name</span></span>
+<span class="line"><span style="color:#8EACE3">        self</span><span style="color:#D6DEEB">.price </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> price</span></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#C5E478"> __str__</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">self</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">        # 여기에 코드를 작성하세요</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        return</span><span style="color:#D6DEEB">(</span><span style="color:#C792EA">f</span><span style="color:#ECC48D">'</span><span style="color:#82AAFF">{</span><span style="color:#8EACE3">self</span><span style="color:#D6DEEB">.name</span><span style="color:#82AAFF">}</span><span style="color:#ECC48D"> 가격: </span><span style="color:#82AAFF">{</span><span style="color:#8EACE3">self</span><span style="color:#D6DEEB">.price</span><span style="color:#82AAFF">}</span><span style="color:#ECC48D">'</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 메뉴 인스턴스 생성</span></span>
+<span class="line"><span style="color:#D6DEEB">burger </span><span style="color:#C792EA">=</span><span style="color:#B2CCD6"> MenuItem</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">햄버거</span><span style="color:#D9F5DD">"</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 4000</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">coke </span><span style="color:#C792EA">=</span><span style="color:#B2CCD6"> MenuItem</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">콜라</span><span style="color:#D9F5DD">"</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 1500</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">fries </span><span style="color:#C792EA">=</span><span style="color:#B2CCD6"> MenuItem</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">후렌치 후라이</span><span style="color:#D9F5DD">"</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 1500</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 메뉴 인스턴스 출력</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">burger</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">coke</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">fries</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>속성이 없는 계산기</li>
+</ul>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">class</span><span style="color:#FFCB8B"> SimpleCalculator</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">    # 계산기 클래스</span></span>
+<span class="line"><span style="color:#C5E478">    @staticmethod</span></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#82AAFF;font-style:italic"> add</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">first_number</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">second_number</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">        # 파라미터로 받는 두 숫자의 합을 리턴한다</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        return</span><span style="color:#D6DEEB"> first_number </span><span style="color:#C792EA">+</span><span style="color:#D6DEEB"> second_number</span></span>
+<span class="line"><span style="color:#D6DEEB">    </span></span>
+<span class="line"><span style="color:#C5E478">    @staticmethod</span></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#82AAFF;font-style:italic"> subtract</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">first_number</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">second_number</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">        # 첫 번째 파라미터에서 두 번째 파라미터를 뺀 값을 리턴한다</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        return</span><span style="color:#D6DEEB"> first_number </span><span style="color:#C792EA">-</span><span style="color:#D6DEEB"> second_number</span></span>
+<span class="line"><span style="color:#D6DEEB">        </span></span>
+<span class="line"><span style="color:#C5E478">    @staticmethod</span></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#82AAFF;font-style:italic"> multiply</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">first_number</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">second_number</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">        # 파라미터로 받는 두 숫자의 곱을 리턴한다</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        return</span><span style="color:#D6DEEB"> first_number </span><span style="color:#C792EA">*</span><span style="color:#D6DEEB"> second_number</span></span>
+<span class="line"><span style="color:#D6DEEB">        </span></span>
+<span class="line"><span style="color:#C5E478">    @staticmethod</span></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#82AAFF;font-style:italic"> divide</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">first_number</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">second_number</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">        # 첫 번째 파라미터를 두 번째 파라미터로 나눈 값을 리턴한다</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        return</span><span style="color:#D6DEEB"> first_number </span><span style="color:#C792EA">/</span><span style="color:#D6DEEB"> second_number</span></span>
+<span class="line"><span style="color:#D6DEEB">    </span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 계산기 인스턴스 생성</span></span>
+<span class="line"><span style="color:#D6DEEB">calculator </span><span style="color:#C792EA">=</span><span style="color:#B2CCD6"> SimpleCalculator</span><span style="color:#D6DEEB">()</span></span>
+<span class="line"><span style="color:#D6DEEB">    </span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 계산기 연산 호출</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">calculator.</span><span style="color:#B2CCD6">add</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">4</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 5</span><span style="color:#D6DEEB">))</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">calculator.</span><span style="color:#B2CCD6">subtract</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">4</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 5</span><span style="color:#D6DEEB">))</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">calculator.</span><span style="color:#B2CCD6">multiply</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">4</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 5</span><span style="color:#D6DEEB">))</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">calculator.</span><span style="color:#B2CCD6">divide</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">4</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 5</span><span style="color:#D6DEEB">))</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>게임 캐릭터 만들기</li>
+</ul>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">class</span><span style="color:#FFCB8B"> GameCharacter</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">    # 게임 캐릭터 클래스</span></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#C5E478"> __init__</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">self</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">name</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">hp</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">power</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">        # 게임 캐릭터는 속성으로 이름, hp, 공격력을 갖는다</span></span>
+<span class="line"><span style="color:#8EACE3">        self</span><span style="color:#D6DEEB">.name </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> name</span></span>
+<span class="line"><span style="color:#8EACE3">        self</span><span style="color:#D6DEEB">.hp </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> hp</span></span>
+<span class="line"><span style="color:#8EACE3">        self</span><span style="color:#D6DEEB">.power </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> power</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#82AAFF;font-style:italic"> is_alive</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">self</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">        # 게임 캐릭터가 살아있는지(체력이 0이 넘는지) 확인하는 메소드</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        return</span><span style="color:#8EACE3"> self</span><span style="color:#D6DEEB">.hp </span><span style="color:#C792EA">&gt;</span><span style="color:#F78C6C"> 0</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#82AAFF;font-style:italic"> get_attacked</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">self</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">damage</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#D9F5DD">        """</span></span>
+<span class="line"><span style="color:#ECC48D">        게임 캐릭터가 살아있으면 공격한 캐릭터의 공격력만큼 체력을 깎는 메소드</span></span>
+<span class="line"><span style="color:#ECC48D">        조건:    </span></span>
+<span class="line"><span style="color:#ECC48D">            1. 이미 캐릭터가 죽었으면 죽었다는 메시지를 출력한다</span></span>
+<span class="line"><span style="color:#ECC48D">            2. 남은 체력보다 공격력이 더 크면 체력은 0이 된다</span></span>
+<span class="line"><span style="color:#D9F5DD">        """</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        if</span><span style="color:#8EACE3"> self</span><span style="color:#D6DEEB">.</span><span style="color:#B2CCD6">is_alive</span><span style="color:#D6DEEB">():</span></span>
+<span class="line"><span style="color:#8EACE3">            self</span><span style="color:#D6DEEB">.hp </span><span style="color:#C792EA">=</span><span style="color:#8EACE3"> self</span><span style="color:#D6DEEB">.hp </span><span style="color:#C792EA">-</span><span style="color:#D6DEEB"> damage </span><span style="color:#C792EA;font-style:italic">if</span><span style="color:#8EACE3"> self</span><span style="color:#D6DEEB">.hp </span><span style="color:#C792EA">&gt;=</span><span style="color:#D6DEEB"> damage </span><span style="color:#C792EA;font-style:italic">else</span><span style="color:#F78C6C"> 0</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        else</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#C5E478">            print</span><span style="color:#D6DEEB">(</span><span style="color:#C792EA">f</span><span style="color:#ECC48D">'</span><span style="color:#82AAFF">{</span><span style="color:#8EACE3">self</span><span style="color:#82AAFF">.name}</span><span style="color:#ECC48D">님은 이미 죽었습니다.'</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#82AAFF;font-style:italic"> attack</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">self</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">other_character</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">        # 게임 캐릭터가 살아있으면 파라미터로 받은 다른 캐릭터의 체력을 자신의 공격력만큼 깎는다</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        if</span><span style="color:#8EACE3"> self</span><span style="color:#D6DEEB">.</span><span style="color:#B2CCD6">is_alive</span><span style="color:#D6DEEB">():</span></span>
+<span class="line"><span style="color:#D6DEEB">            other_character.</span><span style="color:#B2CCD6">get_attacked</span><span style="color:#D6DEEB">(</span><span style="color:#8EACE3">self</span><span style="color:#82AAFF">.power</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#C5E478"> __str__</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">self</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">        # 게임 캐릭터의 의미있는 정보를 포함한 문자열을 리턴한다</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        return</span><span style="color:#C792EA"> f</span><span style="color:#ECC48D">'</span><span style="color:#82AAFF">{</span><span style="color:#8EACE3">self</span><span style="color:#D6DEEB">.name</span><span style="color:#82AAFF">}</span><span style="color:#ECC48D">님의 hp는 </span><span style="color:#82AAFF">{</span><span style="color:#8EACE3">self</span><span style="color:#D6DEEB">.hp</span><span style="color:#82AAFF">}</span><span style="color:#ECC48D">만큼 남았습니다.'</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 게임 캐릭터 인스턴스 생성                        </span></span>
+<span class="line"><span style="color:#D6DEEB">character_1 </span><span style="color:#C792EA">=</span><span style="color:#B2CCD6"> GameCharacter</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">Ww영훈전사wW</span><span style="color:#D9F5DD">"</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 200</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 30</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">character_2 </span><span style="color:#C792EA">=</span><span style="color:#B2CCD6"> GameCharacter</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">Xx지웅최고xX</span><span style="color:#D9F5DD">"</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 100</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 50</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 게임 캐릭터 인스턴스들 서로 공격</span></span>
+<span class="line"><span style="color:#D6DEEB">character_1.</span><span style="color:#B2CCD6">attack</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">character_2</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">character_2.</span><span style="color:#B2CCD6">attack</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">character_1</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">character_2.</span><span style="color:#B2CCD6">attack</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">character_1</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">character_2.</span><span style="color:#B2CCD6">attack</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">character_1</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">character_2.</span><span style="color:#B2CCD6">attack</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">character_1</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">character_2.</span><span style="color:#B2CCD6">attack</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">character_1</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 게임 캐릭터 인스턴스 출력</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">character_1</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">character_2</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>블로그 유저 만들기</li>
+</ul>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">class</span><span style="color:#FFCB8B"> Post</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">    # 게시글 클래스</span></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#C5E478"> __init__</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">self</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">date</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">content</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">        # 게시글은 속성으로 작성 날짜와 내용을 갖는다</span></span>
+<span class="line"><span style="color:#8EACE3">        self</span><span style="color:#D6DEEB">.date </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> date</span></span>
+<span class="line"><span style="color:#8EACE3">        self</span><span style="color:#D6DEEB">.content </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> content</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#C5E478"> __str__</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">self</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">        # 게시글의 정보를 문자열로 리턴하는 메소드</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        return</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">작성 날짜: </span><span style="color:#82AAFF">{}</span><span style="color:#F78C6C">\n</span><span style="color:#ECC48D">내용: </span><span style="color:#82AAFF">{}</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">.</span><span style="color:#B2CCD6">format</span><span style="color:#D6DEEB">(</span><span style="color:#8EACE3">self</span><span style="color:#82AAFF">.date</span><span style="color:#D9F5DD">,</span><span style="color:#8EACE3"> self</span><span style="color:#82AAFF">.content</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">    </span></span>
+<span class="line"><span style="color:#D6DEEB">    </span></span>
+<span class="line"><span style="color:#C792EA">class</span><span style="color:#FFCB8B"> BlogUser</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">    # 블로그 유저 클래스</span></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#C5E478"> __init__</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">self</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">name</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#D9F5DD">        """</span></span>
+<span class="line"><span style="color:#ECC48D">        블로그 유저는 속성으로 이름, 게시글들을 갖는다</span></span>
+<span class="line"><span style="color:#ECC48D">        posts는 빈 배열로 초기화한다</span></span>
+<span class="line"><span style="color:#D9F5DD">        """</span></span>
+<span class="line"><span style="color:#8EACE3">        self</span><span style="color:#D6DEEB">.name </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> name</span></span>
+<span class="line"><span style="color:#8EACE3">        self</span><span style="color:#D6DEEB">.posts </span><span style="color:#C792EA">=</span><span style="color:#D9F5DD"> []</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#82AAFF;font-style:italic"> add_post</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">self</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">date</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">content</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">        # 새로운 게시글 추가</span></span>
+<span class="line"><span style="color:#8EACE3">        self</span><span style="color:#D6DEEB">.posts.</span><span style="color:#B2CCD6">append</span><span style="color:#D6DEEB">(</span><span style="color:#B2CCD6">Post</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">date</span><span style="color:#D9F5DD">,</span><span style="color:#82AAFF">content</span><span style="color:#D6DEEB">))</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#82AAFF;font-style:italic"> show_all_posts</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">self</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">        # 블로그 유저의 모든 게시글 출력</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        for</span><span style="color:#D6DEEB"> post </span><span style="color:#C792EA;font-style:italic">in</span><span style="color:#8EACE3"> self</span><span style="color:#D6DEEB">.posts:</span></span>
+<span class="line"><span style="color:#C5E478">            print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">post</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#C5E478"> __str__</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">self</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">        # 간단한 인사와 이름을 문자열로 리턴</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        return</span><span style="color:#C792EA"> f</span><span style="color:#ECC48D">'안녕하세요 </span><span style="color:#82AAFF">{</span><span style="color:#8EACE3">self</span><span style="color:#D6DEEB">.name</span><span style="color:#82AAFF">}</span><span style="color:#ECC48D">입니다.</span><span style="color:#F78C6C">\n</span><span style="color:#ECC48D">'</span></span>
+<span class="line"><span style="color:#D6DEEB">    </span></span>
+<span class="line"><span style="color:#D6DEEB">    </span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 블로그 유저 인스턴스 생성</span></span>
+<span class="line"><span style="color:#D6DEEB">blog_user_1 </span><span style="color:#C792EA">=</span><span style="color:#B2CCD6"> BlogUser</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">성태호</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 블로그 유저 인스턴스 출력(인사, 이름)</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">blog_user_1</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 블로그 유저 게시글 2개 추가</span></span>
+<span class="line"><span style="color:#D6DEEB">blog_user_1.</span><span style="color:#B2CCD6">add_post</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">2019년 8월 30일</span><span style="color:#D9F5DD">"</span><span style="color:#D9F5DD">,</span><span style="color:#D9F5DD"> """</span></span>
+<span class="line"><span style="color:#ECC48D">오늘은 내 생일이었다.</span></span>
+<span class="line"><span style="color:#ECC48D">많은 사람들이 축하해줬다.</span></span>
+<span class="line"><span style="color:#ECC48D">행복했다.</span></span>
+<span class="line"><span style="color:#D9F5DD">"""</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">blog_user_1.</span><span style="color:#B2CCD6">add_post</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">2019년 8월 31일</span><span style="color:#D9F5DD">"</span><span style="color:#D9F5DD">,</span><span style="color:#D9F5DD"> """</span></span>
+<span class="line"><span style="color:#ECC48D">재밌는 코딩 교육 사이트를 찾았다.</span></span>
+<span class="line"><span style="color:#ECC48D">코드잇이란 곳인데 최고다.</span></span>
+<span class="line"><span style="color:#ECC48D">같이 공부하실 분들은 www.codeit.kr로 오세요!</span></span>
+<span class="line"><span style="color:#D9F5DD">"""</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 블로그 유저의 모든 게시글 출력</span></span>
+<span class="line"><span style="color:#D6DEEB">blog_user_1.</span><span style="color:#B2CCD6">show_all_posts</span><span style="color:#D6DEEB">()</span></span>
+<span class="line"></span></code></pre>
+<h3 id="파이썬-프로그래밍-프로젝트">파이썬 프로그래밍 프로젝트</h3>
+<h4 id="혹시-시간이-어떻게-되나요">혹시… 시간이 어떻게 되나요?</h4>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">class</span><span style="color:#FFCB8B"> Clock</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#C5E478"> __init__</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">self</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">hour</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">minute</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">second</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#8EACE3">        self</span><span style="color:#D6DEEB">.hour </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> hour</span></span>
+<span class="line"><span style="color:#8EACE3">        self</span><span style="color:#D6DEEB">.minute </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> minute</span></span>
+<span class="line"><span style="color:#8EACE3">        self</span><span style="color:#D6DEEB">.second </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> second</span></span>
+<span class="line"><span style="color:#D6DEEB">    </span></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#82AAFF;font-style:italic"> tick</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">self</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#8EACE3">        self</span><span style="color:#D6DEEB">.second </span><span style="color:#C792EA">+=</span><span style="color:#F78C6C"> 1</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        if</span><span style="color:#8EACE3"> self</span><span style="color:#D6DEEB">.second </span><span style="color:#C792EA">==</span><span style="color:#F78C6C"> 60</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#8EACE3">            self</span><span style="color:#D6DEEB">.second </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 0</span></span>
+<span class="line"><span style="color:#8EACE3">            self</span><span style="color:#D6DEEB">.minute </span><span style="color:#C792EA">+=</span><span style="color:#F78C6C"> 1</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        if</span><span style="color:#8EACE3"> self</span><span style="color:#D6DEEB">.minute </span><span style="color:#C792EA">==</span><span style="color:#F78C6C"> 60</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#8EACE3">            self</span><span style="color:#D6DEEB">.minute </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 0</span></span>
+<span class="line"><span style="color:#8EACE3">            self</span><span style="color:#D6DEEB">.hour </span><span style="color:#C792EA">+=</span><span style="color:#F78C6C"> 1</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        if</span><span style="color:#8EACE3"> self</span><span style="color:#D6DEEB">.hour </span><span style="color:#C792EA">==</span><span style="color:#F78C6C"> 24</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#8EACE3">            self</span><span style="color:#D6DEEB">.hour </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 0</span></span>
+<span class="line"><span style="color:#D6DEEB">        </span></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#C5E478"> set</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">self</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">hour</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">minute</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">second</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#8EACE3">        self</span><span style="color:#D6DEEB">.hour </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> hour</span></span>
+<span class="line"><span style="color:#8EACE3">        self</span><span style="color:#D6DEEB">.minute </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> minute</span></span>
+<span class="line"><span style="color:#8EACE3">        self</span><span style="color:#D6DEEB">.second </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> second</span></span>
+<span class="line"><span style="color:#D6DEEB">        </span></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#C5E478"> __str__</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">self</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        return</span><span style="color:#C792EA"> f</span><span style="color:#ECC48D">'</span><span style="color:#82AAFF">{</span><span style="color:#C5E478">str</span><span style="color:#D6DEEB">(</span><span style="color:#8EACE3">self</span><span style="color:#82AAFF">.hour</span><span style="color:#D6DEEB">).</span><span style="color:#B2CCD6">zfill</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">2</span><span style="color:#D6DEEB">)</span><span style="color:#82AAFF">}</span><span style="color:#ECC48D">:</span><span style="color:#82AAFF">{</span><span style="color:#C5E478">str</span><span style="color:#D6DEEB">(</span><span style="color:#8EACE3">self</span><span style="color:#82AAFF">.minute</span><span style="color:#D6DEEB">).</span><span style="color:#B2CCD6">zfill</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">2</span><span style="color:#D6DEEB">)</span><span style="color:#82AAFF">}</span><span style="color:#ECC48D">:</span><span style="color:#82AAFF">{</span><span style="color:#C5E478">str</span><span style="color:#D6DEEB">(</span><span style="color:#8EACE3">self</span><span style="color:#82AAFF">.second</span><span style="color:#D6DEEB">).</span><span style="color:#B2CCD6">zfill</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">2</span><span style="color:#D6DEEB">)</span><span style="color:#82AAFF">}</span><span style="color:#ECC48D">'</span></span>
+<span class="line"><span style="color:#D6DEEB">        </span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 1시 30분 48초인 시계 인스턴스 생성</span></span>
+<span class="line"><span style="color:#D6DEEB">clock </span><span style="color:#C792EA">=</span><span style="color:#B2CCD6"> Clock</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">1</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 30</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 48</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">    </span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 13초를 늘린다</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">for</span><span style="color:#D6DEEB"> i </span><span style="color:#C792EA;font-style:italic">in</span><span style="color:#C5E478"> range</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">13</span><span style="color:#D6DEEB">):</span></span>
+<span class="line"><span style="color:#D6DEEB">    clock.</span><span style="color:#B2CCD6">tick</span><span style="color:#D6DEEB">()</span></span>
+<span class="line"><span style="color:#D6DEEB">    </span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 시계의 현재 시간 출력</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">clock</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">    </span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 2시 3분 58초로 시계 세팅</span></span>
+<span class="line"><span style="color:#D6DEEB">clock.</span><span style="color:#B2CCD6">set</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">2</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 3</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 58</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">    </span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 5초를 늘린다</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">for</span><span style="color:#D6DEEB"> i </span><span style="color:#C792EA;font-style:italic">in</span><span style="color:#C5E478"> range</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">5</span><span style="color:#D6DEEB">):</span></span>
+<span class="line"><span style="color:#D6DEEB">    clock.</span><span style="color:#B2CCD6">tick</span><span style="color:#D6DEEB">()</span></span>
+<span class="line"><span style="color:#D6DEEB">    </span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 시계의 현재 시간 출력</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">clock</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">    </span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 23시 59분 57초로 세팅</span></span>
+<span class="line"><span style="color:#D6DEEB">clock.</span><span style="color:#B2CCD6">set</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">23</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 59</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 57</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">    </span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 5초를 늘린다</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">for</span><span style="color:#D6DEEB"> i </span><span style="color:#C792EA;font-style:italic">in</span><span style="color:#C5E478"> range</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">5</span><span style="color:#D6DEEB">):</span></span>
+<span class="line"><span style="color:#D6DEEB">    clock.</span><span style="color:#B2CCD6">tick</span><span style="color:#D6DEEB">()</span></span>
+<span class="line"><span style="color:#D6DEEB">    </span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 시계의 현재 시간 출력</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">clock</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span></code></pre>
+<h4 id="스톱워치-만들기">스톱워치 만들기</h4>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">class</span><span style="color:#FFCB8B"> Counter</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#D9F5DD">    """</span></span>
+<span class="line"><span style="color:#ECC48D">    시계 클래스의 시, 분, 초를 각각 나타내는데 사용될 카운터 클래스</span></span>
+<span class="line"><span style="color:#D9F5DD">    """</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#C5E478"> __init__</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">self</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">limit</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#D9F5DD">        """</span></span>
+<span class="line"><span style="color:#ECC48D">        인스턴스 변수 limit(최댓값), value(현재까지 카운트한 값)를 설정한다.</span></span>
+<span class="line"><span style="color:#ECC48D">        인스턴스를 생성할 때 인스턴스 변수 limit만 파라미터로 받고, value는 초깃값 0으로 설정한다.</span></span>
+<span class="line"><span style="color:#D9F5DD">        """</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">        # 여기에 코드를 작성하세요</span></span>
+<span class="line"><span style="color:#8EACE3">        self</span><span style="color:#D6DEEB">.limit </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> limit</span></span>
+<span class="line"><span style="color:#8EACE3">        self</span><span style="color:#D6DEEB">.value </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 0</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#C5E478"> set</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">self</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">new_value</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#D9F5DD">        """</span></span>
+<span class="line"><span style="color:#ECC48D">        파라미터가 0 이상, 최댓값 미만이면 value에 설정한다.</span></span>
+<span class="line"><span style="color:#ECC48D">        아닐 경우 value에 0을 설정한다.</span></span>
+<span class="line"><span style="color:#D9F5DD">        """</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">        # 여기에 코드를 작성하세요</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        if</span><span style="color:#D6DEEB"> new_value </span><span style="color:#C792EA">&gt;=</span><span style="color:#F78C6C"> 0</span><span style="color:#C792EA"> and</span><span style="color:#D6DEEB"> new_value </span><span style="color:#C792EA">&lt;</span><span style="color:#8EACE3"> self</span><span style="color:#D6DEEB">.limit:</span></span>
+<span class="line"><span style="color:#8EACE3">            self</span><span style="color:#D6DEEB">.value </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> new_value</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        else</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#8EACE3">            self</span><span style="color:#D6DEEB">.value </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 0</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#82AAFF;font-style:italic"> tick</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">self</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#D9F5DD">        """</span></span>
+<span class="line"><span style="color:#ECC48D">        value를 1 증가시킨다.</span></span>
+<span class="line"><span style="color:#ECC48D">        카운터의 값 value가 limit에 도달하면 value를 0으로 바꾼 뒤 True를 리턴한다.</span></span>
+<span class="line"><span style="color:#ECC48D">        value가 limit보다 작은 경우 False를 리턴한다.</span></span>
+<span class="line"><span style="color:#D9F5DD">        """</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">        # 여기에 코드를 작성하세요</span></span>
+<span class="line"><span style="color:#8EACE3">        self</span><span style="color:#D6DEEB">.value </span><span style="color:#C792EA">+=</span><span style="color:#F78C6C"> 1</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        if</span><span style="color:#8EACE3"> self</span><span style="color:#D6DEEB">.value </span><span style="color:#C792EA">==</span><span style="color:#8EACE3"> self</span><span style="color:#D6DEEB">.limit:</span></span>
+<span class="line"><span style="color:#8EACE3">            self</span><span style="color:#D6DEEB">.value </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 0</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">            return</span><span style="color:#FF5874"> False</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        else</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">            return</span><span style="color:#FF5874"> True</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#C5E478"> __str__</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">self</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#D9F5DD">        """</span></span>
+<span class="line"><span style="color:#ECC48D">        value를 최소 두 자릿수 이상의 문자열로 리턴한다. </span></span>
+<span class="line"><span style="color:#ECC48D">        일단 str 함수로 숫자형 변수인 value를 문자열로 변환하고 zfill 메소드를 호출한다. </span></span>
+<span class="line"><span style="color:#D9F5DD">        """</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        return</span><span style="color:#C5E478"> str</span><span style="color:#D6DEEB">(</span><span style="color:#8EACE3">self</span><span style="color:#82AAFF">.value</span><span style="color:#D6DEEB">).</span><span style="color:#B2CCD6">zfill</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">2</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">    </span></span>
+<span class="line"><span style="color:#D6DEEB">    </span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 최대 30까지 셀 수 있는 카운터 인스턴스 생성</span></span>
+<span class="line"><span style="color:#D6DEEB">counter </span><span style="color:#C792EA">=</span><span style="color:#B2CCD6"> Counter</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">30</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 0부터 5까지 센다</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">1부터 5까지 카운트하기</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">for</span><span style="color:#D6DEEB"> i </span><span style="color:#C792EA;font-style:italic">in</span><span style="color:#C5E478"> range</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">5</span><span style="color:#D6DEEB">):</span></span>
+<span class="line"><span style="color:#D6DEEB">    counter.</span><span style="color:#B2CCD6">tick</span><span style="color:#D6DEEB">()</span></span>
+<span class="line"><span style="color:#C5E478">    print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">counter</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 타이머 값을 0으로 바꾼다</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">카운터 값 0으로 설정하기</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">counter.</span><span style="color:#B2CCD6">set</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">counter</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 카운터 값 27로 설정</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">카운터 값 27로 설정하기</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">counter.</span><span style="color:#B2CCD6">set</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">27</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">counter</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 카운터 값이 30이 되면 0으로 바뀌는지 확인</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">카운터 값이 30이 되면 0으로 바뀝니다</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">for</span><span style="color:#D6DEEB"> i </span><span style="color:#C792EA;font-style:italic">in</span><span style="color:#C5E478"> range</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">5</span><span style="color:#D6DEEB">):</span></span>
+<span class="line"><span style="color:#D6DEEB">    counter.</span><span style="color:#B2CCD6">tick</span><span style="color:#D6DEEB">()</span></span>
+<span class="line"><span style="color:#C5E478">    print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">counter</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span></code></pre>
+<h4 id="시계-프로그램">시계 프로그램</h4>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">class</span><span style="color:#FFCB8B"> Counter</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#D9F5DD">    """</span></span>
+<span class="line"><span style="color:#ECC48D">    시계 클래스의 시,분,초를 각각 나타내는데 사용될 카운터 클래스</span></span>
+<span class="line"><span style="color:#D9F5DD">    """</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#C5E478"> __init__</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">self</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">limit</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#D9F5DD">        """</span></span>
+<span class="line"><span style="color:#ECC48D">        인스턴스 변수 limit(최댓값), value(현재까지 카운트한 값)을 설정한다.</span></span>
+<span class="line"><span style="color:#ECC48D">        인스턴스를 생성할 때 인스턴스 변수 limit만 파라미터로 받고, value는 초깃값 0으로 설정한다.</span></span>
+<span class="line"><span style="color:#D9F5DD">        """</span><span style="color:#D6DEEB">    </span></span>
+<span class="line"><span style="color:#8EACE3">        self</span><span style="color:#D6DEEB">.limit </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> limit</span></span>
+<span class="line"><span style="color:#8EACE3">        self</span><span style="color:#D6DEEB">.value </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 0</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#C5E478"> set</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">self</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">new_value</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#D9F5DD">        """</span></span>
+<span class="line"><span style="color:#ECC48D">        파라미터가 0 이상, 최댓값 미만이면 value에 설정한다.</span></span>
+<span class="line"><span style="color:#ECC48D">        아닐 경우 value에 0을 설정한다.</span></span>
+<span class="line"><span style="color:#D9F5DD">        """</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        if</span><span style="color:#F78C6C"> 0</span><span style="color:#C792EA"> &lt;=</span><span style="color:#D6DEEB"> new_value </span><span style="color:#C792EA">&lt;</span><span style="color:#8EACE3"> self</span><span style="color:#D6DEEB">.limit:</span></span>
+<span class="line"><span style="color:#8EACE3">            self</span><span style="color:#D6DEEB">.value </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> new_value</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        else</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#8EACE3">            self</span><span style="color:#D6DEEB">.value </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 0</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#82AAFF;font-style:italic"> tick</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">self</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#D9F5DD">        """</span></span>
+<span class="line"><span style="color:#ECC48D">        value를 1 증가시킨다.</span></span>
+<span class="line"><span style="color:#ECC48D">        카운터의 값 value가 limit에 도달하면 value를 0으로 바꾼 뒤 True를 리턴한다.</span></span>
+<span class="line"><span style="color:#ECC48D">        value가 limit보다 작은 경우 False를 리턴한다.</span></span>
+<span class="line"><span style="color:#D9F5DD">        """</span></span>
+<span class="line"><span style="color:#8EACE3">        self</span><span style="color:#D6DEEB">.value </span><span style="color:#C792EA">+=</span><span style="color:#F78C6C"> 1</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        if</span><span style="color:#8EACE3"> self</span><span style="color:#D6DEEB">.value </span><span style="color:#C792EA">==</span><span style="color:#8EACE3"> self</span><span style="color:#D6DEEB">.limit:</span></span>
+<span class="line"><span style="color:#8EACE3">            self</span><span style="color:#D6DEEB">.value </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 0</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">            return</span><span style="color:#FF5874"> True</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        return</span><span style="color:#FF5874"> False</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#C5E478"> __str__</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">self</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#D9F5DD">        """</span></span>
+<span class="line"><span style="color:#ECC48D">        value를 최소 두 자릿수 이상의 문자열로 리턴한다. </span></span>
+<span class="line"><span style="color:#ECC48D">        일단 str 함수로 숫자형 변수인 value를 문자열로 변환하고 zfill을 호출한다. </span></span>
+<span class="line"><span style="color:#D9F5DD">        """</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        return</span><span style="color:#C5E478"> str</span><span style="color:#D6DEEB">(</span><span style="color:#8EACE3">self</span><span style="color:#82AAFF">.value</span><span style="color:#D6DEEB">).</span><span style="color:#B2CCD6">zfill</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">2</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">    </span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">class</span><span style="color:#FFCB8B"> Clock</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#D9F5DD">    """</span></span>
+<span class="line"><span style="color:#ECC48D">    시계 클래스</span></span>
+<span class="line"><span style="color:#D9F5DD">    """</span></span>
+<span class="line"><span style="color:#82AAFF">    HOURS</span><span style="color:#C792EA"> =</span><span style="color:#F78C6C"> 24</span><span style="color:#637777;font-style:italic"> # 시 최댓값</span></span>
+<span class="line"><span style="color:#82AAFF">    MINUTES</span><span style="color:#C792EA"> =</span><span style="color:#F78C6C"> 60</span><span style="color:#637777;font-style:italic"> # 분 최댓값</span></span>
+<span class="line"><span style="color:#82AAFF">    SECONDS</span><span style="color:#C792EA"> =</span><span style="color:#F78C6C"> 60</span><span style="color:#637777;font-style:italic"> # 초 최댓값</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#C5E478"> __init__</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">self</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">hour</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">minute</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">second</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#D9F5DD">        """</span></span>
+<span class="line"><span style="color:#ECC48D">        각각 시, 분, 초를 나타내는 카운터 인스턴스 3개(hour, minute, second)를 정의한다.</span></span>
+<span class="line"><span style="color:#ECC48D">        현재 시간을 파라미터 hour시, minute분, second초로 지정한다.</span></span>
+<span class="line"><span style="color:#D9F5DD">        """</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">        # 코드를 쓰세요</span></span>
+<span class="line"><span style="color:#8EACE3">        self</span><span style="color:#D6DEEB">.hour </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> hour</span></span>
+<span class="line"><span style="color:#8EACE3">        self</span><span style="color:#D6DEEB">.minute </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> minute</span></span>
+<span class="line"><span style="color:#8EACE3">        self</span><span style="color:#D6DEEB">.second </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> second</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#C5E478"> set</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">self</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">hour</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">minute</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">second</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#D9F5DD">        """</span><span style="color:#ECC48D">현재 시간을 파라미터 hour시, minute분, second초로 설정한다.</span><span style="color:#D9F5DD">"""</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">        # 코드를 쓰세요</span></span>
+<span class="line"><span style="color:#8EACE3">        self</span><span style="color:#D6DEEB">.hour </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> hour</span></span>
+<span class="line"><span style="color:#8EACE3">        self</span><span style="color:#D6DEEB">.minute </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> minute</span></span>
+<span class="line"><span style="color:#8EACE3">        self</span><span style="color:#D6DEEB">.second </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> second</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#82AAFF;font-style:italic"> tick</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">self</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#D9F5DD">        """</span></span>
+<span class="line"><span style="color:#ECC48D">        초 카운터의 값을 1만큼 증가시킨다.</span></span>
+<span class="line"><span style="color:#ECC48D">        초 카운터를 증가시킬 때, 분 또는 시가 바뀌어야하는 경우도 처리한다.</span></span>
+<span class="line"><span style="color:#D9F5DD">        """</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">        # 코드를 쓰세요</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        if</span><span style="color:#8EACE3"> self</span><span style="color:#D6DEEB">.second </span><span style="color:#C792EA">==</span><span style="color:#F78C6C"> 59</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#8EACE3">            self</span><span style="color:#D6DEEB">.second </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 0</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">            if</span><span style="color:#8EACE3"> self</span><span style="color:#D6DEEB">.minute </span><span style="color:#C792EA">==</span><span style="color:#F78C6C"> 59</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#8EACE3">                self</span><span style="color:#D6DEEB">.minute </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 0</span></span>
+<span class="line"><span style="color:#8EACE3">                self</span><span style="color:#D6DEEB">.hour </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 0</span><span style="color:#C792EA;font-style:italic"> if</span><span style="color:#8EACE3"> self</span><span style="color:#D6DEEB">.hour </span><span style="color:#C792EA">==</span><span style="color:#F78C6C"> 23</span><span style="color:#C792EA;font-style:italic"> else</span><span style="color:#8EACE3"> self</span><span style="color:#D6DEEB">.hour </span><span style="color:#C792EA">+</span><span style="color:#F78C6C"> 1</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">            else</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#8EACE3">                self</span><span style="color:#D6DEEB">.minute </span><span style="color:#C792EA">+=</span><span style="color:#F78C6C"> 1</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        else</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#8EACE3">            self</span><span style="color:#D6DEEB">.second </span><span style="color:#C792EA">+=</span><span style="color:#F78C6C"> 1</span></span>
+<span class="line"><span style="color:#D6DEEB">                </span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">    def</span><span style="color:#C5E478"> __str__</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">self</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#D9F5DD">        """</span></span>
+<span class="line"><span style="color:#ECC48D">        현재 시간을 시:분:초 형식으로 리턴한다. 시, 분, 초는 두 자리 형식이다.</span></span>
+<span class="line"><span style="color:#ECC48D">        예시: "03:11:02"</span></span>
+<span class="line"><span style="color:#D9F5DD">        """</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">        # 코드를 쓰세요</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        return</span><span style="color:#C792EA"> f</span><span style="color:#ECC48D">'</span><span style="color:#82AAFF">{</span><span style="color:#C5E478">str</span><span style="color:#D6DEEB">(</span><span style="color:#8EACE3">self</span><span style="color:#82AAFF">.hour</span><span style="color:#D6DEEB">).</span><span style="color:#B2CCD6">zfill</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">2</span><span style="color:#D6DEEB">)</span><span style="color:#82AAFF">}</span><span style="color:#ECC48D">:</span><span style="color:#82AAFF">{</span><span style="color:#C5E478">str</span><span style="color:#D6DEEB">(</span><span style="color:#8EACE3">self</span><span style="color:#82AAFF">.minute</span><span style="color:#D6DEEB">).</span><span style="color:#B2CCD6">zfill</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">2</span><span style="color:#D6DEEB">)</span><span style="color:#82AAFF">}</span><span style="color:#ECC48D">:</span><span style="color:#82AAFF">{</span><span style="color:#C5E478">str</span><span style="color:#D6DEEB">(</span><span style="color:#8EACE3">self</span><span style="color:#82AAFF">.second</span><span style="color:#D6DEEB">).</span><span style="color:#B2CCD6">zfill</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">2</span><span style="color:#D6DEEB">)</span><span style="color:#82AAFF">}</span><span style="color:#ECC48D">'</span></span>
+<span class="line"><span style="color:#D6DEEB">        </span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 초가 60이 넘을 때 분이 늘어나는지 확인하기</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">시간을 1시 30분 48초로 설정합니다</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">clock </span><span style="color:#C792EA">=</span><span style="color:#B2CCD6"> Clock</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">1</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 30</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 48</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">clock</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 13초를 늘린다</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">13초가 흘렀습니다</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">for</span><span style="color:#D6DEEB"> i </span><span style="color:#C792EA;font-style:italic">in</span><span style="color:#C5E478"> range</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">13</span><span style="color:#D6DEEB">):</span></span>
+<span class="line"><span style="color:#D6DEEB">    clock.</span><span style="color:#B2CCD6">tick</span><span style="color:#D6DEEB">()</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">clock</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 분이 60이 넘을 때 시간이 늘어나는지 확인</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">시간을 2시 59분 58초로 설정합니다</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">clock.</span><span style="color:#B2CCD6">set</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">2</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 59</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 58</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">clock</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 5초를 늘린다</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">5초가 흘렀습니다</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">for</span><span style="color:#D6DEEB"> i </span><span style="color:#C792EA;font-style:italic">in</span><span style="color:#C5E478"> range</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">5</span><span style="color:#D6DEEB">):</span></span>
+<span class="line"><span style="color:#D6DEEB">    clock.</span><span style="color:#B2CCD6">tick</span><span style="color:#D6DEEB">()</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">clock</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 시간이 24가 넘을 때 00:00:00으로 넘어가는 지 확인</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">시간을 23시 59분 57초로 설정합니다</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">clock.</span><span style="color:#B2CCD6">set</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">23</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 59</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 57</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">clock</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 5초를 늘린다</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">5초가 흘렀습니다</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">for</span><span style="color:#D6DEEB"> i </span><span style="color:#C792EA;font-style:italic">in</span><span style="color:#C5E478"> range</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">5</span><span style="color:#D6DEEB">):</span></span>
+<span class="line"><span style="color:#D6DEEB">    clock.</span><span style="color:#B2CCD6">tick</span><span style="color:#D6DEEB">()</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">clock</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span></code></pre>
+<h3 id="컴퓨터-들여다보기">컴퓨터 들여다보기</h3>
+<ul>
+<li>하드웨어</li>
+<li>소프트웨어</li>
+<li>진법과 변환</li>
+<li>이진법 사칙연산</li>
+<li>bit와 byte</li>
+</ul>
+<h3 id="논리-연산과-회로-설계-기초"><strong>논리 연산과 회로 설계 기초</strong></h3>
+<ul>
+<li>AND, OR, NOT, NAND, NOR, XOR, NXOR</li>
+</ul>
+<p><img src="https://prod-files-secure.s3.us-west-2.amazonaws.com/a29b669d-e680-438e-b18c-08888fc54a21/be3fdcc4-6669-49fe-8376-d5952c2e048b/image.png" alt="image.png" loading="lazy" decoding="async" /></p>
+<ul>
+<li>덧셈기</li>
+</ul>
+<p><img src="https://prod-files-secure.s3.us-west-2.amazonaws.com/a29b669d-e680-438e-b18c-08888fc54a21/8d82433a-93bb-4632-b502-b01e14d5bf4a/image.png" alt="image.png" loading="lazy" decoding="async" /></p>
+<p><img src="https://prod-files-secure.s3.us-west-2.amazonaws.com/a29b669d-e680-438e-b18c-08888fc54a21/05965142-e8be-4713-bc8a-8e4087483c38/image.png" alt="image.png" loading="lazy" decoding="async" /></p>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/Python-Study-4-24.11.0411.10">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

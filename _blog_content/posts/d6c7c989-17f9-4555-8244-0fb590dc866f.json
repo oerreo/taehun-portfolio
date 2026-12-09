@@ -1,0 +1,13 @@
+{
+  "slug": "Technical-Interview-9-FPGA",
+  "title": "[Technical Interview #9] FPGA",
+  "date": "2026-05-16T12:14:00.494Z",
+  "originalUrl": "https://velog.io/@oerreo/Technical-Interview-9-FPGA",
+  "series": "Technical Interview",
+  "tags": [
+    "Technical Interview"
+  ],
+  "thumbnail": "",
+  "markdown": "## 1) FPGA란?\n\n- Programmable Logic 디바이스로 LUT, FF, BRAM, DSP 등을 이용해 디지털 회로를 커스터마이징 할 수 있습니다.\n- 유연하고 빠르게 검증 가능, 프로토타이핑과 가속기 개발에 많이 사용\n\n## 2) FPGA와 ASIC의 차이는\n\n- FPGA는 프로그래밍 가능한 범용 하드웨어이고, ASIC은 특정 목적에 맞게 제작되는 주문형 반도체입니다.\n- FPGA는 개발 속도와 수정에 유리하고, ASIC은 PPA에서 유리합니다.\n\n## 3) LUT는 무슨 역할?\n\n- LUT는 룩-업 테이블로 FPGA가 Programmable하게 Combinational logic을 구현할 수 있게 해주는 핵심 블록입니다.\n\n## 4) F/F의 역할은?\n\n- 플립플롭은 클럭 엣지에서 데이터를 저장하는 Sequential logic 요소입니다.\n- 파이프라인, 레지스터, FSM에서 State 저장 등 클럭 동기 회로 구현에 사용됩니다.\n\n## 5) BRAM은 언제 사용?\n\n- BRAM은 FPGA 내부 온-칩 블록 메모리로 비교적 큰 데이터를 저장할 때 사용합니다.\n- FIFO, 버퍼, LUT 등에 사용됩니다.\n\n## 6) DSP는 어떤 연산에 사용?\n\n- DSP는 CPU의 ALU와 같이 덧셈, 곱셈, 누산 등의 산술 연산을 처리하는 블록입니다.\n- AI 가속기, FIR filter, matrix multiplication 등에서 LUT보다 효율적입니다.\n\n## 7) Timing Closure란?\n\n- 타이밍 클로져란 설계가 목표 클럭 프리퀀시에서 setup/hold timing constraint를 만족하게 만드는 과정입니다.\n- 파이프라인 추가, 크리티컬 패스 감소, constraint 수정 등을 진행합니다.\n\n## 8) FPGA Prototyping이란?\n\n- FPGA 프로토타이핑은 ASIC 또는 SoC 설계를 FPGA 기반으로 구현해 사전 검증하는 것을 말합니다.\n- ASIC은 Tape out까지 막대한 비용이 소모되므로, 재사용 가능하고, 비용이 적게 드는 FPGA 단에서 빠르게 검증할 수 있습니다.\n\n## 9) Bitstream이란?\n\n- 비트스트림은 FPGA 내부의 LUT, FF, BRAM 등을 어떻게 구성할지 담고 있는 설정 파일입니다.\n- fpga에 다운로드하면 사용자가 설계한 하드웨어 구조가 구현됩니다.\n\n## 10) Vivado 같은 EDA Tool의 역할은?\n\n- Vivado는 RTL synthesis, implementation, timing analysis, generate bitstream, IP integration 등을 지원하는 FPGA 설계 도구입니다.\n- RTL 코드를 실제 FPGA에서 동작 가능한 회로로 변환하고 검증할 수 있습니다.",
+  "html": ""
+}
