@@ -1,20 +1,21 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>[FPGA] Background | oerreo.log</title><meta name="description" content="ASIC **Application Specific Integrated Circuit** 특정 app에 특화된 하드웨어 전용 하드웨어를 설계하는 경우에는 설계자의 의도에 따라 연산기의 수를 조절할 수 있기 때문에 보통의 경우 전용 하드웨어가 소프트웨어보다 빠름. → 병렬 연산 FPGA **Field Programmable Gate Array">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[FPGA] Background | oerreo's blog</title><meta name="description" content="ASIC **Application Specific Integrated Circuit** 특정 app에 특화된 하드웨어 전용 하드웨어를 설계하는 경우에는 설계자의 의도에 따라 연산기의 수를 조절할 수 있기 때문에 보통의 경우 전용 하드웨어가 소프트웨어보다 빠름. → 병렬 연산 FPGA **Field Programmable Gate Array">
+<link rel="canonical" href="https://oerreo.github.io/taehun-portfolio/blog/post/FPGA-Background/">
 <script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
 <link rel="stylesheet" href="../../assets/blog.css">
 <script src="../../assets/ui.js" defer></script></head>
-<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<body><a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="site-bar">
-<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M10 20v-6h4v6"/></svg><span>oerreo's blog</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<a class="wordmark" href="../../about/" aria-label="Home: About"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M10 20v-6h4v6"/></svg><span>oerreo's blog</span></a><div class="site-actions"><a href="../../../">Portfolio</a><button id="theme-toggle" type="button" aria-label="Dark mode" title="Switch to dark mode" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
 <main id="main" class="blog-wrap article-wrap"><article>
-<header class="article-header"><h1>[FPGA] Background</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2024-11-16T10:31:00.196Z">2024년 11월 16일</time></div>
-<ul class="tags" aria-label="태그"><li><a href="../../?tag=FPGA">FPGA</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=FPGA">FPGA</a></h2><div class="series-meta">
-<details><summary>목록 보기</summary><ol><li><a aria-current="page" href="../../post/FPGA-Background/">[FPGA] Background</a></li><li><a href="../../post/AMDXillinx-Zynq7000-SoC/">수정 중 [AMD/Xillinx] Zynq7000 SoC</a></li><li><a href="../../post/AMDXillinx-Zybo-Z7-20/">수정 중 [AMD/Xillinx] Zybo Z7 - 20</a></li><li><a href="../../post/AMDXillinx-Vivado-on-WSL/">[AMD/Xillinx] Vivado on WSL</a></li></ol></details>
-<span class="series-pages">1/4  <a href="../../post/AMDXillinx-Zynq7000-SoC/" aria-label="시리즈 다음 글">›</a></span></div></section>
+<header class="article-header"><h1 lang="ko">[FPGA] Background</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time lang="en" datetime="2024-11-16T10:31:00.196Z">November 16, 2024</time></div>
+<ul class="tags" aria-label="Tags"><li><a href="../../?tag=FPGA">FPGA</a></li></ul></header><section class="series-box" aria-label="Series"><h2><a href="../../?series=FPGA">FPGA</a></h2><div class="series-meta">
+<details><summary>View posts</summary><ol><li><a aria-current="page" href="../../post/FPGA-Background/">[FPGA] Background</a></li><li><a href="../../post/AMDXillinx-Zynq7000-SoC/">수정 중 [AMD/Xillinx] Zynq7000 SoC</a></li><li><a href="../../post/AMDXillinx-Zybo-Z7-20/">수정 중 [AMD/Xillinx] Zybo Z7 - 20</a></li><li><a href="../../post/AMDXillinx-Vivado-on-WSL/">[AMD/Xillinx] Vivado on WSL</a></li></ol></details>
+<span class="series-pages">1/4  <a href="../../post/AMDXillinx-Zynq7000-SoC/" aria-label="Next post in series">›</a></span></div></section>
 <img class="article-cover" src="../../media/0977a09addcb592435dcf571.png" alt="" decoding="async">
-<aside class="toc"><details><summary>목차</summary><ul><li data-level="3"><a href="#asic">ASIC</a></li><li data-level="3"><a href="#fpga">FPGA</a></li><li data-level="3"><a href="#lut">LUT</a></li><li data-level="3"><a href="#clb">CLB</a></li><li data-level="3"><a href="#dsp">DSP</a></li><li data-level="3"><a href="#fpga-storage-element">FPGA Storage Element</a></li></ul></details></aside>
-<div class="prose"><h4 id="asic">ASIC</h4>
+<aside class="toc"><details><summary>Table of contents</summary><ul><li data-level="3"><a href="#asic">ASIC</a></li><li data-level="3"><a href="#fpga">FPGA</a></li><li data-level="3"><a href="#lut">LUT</a></li><li data-level="3"><a href="#clb">CLB</a></li><li data-level="3"><a href="#dsp">DSP</a></li><li data-level="3"><a href="#fpga-storage-element">FPGA Storage Element</a></li></ul></details></aside>
+<div class="prose" lang="ko"><h4 id="asic">ASIC</h4>
 <ul>
 <li><strong>Application Specific Integrated Circuit</strong>
 <ul>
@@ -158,6 +159,6 @@
 </ul>
 <p><img src="../../media/9a99253586f3bd4ab09107bb.png" alt="" loading="lazy" decoding="async" /></p>
 </div>
-<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/FPGA-Background">Velog 원본 ↗</a></footer>
+<footer class="post-footer"><a href="../../">← All posts</a></footer>
 </article></main>
-<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>
+<footer class="site-footer"><a href="../../about/">oerreo's blog</a></footer></body></html>

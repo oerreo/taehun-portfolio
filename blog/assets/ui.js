@@ -9,7 +9,7 @@
     if (!toggle) return;
     const dark = value === 'dark';
     toggle.setAttribute('aria-pressed', String(dark));
-    toggle.title = dark ? '라이트 모드로 전환' : '다크 모드로 전환';
+    toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
   };
   paint(stored === 'light' || stored === 'dark' ? stored : (media.matches ? 'dark' : 'light'));
   toggle?.addEventListener('click', () => {
@@ -27,23 +27,27 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'copy-code';
-    button.textContent = '복사';
-    button.setAttribute('aria-label','코드 복사');
+    button.textContent = 'Copy';
+    button.setAttribute('aria-label','Copy code');
     pre.before(wrapper);
     wrapper.append(pre, button);
     pre.tabIndex=0;
     button.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(code.textContent); button.textContent='복사됨'; }
-      catch { button.textContent='복사 실패'; }
-      setTimeout(() => { button.textContent='복사'; },1600);
+      try { await navigator.clipboard.writeText(code.textContent); button.textContent='Copied'; }
+      catch { button.textContent='Could not copy'; }
+      setTimeout(() => { button.textContent='Copy'; },1600);
     });
   });
 
   const posts = document.getElementById('posts-panel');
   if (!posts) return;
   const params = new URLSearchParams(location.search);
-  const view = params.get('view') === 'series' ? 'series' : params.get('view') === 'about' ? 'about' : 'posts';
-  for (const name of ['posts','series','about']) {
+  if (params.get('view') === 'about') {
+    location.replace(document.querySelector('[data-tab="about"]').href);
+    return;
+  }
+  const view = params.get('view') === 'series' ? 'series' : 'posts';
+  for (const name of ['posts','series']) {
     document.getElementById(name+'-panel').hidden = name !== view;
     const link = document.querySelector('[data-tab="'+name+'"]');
     if (name === view) link.setAttribute('aria-current','page');
@@ -71,7 +75,7 @@
       if(show)count++;
     }
     document.getElementById('no-results').hidden=count!==0;
-    status.textContent=count+'개의 글';
+    status.textContent=count+' '+(count===1?'post':'posts');
   }
   search.addEventListener('input',filter);filter();
 })();

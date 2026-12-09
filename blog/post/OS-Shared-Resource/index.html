@@ -1,20 +1,21 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>[OS] Shared Resource | oerreo.log</title><meta name="description" content="자체 제작 PPT Critical Section Race condition 공유 자원을 둘 이상의 스레드 혹은 프로세스가 읽거나 쓰면서 결과값이 의도와 달라질 수 있는 문제 동기화가 필요함. Mutex &amp; Spin Lock 자원을 사용하려는 스레드나 프로세스가 Lock을 획득함. Lock을 획득 못한 다른 프로세스들은 Wait. 사용을 마">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[OS] Shared Resource | oerreo's blog</title><meta name="description" content="자체 제작 PPT Critical Section Race condition 공유 자원을 둘 이상의 스레드 혹은 프로세스가 읽거나 쓰면서 결과값이 의도와 달라질 수 있는 문제 동기화가 필요함. Mutex &amp; Spin Lock 자원을 사용하려는 스레드나 프로세스가 Lock을 획득함. Lock을 획득 못한 다른 프로세스들은 Wait. 사용을 마">
+<link rel="canonical" href="https://oerreo.github.io/taehun-portfolio/blog/post/OS-Shared-Resource/">
 <script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
 <link rel="stylesheet" href="../../assets/blog.css">
 <script src="../../assets/ui.js" defer></script></head>
-<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<body><a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="site-bar">
-<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M10 20v-6h4v6"/></svg><span>oerreo's blog</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<a class="wordmark" href="../../about/" aria-label="Home: About"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M10 20v-6h4v6"/></svg><span>oerreo's blog</span></a><div class="site-actions"><a href="../../../">Portfolio</a><button id="theme-toggle" type="button" aria-label="Dark mode" title="Switch to dark mode" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
 <main id="main" class="blog-wrap article-wrap"><article>
-<header class="article-header"><h1>[OS] Shared Resource</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2026-04-23T07:51:22.493Z">2026년 4월 23일</time></div>
-<ul class="tags" aria-label="태그"><li><a href="../../?tag=OS">OS</a></li><li><a href="../../?tag=shared%20resource">shared resource</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=OS">OS</a></h2><div class="series-meta">
-<details><summary>목록 보기</summary><ol><li><a aria-current="page" href="../../post/OS-Shared-Resource/">[OS] Shared Resource</a></li></ol></details>
+<header class="article-header"><h1 lang="ko">[OS] Shared Resource</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time lang="en" datetime="2026-04-23T07:51:22.493Z">April 23, 2026</time></div>
+<ul class="tags" aria-label="Tags"><li><a href="../../?tag=OS">OS</a></li><li><a href="../../?tag=shared%20resource">shared resource</a></li></ul></header><section class="series-box" aria-label="Series"><h2><a href="../../?series=OS">OS</a></h2><div class="series-meta">
+<details><summary>View posts</summary><ol><li><a aria-current="page" href="../../post/OS-Shared-Resource/">[OS] Shared Resource</a></li></ol></details>
 <span class="series-pages">1/1  </span></div></section>
 <img class="article-cover" src="../../media/937853d374265756689dca19.png" alt="" decoding="async">
-<aside class="toc"><details><summary>목차</summary><ul><li data-level="1"><a href="#critical-section">Critical Section</a></li><li data-level="3"><a href="#race-condition">Race condition</a></li><li data-level="1"><a href="#mutex--spin-lock">Mutex &amp; Spin Lock</a></li><li data-level="2"><a href="#example">Example</a></li><li data-level="1"><a href="#semaphore">Semaphore</a></li><li data-level="2"><a href="#example-1">Example</a></li><li data-level="1"><a href="#deadlock">Deadlock</a></li><li data-level="2"><a href="#example-2">Example</a></li></ul></details></aside>
-<div class="prose"><p><img src="../../media/937853d374265756689dca19.png" alt="" loading="lazy" decoding="async" /></p>
+<aside class="toc"><details><summary>Table of contents</summary><ul><li data-level="1"><a href="#critical-section">Critical Section</a></li><li data-level="3"><a href="#race-condition">Race condition</a></li><li data-level="1"><a href="#mutex--spin-lock">Mutex &amp; Spin Lock</a></li><li data-level="2"><a href="#example">Example</a></li><li data-level="1"><a href="#semaphore">Semaphore</a></li><li data-level="2"><a href="#example-1">Example</a></li><li data-level="1"><a href="#deadlock">Deadlock</a></li><li data-level="2"><a href="#example-2">Example</a></li></ul></details></aside>
+<div class="prose" lang="ko"><p><img src="../../media/937853d374265756689dca19.png" alt="" loading="lazy" decoding="async" /></p>
 <ul>
 <li>자체 제작 PPT</li>
 </ul>
@@ -65,6 +66,6 @@
 <p><img src="../../media/648b7a61417dd51894c0cc47.png" alt="" loading="lazy" decoding="async" /></p>
 <p><img src="../../media/8538cd42189c64e42f9c3b2b.png" alt="" loading="lazy" decoding="async" /></p>
 </div>
-<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/OS-Shared-Resource">Velog 원본 ↗</a></footer>
+<footer class="post-footer"><a href="../../">← All posts</a></footer>
 </article></main>
-<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>
+<footer class="site-footer"><a href="../../about/">oerreo's blog</a></footer></body></html>
