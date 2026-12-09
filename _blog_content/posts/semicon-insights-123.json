@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-123",
+  "title": "[Semicon Insights #123] CoWoS Interposers, PCIe 7",
+  "date": "2026-10-08",
+  "issueDate": "2026-10-08",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #123] CoWoS Interposers, PCIe 7\n\n📅 2026.10.08 (Thu)\n\n# 💡Today Keyword\n\n- CoWoS Interposers\n- PCIe 7\n- On-Camera ISP\n- 3D Process R&D\n\n---\n\n# 📢[GlobalFoundries, TSMC에 미국산 CoWoS 실리콘 인터포저 공급](https://gf.gcs-web.com/news-releases/news-release-details/globalfoundries-reaches-agreement-establish-us-based-supply)\n\n- ✔️발표 기업: GlobalFoundries·TSMC\n- ✔️발표 일자: 26.10.08\n- ✔️발표 기술 분야: 첨단 패키징, 실리콘 인터포저, 파운드리\n\n- ✔️핵심 내용\n\n1️⃣ GlobalFoundries가 TSMC의 CoWoS 생태계에 실리콘 인터포저 제조 서비스를 제공하는 계약을 맺었다.  \n2️⃣ 생산은 미국 뉴욕주 몰타 팹을 증설해 맡으며, 깊은 트렌치 커패시터를 내장한 부품도 지원 대상이다.  \n3️⃣ 초기 계약 기간은 5년이고 양산 확대는 2028년 상반기부터 시작할 계획이다.  \n4️⃣ GPU와 HBM을 잇는 중간 기판의 공급처가 늘어나는 만큼, 첨단 패키징 생산량을 좌우하는 병목을 분산할 여지가 생긴다.\n\n---\n\n# 📢[Astera Labs, 구리와 광 링크를 아우르는 Aries 7 공개](https://ir.asteralabs.com/node/9336/pdf)\n\n- ✔️발표 기업: Astera Labs\n- ✔️발표 일자: 26.10.08\n- ✔️발표 기술 분야: PCIe 7, 리타이머·리드라이버, 광 인터커넥트\n\n- ✔️핵심 내용\n\n1️⃣ Aries 7은 PCIe 7용 리타이머, 리드라이버, 케이블 모듈과 광 드라이버·TIA까지 포괄한다.  \n2️⃣ 칩 간 연결부터 랙 간 연결까지를 대상으로 구리, NPO, LPO를 링크 길이와 전력 조건에 따라 선택할 수 있게 했다.  \n3️⃣ 리타이머와 리드라이버에는 동일 OCP 표준 풋프린트를 적용했으며 일부 고객 샘플링은 2026년 4분기를 목표로 한다.  \n4️⃣ 동일 보드에서 링크 예산에 맞춰 신호 조절 부품을 바꿀 수 있으면 배선 변경과 재검증 범위를 줄일 가능성이 있다.\n\n---\n\n# 📢[Vadzo, RV1126에서 13MP 카메라 모듈의 온보드 ISP 검증](https://www.accessnewswire.com/newsroom/en/electronics-and-engineering/vadzo-imaging-validates-bolt-1335crs-13mp-onsemi-ar1335-color-rolling-s-1234253)\n\n- ✔️발표 기업: Vadzo Imaging\n- ✔️발표 일자: 26.10.08\n- ✔️발표 기술 분야: CMOS 이미지센서, ISP, MIPI CSI-2\n\n- ✔️핵심 내용\n\n1️⃣ Bolt-1335CRS는 13MP onsemi AR1335 롤링셔터 센서와 고정초점 렌즈를 조합했다.  \n2️⃣ 카메라 내부 ISP가 디베이어링, 색상·감마 보정, 노출·화이트밸런스 처리를 수행해 YUV 프레임을 출력한다.  \n3️⃣ Rockchip RV1126에 연결하는 4레인 MIPI CSI-2 경로와 Linux V4L2 드라이버를 검증했다.  \n4️⃣ 센서에 맞춰 호스트 ISP를 처음부터 조정하는 부담은 낮아지지만, 자동초점이나 RAW 기반 알고리즘이 필요한 제품에는 제약이 있다.\n\n---\n\n# 📢[Applied Materials·UCLA, EPIC 센터에서 3D 집적 공동 연구](https://ir.appliedmaterials.com/node/29726/pdf)\n\n- ✔️발표 기업: Applied Materials·UCLA\n- ✔️발표 일자: 26.10.08\n- ✔️발표 기술 분야: 3D 집적, 첨단 패키징, 소재 연구\n\n- ✔️핵심 내용\n\n1️⃣ UCLA 공대가 Applied Materials EPIC 센터에 연구 파트너로 참여하기로 했다.  \n2️⃣ 공동 연구 범위는 3D 칩 스케일링, 첨단 패키징, AI 연산의 에너지 효율을 높일 새 소재다.  \n3️⃣ UCLA 연구진은 상업용 팹과 가까운 장비 환경에서 아이디어를 검증할 기회를 얻는다.  \n4️⃣ 연구실에서 확인한 물성이나 구조를 실제 공정 조건의 수율·재현성과 연결하는 데 필요한 반복 실험이 쉬워진다.\n\n---\n\n# 📢[삼성전자, 2026년 3분기 잠정실적 발표](https://news.samsungsemiconductor.com/global/samsung-electronics-announces-earnings-guidance-for-third-quarter-2026/)\n\n- ✔️발표 기업: 삼성전자\n- ✔️발표 일자: 26.10.08\n- ✔️발표 기술 분야: 반도체 산업, 메모리 업황, 기업 실적\n\n- ✔️핵심 내용\n\n1️⃣ 삼성전자는 2026년 3분기 연결 매출을 약 195조 원으로 잠정 집계했다.  \n2️⃣ 연결 영업이익 잠정치는 약 107조 4000억 원이다.  \n3️⃣ 회사가 제시한 추정 범위는 매출 194조~196조 원, 영업이익 107조 3000억~107조 5000억 원이다.  \n4️⃣ 연결 잠정치만으로 메모리·파운드리의 기여를 분해할 수 없어, 사업부별 실적이나 제품 믹스는 확정 발표와 구분해 봐야 한다.\n",
+  "html": "",
+  "description": "CoWoS Interposers · PCIe 7 · On-Camera ISP · 3D Process R&D",
+  "issueNumber": 123
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-167",
+  "title": "[Semicon Insights #167] Direct 3D Bonding, Fab Equipment Outlook",
+  "date": "2026-12-09",
+  "issueDate": "2026-12-09",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #167] Direct 3D Bonding, Fab Equipment Outlook\n\n📅 2026.12.09 (Wed)\n\n# 💡Today Keyword\n\n- Direct 3D Bonding\n- Fab Equipment Outlook\n- Edge Super Resolution\n- Power & MEMS Foundries\n\n---\n\n# 📢[일본 NEDO 연구팀, 300mm 대응 저온 직접접합 3D 적층 기술 확립](https://www.nedo.go.jp/news/press/AA5_101985.html)\n\n- ✔️발표 기업: NEDO, RaaS\n- ✔️발표 일자: 26.12.09\n- ✔️발표 기술 분야: Direct Bonding, 3D Integration, 300mm Processing\n\n- ✔️핵심 내용\n\n1️⃣ NEDO 지원 사업에 참여한 RaaS 연구진이 첨단 반도체 직접접합 3D 적층의 기반 기술을 공개했다.  \n2️⃣ 300mm 웨이퍼 대응 저온 접합과 고정밀 정렬을 비롯해 접합 재료, 플라즈마 다이싱, 평가 기술을 함께 개발했다.  \n3️⃣ 적층 단계의 공정 온도와 정렬 오차를 낮추는 것이 서로 다른 다이를 안정적으로 연결하기 위한 목표다.  \n4️⃣ 양산 전환을 판단하려면 접합 조건 자체뿐 아니라 다이 절단부터 적층까지 이어지는 흐름에서 결함률과 열 이력을 추적해야 한다.\n\n---\n\n# 📢[SEMI, 세계 반도체 장비 매출 2028년 2,790억 달러 전망](https://www.semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-279-billion-dollars-in-2028-semi-reports)\n\n- ✔️발표 기업: SEMI\n- ✔️발표 일자: 26.12.09\n- ✔️발표 기술 분야: Equipment Forecast, Wafer Fab Equipment, Fab Investment\n\n- ✔️핵심 내용\n\n1️⃣ SEMI가 SEMICON Japan에서 반도체 제조 장비사의 2026년 매출을 1,820억 달러로 전망했다.  \n2️⃣ 전년 실적 대비 35.1% 증가하는 수준이며, 2028년에는 2,790억 달러에 이를 것으로 내다봤다.  \n3️⃣ 이 수치는 제조사 매출을 기준으로 한 전망이므로 특정 공장의 장비 발주나 출하를 뜻하지 않는다.  \n4️⃣ 팹 신설팀은 총시장 전망을 수요 신호로 활용하되 장비 예약과 설치 인력 확보는 개별 공급사 납기에 맞추는 편이 좋다.\n\n---\n\n# 📢[RaiderChip, 엣지 NPU 지원 모델 80종으로 확대하고 초해상도 추가](https://www.design-reuse.com/news/202531546-raiderchip-s-npu-now-runs-80-genai-models-with-native-day-0-support-for-qwen4-35b-a3b/)\n\n- ✔️발표 기업: RaiderChip\n- ✔️발표 일자: 26.12.08\n- ✔️발표 기술 분야: Edge NPU, Image Super Resolution, Diffusion Models\n\n- ✔️핵심 내용\n\n1️⃣ RaiderChip이 엣지 NPU에서 실행할 수 있는 생성형 AI 모델이 80종으로 늘었다고 밝혔다.  \n2️⃣ 지원 목록에는 Qwen4-35B-A3B가 포함되며, SDK의 확산 모델 지원도 이미지 생성과 초해상도로 확장 중이다.  \n3️⃣ 초해상도 모델의 예로 SeedVR2를 제시했지만, 개별 모델의 실시간 처리 여부는 발표된 모델 수만으로 판단할 수 없다.  \n4️⃣ SR 파이프라인 설계팀은 입력 해상도와 프레임 수를 고정한 뒤 품질, 처리 시간, 피크 메모리를 함께 측정해야 한다.\n\n---\n\n# 📢[정부, 음성 전력반도체 파운드리의 공업용수 공급 지원 발표](https://m.korea.kr/briefing/pressReleaseView.do?newsId=156792840)\n\n- ✔️발표 기업: 대한민국 관계부처\n- ✔️발표 일자: 26.12.09\n- ✔️발표 기술 분야: Power Semiconductor Foundry, Industrial Water, Fab Infrastructure\n\n- ✔️핵심 내용\n\n1️⃣ 관계부처가 충북 음성 상우산단에서 검토 중인 전력반도체 파운드리 사업의 공업용수 확보를 지원하기로 했다.  \n2️⃣ 수요 시점을 고려한 용수 배분량을 2027년 하반기 국가수도기본계획에 반영할 계획이다.  \n3️⃣ 정부는 이를 약 1조 5,000억 원 규모 투자 검토의 불확실성을 줄이는 조치로 설명했으며 기업명은 자료에 공개하지 않았다.  \n4️⃣ 팹의 실제 투자 시점은 공업용수 배정뿐 아니라 정수·폐수처리 설비 용량과 공급 시작일을 함께 확보해야 판단할 수 있다.\n\n---\n\n# 📢[미국 상무부, Rogue Valley의 300mm MEMS 파운드리 증설 지원 계약](https://www.nist.gov/news-events/news/2026/12/department-commerce-announces-direct-funding-agreement-rogue-valley)\n\n- ✔️발표 기업: 미국 상무부, Rogue Valley Microdevices\n- ✔️발표 일자: 26.12.08\n- ✔️발표 기술 분야: MEMS Foundry, 300mm Wafers, CHIPS Act\n\n- ✔️핵심 내용\n\n1️⃣ 미국 상무부가 Rogue Valley Microdevices와 최대 727만 5,000달러의 직접 보조금 계약을 맺었다.  \n2️⃣ 보조금은 플로리다 팜베이의 약 2,910만 달러 규모 MEMS 제조 역량 확대에 쓰일 예정이다.  \n3️⃣ 미 상무부는 이 시설이 미국 최초의 300mm 대응 MEMS 전문 파운드리가 될 것으로 보고 있다.  \n4️⃣ 센서 팹리스는 300mm 대응 여부뿐 아니라 필요한 박막 재료와 후공정, 웨이퍼 단위 검사까지 공급 가능한지 확인해야 한다.\n",
+  "html": "",
+  "description": "Direct 3D Bonding · Fab Equipment Outlook · Edge Super Resolution · Power & MEMS Foundries",
+  "issueNumber": 167
+}

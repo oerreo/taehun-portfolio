@@ -15,8 +15,19 @@ const raw = s => { try { return decodeURIComponent(s).normalize('NFC'); } catch 
 const safeSegment = s => { const t=raw(String(s??'')); if(!t || t==='.' || t==='..' || /[\\/\x00-\x1f]/.test(t)) throw Error('Invalid post slug'); return t; };
 const isoDate=s=>{ const x=String(s??''); if(!/^\d{4}-\d{2}-\d{2}/.test(x)||Number.isNaN(new Date(x.length===10?x+'T00:00:00+09:00':x).getTime())) throw Error('Invalid date: '+s); return x; };
 const quality={media:new Set(),missingMedia:new Set(),rewritten:0,missingInternal:new Set(),empty:[]};
+const isSemicon = p => p.series === 'Semicon Insights';
+const semiconNumber = p => Number(p.issueNumber || String(p.title).match(/Semicon Insights\s*#(\d+)/i)?.[1] || 0);
+function sortDate(p) {
+  if (!isSemicon(p)) return new Date(p.date);
+  if (p.issueDate) return new Date(p.issueDate);
+  const printed = String(p.markdown || '').slice(0,380).match(/📅\s*(\d{4})[./-]\s*(\d{1,2})[./-]\s*(\d{1,2})/);
+  if (!printed) return new Date(p.date);
+  const [,y,m,d] = printed;
+  const day = new Date(y+'-'+m.padStart(2,'0')+'-'+d.padStart(2,'0')+'T00:00:00+09:00');
+  return Number.isNaN(day.getTime()) ? new Date(p.date) : day;
+}
 const all = input.map(p=>({...p,slug:safeSegment(p.slug),date:isoDate(p.date),tags:Array.from(new Set((p.tags??[]).filter(t=>typeof t==='string'&&t.trim()).map(t=>t.trim())))}))
-  .sort((a,b)=>new Date(b.date)-new Date(a.date)||a.slug.localeCompare(b.slug));
+  .sort((a,b)=>sortDate(b)-sortDate(a)||(isSemicon(a)&&isSemicon(b)?semiconNumber(b)-semiconNumber(a):0)||a.slug.localeCompare(b.slug));
 const bySlug = new Map(all.map(p=>[p.slug,p]));
 if (!all.length || bySlug.size!==all.length) throw Error('Empty archive or duplicate slugs');
 const groups = new Map();
@@ -120,6 +131,7 @@ function addHeadings(markup) {
 function postSeries(p,base){
   if(!p.series)return '';
   const ps=[...groups.get(p.series)].reverse();
+  if (isSemicon(p) && ps.every(x=>semiconNumber(x)>0)) ps.sort((a,b)=>semiconNumber(a)-semiconNumber(b));
   const i=ps.findIndex(x=>x.slug===p.slug);
   return `<section class="series-box" aria-label="시리즈"><h2><a href="${seriesHref(p.series,base)}">${e(p.series)}</a></h2><div class="series-meta">
 <details><summary>목록 보기</summary><ol>${ps.map(x=>`<li><a${x.slug===p.slug?' aria-current="page"':''} href="${postHref(x,base)}">${e(x.title)}</a></li>`).join('')}</ol></details>
@@ -128,7 +140,12 @@ function postSeries(p,base){
 for (const p of all) {
   const base='../../', f=path.join(blog,'post',p.slug,'index.html');
   await mkdir(path.dirname(f),{recursive:true});
-  const actual=p.markdown?.trim()?renderer.render(p.markdown,{rewriteUrl:(url,kind)=>rewrite(url,kind,base)}):'';
+  // Keep the title line in standalone briefing Markdown, but display it only once on the web page.
+  const standaloneTitle = (p.title || '') + '\n';
+  const body = p.issueNumber && p.markdown?.startsWith(standaloneTitle)
+    ? p.markdown.slice(standaloneTitle.length).trimStart()
+    : p.markdown;
+  const actual=body?.trim()?renderer.render(body,{rewriteUrl:(url,kind)=>rewrite(url,kind,base)}):'';
   const {html,toc}=addHeadings(actual);
   const math=html.includes('class="katex');
   const cover=p.thumbnail?rewrite(p.thumbnail,'src',base):'';

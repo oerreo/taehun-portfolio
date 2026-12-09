@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-134",
+  "title": "[Semicon Insights #134] Samsung Taylor 2nm, LG Innotek Sensor Bridge",
+  "date": "2026-10-23",
+  "issueDate": "2026-10-23",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #134] Samsung Taylor 2nm, LG Innotek Sensor Bridge\n\n📅 2026.10.23 (Fri)\n\n# 💡Today Keyword\n\n- Samsung Taylor 2nm\n- LG Innotek Sensor Bridge\n- 2300V SiC\n- U.S. Power Semiconductor R&D\n\n---\n\n# 📢[삼성전자, 테일러 1공장 2nm 장비 추가 발주 보도](https://www.digitimes.com/news/a20261023VL219.html)\n\n- ✔️발표 기업: Samsung Electronics\n- ✔️발표 일자: 26.10.23\n- ✔️발표 기술 분야: 2nm Foundry, Wafer Fab, Capacity Expansion\n\n- ✔️핵심 내용\n\n1️⃣ 삼성전자가 미국 텍사스주 테일러 1공장의 잔여 공간을 채우기 위해 2nm 공정 장비를 추가 발주한 것으로 보도됐다.  \n2️⃣ 추가 장비 규모는 월 약 6,000장 처리에 해당하고, 증설 완료 시 월 2만장 수준을 목표로 하는 것으로 전해졌다.  \n3️⃣ 거론되는 시점은 2027년 하반기로 이번 기사에서 확인되는 것은 장비 발주와 생산능력 계획이다.  \n4️⃣ 설계 고객은 명목 웨이퍼 처리량을 수율이 안정화된 출하 능력과 구분해야 한다.\n\n---\n\n# 📢[LG이노텍, Holoscan Sensor Bridge 기반 로봇 센싱 공개](https://lgcorp.com/media/release/30706)\n\n- ✔️발표 기업: LG Innotek, NVIDIA\n- ✔️발표 일자: 26.10.23\n- ✔️발표 기술 분야: Machine Vision, Sensor Fusion, Sensor-to-GPU\n\n- ✔️핵심 내용\n\n1️⃣ LG이노텍이 GTC Berlin에서 NVIDIA Holoscan Sensor Bridge를 적용한 3MP 카메라 모듈을 공개했다.  \n2️⃣ 여러 카메라와 센서를 하나로 묶는 멀티모달 비전 시스템도 함께 전시했다.  \n3️⃣ 센서 데이터를 GPU에 실시간 전달하는 구조로 로봇 시각에서 시작해 로봇 손으로의 협력 확대를 추진한다.  \n4️⃣ 로봇 비전 설계에서는 개별 카메라의 화질뿐 아니라 센서 간 타임스탬프 정렬과 최악 지연을 함께 검증해야 한다.\n\n---\n\n# 📢[Navitas, 2,300V·8mΩ 풀브리지 SiC 전력 모듈 공개](https://www.eejournal.com/industry_news/navitas-unveils-next-generation-ultra-high-voltage-sic-power-module-to-advance-energy-and-grid-infrastructure-efficiency/)\n\n- ✔️발표 기업: Navitas Semiconductor\n- ✔️발표 일자: 26.10.23\n- ✔️발표 기술 분야: SiC MOSFET, Power Module, Solid-State Transformer\n\n- ✔️핵심 내용\n\n1️⃣ G4H08MT23GB4 계열은 SiCPAK 형태의 2,300V 풀브리지 모듈로 제시된 온저항은 8mΩ이다.  \n2️⃣ 4세대 GeneSiC TAP 구조를 적용하며 고체상태 변압기, 배터리 저장장치, 태양광 인버터 등 고전압 변환이 대상이다.  \n3️⃣ AI 데이터센터에서는 랙 내부가 아니라 계통에서 고전압 DC 레일로 변환하는 앞단에 해당한다.  \n4️⃣ 고전압 모듈 선정 시 낮은 온저항만 비교하기보다 스위칭 손실, 절연, 냉각 조건을 회로 토폴로지와 함께 평가해야 한다.\n\n---\n\n# 📢[미 상무부, 전력반도체·소재 R&D 최대 3억8,900만 달러 지원 의향](https://www.nist.gov/news-events/news/2026/10/department-commerce-announces-letters-intent-4-companies-389-million-rd)\n\n- ✔️발표 기업: U.S. Department of Commerce\n- ✔️발표 일자: 26.10.22\n- ✔️발표 기술 분야: Power Semiconductors, Vertical GaN, High-Purity Quartz\n\n- ✔️핵심 내용\n\n1️⃣ 미 상무부는 CHIPS 연구개발 프로그램에서 네 기업과 최대 3억8,900만 달러 규모의 지원 의향서를 체결했다.  \n2️⃣ Vertical Semiconductor에는 데이터센터 전력 변환에 쓰일 수직 GaN 연구 지원이 최대 7,300만 달러 제안됐다.  \n3️⃣ Sibelco의 초고순도 석영 정제 연구와 고전류 펄스 전력 모듈을 개발하는 기업들도 포함됐으며, 최종 교부가 확정된 상태는 아니다.  \n4️⃣ 전력 소자 공급망은 웨이퍼와 모듈뿐 아니라 결정 성장과 공정에 필요한 고순도 소재 조달까지 함께 봐야 한다.\n\n---\n\n# 📢[Micron 타오위안 노조, 24시간 경고 파업 종료 후 보너스안 거부](https://www.digitimes.com/news/a20261023PD239/strike-taiwan-micron-management-2026.html)\n\n- ✔️발표 기업: Micron Technology, Taoyuan Union\n- ✔️발표 일자: 26.10.23\n- ✔️발표 기술 분야: DRAM Supply Chain, Fab Operations, Labor Negotiation\n\n- ✔️핵심 내용\n\n1️⃣ Micron 타오위안 사업장의 24시간 경고 파업이 23일 오전 끝났다.  \n2️⃣ 노조 구성원 약 70%가 새 상여금 제안을 거부한 것으로 보도됐다.  \n3️⃣ 파업 종료와 노사 합의는 별개이며, 이 보도만으로 DRAM 생산량 감소가 확정됐다고 볼 수 없다.  \n4️⃣ 메모리 구매팀은 교섭 뉴스와 실제 출하 차질을 분리하고 납기나 배정이 변할 때 대체 조달 계획을 판단해야 한다.\n",
+  "html": "",
+  "description": "Samsung Taylor 2nm · LG Innotek Sensor Bridge · 2300V SiC · U.S. Power Semiconductor R&D",
+  "issueNumber": 134
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-161",
+  "title": "[Semicon Insights #161] Trainium3SR Inference, EuroCDP Mixed-Signal IP",
+  "date": "2026-12-01",
+  "issueDate": "2026-12-01",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #161] Trainium3SR Inference, EuroCDP Mixed-Signal IP\n\n📅 2026.12.01 (Tue)\n\n# 💡Today Keyword\n\n- Trainium3SR Inference\n- EuroCDP Mixed-Signal IP\n- Fanless Edge Vision\n- Memory Market Outlook\n\n---\n\n# 📢[AWS, Trainium3와 SRAM 추론 칩을 결합한 Trainium3SR 공개](https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip)\n\n- ✔️발표 기업: Amazon Web Services\n- ✔️발표 일자: 26.12.01\n- ✔️발표 기술 분야: AI 추론, SRAM 가속기, 클라우드 반도체\n\n- ✔️핵심 내용\n\n1️⃣ AWS는 기존 Trainium3와 새 SRAM 기반 칩을 결합해 AI 추론에 특화한 Trainium3SR을 공개했다.  \n2️⃣ 회사는 자체 Ergo 모델을 이 구성에서 사용할 때 최대 초당 2,200개의 출력 토큰을 생성했다고 밝혔다.  \n3️⃣ Trainium4도 함께 예고했지만, 공개된 계산 성능 수치는 차세대 칩에 대한 회사의 발표이며 모든 고객의 서비스 결과는 아니다.  \n4️⃣ 인프라 설계에서는 칩의 최고 처리량에 더해 모델별 첫 토큰 지연, 디코드 속도와 메모리 제약을 함께 비교해야 한다.\n\n---\n\n# 📢[Analog Bits, 유럽 칩 설계 플랫폼에 혼합신호 IP 제공](https://www.analogbits.com/uncategorized/analog-bits-expands-access-to-advanced-mixed-signal-ip-through-the-eu-chips-design-platform/)\n\n- ✔️발표 기업: Analog Bits·Chips Joint Undertaking\n- ✔️발표 일자: 26.12.01\n- ✔️발표 기술 분야: 혼합신호 IP, PLL, 온칩 센싱\n\n- ✔️핵심 내용\n\n1️⃣ Analog Bits는 Chips Joint Undertaking과 협약해 적격 유럽 스타트업과 중소기업이 EuroCDP를 통해 혼합신호 IP에 접근할 수 있도록 한다고 발표했다.  \n2️⃣ 접근 대상에는 클록 생성 블록과 칩 내부 상태를 관찰하는 모니터링 회로가 포함된다.  \n3️⃣ EuroCDP는 초기 기업이 칩 설계에 필요한 도구와 설계 자산을 검토할 수 있게 만드는 공동 플랫폼이다.  \n4️⃣ 초기 SoC 프로젝트에서는 공정 노드와 전원·클록 조건에 맞는 검증된 IP를 구할 수 있어야 전체 테이프아웃 위험을 줄일 수 있다.\n\n---\n\n# 📢[OnLogic, 다중 카메라를 지원하는 팬리스 Jetson 엣지 시스템 공개](https://www.onlogic.com/about/news/onlogic-computers-powered-by-nvidia/)\n\n- ✔️발표 기업: OnLogic\n- ✔️발표 일자: 26.12.01\n- ✔️발표 기술 분야: 엣지 비전, Jetson Orin, 카메라 인터페이스\n\n- ✔️핵심 내용\n\n1️⃣ OnLogic은 Jetson Orin 기반의 팬리스 엣지 시스템 Helix HN500과 HN800을 공개하고 사전 주문을 받기 시작했다.  \n2️⃣ 멀티카메라 산업 비전 환경을 겨냥해 센서 연결과 제어 기능을 장치에 통합했다.  \n3️⃣ 장치는 운영체제가 응답하지 않을 때도 상태 확인과 재시작을 할 수 있도록 독립 관리용 네트워크 포트를 갖췄다.  \n4️⃣ 검사 라인과 로봇 시스템에서는 추론 성능뿐 아니라 카메라 동기화와 원격 장애 복구가 실제 가동률에 영향을 준다.\n\n---\n\n# 📢[WSTS, 메모리와 로직 수요를 반영해 반도체 시장 전망 상향](https://www.wsts.org/esraCMS/extension/media/f/WST/7884/WSTS-Autumn-FC-Release-2026-12-01-draft.pdf#page=1)\n\n- ✔️발표 기업: WSTS\n- ✔️발표 일자: 26.12.01\n- ✔️발표 기술 분야: 메모리 시장, 로직 반도체, 수요 전망\n\n- ✔️핵심 내용\n\n1️⃣ WSTS는 가을 전망에서 2026년 세계 반도체 시장을 약 1조8천억 달러로 상향했다.  \n2️⃣ 2027년 시장은 약 2조6천억 달러로 예측했으며, 핵심 성장 동력으로 메모리와 로직을 꼽았다.  \n3️⃣ 메모리 매출 증가는 AI 인프라의 고대역폭·고용량 수요와 평균 판매 단가 상승을 함께 반영한다.  \n4️⃣ 장비 및 부품 업체는 매출 전망을 생산량 증가와 동일하게 보지 말고 가격과 제품 조합의 효과를 분리해 투자 계획을 세워야 한다.\n\n---\n\n# 📢[Marvell, 데이터센터 매출 성장과 3분기 실적 발표](https://investor.marvell.com/_assets/_018545e8d5ce3e9183d9c8070057bf05/marvell/news/2026-12-01_Marvell_Technology_Inc_Reports_Third_Quarter_of_1045.pdf#page=1)\n\n- ✔️발표 기업: Marvell Technology\n- ✔️발표 일자: 26.12.01\n- ✔️발표 기술 분야: 데이터센터 반도체, 고속 연결, AI 인프라\n\n- ✔️핵심 내용\n\n1️⃣ Marvell의 2027 회계연도 3분기 매출은 약 31억5500만 달러로 전년 동기보다 52% 증가했다.  \n2️⃣ 데이터센터 사업의 전년 대비 매출 성장률은 75%로 집계됐다.  \n3️⃣ 회사는 4분기 매출 가운데값을 39억 달러로 제시했으며, 이 수치는 실적이 아니라 가이던스다.  \n4️⃣ AI 칩 수요의 영향을 볼 때는 가속기 자체뿐 아니라 광통신과 고속 데이터 경로를 공급하는 업체의 실적도 지표가 된다.\n",
+  "html": "",
+  "description": "Trainium3SR Inference · EuroCDP Mixed-Signal IP · Fanless Edge Vision · Memory Market Outlook",
+  "issueNumber": 161
+}

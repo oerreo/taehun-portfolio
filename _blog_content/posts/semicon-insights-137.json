@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-137",
+  "title": "[Semicon Insights #137] Sony 4K60 HDR CIS, SK hynix HBM4 Ramp",
+  "date": "2026-10-28",
+  "issueDate": "2026-10-28",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #137] Sony 4K60 HDR CIS, SK hynix HBM4 Ramp\n\n📅 2026.10.28 (Wed)\n\n# 💡Today Keyword\n\n- Sony 4K60 HDR CIS\n- SK hynix HBM4 Ramp\n- Ceva NeuPro\n- UMC Foundry Utilization\n\n---\n\n# 📢[Sony, 저조도와 4K 60fps HDR을 지원하는 LYTIA 720 공개](https://www.sony-semicon.com/en/info/2026/2026102801.html)\n\n- ✔️발표 기업: Sony Semiconductor Solutions\n- ✔️발표 일자: 26.10.28\n- ✔️발표 기술 분야: Smartphone Image Sensor, HDR Video, CMOS Readout\n\n- ✔️핵심 내용\n\n1️⃣ LYTIA 720은 1/1.56형 모바일 센서로 유효 약 5,000만 화소와 1.0µm 픽셀을 제공한다.  \n2️⃣ 고변환이득 회로를 적용해 비교 대상인 LYTIA 700보다 랜덤 노이즈를 약 절반으로 낮췄다고 발표했다.  \n3️⃣ ADC 변환 시간을 줄여 전 화소 AF와 4K 60fps HDR을 함께 구동하며, 해당 영상 모드에는 단일 프레임 DCG-HDR를 적용한다.  \n4️⃣ 촬영 파이프라인에서는 단일 프레임 HDR가 움직임에 유리한 대신 최대 동적범위와 동작 모드를 별도로 확인해야 한다.\n\n---\n\n# 📢[SK하이닉스, HBM4 확대와 321단 NAND 전환 계획 밝힘](https://news.skhynix.com/en/q3-2026-business-results/)\n\n- ✔️발표 기업: SK hynix\n- ✔️발표 일자: 26.10.28\n- ✔️발표 기술 분야: HBM4, 321-Layer NAND, Memory Supply\n\n- ✔️핵심 내용\n\n1️⃣ SK하이닉스는 3분기 잠정 매출 104조6,155억 원과 영업이익 83조3,338억 원을 발표했다.  \n2️⃣ M15X 가동을 연말까지 최대 수준으로 높여 4분기에는 HBM4의 출하량과 매출에서 HBM3E를 넘어설 것으로 내다봤다.  \n3️⃣ 국내 NAND 생산능력의 절반 이상을 4분기에 321단 공정으로 전환하고 고용량 기업용 SSD 공급을 늘릴 계획이다.  \n4️⃣ HBM과 NAND는 각각 패키징과 스토리지 컨트롤러의 인증 조건이 달라, 단순한 메모리 전체 증설 수치로 납기를 추정하기 어렵다.\n\n---\n\n# 📢[Ceva, 상시 감지부터 데이터센터까지 확장하는 NeuPro NPU 발표](https://www.ceva-ip.com/press/ceva-unveils-next-generation-neupro-npu-portfolio-and-announces-expansion-into-ai-infrastructure/)\n\n- ✔️발표 기업: Ceva\n- ✔️발표 일자: 26.10.28\n- ✔️발표 기술 분야: NPU IP, Physical AI, Inference Accelerator\n\n- ✔️핵심 내용\n\n1️⃣ Ceva는 Nano·Prime·Max·Ultra를 포함하는 차세대 NeuPro IP를 공개했다.  \n2️⃣ 공통 아키텍처와 소프트웨어 스택으로 상시 감지, 엣지 시스템, 데이터센터 추론 등 서로 다른 규모를 겨냥한다.  \n3️⃣ 회사는 1세대 대비 최대 두 배의 면적당 AI 처리량과 최대 50%의 에너지 효율 개선을 제시했다.  \n4️⃣ 라이선스 도입 검토에서는 최고 연산 사양보다 모델별 연산자 지원, 온칩 메모리 용량과 외부 데이터 이동 비용을 비교해야 한다.\n\n---\n\n# 📢[UMC, 웨이퍼 출하와 가동률 증가로 분기 매출 742억 대만달러](https://www.sec.gov/Archives/edgar/data/1033767/000119312526434992/umc-ex99.htm)\n\n- ✔️발표 기업: United Microelectronics Corporation\n- ✔️발표 일자: 26.10.28\n- ✔️발표 기술 분야: Mature-Node Foundry, 22nm Logic, Wafer Utilization\n\n- ✔️핵심 내용\n\n1️⃣ UMC의 3분기 매출은 742억4천만 대만달러로 직전 분기 대비 8%, 전년 동기 대비 25.6% 증가했다.  \n2️⃣ 12인치 환산 웨이퍼 출하는 120만 장을 넘었고 전체 팹 가동률은 92%였다.  \n3️⃣ 22nm의 웨이퍼 매출 비중은 18.3%였으며 디스플레이 드라이버, 레이더, Wi-Fi IC의 테이프아웃이 이어졌다고 밝혔다.  \n4️⃣ 팹 전체의 가동률과 특정 노드·옵션의 가용 슬롯은 다르므로 22nm 신규 설계 일정은 실제 공정 옵션별로 확인해야 한다.\n\n---\n\n# 📢[FormFactor, CPO 측정 수요 속 분기 매출 2억8,050만 달러](https://investors.formfactor.com/static-files/7dcd844f-b366-4078-a8d2-79dc63dc4eed)\n\n- ✔️발표 기업: FormFactor\n- ✔️발표 일자: 26.10.28\n- ✔️발표 기술 분야: Wafer Probe, Co-Packaged Optics, Test Metrology\n\n- ✔️핵심 내용\n\n1️⃣ FormFactor의 3분기 매출은 2억8,050만 달러로 전년 동기보다 38.4% 증가했다.  \n2️⃣ 파운드리·로직 매출은 직전 분기 대비 10%, 시스템 매출은 20% 넘게 늘었다.  \n3️⃣ 회사는 시스템 부문의 증가 배경으로 CPO 관련 수요를 꼽고 새 생산시설을 통한 추가 능력 확보 계획을 밝혔다.  \n4️⃣ 광소자를 패키징한 뒤 발견한 결함은 회수 비용이 커서 웨이퍼·다이 단계에서 광 특성을 평가할 방법이 중요하다.\n",
+  "html": "",
+  "description": "Sony 4K60 HDR CIS · SK hynix HBM4 Ramp · Ceva NeuPro · UMC Foundry Utilization",
+  "issueNumber": 137
+}

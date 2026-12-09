@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-157",
+  "title": "[Semicon Insights #157] XL-FLASH, Panel-Level RDL",
+  "date": "2026-11-25",
+  "issueDate": "2026-11-25",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #157] XL-FLASH, Panel-Level RDL\n\n📅 2026.11.25 (Wed)\n\n# 💡Today Keyword\n\n- XL-FLASH\n- Panel-Level RDL\n- Under-Display DMS\n- Analog Anti-Tamper\n\n---\n\n# 📢[Kioxia, 3µs급 읽기 지연을 목표로 한 3세대 XL-FLASH 공개](https://apac.kioxia.com/en-apac/business/news/2026/20261125-1.html)\n\n- ✔️발표 기업: Kioxia\n- ✔️발표 일자: 26.11.25\n- ✔️발표 기술 분야: Low-Latency NAND, CMOS Bonding, AI Storage\n\n- ✔️핵심 내용\n\n1️⃣ Kioxia가 AI 저장장치용 저지연 플래시인 3세대 XL-FLASH 시제품을 공개했다.  \n2️⃣ CMOS 회로와 메모리 어레이를 본딩하는 CBA 구조를 적용했고, 2세대보다 비트 밀도를 약 70% 높였다고 밝혔다.  \n3️⃣ 평균 읽기 지연 3µs는 회사 내부 측정값이며 선정 고객에 대한 샘플 제공은 2027년 3월 예정이다.  \n4️⃣ 저지연 플래시를 채택할 때는 셀 읽기 시간과 별도로 SSD 컨트롤러 및 호스트를 포함한 종단 지연을 실측해야 한다.\n\n---\n\n# 📢[Resonac, 대형 패널 미세 배선용 감광 절연재 RR-X 공개](https://eu.resonac.com/2511_26/)\n\n- ✔️발표 기업: Resonac\n- ✔️발표 일자: 26.11.25\n- ✔️발표 기술 분야: Panel-Level Packaging, Photo-Dielectric, RDL\n\n- ✔️핵심 내용\n\n1️⃣ Resonac이 대형 패널 기반 첨단 패키징에서 미세 재배선을 형성하는 감광 절연재 RR-X를 발표했다.  \n2️⃣ 회사는 1.5/1.5µm 선폭과 선간격을 가진 시험 구조를 바이어스 가속 온습도 시험에서 192시간 평가했다.  \n3️⃣ 10µm 비아의 열 사이클 시험 후 저항 변화는 2% 미만이었다고 밝혔다.  \n4️⃣ 시험 구조 결과를 대형 패널 양산에 적용하려면 패널 위치별 치수 편차, 비아 수율과 제품 스택의 장기 신뢰성을 따로 검증해야 한다.\n\n---\n\n# 📢[Smart Eye, 계기판 아래 카메라를 넣는 운전자 모니터링 설계 수주](https://smarteye.se/investors/press-releases/press-detail/?slug=smart-eye-secures-worlds-first-under-display-camera-dms-design-wins)\n\n- ✔️발표 기업: Smart Eye\n- ✔️발표 일자: 26.11.25\n- ✔️발표 기술 분야: Driver Monitoring, Under-Display Camera, Computer Vision\n\n- ✔️핵심 내용\n\n1️⃣ Smart Eye가 유럽 프리미엄 완성차 업체의 여섯 차종에서 디스플레이 하부 카메라 기반 운전자 모니터링 설계에 채택됐다.  \n2️⃣ 카메라가 계기판의 활성 화면 영역 뒤에 들어가 눈에 띄는 별도 렌즈 외부 배치를 피하는 방식이다.  \n3️⃣ 디스플레이를 통과한 영상에서 얼굴과 눈의 특징을 추적해야 하므로 일반 노출형 카메라와 광학 조건이 달라진다.  \n4️⃣ 디스플레이 밝기와 주변광을 바꿔가며 영상 신호대잡음비 및 시선 추적 성능을 검증해야 차량별로 적용 가능성을 판단할 수 있다.\n\n---\n\n# 📢[Agile Analog, ASPEED 서버 보안 SoC에 아날로그 변조 감지 IP 공급](https://www.design-reuse.com/news/202531484-agile-analog-provides-aspeed-technology-with-robust-security-and-power-ip-for-pqc-ready-platform-root-of-trust-solution/)\n\n- ✔️발표 기업: Agile Analog · ASPEED Technology\n- ✔️발표 일자: 26.11.25\n- ✔️발표 기술 분야: Analog Security IP, Platform Root of Trust, Power IP\n\n- ✔️핵심 내용\n\n1️⃣ ASPEED가 서버 플랫폼 신뢰의 기반이 되는 AST1080 SoC에 Agile Analog의 보안 센서와 전력 IP를 통합했다.  \n2️⃣ 센서는 전압과 클록 등 물리 계층에 나타나는 비정상 동작을 감시해 디지털 보안을 보완한다.  \n3️⃣ AST1080은 양자내성암호 사용을 고려한 플랫폼이지만, 이번에 공급된 세트 자체는 암호 알고리즘이 아닌 아날로그 보호·전력 IP다.  \n4️⃣ 서버 SoC의 물리 보안을 검증할 때는 정상 전원 변동과 실제 변조를 구별하는 감지 임계값 및 대응 동작을 별도로 시험해야 한다.\n\n---\n\n# 📢[Mycronic, 반도체 포토마스크 생산용 SLX 노광 장비 추가 수주](https://www.mycronic.com/product-areas/photomask-equipment/press-releases/mycronic-receives-order-for-an-slx-mask-writer19/)\n\n- ✔️발표 기업: Mycronic\n- ✔️발표 일자: 26.11.25\n- ✔️발표 기술 분야: Photomask, Laser Pattern Generation, Fab Equipment\n\n- ✔️핵심 내용\n\n1️⃣ Mycronic이 기존 고객으로부터 SLX 포토마스크 라이터를 추가로 수주했다.  \n2️⃣ SLX는 레이저 패턴 생성 방식으로 반도체 생산에 사용하는 포토마스크를 기록하는 장비다.  \n3️⃣ 고객은 기존과 같은 플랫폼을 도입해 포토마스크 생산 여력을 늘리는 방향을 택했다.  \n4️⃣ 마스크 라인의 증설 효과는 라이터 처리량뿐 아니라 마스크 검사와 공정별 재작업이 얼마나 병목을 만드는지에 따라서도 달라진다.\n",
+  "html": "",
+  "description": "XL-FLASH · Panel-Level RDL · Under-Display DMS · Analog Anti-Tamper",
+  "issueNumber": 157
+}

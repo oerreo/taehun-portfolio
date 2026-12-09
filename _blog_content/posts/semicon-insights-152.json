@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-152",
+  "title": "[Semicon Insights #152] DDR6 Roadmap, Nano-XR ISP",
+  "date": "2026-11-18",
+  "issueDate": "2026-11-18",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #152] DDR6 Roadmap, Nano-XR ISP\n\n📅 2026.11.18 (Wed)\n\n# 💡Today Keyword\n\n- DDR6 Roadmap\n- Nano-XR ISP\n- RISC-V Robotics\n- Photomask Repair\n\n---\n\n# 📢[JEDEC, DDR6 RDIMM 12.8 GT/s부터 시작하는 개발 방향 공개](https://www.businesswire.com/news/home/20261118955745/en/)\n\n- ✔️발표 기업: JEDEC\n- ✔️발표 일자: 26.11.18\n- ✔️발표 기술 분야: DDR6, Memory Interface, RDIMM\n\n- ✔️핵심 내용\n\n1️⃣ JEDEC은 차세대 메인 메모리 DDR6의 개발 중인 사양을 공개했다.  \n2️⃣ RDIMM 데이터 전송 속도는 12.8 GT/s를 시작점으로 삼고 이후 14.4 GT/s 이상을 목표로 한다.  \n3️⃣ 의사 채널과 VSS 종단 I/O를 도입하고 모듈 길이를 133mm에서 74mm로 줄이는 방안이 제시됐다.  \n4️⃣ 플랫폼 설계는 확정 표준이 아니란 점을 감안해 메모리 채널 구조와 보드 배치에 변경 여지를 남겨야 한다.\n\n---\n\n# 📢[VeriSilicon, 안경용 ISP와 NPU를 묶은 Nano-XR 서브시스템 발표](https://www.verisilicon.com/en/PressRelease/wearablesubsystem)\n\n- ✔️발표 기업: VeriSilicon\n- ✔️발표 일자: 26.11.18\n- ✔️발표 기술 분야: Wearable SoC, ISP, NPU\n\n- ✔️핵심 내용\n\n1️⃣ Nano-XR은 AI·AR 안경에서 쓰는 영상·음성·그래픽 기능을 저전력 IP로 묶은 서브시스템이다.  \n2️⃣ 사진·영상에는 ISPNanoUltra-XR, 상시 적외선 눈 추적과 제스처 인식에는 ISPPico-XR을 제시했다.  \n3️⃣ FLEXA 아키텍처와 DECNano 압축을 도입해 IP 사이의 메모리 전송량을 줄이려 한다.  \n4️⃣ 스마트 안경은 상시 센싱과 사용자 촬영의 해상도·대기전력이 다르므로 두 경로를 나눠 설계하는 것이 중요하다.\n\n---\n\n# 📢[INTELPRO, Andes 벡터 코어와 I370 v2.0으로 로봇 플랫폼 설계](https://www.andestech.com/en/2026/11/18/intelpro-adopts-andes-ax46mpv-flagship-multicore-vector-processor-and-andesaire-andla-i370-to-power-next-generation-heterogeneous-ai-and-robotics-solutions/)\n\n- ✔️발표 기업: INTELPRO·Andes Technology\n- ✔️발표 일자: 26.11.18\n- ✔️발표 기술 분야: RISC-V Vector, Deep Learning Accelerator, Edge Robotics\n\n- ✔️핵심 내용\n\n1️⃣ INTELPRO가 차세대 로봇 플랫폼에 Andes AX46MPV 벡터 프로세서와 AnDLA I370 v2.0을 채택했다.  \n2️⃣ 멀티코어 벡터 프로세서에 딥러닝 전용 IP를 결합하는 이종 연산 구성이다.  \n3️⃣ 실시간 시각 인식, 센서 융합, 모션 제어 및 장치 내 생성형 AI가 목표 응용이다.  \n4️⃣ 이동형 로봇은 추론 처리량이 높아도 모션 제어의 응답 시간이 흔들리면 안 되므로 메모리 중재와 최악 지연을 함께 검증해야 한다.\n\n---\n\n# 📢[IC Manage, 반도체 설계·IP 저장소 GDP-AI에 MCP 서버 추가](https://rss.globenewswire.com/news-release/2026/11/17/3405097/0/en/ic-manage-announces-mcp-server-for-gdp-ai-design-and-ip-management-system.html)\n\n- ✔️발표 기업: IC Manage\n- ✔️발표 일자: 26.11.17\n- ✔️발표 기술 분야: EDA Data Management, Design IP, MCP\n\n- ✔️핵심 내용\n\n1️⃣ IC Manage가 AI 에이전트와 GDP-AI 데이터베이스를 연결하는 MCP 서버를 발표했다.  \n2️⃣ 구조화된 설계 데이터 조회는 읽기 전용이며 기존 저장소의 역할 기반 접근 권한을 적용한다.  \n3️⃣ 작업공간 설정과 라이브러리 연결 명령을 생성한 뒤 실제 작업은 GDP 클라이언트에서 실행하는 흐름을 제시했다.  \n4️⃣ EDA 자동화를 붙일 때 읽기 권한과 쓰기 단계를 분리하면 다른 설계자가 사용하는 기준 리비전의 변경 위험을 줄일 수 있다.\n\n---\n\n# 📢[Mycronic, 반도체 포토마스크 결함을 고치는 레이저 장비 수주](https://storage.mfn.se/06083594-03ef-41f2-bf88-1bcf760f0130/mycronic-receives-order-for-a-photomask-repair-system.pdf#page=1)\n\n- ✔️발표 기업: Mycronic · Cowin DST\n- ✔️발표 일자: 26.11.18\n- ✔️발표 기술 분야: Photomask Repair, Laser Processing, Defect Inspection\n\n- ✔️핵심 내용\n\n1️⃣ Mycronic이 반도체 포토마스크 제조용 결함 수리 장비를 수주했다고 밝혔다.  \n2️⃣ 한국 Cowin DST가 개발·제조하는 장비는 레이저를 이용해 검사 단계에서 찾아낸 마스크 결함을 보정한다.  \n3️⃣ 이미 노광하고 처리한 마스크를 수리하는 장비로, 원래 회로 패턴을 기록하는 마스크 라이터와는 역할이 다르다.  \n4️⃣ 수리 후에는 결함이 없어졌는지만 보지 말고 주변 치수와 웨이퍼에 전사되는 패턴에도 영향이 없는지 검증해야 한다.\n",
+  "html": "",
+  "description": "DDR6 Roadmap · Nano-XR ISP · RISC-V Robotics · Photomask Repair",
+  "issueNumber": 152
+}

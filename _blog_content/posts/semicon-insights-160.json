@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-160",
+  "title": "[Semicon Insights #160] A14 PDK Readiness, Embedded Vision M&A",
+  "date": "2026-11-30",
+  "issueDate": "2026-11-30",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #160] A14 PDK Readiness, Embedded Vision M&A\n\n📅 2026.11.30 (Mon)\n\n# 💡Today Keyword\n\n- A14 PDK Readiness\n- Embedded Vision M&A\n- Photonics Ramp\n- Data Center Silicon\n\n---\n\n# 📢[TSMC, 1.4nm급 A14 공정의 PDK 0.9 설계 준비 상태 공개](https://www.design-reuse-embedded.com/news/202611151/tsmc-opens-its-1-4nm-a14-node-to-chip-designs-promising-14-more-speed/)\n\n- ✔️발표 기업: TSMC\n- ✔️발표 일자: 26.11.30\n- ✔️발표 기술 분야: 첨단 파운드리, 공정 설계 키트, 디지털 셀\n\n- ✔️핵심 내용\n\n1️⃣ TSMC가 A14 공정의 PDK 0.9를 설계에 착수할 수 있는 상태로 안내했다고 전해졌다.  \n2️⃣ A14는 1.4nm급 명칭을 쓰는 공정이며, 보도에서 비교 기준으로 든 공정은 N2P다.  \n3️⃣ 셀 선택에 따라 속도를 높이거나 전력 소비를 낮추는 상충 관계를 활용하는 설계 구성이 제시됐다.  \n4️⃣ 초기 PDK는 설계 탐색에 의미가 있지만, 양산 수율이나 모든 실제 칩의 PPA 개선을 보증하는 것은 아니다.\n\n---\n\n# 📢[Macnica, 임베디드 비전 전문기업 iENSO 인수 계약 체결](https://www.macnica.com/eu/atd-europe/en/about-us/news-events/press-releases/macnica-announces-agreement-to-acquire-ienso/)\n\n- ✔️발표 기업: Macnica·iENSO\n- ✔️발표 일자: 26.11.30\n- ✔️발표 기술 분야: 임베디드 비전, 엣지 AI, 시스템 통합\n\n- ✔️핵심 내용\n\n1️⃣ Macnica는 지능형 비전과 엣지 AI 사업을 강화하기 위해 iENSO 인수 계약을 발표했다.  \n2️⃣ iENSO는 고객 제품에 탑재할 영상 시스템의 설계와 구현을 지원하는 임베디드 비전 기업이다.  \n3️⃣ 이번 결합은 Macnica의 글로벌 부품·유통 생태계와 iENSO의 시스템 개발 역량을 함께 제공하는 데 초점을 둔다.  \n4️⃣ 카메라 제품 개발사에는 센서 선택과 엣지 처리 통합을 한 공급 경로에서 검토할 수 있는 선택지가 될 수 있다.\n\n---\n\n# 📢[Sivers, 광통신·라이다 고객 프로그램의 생산 전환 현황 공개](https://www.prnewswire.com/news-releases/sivers-semiconductors-reports-q3-2026-results-and-reaffirms-q4-2026-revenue-inflection-302952914.html)\n\n- ✔️발표 기업: Sivers Semiconductors\n- ✔️발표 일자: 26.11.30\n- ✔️발표 기술 분야: 실리콘 포토닉스, 광원, 광통신 모듈\n\n- ✔️핵심 내용\n\n1️⃣ Sivers는 3분기 보고에서 10월 말 기준 약 1억7500만 달러 규모의 기회가 설계 채택, 생산 확대 시작 또는 생산 단계에 들어갔다고 밝혔다.  \n2️⃣ 회사는 라이다 고객용 제품의 제조가 진행 중이며 인도가 4분기에 시작된다고 설명했다.  \n3️⃣ Jabil과의 1.6T 광 연결 개발은 12월 베타 제작과 이듬해 1분기 고객 검증을 목표로 한다.  \n4️⃣ 광소자 공급 여력을 판단할 때는 수주 가능액보다 실제 주문, 검증 일정, 생산 전환 단계를 구분해야 한다.\n\n---\n\n# 📢[Microchip, 데이터센터 솔루션 사업 독립 운영 계획 발표](https://ir.microchip.com/news-events/press-releases/detail/1431/microchip-announces-intention-to-separate-its-data-center-solutions-business-unit-dcs-into-a-standalone-business-and-raises-revenue-guidance-for-december-2026-quarter)\n\n- ✔️발표 기업: Microchip Technology\n- ✔️발표 일자: 26.11.29\n- ✔️발표 기술 분야: 데이터센터 반도체, 공급망, 사업 구조\n\n- ✔️핵심 내용\n\n1️⃣ Microchip은 데이터센터 솔루션 사업을 PMC Solutions라는 별도 법인으로 분리할 계획이라고 밝혔다.  \n2️⃣ 회사는 새 법인의 독립 운영 개시 목표를 2027년 4월 1일로 밝혔고 향후 IPO 추진 방침도 공개했다.  \n3️⃣ 분리의 목적은 데이터센터 시장 요구에 맞춘 투자와 제품 의사결정에 더 많은 자율성을 주는 것이다.  \n4️⃣ 데이터센터 장비 업체에는 반도체 로드맵 외에도 장기 공급 계약과 지원 창구가 어떻게 이전되는지가 중요해진다.\n\n---\n\n# 📢[NVIDIA, 이스라엘 AI 인프라 확대를 위한 파트너십 발표](https://www.globenewswire.com/news-release/2026/11/30/3412312/0/en/nvidia-and-partners-power-israel-s-ai-infrastructure-buildout.html)\n\n- ✔️발표 기업: NVIDIA와 이스라엘 인프라 파트너\n- ✔️발표 일자: 26.11.30\n- ✔️발표 기술 분야: 데이터센터 GPU, AI 인프라, 가속 컴퓨팅\n\n- ✔️핵심 내용\n\n1️⃣ NVIDIA는 파트너들과 이스라엘에서 자사 가속 컴퓨팅 기반의 AI 인프라를 확대한다고 발표했다.  \n2️⃣ 계획의 핵심은 현지 기업과 연구팀이 국내에서 더 많은 AI 컴퓨팅 자원에 접근할 수 있도록 하는 것이다.  \n3️⃣ 발표의 대상은 새로운 GPU 설계가 아니라 AI 팩토리와 컴퓨팅 공급 기반 구축이다.  \n4️⃣ 이런 지역 공급 계획이 실제 GPU 가용성으로 이어지는지는 인프라 완공과 장비 인도 시점을 함께 확인해야 한다.\n",
+  "html": "",
+  "description": "A14 PDK Readiness · Embedded Vision M&A · Photonics Ramp · Data Center Silicon",
+  "issueNumber": 160
+}

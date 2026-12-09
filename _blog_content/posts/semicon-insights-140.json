@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-140",
+  "title": "[Semicon Insights #140] Samsung 4nm Switch, REGULUS Edge AI",
+  "date": "2026-11-02",
+  "issueDate": "2026-11-02",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #140] Samsung 4nm Switch, REGULUS Edge AI\n\n📅 2026.11.02 (Mon)\n\n# 💡Today Keyword\n\n- Samsung 4nm Switch\n- REGULUS Edge AI\n- WhiteBox IP\n- FPGA Management\n\n---\n\n# 📢[코아시아세미, 삼성 4nm 기반 800mm²급 HPC 스위치 웨이퍼 양산 출하](https://www.thelec.kr/news/articleView.html?idxno=64651)\n\n- ✔️발표 기업: 코아시아세미, 삼성전자 파운드리\n- ✔️발표 일자: 26.11.02\n- ✔️발표 기술 분야: 4nm Foundry, HPC Network Switch, Big-Die ASIC\n\n- ✔️핵심 내용\n\n1️⃣ 코아시아세미는 삼성 파운드리 4nm를 적용한 HPC용 네트워크 스위치 칩의 양산 웨이퍼 출하를 발표했다.  \n2️⃣ 다이 면적은 800mm² 이상으로, 회사가 수행한 프로젝트 가운데 가장 큰 칩이다.  \n3️⃣ 출하는 10월 중순에 시작됐으며 고객 생산 일정에 맞춰 2029년까지 공급할 계획이다.  \n4️⃣ 대면적 스위치 ASIC은 웨이퍼당 양품 수와 패키지 전력 밀도가 동시에 부담되므로, 초기 물량보다 양산 수율과 출하 계획을 함께 보는 게 중요하다.\n\n---\n\n# 📢[모빌린트 REGULUS, Ceva DSP·NPU를 통합해 3W 미만 엣지 비전 겨냥](https://www.design-reuse.com/news/202531374-ceva-and-mobilint-advance-physical-ai-with-regulus-edge-ai-soc/)\n\n- ✔️발표 기업: 모빌린트, Ceva\n- ✔️발표 일자: 26.11.02\n- ✔️발표 기술 분야: Edge NPU, Vision DSP, Machine Vision\n\n- ✔️핵심 내용\n\n1️⃣ 모빌린트의 독립형 엣지 AI SoC REGULUS에 Ceva SensPro AI DSP와 NeuPro-Nano NPN32가 들어갔다.  \n2️⃣ 두 회사에 따르면 REGULUS는 3W 미만에서 10TOPS를 제공하며 최대 8GB 메모리를 지원한다.  \n3️⃣ Ceva NeuPro 계열의 첫 양산 적용 사례로, 이 SoC를 탑재한 MLD-R1 USB 가속기가 출하 중이다.  \n4️⃣ 스마트 카메라에서는 모델의 TOPS 요구량뿐 아니라 DSP 전처리와 NPU 사이의 버퍼 복사·프레임 지연을 따로 측정해야 한다.\n\n---\n\n# 📢[T2M, MIPI·HDMI·고속 SerDes IP의 수정·재사용 허용 범위 공개](https://www.design-reuse.com/news/202531373-t2m-accelerates-global-semiconductor-innovation-with-flexible-whitebox-ip-cores-licensing/)\n\n- ✔️발표 기업: T2M\n- ✔️발표 일자: 26.11.02\n- ✔️발표 기술 분야: WhiteBox Licensing, MIPI CSI-2, High-Speed SerDes\n\n- ✔️핵심 내용\n\n1️⃣ T2M은 여러 SoC에 재사용하고 구현을 수정할 수 있는 WhiteBox IP 라이선스 범위를 공개했다.  \n2️⃣ 대상에는 최대 112G SerDes, MIPI D-PHY·CSI-2·DSI, HDMI 2.0과 DisplayPort 1.4 등이 포함된다.  \n3️⃣ 이 회사는 ADC·DAC·PLL 등 아날로그·혼합신호 IP도 같은 방식으로 제안하고 있다.  \n4️⃣ 영상 인터페이스 IP를 변경할 경우 수정 권한과 별개로 검증 모델, 규격 시험, 공정 이식 범위가 계약에 포함되는지 확인해야 한다.\n\n---\n\n# 📢[Lattice, AI 서버 제어 수요에 FPGA 매출 약 90% 성장](https://ir.latticesemi.com/news-releases/news-release-details/lattice-semiconductor-reports-record-3q26-revenue-118-yoy)\n\n- ✔️발표 기업: Lattice Semiconductor\n- ✔️발표 일자: 26.11.02\n- ✔️발표 기술 분야: Low-Power FPGA, Rack Management, Platform Firmware\n\n- ✔️핵심 내용\n\n1️⃣ Lattice의 3분기 매출은 2억9,100만달러로 전년 동기보다 118% 증가했다.  \n2️⃣ 전체 매출에는 7월 인수한 AMI 실적이 반영됐으며, FPGA 매출 자체는 같은 기간 약 90% 늘었다.  \n3️⃣ 회사는 AI 서버와 산업·임베디드가 FPGA 성장을 이끌었고, AMI와 결합해 랙 부팅·전력·냉각 관리에서 상용 수요가 나타났다고 밝혔다.  \n4️⃣ 랙 설계자는 연산 가속기와 별도로 부팅 순서, 전원 시퀀스, 고장 복구를 담당하는 FPGA·펌웨어 조합을 검토할 필요가 있다.\n\n---\n\n# 📢[Macronix 팹 생산 최적화 시스템 sNOVA, IEEE 마일스톤 인정](https://www.macronix.com/en-us/about/news/Pages/20261102.aspx)\n\n- ✔️발표 기업: Macronix, IEEE\n- ✔️발표 일자: 26.11.02\n- ✔️발표 기술 분야: Fab Data Analytics, Statistical Process Control, Wafer Manufacturing\n\n- ✔️핵심 내용\n\n1️⃣ IEEE가 Macronix의 반도체 생산 최적화 시스템 sNOVA를 마일스톤으로 인정하고 11월 2일 기념식을 열었다.  \n2️⃣ sNOVA는 1989년부터 1997년 사이에 개발된 시스템으로, 이번 발표는 신규 제품 출시가 아니라 기존 기술에 대한 인정이다.  \n3️⃣ 제조 데이터를 분석해 공정 이상 조사 시간을 줄이고, 장비 공정 파라미터 자동 조정을 지원한 점이 평가됐다.  \n4️⃣ 팹 데이터 자동화의 성과는 모델 정확도만이 아니라 이상 탐지부터 보정까지 걸린 시간과 수율 변화로 검증하는 게 유용하다.\n",
+  "html": "",
+  "description": "Samsung 4nm Switch · REGULUS Edge AI · WhiteBox IP · FPGA Management",
+  "issueNumber": 140
+}

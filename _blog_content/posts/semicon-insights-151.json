@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-151",
+  "title": "[Semicon Insights #151] MN-Core L2000, Optical Fourier NPU",
+  "date": "2026-11-17",
+  "issueDate": "2026-11-17",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #151] MN-Core L2000, Optical Fourier NPU\n\n📅 2026.11.17 (Tue)\n\n# 💡Today Keyword\n\n- MN-Core L2000\n- Optical Fourier NPU\n- Global Shutter FSYNC\n- Automotive TSN\n\n---\n\n# 📢[PFN·SEMIFIVE, DRAM 적층 추론 칩 MN-Core L2000 공동 개발](https://www.preferred.jp/en/news/pr20261116)\n\n- ✔️발표 기업: Preferred Networks·SEMIFIVE·Samsung Foundry\n- ✔️발표 일자: 26.11.17\n- ✔️발표 기술 분야: AI Inference ASIC, 3D-IC, Stacked DRAM\n\n- ✔️핵심 내용\n\n1️⃣ MN-Core L2000은 로직 다이와 DRAM을 수직으로 쌓는 추론용 칩으로 개발 중이다.  \n2️⃣ PFN이 아키텍처와 논리 설계를 맡고 SEMIFIVE는 설계 구현과 공급망 조율을 담당한다.  \n3️⃣ 로직 다이에 Samsung Foundry 플랫폼을 쓰며 L1000 대비 메모리 대역폭을 두 배 이상으로 높이는 것이 목표다.  \n4️⃣ 대역폭 목표가 실제 토큰 처리율로 이어지는지는 적층 패키지의 열·전력 제약을 포함한 시스템 검증에서 판가름 난다.\n\n---\n\n# 📢[Q.ANT, 광학 DFT를 실행하는 NPU Gen 2+ 공개](https://qant.com/news/q-ant-unveils-npu-gen-2-plus-photonic-fourier-transforms-power-large-language-model/)\n\n- ✔️발표 기업: Q.ANT\n- ✔️발표 일자: 26.11.17\n- ✔️발표 기술 분야: Photonic Computing, DFT, AI Coprocessor\n\n- ✔️핵심 내용\n\n1️⃣ NPU Gen 2+는 광학 소자를 이용해 이산 푸리에 변환을 칩에서 직접 계산한다.  \n2️⃣ SC26에서는 AMD GPU와 광 프로세서를 연결해 푸리에 기반 연산을 언어 모델의 일부에 적용했다.  \n3️⃣ 기존 랙 서버에는 PCIe로 연결하며 이 시스템의 상용 제공 목표는 2027년 하반기다.  \n4️⃣ 광 가속의 효과를 비교하려면 변환 연산만이 아니라 광·전 변환과 호스트 데이터 이동을 포함한 모델 지연을 재야 한다.\n\n---\n\n# 📢[Kaimou GS2.3, 다중 카메라 동기화용 글로벌셔터 센서 출시](https://www.electronicsforu.com/news/global-shutter-sensor-targets-robot-cameras)\n\n- ✔️발표 기업: Kaimou Semiconductor\n- ✔️발표 일자: 26.11.17\n- ✔️발표 기술 분야: Global Shutter CMOS, Machine Vision, FSYNC\n\n- ✔️핵심 내용\n\n1️⃣ GS2.3은 로봇·머신비전에 쓰는 2.3MP 글로벌셔터 이미지 센서다.  \n2️⃣ 1,920×1,200 해상도에서 최대 120fps로 움직이는 물체의 프레임을 수집한다.  \n3️⃣ 외부 FSYNC 트리거를 지원해 복수 카메라를 같은 시점에 노출할 수 있다.  \n4️⃣ 움직이는 부품을 여러 카메라로 측정할 때 프레임률 외에도 카메라 사이의 트리거 지터가 위치 오차에 직접 영향을 준다.\n\n---\n\n# 📢[Microchip, 차량 존 네트워크용 LAN932xx 이더넷 스위치 공개](https://www.microchip.com/en-us/about/news-releases/products/microchip-introduces-advanced-scalable-self-managed-automotive-ethernet-switch-families)\n\n- ✔️발표 기업: Microchip Technology\n- ✔️발표 일자: 26.11.17\n- ✔️발표 기술 분야: Automotive Ethernet, TSN, MACsec\n\n- ✔️핵심 내용\n\n1️⃣ LAN9324x·LAN9322x 스위치는 차량의 중앙 컴퓨팅과 존 컨트롤러를 연결하는 데 사용된다.  \n2️⃣ 최대 18개의 외부 포트와 30Gbps 스위칭 용량을 지원하며 차량용 이더넷 PHY를 통합한다.  \n3️⃣ TSN과 정밀 시각 동기화, 포트별 MACsec를 함께 제공하고 초기에는 제한된 샘플만 공급한다.  \n4️⃣ 차량용 설계에서는 총 대역폭뿐 아니라 시간 민감 트래픽이 암호화와 스위칭을 통과하는 경로의 지연을 확인해야 한다.\n\n---\n\n# 📢[T2M, AXI 브리지와 ECC를 갖춘 다이 간 인터커넥트 IP 전시](https://www.design-reuse.com/news/202531451-t2m-to-showcase-silicon-proven-die-to-die-interconnect-ip-core-with-whitebox-licensing-at-iccad-expo-china-2026/)\n\n- ✔️발표 기업: T2M\n- ✔️발표 일자: 26.11.17\n- ✔️발표 기술 분야: Die-to-Die IP, AIB, AXI\n\n- ✔️핵심 내용\n\n1️⃣ T2M은 베이징 ICCAD에서 AIB 기반 다이 간 IP와 통합 AXI 브리지를 선보일 계획이라고 밝혔다.  \n2️⃣ 채널당 DDR 데이터 레인 20개로 최대 합산 32Gbps를 제공하며 컨트롤러와 타깃 구성을 지원한다.  \n3️⃣ ECC, PRBS 자체 테스트, APB 설정 및 디지털 DLL 보정을 포함한다.  \n4️⃣ 멀티다이 개발팀은 인터페이스 처리율과 함께 패키징 이후의 링크 자가시험 및 장애 분리 방법도 평가할 수 있다.\n",
+  "html": "",
+  "description": "MN-Core L2000 · Optical Fourier NPU · Global Shutter FSYNC · Automotive TSN",
+  "issueNumber": 151
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-129",
+  "title": "[Semicon Insights #129] SK hynix HBF, Glass-Core Packaging",
+  "date": "2026-10-16",
+  "issueDate": "2026-10-16",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #129] SK hynix HBF, Glass-Core Packaging\n\n📅 2026.10.16 (Fri)\n\n# 💡Today Keyword\n\n- SK hynix HBF\n- Glass-Core Packaging\n- Low-Noise ISP\n- Scientific GPU\n\n---\n\n# 📢[SK하이닉스, 고대역폭 플래시 HBF와 HBM4E 전시](https://news.skhynix.com/en/ocp-global-summit-2026/)\n\n- ✔️발표 기업: SK하이닉스\n- ✔️발표 일자: 26.10.16\n- ✔️발표 기술 분야: HBM, High Bandwidth Flash, TSV\n\n- ✔️핵심 내용\n\n1️⃣ SK하이닉스가 OCP Global Summit에서 HBF 구조 모형과 HBM4E·HBM4 실물을 전시했다.  \n2️⃣ HBF는 NAND 플래시의 용량에 TSV 적층을 결합해 기존 저장장치보다 높은 대역폭을 목표로 한다.  \n3️⃣ 회사는 낮은 응답 지연이 중요한 추론에는 HBM, 대용량 데이터가 필요한 추론에는 HBF를 활용하는 방안을 내부 시뮬레이션으로 소개했다.  \n4️⃣ HBF를 채택할 때는 용량과 순차 전송 대역폭 외에도 랜덤 읽기의 지연과 시스템 캐시 구성에 미치는 영향을 봐야 한다.\n\n---\n\n# 📢[BOE, 100mm급 이상 24층 글라스 코어 기판 샘플 제작](https://www.digitimes.com/news/a20261016PD228/boe-packaging-production-display-ai-chip.html)\n\n- ✔️발표 기업: BOE\n- ✔️발표 일자: 26.10.16\n- ✔️발표 기술 분야: Glass-Core Substrate, Advanced Packaging, Substrate Process\n\n- ✔️핵심 내용\n\n1️⃣ BOE는 투자자 설명회에서 글라스 코어 기판 제조 전 공정을 구축했다고 밝혔다.  \n2️⃣ 회사가 제작한 24층 엔지니어링 샘플의 가로와 세로는 각각 100mm를 넘는다.  \n3️⃣ 공개된 성과는 샘플 제작 단계이며, 양산 수율이나 공급 일정은 확정되지 않았다.  \n4️⃣ 대형 AI 칩 패키지에 채택되려면 층을 쌓은 뒤의 평탄도와 열 사이클에서의 접속 신뢰성을 검증해야 한다.\n\n---\n\n# 📢[ASE, 대만 대학 3곳과 첨단 패키징 연구 성과 18건 발표](https://www.digitimes.com/news/a20261016PD240/ase-packaging-technology-materials-development.html)\n\n- ✔️발표 기업: ASE, 국립성공대, 국립중산대, 국립중정대\n- ✔️발표 일자: 26.10.16\n- ✔️발표 기술 분야: Advanced Packaging, Packaging Materials, Process Integration\n\n- ✔️핵심 내용\n\n1️⃣ ASE가 국립성공대·국립중산대·국립중정대와 개발한 패키징 연구 결과 18건을 발표했다.  \n2️⃣ 공동 연구는 첨단 패키지 통합과 핵심 공정, 재료 개발을 포함한다.  \n3️⃣ 이번 발표는 산학 연구 결과를 공개한 것으로 특정 패키지 제품의 양산 발표와는 다르다.  \n4️⃣ 패키징 재료의 개선 효과를 판단하려면 개별 시험편뿐 아니라 실제 적층 구조의 공정 조건과 신뢰성까지 평가해야 한다.\n\n---\n\n# 📢[Vadzo, AR0521 카메라의 저잡음 영상과 RK3588 호환성 검증](https://www.accessnewswire.com/newsroom/en/electronics-and-engineering/vadzo-imaging-validates-low-noise-imaging-on-bolt-521crs-onsemi-ar0521-1236792)\n\n- ✔️발표 기업: Vadzo Imaging\n- ✔️발표 일자: 26.10.15\n- ✔️발표 기술 분야: Low-Noise Imaging, MIPI CSI-2, ISP\n\n- ✔️핵심 내용\n\n1️⃣ Vadzo Imaging이 onsemi AR0521 센서로 제작한 5MP Bolt-521CRS의 저잡음 영상 처리를 검증했다.  \n2️⃣ 모듈은 MIPI CSI-2로 연결되며 Rockchip RK3588 플랫폼과의 동작을 확인했다.  \n3️⃣ 회사 발표는 저조도 환경에서 잡음을 낮추는 모듈의 활용을 제시했지만 독립적인 벤치마크는 포함하지 않았다.  \n4️⃣ 후단 인식기가 작고 어두운 물체를 놓치지 않도록 조도별 잡음과 텍스처 손실을 함께 비교하는 편이 좋다.\n\n---\n\n# 📢[Bolt Graphics, 과학 연산용 Zeus GPU 개발 자금 조달 추진](https://www.streetinsider.com/Reuters/Exclusive-Chip%2Bstartup%2BBolt%2BGraphics%2Bseeking%2Bto%2Braise%2B%24100%2Bmillion%2Bat%2Babout%2Ba%2B%24700%2Bmillion%2Bvaluation%2C%2Bsources%2Bsay/27194258.html)\n\n- ✔️발표 기업: Bolt Graphics\n- ✔️발표 일자: 26.10.15\n- ✔️발표 기술 분야: GPU, FP64, Scientific Computing\n\n- ✔️핵심 내용\n\n1️⃣ GPU 스타트업 Bolt Graphics가 기업가치 약 7억 달러를 기준으로 1억 달러 자금 조달을 추진 중인 것으로 보도됐다.  \n2️⃣ 회사는 물리 시뮬레이션용 Zeus GPU 아키텍처의 초기 테스트를 마쳤으며, 최종 칩에 TSMC 공정을 사용할 계획이다.  \n3️⃣ 개발 대상은 과학·칩 설계·전문 렌더링 등으로, 일부 작업에는 배정밀도 부동소수점 연산이 필요하다.  \n4️⃣ 이 영역에서 GPU의 경쟁력을 판단하려면 FP64 수치뿐 아니라 메모리와 컴파일러를 포함한 전체 워크로드를 비교해야 한다.\n",
+  "html": "",
+  "description": "SK hynix HBF · Glass-Core Packaging · Low-Noise ISP · Scientific GPU",
+  "issueNumber": 129
+}

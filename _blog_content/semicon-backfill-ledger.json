@@ -1,0 +1,1735 @@
+{
+  "timezone": "Asia/Seoul",
+  "first": 114,
+  "last": 167,
+  "issues": [
+    {
+      "issue": 114,
+      "issueDate": "2026-09-25",
+      "slug": "semicon-insights-114",
+      "articles": [
+        {
+          "key": "astar-innovate-together-packaging-partnerships-20260925",
+          "url": "https://sgsemiconductor.sg/news/sg-semiconductor-launches-at-innovate-together-2026/",
+          "publicationDate": "2026-09-25"
+        },
+        {
+          "key": "leopard-lumotive-sirius-max-launch-20260924",
+          "url": "https://www.prnewswire.com/news-releases/leopard-imaging-and-lumotive-introduce-sirius-max--a-long-range-software-defined-3d-perception-platform-for-robotics-and-ai-302889658.html",
+          "publicationDate": "2026-09-24"
+        },
+        {
+          "key": "microchip-pac1761-pac1861-launch-20260924",
+          "url": "https://www.microchip.com/en-us/about/news-releases/products/build-smarter-more-resilient-48v-power-systems-with-energy-aware-digital-power-monitoring",
+          "publicationDate": "2026-09-24"
+        },
+        {
+          "key": "usitc-netlist-ddr5-337ta1523-notice-20260925",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-09-25/html/2026-19697.htm",
+          "publicationDate": "2026-09-25"
+        },
+        {
+          "key": "indium-flip-chip-imaps-materials-20260925",
+          "url": "https://www.indium.com/press-releases/indium-corporation-experts-to-present-advanced-packaging-ai-and-high-performance-computing-materials-solutions-at-imaps-symposium/",
+          "publicationDate": "2026-09-25"
+        }
+      ]
+    },
+    {
+      "issue": 115,
+      "issueDate": "2026-09-28",
+      "slug": "semicon-insights-115",
+      "articles": [
+        {
+          "key": "vsmc-singapore-300mm-fab-opening-20260928",
+          "url": "https://www.globenewswire.com/news-release/2026/09/28/3369483/0/en/vsmc-celebrates-the-grand-opening-of-its-first-300mm-fab-in-singapore.html",
+          "publicationDate": "2026-09-28"
+        },
+        {
+          "key": "efinix-sapphire-rv64-launch-20260928",
+          "url": "https://embeddedcomputing.com/technology/processing/chips-and-socs/efinix-announces-new-sapphire-rv64-soc-bringing-64-bit-risc-v-performance-to-embedded-fpga-designs",
+          "publicationDate": "2026-09-28"
+        },
+        {
+          "key": "cadence-pcie6-first-compliance-20260928",
+          "url": "https://www.design-reuse.com/news/202531184-cadence-pcie-6-0-clears-first-pass-compliance-testing/",
+          "publicationDate": "2026-09-28"
+        },
+        {
+          "key": "vadzo-bolt2020crs-jetson-validation-20260928",
+          "url": "https://markets.financialcontent.com/ibtimes/article/accwirecq-2026-9-28-vadzo-imaging-validates-bolt-2020crs-onsemi-hyperlux-lp-ar2020-20mp-color-mipi-camera-with-nvidia-jetson-agx-orin-platform",
+          "publicationDate": "2026-09-28"
+        },
+        {
+          "key": "navitas-10kv-sic-development-20260928",
+          "url": "https://www.globenewswire.com/news-release/2026/09/28/3370264/0/en/U-S-Government-Selects-Navitas-to-Develop-Next-Generation-10-kV-SiC-Power-Semiconductors.html",
+          "publicationDate": "2026-09-28"
+        }
+      ]
+    },
+    {
+      "issue": 116,
+      "issueDate": "2026-09-29",
+      "slug": "semicon-insights-116",
+      "articles": [
+        {
+          "key": "applied-kioxia-epic-memory-partnership-20260929",
+          "url": "https://ir.appliedmaterials.com/node/29666/pdf",
+          "publicationDate": "2026-09-29"
+        },
+        {
+          "key": "ast-toppan-broadcom-singapore-fcbga-opening-20260929",
+          "url": "https://investors.broadcom.com/node/64741/pdf",
+          "publicationDate": "2026-09-29"
+        },
+        {
+          "key": "otobrite-otocam277-bus-vision-20260929",
+          "url": "https://www.prnewswire.com/news-releases/otobrite-teams-up-with-sintrones-at-apta-expo-2026-to-deliver-a-comprehensive-bus-safety-solution-302892624.html",
+          "publicationDate": "2026-09-29"
+        },
+        {
+          "key": "nuvoton-ka85010ua-announcement-20260929",
+          "url": "https://www.prnewswire.com/apac/news-releases/nuvoton-introduces-ka85010ua-gen-6-26-cell-eis-enabled-battery-monitoring-ic-302892271.html",
+          "publicationDate": "2026-09-29"
+        },
+        {
+          "key": "microchip-10base-t1s-lan8679-lan8680-launch-20260929",
+          "url": "https://www.microchip.com/en-us/about/news-releases/products/microchip-expands-single-pair-ethernet-portfolio-with-new-10base-t1s-devices",
+          "publicationDate": "2026-09-29"
+        }
+      ]
+    },
+    {
+      "issue": 117,
+      "issueDate": "2026-09-30",
+      "slug": "semicon-insights-117",
+      "articles": [
+        {
+          "key": "renesas-650v-dual-side-gan-launch-20260930",
+          "url": "https://www.renesas.com/en/about/newsroom/renesas-unveils-industrys-first-650v-gan-dual-side-cooled-8x8mm-package-megawatt-scale-ai-data",
+          "publicationDate": "2026-09-30"
+        },
+        {
+          "key": "tieriv-c1-c2-120mp-release-20260930",
+          "url": "https://tier4.co.jp/updates/press-release/20260930-tieriv-expands-mp-camera-series-c1c2",
+          "publicationDate": "2026-09-30"
+        },
+        {
+          "key": "infineon-usb20g-pcie-reference-design-20260930",
+          "url": "https://www.infineon.com/technology-news/2026/inftn202609-148",
+          "publicationDate": "2026-09-30"
+        },
+        {
+          "key": "arasan-mipi-swi3s-demo-announcement-20260930",
+          "url": "https://www.prnewswire.com/news-releases/arasan-to-demonstrate-the-industrys-first-mipi-swi3s-ip-at-the-mipi-member-meet-in-taipei-302891699.html",
+          "publicationDate": "2026-09-30"
+        },
+        {
+          "key": "orthogone-fpga-ull-networking-ip-launch-20260930",
+          "url": "https://www.prnewswire.com/news-releases/orthogone-technologies-launches-ultra-low-latency-fpga-ip-portfolio-for-multi-industry-deterministic-networking-302893290.html",
+          "publicationDate": "2026-09-30"
+        }
+      ]
+    },
+    {
+      "issue": 118,
+      "issueDate": "2026-10-01",
+      "slug": "semicon-insights-118",
+      "articles": [
+        {
+          "key": "semifive-mobilint-robotics-asic-contract-20261001",
+          "url": "https://www.prnewswire.com/news-releases/semifive-signs-turnkey-contract-with-mobilint-to-develop-robotics-ai-chip-under-k-on-device-ai-semiconductor-program-302895266.html",
+          "publicationDate": "2026-10-01"
+        },
+        {
+          "key": "openai-synopsys-gpt-eda-partnership-20260930",
+          "url": "https://investor.synopsys.com/news/news-details/2026/OpenAI-and-Synopsys-Announce-GPT-Synopsys-Frontier-Intelligence-to-Revolutionize-Chip-Design/",
+          "publicationDate": "2026-09-30"
+        },
+        {
+          "key": "micron-fiscal-q4-2026-results-20260930",
+          "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Fiscal-Fourth-Quarter-and-Full-Year-2026-Results/",
+          "publicationDate": "2026-09-30"
+        },
+        {
+          "key": "vieworks-vision-tdi-coaxpress-demo-announcement-20261001",
+          "url": "https://www.prnewswire.com/news-releases/vieworks-to-showcase-high-speed-machine-vision-technologies-at-vision-2026-302892693.html",
+          "publicationDate": "2026-10-01"
+        },
+        {
+          "key": "onsemi-synaptics-revised-merger-20261001",
+          "url": "https://investor.onsemi.com/news-releases/news-release-details/onsemi-and-synaptics-announce-revised-merger-agreement",
+          "publicationDate": "2026-10-01"
+        }
+      ]
+    },
+    {
+      "issue": 119,
+      "issueDate": "2026-10-02",
+      "slug": "semicon-insights-119",
+      "articles": [
+        {
+          "key": "tdk-metaoptic-retinal-glasses-demo-20261002",
+          "url": "https://www.tdk.com/en/news_center/press/20261002_01.html",
+          "publicationDate": "2026-10-02"
+        },
+        {
+          "key": "emd-wisconsin-materials-rd-opening-20261002",
+          "url": "https://rss.globenewswire.com/news-release/2026/10/02/3373775/0/en/emd-electronics-opens-new-r-d-facility-in-wisconsin-to-accelerate-advanced-semiconductor-materials-innovation.html",
+          "publicationDate": "2026-10-02"
+        },
+        {
+          "key": "metaoptics-penang-subsidiary-metalens-tools-20261002",
+          "url": "https://www.prnewswire.com/news-releases/metaoptics-announces-strategic-expansion-into-malaysia-with-incorporation-of-wholly-owned-subsidiary-302897172.html",
+          "publicationDate": "2026-10-02"
+        },
+        {
+          "key": "taiwan-moea-tsmc-domestic-expansion-statement-20261002",
+          "url": "https://www.digitimes.com/newsshow/article.asp?datePublish=2026%2F10%2F02&pages=pd&seq=234",
+          "publicationDate": "2026-10-02"
+        },
+        {
+          "key": "avaota-f2-allwinner-v861-edge-vision-20261002",
+          "url": "https://www.cnx-software.com/2026/10/02/avaota-f2-allwinner-v861-risc-v-sbc-targets-ai-cameras-with-ptz-and-audio-support/",
+          "publicationDate": "2026-10-02"
+        }
+      ]
+    },
+    {
+      "issue": 120,
+      "issueDate": "2026-10-05",
+      "slug": "semicon-insights-120",
+      "articles": [
+        {
+          "key": "omnivision-og05d-global-shutter-hdr-20261005",
+          "url": "https://www.ovt.com/press-releases/omnivision-launches-industrys-first-2-2-micron-global-shutter-hdr-sensor-for-flagship-industrial-and-robotics-machine-vision-cameras",
+          "publicationDate": "2026-10-05"
+        },
+        {
+          "key": "jedec-jesd264-siph-reliability-20261005",
+          "url": "https://www.design-reuse.com/news/202531228-jedec-publishes-first-industry-wide-silicon-photonics-reliability-standard-for-ai-datacenter-and-telecom-infrastructure/",
+          "publicationDate": "2026-10-05"
+        },
+        {
+          "key": "jeol-haxis-lim-sem-20261005",
+          "url": "https://www.jeol.com/news/pr/20261005.14212.php",
+          "publicationDate": "2026-10-05"
+        },
+        {
+          "key": "skyworks-qorvo-merger-closing-20261005",
+          "url": "https://www.qorvo.com/about/news-events/news-releases/2026/skyworks-completes-combination-with-qorvo",
+          "publicationDate": "2026-10-05"
+        },
+        {
+          "key": "er-engineering-malacca-packaging-plant-20261005",
+          "url": "https://www.prnewswire.com/news-releases/er-engineering-to-launch-new-malaysia-plant-expanding-global-packaging-materials-production-and-localized-services-302897740.html",
+          "publicationDate": "2026-10-05"
+        }
+      ]
+    },
+    {
+      "issue": 121,
+      "issueDate": "2026-10-06",
+      "slug": "semicon-insights-121",
+      "articles": [
+        {
+          "key": "chipsmedia-npu-feature-map-compression-20261006",
+          "url": "https://chipsnmedia.com/en/company/news?boardid=news_en&category=&idx=62&mode=view&offset=&sk=&sw=",
+          "publicationDate": "2026-10-06"
+        },
+        {
+          "key": "applied-intel-epic-logic-foveros-rd-20261006",
+          "url": "https://ir.appliedmaterials.com/node/29696/pdf",
+          "publicationDate": "2026-10-06"
+        },
+        {
+          "key": "renesas-100v-enhancement-gan-20261006",
+          "url": "https://www.renesas.com/en/about/newsroom/renesas-expands-gan-portfolio-first-low-voltage-gan-fets-ai-data-centers-and-robotics",
+          "publicationDate": "2026-10-06"
+        },
+        {
+          "key": "cirrus-logic-inventvm-acquisition-20261006",
+          "url": "https://www.sec.gov/Archives/edgar/data/772406/000077240626000045/oct2026pressrelease.htm",
+          "publicationDate": "2026-10-06"
+        },
+        {
+          "key": "xanadu-globalfoundries-quantum-photonics-20261006",
+          "url": "https://www.xanadu.ai/press/xanadu-and-globalfoundries-announce-strategic-partnership-to-accelerate-utility-scale-quantum-manufacturing",
+          "publicationDate": "2026-10-06"
+        }
+      ]
+    },
+    {
+      "issue": 122,
+      "issueDate": "2026-10-07",
+      "slug": "semicon-insights-122",
+      "articles": [
+        {
+          "key": "aion-rapidus-core-design-partner-20261007",
+          "url": "https://www.design-reuse.com/news/202531235-aion-silicon-named-design-solution-associate-in-new-rapidus-core-ecosystem-for-2nm-semiconductors/",
+          "publicationDate": "2026-10-07"
+        },
+        {
+          "key": "aehr-sonoma-ai-burnin-follow-on-order-20261007",
+          "url": "https://www.aehr.com/2026/10/aehr-receives-follow-on-sonoma-production-orders-for-lead-hyperscale-customer-s-next-generation-ai-processor/",
+          "publicationDate": "2026-10-07"
+        },
+        {
+          "key": "hummink-bird-rdl-defect-repair-20261007",
+          "url": "https://www.semiconductorpackagingnews.com/uploads/en-press-release-bird-module-semicon-europa-2026.pdf",
+          "publicationDate": "2026-10-07"
+        },
+        {
+          "key": "vadzo-falcon830crh-vcm-autofocus-validation-20261007",
+          "url": "https://www.accessnewswire.com/newsroom/en/electronics-and-engineering/vadzo-imaging-validates-m12-vcm-based-autofocus-on-falcon-830crh-8mp-on-1228451",
+          "publicationDate": "2026-10-07"
+        },
+        {
+          "key": "mintneuro-neural-device-chip-funding-20261007",
+          "url": "https://www.prnewswire.com/news-releases/mintneuro-raises-5-million-to-scale-purpose-built-chip-platform-for-neural-devices-and-brain-computer-interfaces-302900235.html",
+          "publicationDate": "2026-10-07"
+        }
+      ]
+    },
+    {
+      "issue": 123,
+      "issueDate": "2026-10-08",
+      "slug": "semicon-insights-123",
+      "articles": [
+        {
+          "key": "globalfoundries-tsmc-cowos-interposer-deal-20261008",
+          "url": "https://gf.gcs-web.com/news-releases/news-release-details/globalfoundries-reaches-agreement-establish-us-based-supply",
+          "publicationDate": "2026-10-08"
+        },
+        {
+          "key": "astera-aries7-signal-conditioning-launch-20261008",
+          "url": "https://ir.asteralabs.com/node/9336/pdf",
+          "publicationDate": "2026-10-08"
+        },
+        {
+          "key": "vadzo-ar1335-rv1126-isp-validation-20261008",
+          "url": "https://www.accessnewswire.com/newsroom/en/electronics-and-engineering/vadzo-imaging-validates-bolt-1335crs-13mp-onsemi-ar1335-color-rolling-s-1234253",
+          "publicationDate": "2026-10-08"
+        },
+        {
+          "key": "applied-ucla-epic-research-partnership-20261008",
+          "url": "https://ir.appliedmaterials.com/node/29726/pdf",
+          "publicationDate": "2026-10-08"
+        },
+        {
+          "key": "samsung-q3-preliminary-earnings-20261008",
+          "url": "https://news.samsungsemiconductor.com/global/samsung-electronics-announces-earnings-guidance-for-third-quarter-2026/",
+          "publicationDate": "2026-10-08"
+        }
+      ]
+    },
+    {
+      "issue": 124,
+      "issueDate": "2026-10-09",
+      "slug": "semicon-insights-124",
+      "articles": [
+        {
+          "key": "globalfoundries-dresden-fdx-fusion-roadmap-20261009",
+          "url": "https://gf.com/news-and-events/news/globalfoundries-marks-dresden-expansion-milestone-announces-next-generation-platform-for-physical-ai/",
+          "publicationDate": "2026-10-09"
+        },
+        {
+          "key": "credo-ocp2026-connectivity-portfolio-preview-20261009",
+          "url": "https://www.nasdaq.com/press-release/credo-showcase-broad-portfolio-connectivity-solutions-ai-scale-out-and-scale-fabrics",
+          "publicationDate": "2026-10-09"
+        },
+        {
+          "key": "usitc-dram-337-ta-1472-settlement-20261009",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-09/html/2026-20716.htm",
+          "publicationDate": "2026-10-09"
+        },
+        {
+          "key": "sercomm-broadcom-bcm74116-rdk-reference-hardware-20261008",
+          "url": "https://www.prnewswire.com/news-releases/sercomm-makes-rdk-set-top-box-available-as-reference-hardware-302901819.html",
+          "publicationDate": "2026-10-08"
+        },
+        {
+          "key": "tsmc-september-revenue-filing-20261008",
+          "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000680/tsm-revenue20261008.htm",
+          "publicationDate": "2026-10-08"
+        }
+      ]
+    },
+    {
+      "issue": 125,
+      "issueDate": "2026-10-12",
+      "slug": "semicon-insights-125",
+      "articles": [
+        {
+          "key": "polar-imec-200mm-gan-license-20261012",
+          "url": "https://staging.imec-int.com/en/press/polar-collaborates-ic-link-imec-manufacture-8-inch-gan-technology",
+          "publicationDate": "2026-10-12"
+        },
+        {
+          "key": "nvidia-cisco-usfp-form-factor-proposal-20261012",
+          "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-and-Cisco-Introduce-New-Pluggable-Optics-Form-Factor-to-Scale-AI-Factories/default.aspx",
+          "publicationDate": "2026-10-12"
+        },
+        {
+          "key": "formfactor-teradyne-test-collaboration-20261012",
+          "url": "https://rss.globenewswire.com/news-release/2026/10/12/3379221/0/en/formfactor-and-teradyne-announce-strategic-collaboration-to-accelerate-next-generation-semiconductor-testing.html",
+          "publicationDate": "2026-10-12"
+        },
+        {
+          "key": "lattice-sentry-5-pqc-firmware-launch-20261012",
+          "url": "https://ir.latticesemi.com/node/27326/pdf",
+          "publicationDate": "2026-10-12"
+        },
+        {
+          "key": "imagingsource-aptiris-series-production-20261012",
+          "url": "https://www.theimagingsource.com/en-us/resource/news/2026/10/12/",
+          "publicationDate": "2026-10-12"
+        }
+      ]
+    },
+    {
+      "issue": 126,
+      "issueDate": "2026-10-13",
+      "slug": "semicon-insights-126",
+      "articles": [
+        {
+          "key": "nikon-dsp110-maskless-lithography-launch-20261013",
+          "url": "https://www.nikon.com/company/news/2026/1013_01/",
+          "publicationDate": "2026-10-13"
+        },
+        {
+          "key": "faraday-umc14-mipi-combo-phy-20261013",
+          "url": "https://rss.globenewswire.com/news-release/2026/10/13/3379357/0/en/faraday-powers-intelligent-sensing-with-new-14nm-mipi-c-d-combo-phy-ip.html",
+          "publicationDate": "2026-10-13"
+        },
+        {
+          "key": "tower-semtech-sige-capacity-agreement-20261013",
+          "url": "https://towerjazz.gcs-web.com/news-releases/news-release-details/tower-semiconductor-and-semtech-expand-sige-partnership-scale",
+          "publicationDate": "2026-10-13"
+        },
+        {
+          "key": "quicklogic-automotive-16nm-efpga-design-win-20261013",
+          "url": "https://ir.quicklogic.com/press-releases/detail/783/quicklogic-secures-six-figure-efpga-ip-contract-for",
+          "publicationDate": "2026-10-13"
+        },
+        {
+          "key": "eliyan-nulight-microvcsel-chiplets-launch-20261013",
+          "url": "https://eliyan.com/press-release/eliyan-introduces-nulight/",
+          "publicationDate": "2026-10-13"
+        }
+      ]
+    },
+    {
+      "issue": 127,
+      "issueDate": "2026-10-14",
+      "slug": "semicon-insights-127",
+      "articles": [
+        {
+          "key": "gf-malta-300mm-japan-fabs-20261014",
+          "url": "https://www.globenewswire.com/news-release/2026/10/14/3380721/0/en/globalfoundries-selected-to-operate-two-new-semiconductor-fabs-in-new-york-under-landmark-u-s-japan-initiative.html",
+          "publicationDate": "2026-10-14"
+        },
+        {
+          "key": "samsung-zhbm-sedex-preview-20261014",
+          "url": "https://www.etnews.com/20261014000426",
+          "publicationDate": "2026-10-14"
+        },
+        {
+          "key": "himax-hx6538-alibaba-qwen-n1-adoption-20261014",
+          "url": "https://www.globenewswire.com/news-release/2026/10/14/3380540/8267/en/index.html",
+          "publicationDate": "2026-10-14"
+        },
+        {
+          "key": "asml-q3-2026-earnings-20261014",
+          "url": "https://investor.asml.com/news-releases/news-release-details/asml-reports-eu11.7-billion-total-net-sales-and-eu5.0-billion-net-income-q3-2026",
+          "publicationDate": "2026-10-14"
+        },
+        {
+          "key": "microchip-pol-05-20s-t-gan-launch-20261014",
+          "url": "https://www.microchip.com/en-us/about/news-releases/products/microchip-expands-space-power-portfolio-with-new-radiation-tolerant-gan-pol-converter",
+          "publicationDate": "2026-10-14"
+        }
+      ]
+    },
+    {
+      "issue": 128,
+      "issueDate": "2026-10-15",
+      "slug": "semicon-insights-128",
+      "articles": [
+        {
+          "key": "tsmc-q3-2026-earnings-20261015",
+          "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/526b65af7305df2dde6b9ece6812b1fdf1e49f9b/3Q26%20EarningsRelease.pdf",
+          "publicationDate": "2026-10-15"
+        },
+        {
+          "key": "xcena-mx1-ocp-kv-rag-demo-20261015",
+          "url": "https://www.businesswire.com/news/home/20261015300412/en/",
+          "publicationDate": "2026-10-15"
+        },
+        {
+          "key": "orange-pi-o1-bm1688-vpu-board-20261015",
+          "url": "https://www.cnx-software.com/2026/10/15/orange-pi-o1-sbc-features-16-tops-sophgo-bm1688-ai-soc-supports-4g-5g-cellular-connectivity/",
+          "publicationDate": "2026-10-15"
+        },
+        {
+          "key": "elektrobit-microchip-autosar-integration-20261015",
+          "url": "https://www.microchip.com/en-us/about/news-releases/products/elektrobit-and-microchip-collaborate-on-pre-integrated-autosar-solutions",
+          "publicationDate": "2026-10-15"
+        },
+        {
+          "key": "lg-gs-grc-immersion-cooling-partnership-20261014",
+          "url": "https://lg.co.kr/media/release/30674",
+          "publicationDate": "2026-10-14"
+        }
+      ]
+    },
+    {
+      "issue": 129,
+      "issueDate": "2026-10-16",
+      "slug": "semicon-insights-129",
+      "articles": [
+        {
+          "key": "skhynix-hbf-hbm4e-ocp-exhibit-20261016",
+          "url": "https://news.skhynix.com/en/ocp-global-summit-2026/",
+          "publicationDate": "2026-10-16"
+        },
+        {
+          "key": "boe-24-layer-glass-core-samples-20261016",
+          "url": "https://www.digitimes.com/news/a20261016PD228/boe-packaging-production-display-ai-chip.html",
+          "publicationDate": "2026-10-16"
+        },
+        {
+          "key": "ase-taiwan-universities-18-packaging-projects-20261016",
+          "url": "https://www.digitimes.com/news/a20261016PD240/ase-packaging-technology-materials-development.html",
+          "publicationDate": "2026-10-16"
+        },
+        {
+          "key": "vadzo-bolt-521crs-ar0521-low-noise-20261015",
+          "url": "https://www.accessnewswire.com/newsroom/en/electronics-and-engineering/vadzo-imaging-validates-low-noise-imaging-on-bolt-521crs-onsemi-ar0521-1236792",
+          "publicationDate": "2026-10-15"
+        },
+        {
+          "key": "bolt-graphics-zeus-funding-talks-20261015",
+          "url": "https://www.streetinsider.com/Reuters/Exclusive-Chip%2Bstartup%2BBolt%2BGraphics%2Bseeking%2Bto%2Braise%2B%24100%2Bmillion%2Bat%2Babout%2Ba%2B%24700%2Bmillion%2Bvaluation%2C%2Bsources%2Bsay/27194258.html",
+          "publicationDate": "2026-10-15"
+        }
+      ]
+    },
+    {
+      "issue": 130,
+      "issueDate": "2026-10-19",
+      "slug": "semicon-insights-130",
+      "articles": [
+        {
+          "key": "samsung-nvidia-tsmc-nvhbm-base-die-report-20261018",
+          "url": "https://indianexpress.com/article/technology/tech-news-technology/samsung-to-use-tsmc-tech-for-nvidias-next-gen-memory-chips-report-10927545/",
+          "publicationDate": "2026-10-19"
+        },
+        {
+          "key": "infineon-psc3mp6-multi-motor-mcu-20261019",
+          "url": "https://www.infineon.com/technology-news/2026/inftn202610-009",
+          "publicationDate": "2026-10-19"
+        },
+        {
+          "key": "vadzo-bolt-544crs-ar0544-low-power-rv1126-20261019",
+          "url": "https://www.accessnewswire.com/newsroom/en/electronics-and-engineering/vadzo-imaging-validates-bolt-544crs-5mp-onsemi-hyperlux-lp-ar0544-color-1238380",
+          "publicationDate": "2026-10-19"
+        },
+        {
+          "key": "ememory-pufsecurity-caliptra-safe-scope3-20261019",
+          "url": "https://www.prnewswire.com/news-releases/ememorypufsecurity-showcases-ocp-safe-approved-pufrt-at-ocp-global-summit-strengthening-ai-data-center-security-with-caliptra-302912466.html",
+          "publicationDate": "2026-10-19"
+        },
+        {
+          "key": "skhynix-ksure-2tn-supplier-guarantee-20261019",
+          "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172306/view?mno=&pageIndex=2",
+          "publicationDate": "2026-10-19"
+        }
+      ]
+    },
+    {
+      "issue": 131,
+      "issueDate": "2026-10-20",
+      "slug": "semicon-insights-131",
+      "articles": [
+        {
+          "key": "synaptics-astra-sr200-xmcu-launch-20261020",
+          "url": "https://www.synaptics.com/company/news/synaptics-astra-sr200-series-multimodal-edge-ai-processors",
+          "publicationDate": "2026-10-20"
+        },
+        {
+          "key": "pfn-tenstorrent-nedo-optical-xpu-selected-20261020",
+          "url": "https://www.preferred.jp/en/news/pr20261020",
+          "publicationDate": "2026-10-20"
+        },
+        {
+          "key": "socionext-cadence-3nm-agentic-physical-design-20261020",
+          "url": "https://www.socionext.com/en/pr/Agentic_AI/",
+          "publicationDate": "2026-10-20"
+        },
+        {
+          "key": "tpk-zhongli-tgv-pilot-completion-20261020",
+          "url": "https://www.digitimes.com/news/a20261020PD209/tpk-holding-glass-substrate-tgv-investment-production.html",
+          "publicationDate": "2026-10-20"
+        },
+        {
+          "key": "vadzo-falcon-821crs-ar0821-hdr-validation-20261020",
+          "url": "https://www.newswire.com/news/vadzo-imaging-validates-120-db-high-dynamic-range-on-falcon-821crs-8mp-22875326",
+          "publicationDate": "2026-10-20"
+        }
+      ]
+    },
+    {
+      "issue": 132,
+      "issueDate": "2026-10-21",
+      "slug": "semicon-insights-132",
+      "articles": [
+        {
+          "key": "nvidia-substrate-packaging-test-cpo-capacity-20261021",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-and-supply-chain-partners-expand-capacity-to-accelerate-ai-infrastructure-buildout",
+          "publicationDate": "2026-10-21"
+        },
+        {
+          "key": "hyundai-mobis-auto-semicon-korea-qualification-expansion-20261021",
+          "url": "https://www.prnewswire.com/news-releases/hyundai-mobis-accelerates-full-cycle-collaboration-as-a-k-automotive-semiconductor-korea-one-team-302915356.html",
+          "publicationDate": "2026-10-21"
+        },
+        {
+          "key": "vadzo-bolt234cgs-jetson-compatibility-20261020",
+          "url": "https://www.newswire.com/newsroom/en/electronics-and-engineering/vadzo-imaging-validates-bolt-234cgs-camera-compatibility-with-nvidia-jetson-a-1237549",
+          "publicationDate": "2026-10-20"
+        },
+        {
+          "key": "ti-quarterly-results-q3-20261021",
+          "url": "https://www.ti.com/en-us/about-ti/newsroom/news-releases/2026/2026-10-21-ti-reports-third-quarter-2026-financial-results-and-shareholder-returns",
+          "publicationDate": "2026-10-21"
+        },
+        {
+          "key": "dataio-vtek-acquisition-close-20261021",
+          "url": "https://dataio.com/investor-relations/news/press-releases/PR-2026-10-21-VTEK-Acquisition-Close.pdf",
+          "publicationDate": "2026-10-21"
+        }
+      ]
+    },
+    {
+      "issue": 133,
+      "issueDate": "2026-10-22",
+      "slug": "semicon-insights-133",
+      "articles": [
+        {
+          "key": "sony-imx742-endoscope-cis-release-20261022",
+          "url": "https://www.sony-semicon.com/en/news/2026/2026102201.html",
+          "publicationDate": "2026-10-22"
+        },
+        {
+          "key": "umc-ap-memory-silicon-capacitors-20261022",
+          "url": "https://www.umc.com/en/News/press_release/Content/technology_related/20261022",
+          "publicationDate": "2026-10-22"
+        },
+        {
+          "key": "saimemory-skyechip-zam-engagement-20261022",
+          "url": "https://www.design-reuse.com/news/202531313-saimemory-and-skyechip-collaborate-on-next-generation-memory-zam-for-ai/",
+          "publicationDate": "2026-10-22"
+        },
+        {
+          "key": "renesas-rx74m-rx74n-22nm-mram-mcu-launch-20261022",
+          "url": "https://www.renesas.com/en/about/newsroom/renesas-launches-rx74m-and-rx74n-flagship-32-bit-mcus-first-rx-family-built-22nm-process-and",
+          "publicationDate": "2026-10-22"
+        },
+        {
+          "key": "cadence-nokia-aurastack-m2000-deployment-20261021",
+          "url": "https://www.cadence.com/ko_KR/home/company/newsroom/press-releases/pr/2026/cadence-ai-super-agents-enable-nokia-to-accelerate-electronic.html",
+          "publicationDate": "2026-10-21"
+        }
+      ]
+    },
+    {
+      "issue": 134,
+      "issueDate": "2026-10-23",
+      "slug": "semicon-insights-134",
+      "articles": [
+        {
+          "key": "samsung-taylor-fab1-2nm-tools-added-20261023",
+          "url": "https://www.digitimes.com/news/a20261023VL219.html",
+          "publicationDate": "2026-10-23"
+        },
+        {
+          "key": "lginnotek-nvidia-holoscan-robot-sensing-demo-20261022",
+          "url": "https://lgcorp.com/media/release/30706",
+          "publicationDate": "2026-10-23"
+        },
+        {
+          "key": "navitas-2300v-8mohm-sicpak-g-power-module-20261023",
+          "url": "https://www.eejournal.com/industry_news/navitas-unveils-next-generation-ultra-high-voltage-sic-power-module-to-advance-energy-and-grid-infrastructure-efficiency/",
+          "publicationDate": "2026-10-23"
+        },
+        {
+          "key": "us-commerce-chips-389m-energy-semiconductor-loi-20261022",
+          "url": "https://www.nist.gov/news-events/news/2026/10/department-commerce-announces-letters-intent-4-companies-389-million-rd",
+          "publicationDate": "2026-10-22"
+        },
+        {
+          "key": "micron-taoyuan-warning-strike-end-bonus-rejection-20261023",
+          "url": "https://www.digitimes.com/news/a20261023PD239/strike-taiwan-micron-management-2026.html",
+          "publicationDate": "2026-10-23"
+        }
+      ]
+    },
+    {
+      "issue": 135,
+      "issueDate": "2026-10-26",
+      "slug": "semicon-insights-135",
+      "articles": [
+        {
+          "key": "applied-materials-besi-stake-20-deal-20261026",
+          "url": "https://ir.appliedmaterials.com/news-releases/news-release-details/applied-materials-increase-its-strategic-investment-be/",
+          "publicationDate": "2026-10-26"
+        },
+        {
+          "key": "adi-gmsl-v4l2-mainline-announcement-20261026",
+          "url": "https://developer.analog.com/blogs/gmsl-meets-v4l2-now-in-mainline-linux",
+          "publicationDate": "2026-10-26"
+        },
+        {
+          "key": "agnisys-axiomise-noc-formal-signoff-collaboration-20261026",
+          "url": "https://www.design-reuse.com/news/202531332-agnisys-and-axiomise-collaborate-to-accelerate-noc-design-and-formal-sign-off/",
+          "publicationDate": "2026-10-26"
+        },
+        {
+          "key": "cadence-maestro-domain-model-portfolio-20261026",
+          "url": "https://newsroom.cadence.com/press-releases/press-release-details/2026/Cadence-Introduces-Maestro-a-Domain-Specialized-AI-Model-Portfolio-to-Revolutionize-Agentic-Chip-and-System-Design/default.aspx",
+          "publicationDate": "2026-10-26"
+        },
+        {
+          "key": "rambus-2026-q3-record-product-revenue-20261026",
+          "url": "https://investor.rambus.com/press-releases/press-release-details/2026/Rambus-Reports-Third-Quarter-2026-Financial-Results/default.aspx",
+          "publicationDate": "2026-10-26"
+        }
+      ]
+    },
+    {
+      "issue": 136,
+      "issueDate": "2026-10-27",
+      "slug": "semicon-insights-136",
+      "articles": [
+        {
+          "key": "infineon-villach-300mm-gan-fab-investment-20261027",
+          "url": "https://www.infineon.com/press-release/2026/infpr202610-021",
+          "publicationDate": "2026-10-27"
+        },
+        {
+          "key": "lucid-starvis-triton-gige-expansion-20261027",
+          "url": "https://thinklucid.com/starvis-and-starvis-2-cameras/",
+          "publicationDate": "2026-10-27"
+        },
+        {
+          "key": "asm-2026-q3-leading-edge-equipment-results-20261027",
+          "url": "https://www.asm.com/media/bebbzlnv/20261027-asm-reports-third-quarter-2026-results.pdf",
+          "publicationDate": "2026-10-27"
+        },
+        {
+          "key": "nxp-quarterly-results-q3-20261027",
+          "url": "https://investors.nxp.com/news-releases/news-release-details/nxp-semiconductors-reports-third-quarter-2026-results/",
+          "publicationDate": "2026-10-27"
+        },
+        {
+          "key": "teradyne-q3-2026-memory-system-test-record-20261027",
+          "url": "https://www.sec.gov/Archives/edgar/data/97210/000119312526434981/ter-ex99_1.htm",
+          "publicationDate": "2026-10-27"
+        }
+      ]
+    },
+    {
+      "issue": 137,
+      "issueDate": "2026-10-28",
+      "slug": "semicon-insights-137",
+      "articles": [
+        {
+          "key": "sony-lytia720-50mp-4k60-hdr-cis-20261028",
+          "url": "https://www.sony-semicon.com/en/info/2026/2026102801.html",
+          "publicationDate": "2026-10-28"
+        },
+        {
+          "key": "skhynix-q3-hbm4-321l-nand-ramp-20261028",
+          "url": "https://news.skhynix.com/en/q3-2026-business-results/",
+          "publicationDate": "2026-10-28"
+        },
+        {
+          "key": "ceva-nextgen-neupro-npu-portfolio-20261028",
+          "url": "https://www.ceva-ip.com/press/ceva-unveils-next-generation-neupro-npu-portfolio-and-announces-expansion-into-ai-infrastructure/",
+          "publicationDate": "2026-10-28"
+        },
+        {
+          "key": "umc-q3-2026-foundry-utilization-20261028",
+          "url": "https://www.sec.gov/Archives/edgar/data/1033767/000119312526434992/umc-ex99.htm",
+          "publicationDate": "2026-10-28"
+        },
+        {
+          "key": "formfactor-q3-2026-cpo-systems-demand-20261028",
+          "url": "https://investors.formfactor.com/static-files/7dcd844f-b366-4078-a8d2-79dc63dc4eed",
+          "publicationDate": "2026-10-28"
+        }
+      ]
+    },
+    {
+      "issue": 138,
+      "issueDate": "2026-10-29",
+      "slug": "semicon-insights-138",
+      "articles": [
+        {
+          "key": "altera-agilex2x-unveiling-20261028",
+          "url": "https://www.altera.com/newsroom/agilex-2x",
+          "publicationDate": "2026-10-28"
+        },
+        {
+          "key": "smartsens-sc5d8xs-lofic-launch-20261029",
+          "url": "https://www.smartsenstech.com/mpage?id=430",
+          "publicationDate": "2026-10-29"
+        },
+        {
+          "key": "nordic-bluetooth-hdt-silicon-validation-20261029",
+          "url": "https://www.nordicsemi.com/Nordic-news/2026/10/Nordic-Semiconductor-proves-Bluetooth-High-Data-Throughput-feature-in-silicon?lang=en",
+          "publicationDate": "2026-10-29"
+        },
+        {
+          "key": "intel-q3-results-xeon-20261029",
+          "url": "https://www.intc.com/news-events/press-releases/detail/1786/intel-reports-third-quarter-2026-financial-results",
+          "publicationDate": "2026-10-29"
+        },
+        {
+          "key": "kla-fy27q1-process-control-results-20261028",
+          "url": "https://ir.kla.com/news-events/press-releases/detail/523/kla-corporation-reports-fiscal-2027-first-quarter-results",
+          "publicationDate": "2026-10-28"
+        }
+      ]
+    },
+    {
+      "issue": 139,
+      "issueDate": "2026-10-30",
+      "slug": "semicon-insights-139",
+      "articles": [
+        {
+          "key": "mediatek-second-ai-asic-roadmap-20261030",
+          "url": "https://www.mediatek.com/hubfs/MediaTek-Assets/Pdfs/Quarterly%20Earnings%20Release/2026/Quarterly%20Earnings%20Release-2026Q3/%E8%AF%B4%E6%98%8E%E4%BC%9A%E9%80%90%E5%AD%97%E7%A8%BF.pdf#page=1",
+          "publicationDate": "2026-10-30"
+        },
+        {
+          "key": "vadzo-armor821crs-gmsl2-camera-20261029",
+          "url": "https://www.newswire.com/news/vadzo-imaging-launches-armor-821crs-onsemi-ar0821-8mp-hdr-gmsl2-camera-22879704",
+          "publicationDate": "2026-10-29"
+        },
+        {
+          "key": "brainchip-akd1500-pi5-kit-launch-20261029",
+          "url": "https://brainchip.com/press/brainchip-launches-akd1500-raspberry-pi-5-kit-giving-developers-a-direct-path-from-prototype-to-production/",
+          "publicationDate": "2026-10-29"
+        },
+        {
+          "key": "skhynix-japan-partners-day-20261030",
+          "url": "https://news.skhynix.com/en/2026-partners-day-japan/",
+          "publicationDate": "2026-10-30"
+        },
+        {
+          "key": "tokyo-electron-fy27-h1-equipment-results-20261030",
+          "url": "https://www.tel.com/ir/irta3a00000006g5-att/fy27q2tanshin-e.pdf",
+          "publicationDate": "2026-10-30"
+        }
+      ]
+    },
+    {
+      "issue": 140,
+      "issueDate": "2026-11-02",
+      "slug": "semicon-insights-140",
+      "articles": [
+        {
+          "key": "coasia-samsung4nm-big-die-wafer-shipments-20261102",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=64651",
+          "publicationDate": "2026-11-02"
+        },
+        {
+          "key": "mobilint-ceva-regulus-first-production-20261102",
+          "url": "https://www.design-reuse.com/news/202531374-ceva-and-mobilint-advance-physical-ai-with-regulus-edge-ai-soc/",
+          "publicationDate": "2026-11-02"
+        },
+        {
+          "key": "t2m-whitebox-ip-portfolio-disclosure-20261102",
+          "url": "https://www.design-reuse.com/news/202531373-t2m-accelerates-global-semiconductor-innovation-with-flexible-whitebox-ip-cores-licensing/",
+          "publicationDate": "2026-11-02"
+        },
+        {
+          "key": "lattice-q3-fpga-results-20261102",
+          "url": "https://ir.latticesemi.com/news-releases/news-release-details/lattice-semiconductor-reports-record-3q26-revenue-118-yoy",
+          "publicationDate": "2026-11-02"
+        },
+        {
+          "key": "macronix-snova-ieee-milestone-20261102",
+          "url": "https://www.macronix.com/en-us/about/news/Pages/20261102.aspx",
+          "publicationDate": "2026-11-02"
+        }
+      ]
+    },
+    {
+      "issue": 141,
+      "issueDate": "2026-11-03",
+      "slug": "semicon-insights-141",
+      "articles": [
+        {
+          "key": "tower-innolight-npo-early-production-20261103",
+          "url": "https://www.globenewswire.com/en/news-release/2026/11/03/3394669/0/en/tower-semiconductor-and-innolight-advance-high-performance-near-package-optics-for-ai-infrastructure.html",
+          "publicationDate": "2026-11-03"
+        },
+        {
+          "key": "vadzo-armor830crs-ar0830-gmsl2-launch-20261103",
+          "url": "https://www.einpresswire.com/article/954124516/vadzo-imaging-launches-armor-830crs-onsemi-ar0830-8mp-4k-hdr-gmsl2-camera-for-embedded-vision-systems",
+          "publicationDate": "2026-11-03"
+        },
+        {
+          "key": "astera-scorpio-volume-ramp-q3-20261103",
+          "url": "https://www.globenewswire.com/news-release/2026/11/03/3394769/0/en/astera-labs-reports-third-quarter-2026-financial-results.html",
+          "publicationDate": "2026-11-03"
+        },
+        {
+          "key": "amd-q3-instinct-epyc-growth-20261103",
+          "url": "https://www.globenewswire.com/news-release/2026/11/03/3394824/0/en/amd-reports-third-quarter-2026-financial-results.html",
+          "publicationDate": "2026-11-03"
+        },
+        {
+          "key": "navitas-q3-high-power-shift-20261103",
+          "url": "https://www.globenewswire.com/news-release/2026/11/03/3394777/0/en/navitas-semiconductor-announces-third-quarter-2026-financial-results.html",
+          "publicationDate": "2026-11-03"
+        }
+      ]
+    },
+    {
+      "issue": 142,
+      "issueDate": "2026-11-04",
+      "slug": "semicon-insights-142",
+      "articles": [
+        {
+          "key": "winbond-cube-lite-launch-20261104",
+          "url": "https://winbond.com/hq/about-winbond/news-and-events/news/2026_1104_winbond_cube_lite_edge_ai_applications?__locale=en",
+          "publicationDate": "2026-11-04"
+        },
+        {
+          "key": "stmicro-stm32g5-release-20261104",
+          "url": "https://rss.globenewswire.com/news-release/2026/11/04/3395008/0/en/stmicroelectronics-reveals-advanced-microcontrollers-for-real-time-power-control-in-ai-datacenters-and-robotics.html",
+          "publicationDate": "2026-11-04"
+        },
+        {
+          "key": "framos-fsm-go-imx06a-launch-20261104",
+          "url": "https://framos.com/news/framos-introduces-fsmgo-imx06a-8k-camera-module/",
+          "publicationDate": "2026-11-04"
+        },
+        {
+          "key": "aeva-optical-portfolio-expansion-20261104",
+          "url": "https://aeva.gcs-web.com/news-releases/news-release-details/aeva-expands-product-portfolio-optical-connectivity-market",
+          "publicationDate": "2026-11-04"
+        },
+        {
+          "key": "silvaco-2nm-mipi-combo-delivery-20261104",
+          "url": "https://silvaco.gcs-web.com/news-releases/news-release-details/silvaco-reports-third-quarter-2026-financial-results",
+          "publicationDate": "2026-11-04"
+        }
+      ]
+    },
+    {
+      "issue": 143,
+      "issueDate": "2026-11-05",
+      "slug": "semicon-insights-143",
+      "articles": [
+        {
+          "key": "ieee-iedm-sony-cis-a14-preview-20261105",
+          "url": "https://ieee-iedm.org/wp-content/uploads/2026/11/IEDM-2026-Lead-Release-FINAL.pdf#page=1",
+          "publicationDate": "2026-11-05"
+        },
+        {
+          "key": "nordic-nrf71-launch-20261105",
+          "url": "https://www.design-reuse.com/news/202531385-nordic-brings-edge-ai-to-battery-powered-wi-fi-devices-achieving-twenty-times-lower-standby-power-with-new-nrf71-series/",
+          "publicationDate": "2026-11-05"
+        },
+        {
+          "key": "acm-q3-plating-packaging-growth-20261105",
+          "url": "https://www.globenewswire.com/news-release/2026/11/05/3396122/0/en/acm-research-reports-third-quarter-2026-results.html",
+          "publicationDate": "2026-11-05"
+        },
+        {
+          "key": "arteris-q3-1000-design-starts-20261105",
+          "url": "https://www.globenewswire.com/news-release/2026/11/05/3397026/0/en/arteris-announces-financial-results-for-the-third-quarter-and-estimated-fourth-quarter-and-updated-full-year-2026-guidance.html",
+          "publicationDate": "2026-11-05"
+        },
+        {
+          "key": "nsing-ceva-250m-bluetooth-20261105",
+          "url": "https://www.design-reuse.com/news/202531386-nsing-technologies-surpasses-250-million-bluetooth-chips-shipped-powered-by-ceva-technology/",
+          "publicationDate": "2026-11-05"
+        }
+      ]
+    },
+    {
+      "issue": 144,
+      "issueDate": "2026-11-06",
+      "slug": "semicon-insights-144",
+      "articles": [
+        {
+          "key": "advantech-unicam-launch-20261106",
+          "url": "https://www.advantech.com/en-eu/resources/news/unicam",
+          "publicationDate": "2026-11-06"
+        },
+        {
+          "key": "renesas-rzt2n-release-20261105",
+          "url": "https://www.renesas.com/en/about/newsroom/new-rzt2n-mpu-integrates-motor-control-industrial-ethernet-and-application-processing-robots-and",
+          "publicationDate": "2026-11-05"
+        },
+        {
+          "key": "jntc-nvidia-tgv-supplier-disclosure-20261106",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=64955",
+          "publicationDate": "2026-11-06"
+        },
+        {
+          "key": "fraunhofer-microbias-wafer-level-micromagnets-20261105",
+          "url": "https://www.design-reuse.com/news/202531396-microbias-integrated-micromagnets-enable-precise-miniaturized-magnetic-sensor-systems/",
+          "publicationDate": "2026-11-05"
+        },
+        {
+          "key": "microchip-fy27-q2-industrial-datacenter-20261105",
+          "url": "https://www.globenewswire.com/news-release/2026/11/05/3397141/0/en/microchip-technology-announces-financial-results-for-second-quarter-of-fiscal-year-2027.html",
+          "publicationDate": "2026-11-05"
+        }
+      ]
+    },
+    {
+      "issue": 145,
+      "issueDate": "2026-11-09",
+      "slug": "semicon-insights-145",
+      "articles": [
+        {
+          "key": "infineon-300mm-sic-functional-wafer-20261109",
+          "url": "https://www.infineon.com/press-release/2026/infpr202611-028",
+          "publicationDate": "2026-11-09"
+        },
+        {
+          "key": "nvidia-rebellions-skt-nvlink-collaboration-20261109",
+          "url": "https://www.globenewswire.com/news-release/2026/11/09/3398037/0/en/nvidia-rebellions-and-sk-telecom-announce-collaboration-to-advance-sovereign-ai-infrastructure-with-nvidia-nvlink-fusion.html",
+          "publicationDate": "2026-11-09"
+        },
+        {
+          "key": "nxp-imx952-vision-ecosystem-20261109",
+          "url": "https://www.nxp.com/company/about-nxp/smarter-world-blog/BL-IMX952-ACCELERATE-INTELLIGENT-INNOVATION",
+          "publicationDate": "2026-11-09"
+        },
+        {
+          "key": "vishay-electronica-rack-power-eis-20261109",
+          "url": "https://vishay.gcs-web.com/news-releases/news-release-details/vishay-intertechnology-showcase-passive-and-semiconductor-0",
+          "publicationDate": "2026-11-09"
+        },
+        {
+          "key": "gigadevice-electronica-embedded-showcase-20261109",
+          "url": "https://www.gigadevice.com/about/news-and-event/news/gigadevice-at-electronica-2026",
+          "publicationDate": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "issue": 146,
+      "issueDate": "2026-11-10",
+      "slug": "semicon-insights-146",
+      "articles": [
+        {
+          "key": "imec-nanoic-silicon-interposer-flow-20261110",
+          "url": "https://www.imec-int.com/en/press/imec-advances-europes-silicon-interposer-technology-capabilities-through-nanoic-pilot-line",
+          "publicationDate": "2026-11-10"
+        },
+        {
+          "key": "intel-altera-modular-sensor-bridge-20261110",
+          "url": "https://www.altera.com/newsroom/intel-altera-sensor-integration",
+          "publicationDate": "2026-11-10"
+        },
+        {
+          "key": "andes-ace-copilot-v7-20261110",
+          "url": "https://www.design-reuse.com/news/202531419-andes-technology-introduces-next-generation-andes-automated-custom-extension-to-simplify-domain-specific-risc-v-processor-innovation/",
+          "publicationDate": "2026-11-10"
+        },
+        {
+          "key": "t2m-wifi7-bluetooth-rf-combo-20261110",
+          "url": "https://www.design-reuse.com/news/202531417-t2m-introduces-wi-fi-7-and-bluetooth-combo-rf-ip-cores-to-accelerate-development-of-connected-ai-and-xr-socs/",
+          "publicationDate": "2026-11-10"
+        },
+        {
+          "key": "deepx-dx-m2-2nm-prototype-mask-20261110",
+          "url": "https://newsroom.deepx.ai/news/deepx-dx-m2-ces-innovation-award-2",
+          "publicationDate": "2026-11-10"
+        }
+      ]
+    },
+    {
+      "issue": 147,
+      "issueDate": "2026-11-11",
+      "slug": "semicon-insights-147",
+      "articles": [
+        {
+          "key": "metalenz-pxe-imaging-acquisition-20261111",
+          "url": "https://www.globenewswire.com/news-release/2026/11/11/3400635/0/en/metalenz-acquires-pxe-imaging-expanding-its-perception-platform-to-bring-new-insights-to-ai.html",
+          "publicationDate": "2026-11-11"
+        },
+        {
+          "key": "jx-tatsuta-hi-chip-glass-materials-disclosure-20261111",
+          "url": "https://www.jx-nmm.com/english/newsrelease/fy2026/20261111_02.html",
+          "publicationDate": "2026-11-11"
+        },
+        {
+          "key": "ibm-nighthawk-r3-roadmap-20261111",
+          "url": "https://newsroom.ibm.com/2026-11-11-ibm-quantum-nighthawk-demonstrates-new-levels-of-speed-and-quality,-with-plans-to-scale-beyond-1,000-qubits-in-2027",
+          "publicationDate": "2026-11-11"
+        },
+        {
+          "key": "fabric-kopin-microled-redundancy-patent-20261111",
+          "url": "https://www.globenewswire.com/news-release/2026/11/11/3400787/0/en/fabric-ai-files-u-s-patent-application-to-put-surplus-microled-channels-to-work-for-fault-tolerance-and-faster-gpu-synchronization.html",
+          "publicationDate": "2026-11-11"
+        },
+        {
+          "key": "intera-tinyml-toolkit-release-20261111",
+          "url": "https://www.design-reuse.com/news/202531422-intera-group-launches-tinyml-toolkit-to-accelerate-ai-model-deployment-and-benchmarking-on-embedded-hardware/",
+          "publicationDate": "2026-11-11"
+        }
+      ]
+    },
+    {
+      "issue": 148,
+      "issueDate": "2026-11-12",
+      "slug": "semicon-insights-148",
+      "articles": [
+        {
+          "key": "ucie-4-memory-and-management-spec-20261112",
+          "url": "https://www.uciexpress.org/_files/ugd/0c1418_970201e6ba294a0fa690ae864082fc46.pdf",
+          "publicationDate": "2026-11-12"
+        },
+        {
+          "key": "smartsens-sc538hai-sc536hai-aov-release-20261112",
+          "url": "https://www.smartsenstech.com/en/page?id=431",
+          "publicationDate": "2026-11-12"
+        },
+        {
+          "key": "aeluma-aixtron-g10asp-purchase-20261112",
+          "url": "https://www.globenewswire.com/news-release/2026/11/12/3401388/0/en/aeluma-executes-agreement-with-aixtron-for-purchase-of-g10-asp-mocvd.html",
+          "publicationDate": "2026-11-12"
+        },
+        {
+          "key": "siliconmotion-montitan-sc26-preview-20261112",
+          "url": "https://ir.siliconmotion.com/news-releases/news-release-details/silicon-motion-showcases-next-generation-enterprise-storage/",
+          "publicationDate": "2026-11-12"
+        },
+        {
+          "key": "applied-materials-fy26-q4-equipment-20261112",
+          "url": "https://www.globenewswire.com/news-release/2026/11/12/3402149/0/en/applied-materials-announces-fourth-quarter-and-fiscal-year-2026-results.html",
+          "publicationDate": "2026-11-12"
+        }
+      ]
+    },
+    {
+      "issue": 149,
+      "issueDate": "2026-11-13",
+      "slug": "semicon-insights-149",
+      "articles": [
+        {
+          "key": "chipsmedia-mobilint-codec-mass-production-20261113",
+          "url": "https://rss.globenewswire.com/news-release/2026/11/13/3402553/0/en/chips-media-integrates-high-performance-video-codec-ip-into-next-gen-ai-semiconductors-for-physical-ai-robotics-in-partnership-with-mobilint.html",
+          "publicationDate": "2026-11-13"
+        },
+        {
+          "key": "asicland-tsmc-oip-taiwan-three-production-silicon-demos-20261112",
+          "url": "https://anysilicon.com/news/asicland-showcases-custom-asic-design-and-mass-production-capabilities-at-tsmc-taiwan-oip-forum-for-third-consecutive-year/",
+          "publicationDate": "2026-11-13"
+        },
+        {
+          "key": "marvell-sc26-connectivity-memory-preview-20261113",
+          "url": "https://investor.marvell.com/news-events/press-releases/detail/1043/marvell-scales-connectivity-to-address-ai-infrastructures-next-bottleneck-at-supercomputing-2026",
+          "publicationDate": "2026-11-13"
+        },
+        {
+          "key": "siliconcreations-one-pma-four-protocol-demo-20261113",
+          "url": "https://www.design-reuse.com/news/202531435-silicon-creations-announces-single-phy-demo-platform-for-pcie-displayport-ethernet-and-jesd204b-c/",
+          "publicationDate": "2026-11-13"
+        },
+        {
+          "key": "navitas-renesas-new-gan-lawsuit-20261112",
+          "url": "https://www.globenewswire.com/news-release/2026/11/12/3402189/0/en/navitas-files-patent-infringement-lawsuit-against-newly-announced-renesas-gan-products.html",
+          "publicationDate": "2026-11-12"
+        }
+      ]
+    },
+    {
+      "issue": 150,
+      "issueDate": "2026-11-16",
+      "slug": "semicon-insights-150",
+      "articles": [
+        {
+          "key": "amd-ornl-lux-hpc-scientific-users-20261116",
+          "url": "https://newsroom.amd.com/news/sc26-amd-expands-frontier-scientific-computing/",
+          "publicationDate": "2026-11-16"
+        },
+        {
+          "key": "marvell-penguin-optical-cxl-memory-partnership-20261116",
+          "url": "https://www.marvell.com/company/newsroom/marvell-penguin-solutions-data-center-ai-memory-inference.html",
+          "publicationDate": "2026-11-16"
+        },
+        {
+          "key": "omnivision-htic-4k-laparoscopic-isp-platform-20261116",
+          "url": "https://www.ovt.com/press-releases/omnivision-and-healthcare-technology-innovation-centre-jointly-introduce-laparoscopic-4k-imaging-processing-platform/",
+          "publicationDate": "2026-11-16"
+        },
+        {
+          "key": "lattice-tesat-nexus-in-orbit-anniversary-20261116",
+          "url": "https://www.latticesemi.com/About/Newsroom/PressReleases/2026/Lattice-Extends-Space-Heritage-with-On-Orbit-Milestone-in-TESAT-Optical-Communication-Terminals",
+          "publicationDate": "2026-11-16"
+        },
+        {
+          "key": "adeka-entegris-kashima-semiconductor-materials-20261116",
+          "url": "https://www.adeka.co.jp/en/news/en/pdf/261116_e.pdf#page=1",
+          "publicationDate": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "issue": 151,
+      "issueDate": "2026-11-17",
+      "slug": "semicon-insights-151",
+      "articles": [
+        {
+          "key": "pfn-semifive-mn-core-l2000-3dic-20261116",
+          "url": "https://www.preferred.jp/en/news/pr20261116",
+          "publicationDate": "2026-11-17"
+        },
+        {
+          "key": "qant-npu-gen2-plus-optical-dft-20261117",
+          "url": "https://qant.com/news/q-ant-unveils-npu-gen-2-plus-photonic-fourier-transforms-power-large-language-model/",
+          "publicationDate": "2026-11-17"
+        },
+        {
+          "key": "kaimou-gs23-global-shutter-fsync-20261117",
+          "url": "https://www.electronicsforu.com/news/global-shutter-sensor-targets-robot-cameras",
+          "publicationDate": "2026-11-17"
+        },
+        {
+          "key": "microchip-lan932xx-self-managed-automotive-switch-20261117",
+          "url": "https://www.microchip.com/en-us/about/news-releases/products/microchip-introduces-advanced-scalable-self-managed-automotive-ethernet-switch-families",
+          "publicationDate": "2026-11-17"
+        },
+        {
+          "key": "t2m-aib-d2d-whitebox-iccad-showcase-20261117",
+          "url": "https://www.design-reuse.com/news/202531451-t2m-to-showcase-silicon-proven-die-to-die-interconnect-ip-core-with-whitebox-licensing-at-iccad-expo-china-2026/",
+          "publicationDate": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "issue": 152,
+      "issueDate": "2026-11-18",
+      "slug": "semicon-insights-152",
+      "articles": [
+        {
+          "key": "jedec-ddr6-preview-20261118",
+          "url": "https://www.businesswire.com/news/home/20261118955745/en/",
+          "publicationDate": "2026-11-18"
+        },
+        {
+          "key": "verisilicon-nano-xr-wearable-subsystem-20261118",
+          "url": "https://www.verisilicon.com/en/PressRelease/wearablesubsystem",
+          "publicationDate": "2026-11-18"
+        },
+        {
+          "key": "intelpro-andes-ax46mpv-i370-robotics-adoption-20261118",
+          "url": "https://www.andestech.com/en/2026/11/18/intelpro-adopts-andes-ax46mpv-flagship-multicore-vector-processor-and-andesaire-andla-i370-to-power-next-generation-heterogeneous-ai-and-robotics-solutions/",
+          "publicationDate": "2026-11-18"
+        },
+        {
+          "key": "icmanage-gdpai-mcp-server-launch-20261117",
+          "url": "https://rss.globenewswire.com/news-release/2026/11/17/3405097/0/en/ic-manage-announces-mcp-server-for-gdp-ai-design-and-ip-management-system.html",
+          "publicationDate": "2026-11-17"
+        },
+        {
+          "key": "mycronic-cowin-mask-repair-system-order-20261118",
+          "url": "https://storage.mfn.se/06083594-03ef-41f2-bf88-1bcf760f0130/mycronic-receives-order-for-a-photomask-repair-system.pdf#page=1",
+          "publicationDate": "2026-11-18"
+        }
+      ]
+    },
+    {
+      "issue": 153,
+      "issueDate": "2026-11-19",
+      "slug": "semicon-insights-153",
+      "articles": [
+        {
+          "key": "dnotitia-vdpu-sc26-video-search-asic-20261119",
+          "url": "https://www.prnewswire.com/news-releases/dnotitia-presents-first-live-demonstration-of-its-vdpu-vector-search-asic-at-sc26-302945556.html",
+          "publicationDate": "2026-11-19"
+        },
+        {
+          "key": "kulicke-soffa-aptura-wsx-first-shipment-20261119",
+          "url": "https://filecache.investorroom.com/mr5ir_kns/394/Q4F26_Prepared_Remarks_KLIC.pdf#page=2",
+          "publicationDate": "2026-11-19"
+        },
+        {
+          "key": "skyechip-sipearl-neoverse-css-mou-20261119",
+          "url": "https://www.design-reuse.com/news/202531464-skyechip-and-sipearl-explore-collaboration-for-a-next-generation-arm-neoverse-css-compute-platform/",
+          "publicationDate": "2026-11-19"
+        },
+        {
+          "key": "microchip-rt-polarfire-qml-spaceflight-20261119",
+          "url": "https://www.microchip.com/en-us/about/news-releases/products/microchip-expands-rt-polarfire-fpga-portfolio-with-new-spaceflight-qualifications",
+          "publicationDate": "2026-11-19"
+        },
+        {
+          "key": "imec-lstc-hokkaido-photonics-expansion-20261119",
+          "url": "https://www.design-reuse.com/news/202531456-imec-expands-research-presence-in-hokkaido-to-support-japan-s-semiconductor-and-photonics-ambitions/",
+          "publicationDate": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "issue": 154,
+      "issueDate": "2026-11-20",
+      "slug": "semicon-insights-154",
+      "articles": [
+        {
+          "key": "skhynix-sc26-mars-rack-memory-pool-20261120",
+          "url": "https://news.skhynix.com/en/sc26-ai-hpc-exhibition/",
+          "publicationDate": "2026-11-20"
+        },
+        {
+          "key": "micron-singapore-hbm-first-tool-movein-20261119",
+          "url": "https://www.globalsmt.net/asia-industry-news/micron-singapore-celebrated-the-first-tool-move-in-at-our-hbm-advanced-packaging-facility-marking-another-step-toward-its-initial-output-in-early-calendar-2027/",
+          "publicationDate": "2026-11-20"
+        },
+        {
+          "key": "vadzo-armor2020crs-color-fpdlink-launch-20261120",
+          "url": "https://www.newswire.com/news/vadzo-imaging-launches-armor-2020crs-fpd3-20mp-color-fpd-link-iii-22890751",
+          "publicationDate": "2026-11-20"
+        },
+        {
+          "key": "tsmc-chinese-chip-order-halt-bis-rule-20261119",
+          "url": "https://finance.yahoo.com/technology/ai/articles/tsmc-tightens-china-ai-chip-124653528.html",
+          "publicationDate": "2026-11-19"
+        },
+        {
+          "key": "samsung-memory-systemlsi-ds-cto-leadership-20261120",
+          "url": "https://news.samsung.com/global/samsung-electronics-announces-new-leadership-5",
+          "publicationDate": "2026-11-20"
+        }
+      ]
+    },
+    {
+      "issue": 155,
+      "issueDate": "2026-11-23",
+      "slug": "semicon-insights-155",
+      "articles": [
+        {
+          "key": "microchip-avr-sd-iec60730-20261123",
+          "url": "https://ir.microchip.com/news-events/press-releases/detail/1430/microchip-avr-sd-mcus-enable-simplified-development-of-iec-60730-class-c-compliant-systems",
+          "publicationDate": "2026-11-23"
+        },
+        {
+          "key": "chipagents-renesas-ic-design-deployment-20261123",
+          "url": "https://chipagents.ai/newsroom/chipagents-renesas-ai-native-chip-design",
+          "publicationDate": "2026-11-23"
+        },
+        {
+          "key": "vadzo-armor-2020mrs-monochrome-20261123",
+          "url": "https://www.newswire.com/news/vadzo-imaging-launches-armor-2020mrs-fpd3-20mp-monochrome-fpd-link-iii-22897450",
+          "publicationDate": "2026-11-23"
+        },
+        {
+          "key": "atlas-copco-novasen-vacuum-valves-acquisition-20261123",
+          "url": "https://www.atlascopcogroup.com/content/dam/brands/atlas-copco-group/cision/20261123_South_Korean_vacuum_valve_company_to_become_part_of_Atlas_Copco_Group.pdf#page=1",
+          "publicationDate": "2026-11-23"
+        },
+        {
+          "key": "ensilica-resilient-gnss-asic-program-20261123",
+          "url": "https://www.ensilica.com/news-and-insight/ensilica-to-develop-resilient-gnss-asic-for-us80-million-programme/",
+          "publicationDate": "2026-11-23"
+        }
+      ]
+    },
+    {
+      "issue": 156,
+      "issueDate": "2026-11-24",
+      "slug": "semicon-insights-156",
+      "articles": [
+        {
+          "key": "ambarella-sigma-cvflow-industrialization-20261124",
+          "url": "https://cn.ambarella.com/news/ambarella-and-sigma-connectivity-announce-strategic-collaboration-to-accelerate-the-development-and-industrialization-of-computer-vision-and-edge-ai-products/",
+          "publicationDate": "2026-11-24"
+        },
+        {
+          "key": "alixlabs-dram-via-atomic-layer-etch-20261124",
+          "url": "https://alixlabs.com/2026/11/24/alixlabs-demonstrates-advanced-via-patterning-for-future-dram-applications/",
+          "publicationDate": "2026-11-24"
+        },
+        {
+          "key": "aixtron-nokia-inp-capacity-expansion-20261124",
+          "url": "https://www.aixtron.com/en/investors/news/ad-hoc-news/AIXTRON%20and%20Nokia%C2%A0expand%20collaboration%20to%20scale%C2%A0%20InP%C2%A0photonics%20for%20AI%20infrastructure_n8087995",
+          "publicationDate": "2026-11-24"
+        },
+        {
+          "key": "us-commerce-diraq-silicon-qubit-award-20261124",
+          "url": "https://www.nist.gov/system/files/documents/2026/11/24/Diraq%20Closing%20PR_vCHIPS_v02.pdf#page=1",
+          "publicationDate": "2026-11-24"
+        },
+        {
+          "key": "tsmc-texas-brazos-fab-tax-application-20261124",
+          "url": "https://www.channelnewsasia.com/business/tsmc-unit-seeks-texas-property-tax-limit-proposed-226-billion-chip-making-facility-6577671",
+          "publicationDate": "2026-11-24"
+        }
+      ]
+    },
+    {
+      "issue": 157,
+      "issueDate": "2026-11-25",
+      "slug": "semicon-insights-157",
+      "articles": [
+        {
+          "key": "kioxia-xlfash-gen3-prototype-20261125",
+          "url": "https://apac.kioxia.com/en-apac/business/news/2026/20261125-1.html",
+          "publicationDate": "2026-11-25"
+        },
+        {
+          "key": "resonac-rrx-panel-dielectric-20261125",
+          "url": "https://eu.resonac.com/2511_26/",
+          "publicationDate": "2026-11-25"
+        },
+        {
+          "key": "smarteye-under-display-dms-design-wins-20261125",
+          "url": "https://smarteye.se/investors/press-releases/press-detail/?slug=smart-eye-secures-worlds-first-under-display-camera-dms-design-wins",
+          "publicationDate": "2026-11-25"
+        },
+        {
+          "key": "agile-analog-aspeed-ast1080-anti-tamper-20261125",
+          "url": "https://www.design-reuse.com/news/202531484-agile-analog-provides-aspeed-technology-with-robust-security-and-power-ip-for-pqc-ready-platform-root-of-trust-solution/",
+          "publicationDate": "2026-11-25"
+        },
+        {
+          "key": "mycronic-slx-mask-writer-order-20261125",
+          "url": "https://www.mycronic.com/product-areas/photomask-equipment/press-releases/mycronic-receives-order-for-an-slx-mask-writer19/",
+          "publicationDate": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "issue": 158,
+      "issueDate": "2026-11-26",
+      "slug": "semicon-insights-158",
+      "articles": [
+        {
+          "key": "samsung-500-plus-layer-nand-development-20261126",
+          "url": "https://en.sedaily.com/business/2026/11/26/samsung-develops-worlds-first-500-layer-nand-flash",
+          "publicationDate": "2026-11-26"
+        },
+        {
+          "key": "memtech-memoryproto-fpga-controller-platform-20261126",
+          "url": "https://www.design-reuse.com/news/202531499-memtech-announces-memoryproto-an-fpga-memory-prototype-platform/",
+          "publicationDate": "2026-11-26"
+        },
+        {
+          "key": "vadzo-innowave-821crs-onvif-validation-20261126",
+          "url": "https://www.newswire.com/news/vadzo-imaging-validates-onvif-interoperability-on-innowave-821crs-8-22908850",
+          "publicationDate": "2026-11-26"
+        },
+        {
+          "key": "infineon-austriacard-nfc-led-inlay-20261126",
+          "url": "https://www.infineon.com/technology-news/2026/inftn202611-038",
+          "publicationDate": "2026-11-26"
+        },
+        {
+          "key": "fadu-overseas-nand-enterprise-ssd-controller-order-20261126",
+          "url": "https://www.edaily.co.kr/News/Read?newsId=03414486645649656",
+          "publicationDate": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "issue": 159,
+      "issueDate": "2026-11-27",
+      "slug": "semicon-insights-159",
+      "articles": [
+        {
+          "key": "lasertec-olic-overlay-launch-20261127",
+          "url": "https://www.lasertec.co.jp/en/news/2026/20261127_3944.html",
+          "publicationDate": "2026-11-27"
+        },
+        {
+          "key": "enkris-red-microled-200mm-20261127",
+          "url": "https://en.enkris.com/index.php?c=show&id=147",
+          "publicationDate": "2026-11-27"
+        },
+        {
+          "key": "asahi-jnc-pimel-capacity-20261127",
+          "url": "https://www.asahi-kasei.com/news/2026/e261127",
+          "publicationDate": "2026-11-27"
+        },
+        {
+          "key": "robosense-phoenix-production-20261127",
+          "url": "https://www.inelectronics.co.uk/robosense-begins-commercial-deployment-of-phoenix-lidar-chipset/",
+          "publicationDate": "2026-11-27"
+        },
+        {
+          "key": "laboro-design-assets-ai-launch-20261127",
+          "url": "https://prtimes.jp/main/html/rd/p/000000078.000027192.html",
+          "publicationDate": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "issue": 160,
+      "issueDate": "2026-11-30",
+      "slug": "semicon-insights-160",
+      "articles": [
+        {
+          "key": "tsmc-a14-pdk-09-design-ready-20261127",
+          "url": "https://www.design-reuse-embedded.com/news/202611151/tsmc-opens-its-1-4nm-a14-node-to-chip-designs-promising-14-more-speed/",
+          "publicationDate": "2026-11-30"
+        },
+        {
+          "key": "macnica-ienso-acquisition-agreement-20261130",
+          "url": "https://www.macnica.com/eu/atd-europe/en/about-us/news-events/press-releases/macnica-announces-agreement-to-acquire-ienso/",
+          "publicationDate": "2026-11-30"
+        },
+        {
+          "key": "sivers-q3-2026-results-production-ramp-20261130",
+          "url": "https://www.prnewswire.com/news-releases/sivers-semiconductors-reports-q3-2026-results-and-reaffirms-q4-2026-revenue-inflection-302952914.html",
+          "publicationDate": "2026-11-30"
+        },
+        {
+          "key": "microchip-pmc-solutions-separation-plan-20261129",
+          "url": "https://ir.microchip.com/news-events/press-releases/detail/1431/microchip-announces-intention-to-separate-its-data-center-solutions-business-unit-dcs-into-a-standalone-business-and-raises-revenue-guidance-for-december-2026-quarter",
+          "publicationDate": "2026-11-29"
+        },
+        {
+          "key": "nvidia-israel-infrastructure-partners-20261130",
+          "url": "https://www.globenewswire.com/news-release/2026/11/30/3412312/0/en/nvidia-and-partners-power-israel-s-ai-infrastructure-buildout.html",
+          "publicationDate": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "issue": 161,
+      "issueDate": "2026-12-01",
+      "slug": "semicon-insights-161",
+      "articles": [
+        {
+          "key": "aws-trainium3sr-announcement-20261201",
+          "url": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
+          "publicationDate": "2026-12-01"
+        },
+        {
+          "key": "analogbits-eurocdp-mixed-signal-ip-20261201",
+          "url": "https://www.analogbits.com/uncategorized/analog-bits-expands-access-to-advanced-mixed-signal-ip-through-the-eu-chips-design-platform/",
+          "publicationDate": "2026-12-01"
+        },
+        {
+          "key": "onlogic-helix-hn500-hn800-preview-20261201",
+          "url": "https://www.onlogic.com/about/news/onlogic-computers-powered-by-nvidia/",
+          "publicationDate": "2026-12-01"
+        },
+        {
+          "key": "wsts-autumn-market-forecast-20261201",
+          "url": "https://www.wsts.org/esraCMS/extension/media/f/WST/7884/WSTS-Autumn-FC-Release-2026-12-01-draft.pdf#page=1",
+          "publicationDate": "2026-12-01"
+        },
+        {
+          "key": "marvell-fy2027-q3-results-20261201",
+          "url": "https://investor.marvell.com/_assets/_018545e8d5ce3e9183d9c8070057bf05/marvell/news/2026-12-01_Marvell_Technology_Inc_Reports_Third_Quarter_of_1045.pdf#page=1",
+          "publicationDate": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "issue": 162,
+      "issueDate": "2026-12-02",
+      "slug": "semicon-insights-162",
+      "articles": [
+        {
+          "key": "ayar-mediatek-coupe-tapeout-20261202",
+          "url": "https://www.mediatek.com/press-room/ayar-labs-and-mediatek-collaborate-to-tape-out-portfolio-of-optical-engines-on-tsmcs-coupe-platform",
+          "publicationDate": "2026-12-02"
+        },
+        {
+          "key": "aixtron-isac-acquisition-agreement-20261202",
+          "url": "https://www.aixtron.com/en/investors/AIXTRON%20to%20acquire%20ALD%20company%20ISAC%20Research_n8088087",
+          "publicationDate": "2026-12-02"
+        },
+        {
+          "key": "micron-64gb-ddr5-client-module-sampling-20261201",
+          "url": "https://www.micron.com/about/press/news/micron-expands-ai-pc-memory-portfolio",
+          "publicationDate": "2026-12-01"
+        },
+        {
+          "key": "quicklogic-fpga-chiplet-follow-on-program-20261201",
+          "url": "https://ir.quicklogic.com/press-releases/detail/787/quicklogic-expands-fpga-chiplet-program-to-~2-65-million",
+          "publicationDate": "2026-12-01"
+        },
+        {
+          "key": "trispark-vision-fpga-preprint-20261201",
+          "url": "https://arxiv.org/abs/2612.01314",
+          "publicationDate": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "issue": 163,
+      "issueDate": "2026-12-03",
+      "slug": "semicon-insights-163",
+      "articles": [
+        {
+          "key": "stmicro-picadvanced-acquisition-agreement-20261203",
+          "url": "https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-to-expand-silicon-photonics-design-and-development-capabilities-with-the-acquisition-of-picadvanced-2026-c3429.html",
+          "publicationDate": "2026-12-03"
+        },
+        {
+          "key": "gf-55nm-bcd-platform-expansion-20261203",
+          "url": "https://rss.globenewswire.com/news-release/2026/12/03/3414712/0/en/globalfoundries-expands-industry-leading-bcd-portfolio-with-new-high-density-high-efficiency-platforms-for-intelligent-power-and-mixed-signal-systems.html",
+          "publicationDate": "2026-12-03"
+        },
+        {
+          "key": "fujifilm-photosensitive-polyimide-film-sampling-20261203",
+          "url": "https://www.fujifilm.com/kr/en/news/hq/14262",
+          "publicationDate": "2026-12-03"
+        },
+        {
+          "key": "semi-q3-equipment-billings-report-20261203",
+          "url": "https://www.semi.org/en/semi-press-release/global-semiconductor-equipment-billings-increased-45-percent-year-over-year-in-q3-2026-semi-reports",
+          "publicationDate": "2026-12-03"
+        },
+        {
+          "key": "vadzo-falcon-1335mrs-fluorescence-camera-20261203",
+          "url": "https://www.newswire.com/newsroom/en/electronics-and-engineering/vadzo-imaging-presents-falcon-1335mrs-13mp-monochrome-usb-camera-for-fish-ima-1547885",
+          "publicationDate": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "issue": 164,
+      "issueDate": "2026-12-04",
+      "slug": "semicon-insights-164",
+      "articles": [
+        {
+          "key": "tsmc-arizona-fab5-south-campus-milestone-20261204",
+          "url": "https://pr.tsmc.com/english/news/3358",
+          "publicationDate": "2026-12-04"
+        },
+        {
+          "key": "intel-nine-reticle-emibt-manufacturing-20261204",
+          "url": "https://www.mt.co.kr/en/tech/2026/12/04/2026120413044230357",
+          "publicationDate": "2026-12-04"
+        },
+        {
+          "key": "taiyo-imec-500nm-rdl-demonstration-20261204",
+          "url": "https://www.prnewswire.com/news-releases/using-next-generation-semiconductor-packaging-material-fpim-series-taiyo-holdings-successfully-forms-rdls-with-500-nm-cd-on-12-inch-wafer-for-first-time-302957707.html",
+          "publicationDate": "2026-12-04"
+        },
+        {
+          "key": "vtt-kvanttinova-pilot-hub-announcement-20261204",
+          "url": "https://www.prnewswire.com/news-releases/new-chip-and-quantum-technology-hub-to-sharpen-finlands-global-edge-and-boost-growth-opportunities---vtts-historys-biggest-project-starting-302957907.html",
+          "publicationDate": "2026-12-04"
+        },
+        {
+          "key": "vadzo-innova-imx678-integration-spec-20261204",
+          "url": "https://www.newswire.com/newsroom/en/electronics-and-engineering/vadzo-imaging-positions-innova-imx678-4k-gige-camera-with-starvis-2-sensitivi-1548773",
+          "publicationDate": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "issue": 165,
+      "issueDate": "2026-12-07",
+      "slug": "semicon-insights-165",
+      "articles": [
+        {
+          "key": "qualitas-mipi-ucie-customer-licenses-20261207",
+          "url": "https://semiiphub.com/pulse/news/qualitas-interface-ip-ai-chiplet-markets",
+          "publicationDate": "2026-12-07"
+        },
+        {
+          "key": "t2m-ddr5-lpddr5-12ffcp-license-20261207",
+          "url": "https://www.design-reuse.com/news/202531531-t2m-secures-major-tier-1-u-s-licensing-win-for-ddr5-lpddr5-memory-ip-on-12ffc/",
+          "publicationDate": "2026-12-07"
+        },
+        {
+          "key": "cerebras-scala-brazil-inference-deployment-agreement-20261207",
+          "url": "https://www.cerebras.ai/press-release/scala-data-centers-to-host-cerebras-first-ai-inference-deployment-in-brazil",
+          "publicationDate": "2026-12-07"
+        },
+        {
+          "key": "asflow-us-pilot-fab-tubing-order-20261207",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=66424",
+          "publicationDate": "2026-12-07"
+        },
+        {
+          "key": "nikkiso-db300-db200-db100-die-bonder-launch-20261207",
+          "url": "https://prtimes.jp/main/html/rd/p/000000136.000017014.html",
+          "publicationDate": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "issue": 166,
+      "issueDate": "2026-12-08",
+      "slug": "semicon-insights-166",
+      "articles": [
+        {
+          "key": "inspire-thunderbird-tsmc-production-update-20261208",
+          "url": "https://inspiresemi.com/33598-2/",
+          "publicationDate": "2026-12-08"
+        },
+        {
+          "key": "hisilicon-hi3403v100-4k-vision-specs-report-20261208",
+          "url": "https://www.cnx-software.com/2026/12/08/hisilicon-hi3403v100-4k-ai-vision-soc-offers-cortex-a55-cores-10-4-tops-of-ai-performance-motor-control-block/",
+          "publicationDate": "2026-12-08"
+        },
+        {
+          "key": "rapidus-core-ecosystem-expansion-37-associates-20261208",
+          "url": "https://www.rapidus.inc/en/news_topics/news-info/20261208-1/",
+          "publicationDate": "2026-12-08"
+        },
+        {
+          "key": "mitsubishi-nanometer-positioning-actuator-development-20261208",
+          "url": "https://www.mitsubishielectric.com/en/pr/2026/1208_rd/",
+          "publicationDate": "2026-12-08"
+        },
+        {
+          "key": "silicom-saca-pqc-fpga-availability-20261208",
+          "url": "https://www.silicom-usa.com/news/silicom-highlights-immediate-availability-of-its-crypto-agile-hardware-accelerator-for-post-quantum-migration/",
+          "publicationDate": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "issue": 167,
+      "issueDate": "2026-12-09",
+      "slug": "semicon-insights-167",
+      "articles": [
+        {
+          "key": "nedo-raas-300mm-direct-bonding-results-20261209",
+          "url": "https://www.nedo.go.jp/news/press/AA5_101985.html",
+          "publicationDate": "2026-12-09"
+        },
+        {
+          "key": "semi-year-end-oem-equipment-forecast-20261209",
+          "url": "https://www.semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-279-billion-dollars-in-2028-semi-reports",
+          "publicationDate": "2026-12-09"
+        },
+        {
+          "key": "raiderchip-npu-80-models-super-resolution-sdk-20261208",
+          "url": "https://www.design-reuse.com/news/202531546-raiderchip-s-npu-now-runs-80-genai-models-with-native-day-0-support-for-qwen4-35b-a3b/",
+          "publicationDate": "2026-12-08"
+        },
+        {
+          "key": "korea-eumseong-power-foundry-water-support-20261209",
+          "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156792840",
+          "publicationDate": "2026-12-09"
+        },
+        {
+          "key": "commerce-rogue-valley-300mm-mems-funding-20261208",
+          "url": "https://www.nist.gov/news-events/news/2026/12/department-commerce-announces-direct-funding-agreement-rogue-valley",
+          "publicationDate": "2026-12-08"
+        }
+      ]
+    }
+  ]
+}

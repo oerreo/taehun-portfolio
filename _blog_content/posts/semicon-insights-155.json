@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-155",
+  "title": "[Semicon Insights #155] Lockstep MCU, AI-Assisted IC Design",
+  "date": "2026-11-23",
+  "issueDate": "2026-11-23",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #155] Lockstep MCU, AI-Assisted IC Design\n\n📅 2026.11.23 (Mon)\n\n# 💡Today Keyword\n\n- Lockstep MCU\n- AI-Assisted IC Design\n- Vacuum Control\n- Resilient GNSS\n\n---\n\n# 📢[Microchip, IEC 60730 Class C 설계를 위한 AVR SD MCU 공개](https://ir.microchip.com/news-events/press-releases/detail/1430/microchip-avr-sd-mcus-enable-simplified-development-of-iec-60730-class-c-compliant-systems)\n\n- ✔️발표 기업: Microchip Technology\n- ✔️발표 일자: 26.11.23\n- ✔️발표 기술 분야: Safety MCU, Lockstep, IEC 60730\n\n- ✔️핵심 내용\n\n1️⃣ Microchip이 가전과 산업 장비에서 IEC 60730 Class C 안전 요구에 대응하는 AVR SD 마이크로컨트롤러를 내놨다.  \n2️⃣ 두 실행 경로를 비교하는 록스텝 방식과 단일 비트 오류를 정정하고 이중 비트 오류를 검출하는 메모리 보호를 적용했다.  \n3️⃣ MCU가 고장을 감지하고 별도의 애플리케이션 처리 없이 정해진 안전 상태로 전환하는 기능을 제공한다.  \n4️⃣ 진단 회로를 칩에 내장하면 펌웨어 부담을 덜 수 있지만, 실제 제품의 안전 상태 전환과 전체 시스템 인증은 별도로 검증해야 한다.\n\n---\n\n# 📢[Renesas, 아날로그·디지털 IC 설계에 ChipAgents 적용 확대](https://chipagents.ai/newsroom/chipagents-renesas-ai-native-chip-design)\n\n- ✔️발표 기업: ChipAgents · Renesas Electronics\n- ✔️발표 일자: 26.11.23\n- ✔️발표 기술 분야: Analog Design, Design Verification, AI EDA\n\n- ✔️핵심 내용\n\n1️⃣ Renesas가 ChipAgents의 설계 지원 도구를 일본·미국·유럽·인도 엔지니어링 조직으로 확대한다.  \n2️⃣ 적용 대상은 디지털 설계와 검증뿐 아니라 아날로그 IC 설계까지 포함한다.  \n3️⃣ 아날로그 작업에는 물리 구현에서 얻은 피드백을 설계에 반영하는 IC-Star 기능을 활용하며, 최종 판단은 엔지니어가 맡는다.  \n4️⃣ 팀별 회로·공정 제약에 대한 테스트를 따로 두면 생성한 설계가 기존 설계 규칙과 검증 환경에서 재현되는지 판단할 수 있다.\n\n---\n\n# 📢[Vadzo, FPD-Link III를 쓰는 20MP 흑백 카메라 출시](https://www.newswire.com/news/vadzo-imaging-launches-armor-2020mrs-fpd3-20mp-monochrome-fpd-link-iii-22897450)\n\n- ✔️발표 기업: Vadzo Imaging\n- ✔️발표 일자: 26.11.23\n- ✔️발표 기술 분야: Monochrome CMOS, FPD-Link III, Machine Vision\n\n- ✔️핵심 내용\n\n1️⃣ Vadzo Imaging이 20MP 흑백 모듈 Armor-2020MRS-FPD3를 출시했다.  \n2️⃣ 카메라 모듈의 직렬 영상 인터페이스는 FPD-Link III를 사용한다.  \n3️⃣ 이 모델은 색상 복원보다 명암과 형태를 쓰는 산업 검사 등에서 활용할 수 있는 흑백 영상 경로에 초점을 맞췄다.  \n4️⃣ 부품 검사 시스템에서는 해상도뿐 아니라 실제 조명 아래 결함의 대비와 링크가 지원하는 처리율을 함께 측정하는 것이 중요하다.\n\n---\n\n# 📢[Atlas Copco, 반도체 챔버 압력 제어 밸브 업체 Novasen 인수 추진](https://www.atlascopcogroup.com/content/dam/brands/atlas-copco-group/cision/20261123_South_Korean_vacuum_valve_company_to_become_part_of_Atlas_Copco_Group.pdf#page=1)\n\n- ✔️발표 기업: Atlas Copco Group · Novasen\n- ✔️발표 일자: 26.11.23\n- ✔️발표 기술 분야: Vacuum Valves, Chamber Pressure, Fab Equipment\n\n- ✔️핵심 내용\n\n1️⃣ Atlas Copco가 부산에 본사를 둔 압력 제어 밸브 업체 Novasen을 인수한다고 밝혔다.  \n2️⃣ Novasen은 반도체와 평판 디스플레이 생산 장비에 쓰는 밸브를 개발·제조한다.  \n3️⃣ 인수는 2026년 4분기 마무리를 목표로 하며 거래가 성사되면 Novasen은 반도체 챔버 솔루션 부문에 편입된다.  \n4️⃣ 압력 제어 부품을 통합 공급받더라도 챔버 제조사는 실제 공정 가스와 배기 조건에서 밸브의 응답성과 반복성을 확인해야 한다.\n\n---\n\n# 📢[EnSilica, 항법 신호 수신·인증을 통합한 GNSS ASIC 개발 착수](https://www.ensilica.com/news-and-insight/ensilica-to-develop-resilient-gnss-asic-for-us80-million-programme/)\n\n- ✔️발표 기업: EnSilica\n- ✔️발표 일자: 26.11.23\n- ✔️발표 기술 분야: GNSS ASIC, RF Design, Signal Authentication\n\n- ✔️핵심 내용\n\n1️⃣ EnSilica가 외부 교란에 강한 위성항법용 ASIC 개발에 초기 발주서를 받고 착수했다.  \n2️⃣ 설계에는 기존 GNSS RF 기술과 기존 암호 및 양자내성암호 IP를 활용할 계획이다.  \n3️⃣ 회사가 제시한 약 8,000만 달러는 전체 프로그램 규모이며, 개발과 생산을 포함하는 최종 계약은 아직 체결되지 않았다.  \n4️⃣ RF 수신과 인증을 통합하려면 실측 환경에서 인증 처리 지연과 수신 민감도가 위치 정확도에 미치는 영향을 함께 확인할 필요가 있다.\n",
+  "html": "",
+  "description": "Lockstep MCU · AI-Assisted IC Design · Vacuum Control · Resilient GNSS",
+  "issueNumber": 155
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-120",
+  "title": "[Semicon Insights #120] Global Shutter HDR, Silicon Photonics Reliability",
+  "date": "2026-10-05",
+  "issueDate": "2026-10-05",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #120] Global Shutter HDR, Silicon Photonics Reliability\n\n📅 2026.10.05 (Mon)\n\n# 💡Today Keyword\n\n- Global Shutter HDR\n- Silicon Photonics Reliability\n- RF Consolidation\n- Failure Analysis\n\n---\n\n# 📢[OMNIVISION, 산업용·로봇 카메라용 2.2µm 글로벌 셔터 HDR 센서 공개](https://www.ovt.com/press-releases/omnivision-launches-industrys-first-2-2-micron-global-shutter-hdr-sensor-for-flagship-industrial-and-robotics-machine-vision-cameras)\n\n- ✔️발표 기업: OMNIVISION\n- ✔️발표 일자: 26.10.05\n- ✔️발표 기술 분야: CMOS 이미지 센서, 글로벌 셔터, HDR\n\n- ✔️핵심 내용\n\n1️⃣ OMNIVISION이 2.2µm 픽셀과 500만 화소를 갖춘 적층형 BSI 글로벌 셔터 센서 OG05D를 공개했다.  \n2️⃣ 선형 모드의 최대 출력은 146fps이며, 단일 노출 듀얼 변환 이득 HDR과 3회 노출 HDR은 각각 60fps에서 센서 내부 합성을 지원한다.  \n3️⃣ 근적외선 감도를 높이는 Nyxel 기술과 센서 내부 RGB-IR 리모자이크를 적용했으며, 발표 당시 샘플을 공급하고 4분기 양산을 예고했다.  \n4️⃣ 고속 검사 장비에서는 최대 프레임률만 보지 말고, HDR이 필요한 작업에서 60fps가 조명 펄스와 컨베이어 속도를 감당하는지 확인해야 한다.\n\n---\n\n# 📢[JEDEC, 실리콘 포토닉스 신뢰성 표준 JESD264 발행](https://www.design-reuse.com/news/202531228-jedec-publishes-first-industry-wide-silicon-photonics-reliability-standard-for-ai-datacenter-and-telecom-infrastructure/)\n\n- ✔️발표 기업: JEDEC\n- ✔️발표 일자: 26.10.05\n- ✔️발표 기술 분야: 실리콘 포토닉스, 신뢰성 적격성, 광 패키징\n\n- ✔️핵심 내용\n\n1️⃣ JEDEC이 실리콘 포토닉스 소자의 적격성 평가와 신뢰성 시험을 다루는 JESD264를 발행했다.  \n2️⃣ 다이와 통합 칩셋뿐 아니라 변조기, 포토다이오드, 도파로 등 부품 단위 평가도 다룬다.  \n3️⃣ 레이저 통합, 조립 공정, 제조 공정 제어와 추적성 요구사항을 함께 제시하고 파운드리·OSAT·시스템 개발사 간 역할을 구분한다.  \n4️⃣ 광 모듈을 여러 업체에서 조달할 때 부품 수준 시험과 패키지 수준 시험의 책임을 계약 초기에 나누는 공통 기준으로 쓸 수 있다.\n\n---\n\n# 📢[JEOL, 저각도 이온 밀링을 결합한 반도체 고장 분석 장비 HAXIS 출시](https://www.jeol.com/news/pr/20261005.14212.php)\n\n- ✔️발표 기업: JEOL\n- ✔️발표 일자: 26.10.05\n- ✔️발표 기술 분야: 고장 분석, 이온 밀링, 주사전자현미경\n\n- ✔️핵심 내용\n\n1️⃣ JEOL이 저각도 이온 밀링과 주사전자현미경을 한 시스템으로 결합한 HAXIS 판매를 시작했다.  \n2️⃣ 아르곤 이온빔으로 시료 표면의 층을 순차적으로 걷어내고, 노출된 층을 수동 전압 대비 방식으로 관찰한다.  \n3️⃣ 직접 탐침을 대는 대신 전위 차이에 따른 영상 대비를 이용해 전기적 이상이 있는 위치를 좁히는 방식이다.  \n4️⃣ 접촉 탐침을 놓기 어려운 미세 배선에서는 층 제거 직후 이상 지점을 찾고 물리 분석으로 넘기는 시간을 줄일 수 있다.\n\n---\n\n# 📢[Skyworks, Qorvo 합병 완료로 RF 반도체 사업 통합](https://www.qorvo.com/about/news-events/news-releases/2026/skyworks-completes-combination-with-qorvo)\n\n- ✔️발표 기업: Skyworks, Qorvo\n- ✔️발표 일자: 26.10.05\n- ✔️발표 기술 분야: RF 프런트엔드, 무선 연결, 반도체 공급망\n\n- ✔️핵심 내용\n\n1️⃣ Skyworks가 Qorvo와의 합병 거래를 완료했다고 밝혔다.  \n2️⃣ 합병 법인은 RF 부품과 솔루션을 중심으로 스마트폰, 자동차, 네트워크 등 무선 연결용 반도체 사업을 운영한다.  \n3️⃣ 이번 발표는 거래 종결을 알린 것으로, 기존 부품의 단종이나 신규 통합 모듈 출시 일정을 확정한 것은 아니다.  \n4️⃣ 기존에 양사를 별도 공급사로 분류한 RF 설계팀은 공급 위험을 재평가하고 대체 부품의 재인증 소요시간을 점검할 필요가 있다.\n\n---\n\n# 📢[E&R, 말라카 후공정 포장재 공장 개소 계획 발표](https://www.prnewswire.com/news-releases/er-engineering-to-launch-new-malaysia-plant-expanding-global-packaging-materials-production-and-localized-services-302897740.html)\n\n- ✔️발표 기업: E&R Engineering\n- ✔️발표 일자: 26.10.05\n- ✔️발표 기술 분야: 테이프 앤 릴, 반도체 후공정, 공급망 현지화\n\n- ✔️핵심 내용\n\n1️⃣ E&R Engineering이 말레이시아 말라카에 반도체 포장재 공장을 마련하고 10월 13일 개소할 계획이라고 밝혔다.  \n2️⃣ 새 거점의 주요 제품은 반도체 부품을 일정 간격으로 담아 운반하는 캐리어 테이프와 포켓을 봉하는 커버 테이프다.  \n3️⃣ 말레이시아 및 동남아 조립·테스트 고객에게 현지 생산과 기술 지원을 제공하려는 투자다.  \n4️⃣ 후공정 업체는 공급지역이 가까워져도 기존 피더와의 호환성, 커버 테이프 박리력, 정전기 기준을 먼저 확인해야 한다.\n",
+  "html": "",
+  "description": "Global Shutter HDR · Silicon Photonics Reliability · RF Consolidation · Failure Analysis",
+  "issueNumber": 120
+}

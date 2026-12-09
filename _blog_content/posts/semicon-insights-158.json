@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-158",
+  "title": "[Semicon Insights #158] 500-Layer NAND, FPGA Memory Prototype",
+  "date": "2026-11-26",
+  "issueDate": "2026-11-26",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #158] 500-Layer NAND, FPGA Memory Prototype\n\n📅 2026.11.26 (Thu)\n\n# 💡Today Keyword\n\n- 500-Layer NAND\n- FPGA Memory Prototype\n- ONVIF Imaging\n- NFC Energy Harvesting\n\n---\n\n# 📢[Samsung Electronics, 500단 이상 NAND 개발 진전](https://en.sedaily.com/business/2026/11/26/samsung-develops-worlds-first-500-layer-nand-flash)\n\n- ✔️발표 기업: Samsung Electronics\n- ✔️발표 일자: 26.11.26\n- ✔️발표 기술 분야: 3D NAND, High-Density Flash, Enterprise SSD\n\n- ✔️핵심 내용\n\n1️⃣ 업계 관계자에 따르면 삼성전자가 500단을 넘는 차세대 3D NAND를 개발했다.  \n2️⃣ 보도에 제시된 이전 400단 제품 대비 개선치는 칩당 용량 50%, 데이터 전송 속도 21.4%다.  \n3️⃣ 개발 결과와 달리 실제 양산 시점과 제품 출하는 회사가 확정한 일정으로 볼 수 없다.  \n4️⃣ 적층 수가 늘어날수록 홀 가공 균일성과 스트링 접속 수율이 원가와 성능 개선의 양산 실현 여부를 좌우한다.\n\n---\n\n# 📢[MEMTECH, 메모리 컨트롤러를 실시간 검증하는 FPGA 플랫폼 발표](https://www.design-reuse.com/news/202531499-memtech-announces-memoryproto-an-fpga-memory-prototype-platform/)\n\n- ✔️발표 기업: MEMTECH\n- ✔️발표 일자: 26.11.26\n- ✔️발표 기술 분야: FPGA Prototyping, DDR Controller, Memory PHY\n\n- ✔️핵심 내용\n\n1️⃣ MEMTECH가 메모리 컨트롤러 RTL과 디지털 PHY 추상화 모델을 FPGA에서 실행하는 MemoryProto를 발표했다.  \n2️⃣ AXI로 테스트 트래픽을 보내고 APB로 제어하면서 캘리브레이션 상태와 오류를 실시간으로 살필 수 있다.  \n3️⃣ Altera Agilex 및 AMD의 FPGA 개발 환경을 대상으로 하며 DDR3·4·5와 LPDDR4·5 계열을 지원한다. HBM 지원은 계획 단계다.  \n4️⃣ 컨트롤러 로직과 펌웨어 검증을 앞당길 수 있지만 실제 메모리 PHY의 신호 무결성과 전압 마진은 별도 보드 검증이 필요하다.\n\n---\n\n# 📢[Vadzo, AR0821 기반 8.3MP 카메라의 ONVIF 상호운용성 검증](https://www.newswire.com/news/vadzo-imaging-validates-onvif-interoperability-on-innowave-821crs-8-22908850)\n\n- ✔️발표 기업: Vadzo Imaging\n- ✔️발표 일자: 26.11.26\n- ✔️발표 기술 분야: CMOS Image Sensor, ONVIF, Network Video\n\n- ✔️핵심 내용\n\n1️⃣ Vadzo Imaging이 onsemi AR0821을 쓴 8.3MP 네트워크 카메라 Innowave-821CRS의 ONVIF 상호운용성을 검증했다고 밝혔다.  \n2️⃣ 이 카메라는 Ethernet 또는 Wi-Fi 연결을 이용해 네트워크 영상 시스템에 통합할 수 있다.  \n3️⃣ 이번 검증의 초점은 이미지 센서 자체의 변경이 아니라 네트워크 검색과 영상 관리 시스템 연결이다.  \n4️⃣ 카메라 교체가 잦은 시스템에서는 해상도 외에도 실제 영상 관리 장비가 원하는 검색, 설정 및 스트림 동작을 지원하는지 확인해야 한다.\n\n---\n\n# 📢[Infineon과 AUSTRIACARD, NFC 전력으로 LED를 켜는 결제 카드 구현](https://www.infineon.com/technology-news/2026/inftn202611-038)\n\n- ✔️발표 기업: Infineon · AUSTRIACARD\n- ✔️발표 일자: 26.11.26\n- ✔️발표 기술 분야: Energy Harvesting, NFC, Secure Payment IC\n\n- ✔️핵심 내용\n\n1️⃣ Infineon과 AUSTRIACARD가 단말기에서 받은 NFC 에너지로 카드의 LED를 점등하는 기술을 발표했다.  \n2️⃣ 카드 인레이에 LED 회로를 통합하고 Infineon의 SECORA Pay 플랫폼과 결합한다.  \n3️⃣ 별도 배터리 없이 LED를 동작시키면서 EMV 듀얼 인터페이스 결제와 함께 사용할 수 있도록 구성했다.  \n4️⃣ 기존 카드에 표시 기능을 더할 때는 LED 전력 소비가 약한 전자기장에서도 안테나 동조와 거래 성공률에 영향을 주지 않는지 확인해야 한다.\n\n---\n\n# 📢[파두, 해외 NAND 제조사에 기업용 SSD 컨트롤러 공급](https://www.edaily.co.kr/News/Read?newsId=03414486645649656)\n\n- ✔️발표 기업: 파두\n- ✔️발표 일자: 26.11.26\n- ✔️발표 기술 분야: Enterprise SSD, Storage Controller, NAND Supply Chain\n\n- ✔️핵심 내용\n\n1️⃣ 파두가 해외 NAND 플래시 제조사와 기업용 SSD 컨트롤러 공급 계약을 공시했다.  \n2️⃣ 계약 규모는 1,520만 달러로 공시 당시 기준환율을 적용하면 약 204억 원이다.  \n3️⃣ 계약 기간은 2026년 11월 25일부터 2027년 5월 25일까지이고, 구매 업체와 컨트롤러 모델은 공개되지 않았다.  \n4️⃣ 고객의 NAND를 채택한 기업용 SSD는 플래시 특성에 맞춰 오류 정정과 펌웨어를 조율해야 하므로 공급 금액만으로 실제 장치 성능을 판단할 수는 없다.\n",
+  "html": "",
+  "description": "500-Layer NAND · FPGA Memory Prototype · ONVIF Imaging · NFC Energy Harvesting",
+  "issueNumber": 158
+}
