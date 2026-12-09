@@ -1,22 +1,23 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>[AI Study #9] ML - Mini Batch and Data Load | oerreo.log</title><meta name="description" content="Mini Batch and Batch Size Concepts Mini Batch (미니 배치) : 전체 데이터를 더 작게 나누어서 학습하기 위한 단위 방대한 양의 데이터 → 전체 데이터에 대해서 GD 수행은 매우 느리고+많은 계산량 미니 배치만큼만 가져가서 그에 대한 대한 비용(cost)을 계산하고, GD를 수행→ 그 다음 미니 배치 반">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[AI Study #9] ML - Mini Batch and Data Load | oerreo's blog</title><meta name="description" content="Mini Batch and Batch Size Concepts Mini Batch (미니 배치) : 전체 데이터를 더 작게 나누어서 학습하기 위한 단위 방대한 양의 데이터 → 전체 데이터에 대해서 GD 수행은 매우 느리고+많은 계산량 미니 배치만큼만 가져가서 그에 대한 대한 비용(cost)을 계산하고, GD를 수행→ 그 다음 미니 배치 반">
+<link rel="canonical" href="https://oerreo.github.io/taehun-portfolio/blog/post/AI-Study-9-ML-Mini-Batch-and-Data-Load/">
 <script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
 <link rel="stylesheet" href="../../assets/blog.css">
 <script src="../../assets/ui.js" defer></script></head>
-<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<body><a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="site-bar">
-<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M10 20v-6h4v6"/></svg><span>oerreo's blog</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<a class="wordmark" href="../../about/" aria-label="Home: About"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M10 20v-6h4v6"/></svg><span>oerreo's blog</span></a><div class="site-actions"><a href="../../../">Portfolio</a><button id="theme-toggle" type="button" aria-label="Dark mode" title="Switch to dark mode" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
 <main id="main" class="blog-wrap article-wrap"><article>
-<header class="article-header"><h1>[AI Study #9] ML - Mini Batch and Data Load</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2026-04-17T17:27:36.606Z">2026년 4월 18일</time></div>
-<ul class="tags" aria-label="태그"><li><a href="../../?tag=AI">AI</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=ML%20-%20Data">ML - Data</a></h2><div class="series-meta">
-<details><summary>목록 보기</summary><ol><li><a href="../../post/AI-Study-7-ML-Data-Concepts/">[AI Study #7] ML - Data Concepts</a></li><li><a href="../../post/AI-Study-8-ML-Splitting-Data/">[AI Study #8] ML - Splitting Data
+<header class="article-header"><h1 lang="ko">[AI Study #9] ML - Mini Batch and Data Load</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time lang="en" datetime="2026-04-17T17:27:36.606Z">April 18, 2026</time></div>
+<ul class="tags" aria-label="Tags"><li><a href="../../?tag=AI">AI</a></li></ul></header><section class="series-box" aria-label="Series"><h2><a href="../../?series=ML%20-%20Data">ML - Data</a></h2><div class="series-meta">
+<details><summary>View posts</summary><ol><li><a href="../../post/AI-Study-7-ML-Data-Concepts/">[AI Study #7] ML - Data Concepts</a></li><li><a href="../../post/AI-Study-8-ML-Splitting-Data/">[AI Study #8] ML - Splitting Data
 </a></li><li><a aria-current="page" href="../../post/AI-Study-9-ML-Mini-Batch-and-Data-Load/">[AI Study #9] ML - Mini Batch and Data Load</a></li><li><a href="../../post/AI-Study-10-ML-Custom-Dataset/">[AI Study #10] ML - Custom Dataset
 </a></li><li><a href="../../post/AI-Study-11-ML-Data-Snooping-Bias/">[AI Study #11] ML - Data Snooping Bias</a></li></ol></details>
-<span class="series-pages">3/5 <a href="../../post/AI-Study-8-ML-Splitting-Data/" aria-label="시리즈 이전 글">‹</a> <a href="../../post/AI-Study-10-ML-Custom-Dataset/" aria-label="시리즈 다음 글">›</a></span></div></section>
+<span class="series-pages">3/5 <a href="../../post/AI-Study-8-ML-Splitting-Data/" aria-label="Previous post in series">‹</a> <a href="../../post/AI-Study-10-ML-Custom-Dataset/" aria-label="Next post in series">›</a></span></div></section>
 <img class="article-cover" src="../../media/d17f69a2d3ccdbdcdc7d54f0.png" alt="" decoding="async">
-<aside class="toc"><details><summary>목차</summary><ul><li data-level="2"><a href="#mini-batch-and-batch-size">Mini Batch and Batch Size</a></li><li data-level="2"><a href="#iteration%EC%9D%B4%ED%84%B0%EB%A0%88%EC%9D%B4%EC%85%98">Iteration(이터레이션)</a></li><li data-level="2"><a href="#data-load%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%A1%9C%EB%93%9C%ED%95%98%EA%B8%B0">Data Load(데이터 로드하기)</a></li></ul></details></aside>
-<div class="prose"><h3 id="mini-batch-and-batch-size">Mini Batch and Batch Size</h3>
+<aside class="toc"><details><summary>Table of contents</summary><ul><li data-level="2"><a href="#mini-batch-and-batch-size">Mini Batch and Batch Size</a></li><li data-level="2"><a href="#iteration%EC%9D%B4%ED%84%B0%EB%A0%88%EC%9D%B4%EC%85%98">Iteration(이터레이션)</a></li><li data-level="2"><a href="#data-load%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%A1%9C%EB%93%9C%ED%95%98%EA%B8%B0">Data Load(데이터 로드하기)</a></li></ul></details></aside>
+<div class="prose" lang="ko"><h3 id="mini-batch-and-batch-size">Mini Batch and Batch Size</h3>
 <blockquote>
 <p>Concepts</p>
 </blockquote>
@@ -148,6 +149,6 @@
 </li>
 </ul>
 </div>
-<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/AI-Study-9-ML-Mini-Batch-and-Data-Load">Velog 원본 ↗</a></footer>
+<footer class="post-footer"><a href="../../">← All posts</a></footer>
 </article></main>
-<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>
+<footer class="site-footer"><a href="../../about/">oerreo's blog</a></footer></body></html>

@@ -1,20 +1,21 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>[Verilog KeyPoint #1] assign vs always vs generate | oerreo.log</title><meta name="description" content="1. assign continuous assignment 단순 combinational 연결에 사용 항상 활성 (continuous) **wire**에만 사용 상태 없음 한 줄 **데이터 흐름** 표현 단순 연산일 때 bit slicing / concatenation일 때 간단한 mux일 때 2. always @(*) combination">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[Verilog KeyPoint #1] assign vs always vs generate | oerreo's blog</title><meta name="description" content="1. assign continuous assignment 단순 combinational 연결에 사용 항상 활성 (continuous) **wire**에만 사용 상태 없음 한 줄 **데이터 흐름** 표현 단순 연산일 때 bit slicing / concatenation일 때 간단한 mux일 때 2. always @(*) combination">
+<link rel="canonical" href="https://oerreo.github.io/taehun-portfolio/blog/post/Verilog-Key-Point-1/">
 <script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
 <link rel="stylesheet" href="../../assets/blog.css">
 <script src="../../assets/ui.js" defer></script></head>
-<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<body><a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="site-bar">
-<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M10 20v-6h4v6"/></svg><span>oerreo's blog</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<a class="wordmark" href="../../about/" aria-label="Home: About"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M10 20v-6h4v6"/></svg><span>oerreo's blog</span></a><div class="site-actions"><a href="../../../">Portfolio</a><button id="theme-toggle" type="button" aria-label="Dark mode" title="Switch to dark mode" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
 <main id="main" class="blog-wrap article-wrap"><article>
-<header class="article-header"><h1>[Verilog KeyPoint #1] assign vs always vs generate</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2026-04-16T10:58:55.023Z">2026년 4월 16일</time></div>
-<ul class="tags" aria-label="태그"><li><a href="../../?tag=Verilog">Verilog</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=Verilog%20%2F%20SystemVerilog">Verilog / SystemVerilog</a></h2><div class="series-meta">
-<details><summary>목록 보기</summary><ol><li><a aria-current="page" href="../../post/Verilog-Key-Point-1/">[Verilog KeyPoint #1] assign vs always vs generate</a></li><li><a href="../../post/Verilog-SystemVerilog-1/">[Verilog/SystemVerilog #1] Basics &amp; Verification</a></li><li><a href="../../post/Verilog-SystemVerilog-2-Modules/">[Verilog/SystemVerilog #2] Modules</a></li></ol></details>
-<span class="series-pages">1/3  <a href="../../post/Verilog-SystemVerilog-1/" aria-label="시리즈 다음 글">›</a></span></div></section>
+<header class="article-header"><h1 lang="ko">[Verilog KeyPoint #1] assign vs always vs generate</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time lang="en" datetime="2026-04-16T10:58:55.023Z">April 16, 2026</time></div>
+<ul class="tags" aria-label="Tags"><li><a href="../../?tag=Verilog">Verilog</a></li></ul></header><section class="series-box" aria-label="Series"><h2><a href="../../?series=Verilog%20%2F%20SystemVerilog">Verilog / SystemVerilog</a></h2><div class="series-meta">
+<details><summary>View posts</summary><ol><li><a aria-current="page" href="../../post/Verilog-Key-Point-1/">[Verilog KeyPoint #1] assign vs always vs generate</a></li><li><a href="../../post/Verilog-SystemVerilog-1/">[Verilog/SystemVerilog #1] Basics &amp; Verification</a></li><li><a href="../../post/Verilog-SystemVerilog-2-Modules/">[Verilog/SystemVerilog #2] Modules</a></li></ol></details>
+<span class="series-pages">1/3  <a href="../../post/Verilog-SystemVerilog-1/" aria-label="Next post in series">›</a></span></div></section>
 
-<aside class="toc"><details><summary>목차</summary><ul><li data-level="1"><a href="#1-assign">1. assign</a></li><li data-level="1"><a href="#2-always-">2. always @(*)</a></li><li data-level="1"><a href="#3-always-posedge-clk">3. always @(posedge clk)</a></li><li data-level="1"><a href="#4-generate">4. generate</a></li><li data-level="2"><a href="#generate--parameter">generate + parameter</a></li><li data-level="3"><a href="#n%EB%B9%84%ED%8A%B8-bit-reversal">N비트 bit reversal</a></li><li data-level="3"><a href="#%EB%B3%91%EB%A0%AC-%EC%9C%A0%EB%8B%9B">병렬 유닛</a></li><li data-level="3"><a href="#%EB%AA%A8%EB%93%88-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-%EB%B0%98%EB%B3%B5-%EC%83%9D%EC%84%B1">모듈 인스턴스 반복 생성</a></li><li data-level="3"><a href="#%EC%A1%B0%EA%B1%B4%EB%B6%80-generate-parameter-%EA%B8%B0%EB%B0%98-%EA%B5%AC%EC%A1%B0-%EB%B3%80%EA%B2%BD">조건부 generate (parameter 기반 구조 변경)</a></li></ul></details></aside>
-<div class="prose"><h2 id="1-assign">1. assign</h2>
+<aside class="toc"><details><summary>Table of contents</summary><ul><li data-level="1"><a href="#1-assign">1. assign</a></li><li data-level="1"><a href="#2-always-">2. always @(*)</a></li><li data-level="1"><a href="#3-always-posedge-clk">3. always @(posedge clk)</a></li><li data-level="1"><a href="#4-generate">4. generate</a></li><li data-level="2"><a href="#generate--parameter">generate + parameter</a></li><li data-level="3"><a href="#n%EB%B9%84%ED%8A%B8-bit-reversal">N비트 bit reversal</a></li><li data-level="3"><a href="#%EB%B3%91%EB%A0%AC-%EC%9C%A0%EB%8B%9B">병렬 유닛</a></li><li data-level="3"><a href="#%EB%AA%A8%EB%93%88-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-%EB%B0%98%EB%B3%B5-%EC%83%9D%EC%84%B1">모듈 인스턴스 반복 생성</a></li><li data-level="3"><a href="#%EC%A1%B0%EA%B1%B4%EB%B6%80-generate-parameter-%EA%B8%B0%EB%B0%98-%EA%B5%AC%EC%A1%B0-%EB%B3%80%EA%B2%BD">조건부 generate (parameter 기반 구조 변경)</a></li></ul></details></aside>
+<div class="prose" lang="ko"><h2 id="1-assign">1. assign</h2>
 <ul>
 <li>
 <p>continuous assignment</p>
@@ -315,6 +316,6 @@ endmodule
 </li>
 </ol>
 </div>
-<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/Verilog-Key-Point-1">Velog 원본 ↗</a></footer>
+<footer class="post-footer"><a href="../../">← All posts</a></footer>
 </article></main>
-<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>
+<footer class="site-footer"><a href="../../about/">oerreo's blog</a></footer></body></html>

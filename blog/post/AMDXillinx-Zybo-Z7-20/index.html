@@ -1,20 +1,21 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>수정 중 [AMD/Xillinx] Zybo Z7 - 20 | oerreo.log</title><meta name="description" content="💡Concepts **FPGA**: Digilent의 **Zybo Z7 - 20** **SoC**: **Zynq-7000 AP SoC** Zynq-7000 관련 내용은 이전 글을 참고하기 바람. Digilent와 AMD에서 제공하는 Reference Manual 기반으로 작성함. 1️⃣Zybo Z7 Reference Manual 2️⃣Z">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>수정 중 [AMD/Xillinx] Zybo Z7 - 20 | oerreo's blog</title><meta name="description" content="💡Concepts **FPGA**: Digilent의 **Zybo Z7 - 20** **SoC**: **Zynq-7000 AP SoC** Zynq-7000 관련 내용은 이전 글을 참고하기 바람. Digilent와 AMD에서 제공하는 Reference Manual 기반으로 작성함. 1️⃣Zybo Z7 Reference Manual 2️⃣Z">
+<link rel="canonical" href="https://oerreo.github.io/taehun-portfolio/blog/post/AMDXillinx-Zybo-Z7-20/">
 <script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
 <link rel="stylesheet" href="../../assets/blog.css">
 <script src="../../assets/ui.js" defer></script></head>
-<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<body><a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="site-bar">
-<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M10 20v-6h4v6"/></svg><span>oerreo's blog</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<a class="wordmark" href="../../about/" aria-label="Home: About"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M10 20v-6h4v6"/></svg><span>oerreo's blog</span></a><div class="site-actions"><a href="../../../">Portfolio</a><button id="theme-toggle" type="button" aria-label="Dark mode" title="Switch to dark mode" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
 <main id="main" class="blog-wrap article-wrap"><article>
-<header class="article-header"><h1>수정 중 [AMD/Xillinx] Zybo Z7 - 20</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2026-04-20T14:50:58.164Z">2026년 4월 20일</time></div>
-<ul class="tags" aria-label="태그"><li><a href="../../?tag=AMD">AMD</a></li><li><a href="../../?tag=FPGA">FPGA</a></li><li><a href="../../?tag=Zynq7000">Zynq7000</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=FPGA">FPGA</a></h2><div class="series-meta">
-<details><summary>목록 보기</summary><ol><li><a href="../../post/FPGA-Background/">[FPGA] Background</a></li><li><a href="../../post/AMDXillinx-Zynq7000-SoC/">수정 중 [AMD/Xillinx] Zynq7000 SoC</a></li><li><a aria-current="page" href="../../post/AMDXillinx-Zybo-Z7-20/">수정 중 [AMD/Xillinx] Zybo Z7 - 20</a></li><li><a href="../../post/AMDXillinx-Vivado-on-WSL/">[AMD/Xillinx] Vivado on WSL</a></li></ol></details>
-<span class="series-pages">3/4 <a href="../../post/AMDXillinx-Zynq7000-SoC/" aria-label="시리즈 이전 글">‹</a> <a href="../../post/AMDXillinx-Vivado-on-WSL/" aria-label="시리즈 다음 글">›</a></span></div></section>
+<header class="article-header"><h1 lang="ko">수정 중 [AMD/Xillinx] Zybo Z7 - 20</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time lang="en" datetime="2026-04-20T14:50:58.164Z">April 20, 2026</time></div>
+<ul class="tags" aria-label="Tags"><li><a href="../../?tag=AMD">AMD</a></li><li><a href="../../?tag=FPGA">FPGA</a></li><li><a href="../../?tag=Zynq7000">Zynq7000</a></li></ul></header><section class="series-box" aria-label="Series"><h2><a href="../../?series=FPGA">FPGA</a></h2><div class="series-meta">
+<details><summary>View posts</summary><ol><li><a href="../../post/FPGA-Background/">[FPGA] Background</a></li><li><a href="../../post/AMDXillinx-Zynq7000-SoC/">수정 중 [AMD/Xillinx] Zynq7000 SoC</a></li><li><a aria-current="page" href="../../post/AMDXillinx-Zybo-Z7-20/">수정 중 [AMD/Xillinx] Zybo Z7 - 20</a></li><li><a href="../../post/AMDXillinx-Vivado-on-WSL/">[AMD/Xillinx] Vivado on WSL</a></li></ol></details>
+<span class="series-pages">3/4 <a href="../../post/AMDXillinx-Zynq7000-SoC/" aria-label="Previous post in series">‹</a> <a href="../../post/AMDXillinx-Vivado-on-WSL/" aria-label="Next post in series">›</a></span></div></section>
 <img class="article-cover" src="../../media/c3d6643d9fe2dbae4c255946.png" alt="" decoding="async">
 
-<div class="prose"><h2 id="💡concepts">💡Concepts</h2>
+<div class="prose" lang="ko"><h2 id="💡concepts">💡Concepts</h2>
 <ul>
 <li>
 <p><strong>FPGA</strong>: Digilent의 <strong>Zybo Z7 - 20</strong></p>
@@ -34,6 +35,6 @@
 </li>
 </ul>
 </div>
-<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/AMDXillinx-Zybo-Z7-20">Velog 원본 ↗</a></footer>
+<footer class="post-footer"><a href="../../">← All posts</a></footer>
 </article></main>
-<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>
+<footer class="site-footer"><a href="../../about/">oerreo's blog</a></footer></body></html>

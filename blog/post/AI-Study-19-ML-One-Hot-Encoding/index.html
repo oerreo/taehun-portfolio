@@ -1,21 +1,22 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>[AI Study #19] ML - One-Hot Encoding | oerreo.log</title><meta name="description" content="Term 선택해야 하는 선택지의 개수만큼의 차원을 가지면서, 각 선택지의 인덱스에 해당하는 원소에는 1, 나머지 원소는 0의 값을 가지도록 하는 표현 방법 Example 1. 강아지, 고양이, 냉장고라는 3개의 선택지가 있다고 가정 2. 각 선택지에 순차적으로 정수 인덱스를 부여 1. 강아지는 0번 인덱스, 고양이는 1번 인덱스, 냉장고는">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[AI Study #19] ML - One-Hot Encoding | oerreo's blog</title><meta name="description" content="Term 선택해야 하는 선택지의 개수만큼의 차원을 가지면서, 각 선택지의 인덱스에 해당하는 원소에는 1, 나머지 원소는 0의 값을 가지도록 하는 표현 방법 Example 1. 강아지, 고양이, 냉장고라는 3개의 선택지가 있다고 가정 2. 각 선택지에 순차적으로 정수 인덱스를 부여 1. 강아지는 0번 인덱스, 고양이는 1번 인덱스, 냉장고는">
+<link rel="canonical" href="https://oerreo.github.io/taehun-portfolio/blog/post/AI-Study-19-ML-One-Hot-Encoding/">
 <script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
 <link rel="stylesheet" href="../../assets/blog.css"><link rel="stylesheet" href="../../assets/katex/katex.min.css">
 <script src="../../assets/ui.js" defer></script></head>
-<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<body><a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="site-bar">
-<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M10 20v-6h4v6"/></svg><span>oerreo's blog</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<a class="wordmark" href="../../about/" aria-label="Home: About"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M10 20v-6h4v6"/></svg><span>oerreo's blog</span></a><div class="site-actions"><a href="../../../">Portfolio</a><button id="theme-toggle" type="button" aria-label="Dark mode" title="Switch to dark mode" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
 <main id="main" class="blog-wrap article-wrap"><article>
-<header class="article-header"><h1>[AI Study #19] ML - One-Hot Encoding</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2026-04-17T17:46:08.429Z">2026년 4월 18일</time></div>
-<ul class="tags" aria-label="태그"><li><a href="../../?tag=AI">AI</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=ML%20-%20Classification">ML - Classification</a></h2><div class="series-meta">
-<details><summary>목록 보기</summary><ol><li><a href="../../post/AI-Study-15-ML-Classification/">[AI Study #15] ML - Classification</a></li><li><a href="../../post/AI-Study-16-ML-Logistic-Regression/">[AI Study #16] ML - Logistic Regression</a></li><li><a href="../../post/AI-Study-17-ML-Softmax-Regression/">[AI Study #17] ML - Softmax Regression</a></li><li><a href="../../post/AI-Study-18-ML-nn.Module/">[AI Study #18] ML - nn.Module
+<header class="article-header"><h1 lang="ko">[AI Study #19] ML - One-Hot Encoding</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time lang="en" datetime="2026-04-17T17:46:08.429Z">April 18, 2026</time></div>
+<ul class="tags" aria-label="Tags"><li><a href="../../?tag=AI">AI</a></li></ul></header><section class="series-box" aria-label="Series"><h2><a href="../../?series=ML%20-%20Classification">ML - Classification</a></h2><div class="series-meta">
+<details><summary>View posts</summary><ol><li><a href="../../post/AI-Study-15-ML-Classification/">[AI Study #15] ML - Classification</a></li><li><a href="../../post/AI-Study-16-ML-Logistic-Regression/">[AI Study #16] ML - Logistic Regression</a></li><li><a href="../../post/AI-Study-17-ML-Softmax-Regression/">[AI Study #17] ML - Softmax Regression</a></li><li><a href="../../post/AI-Study-18-ML-nn.Module/">[AI Study #18] ML - nn.Module
 </a></li><li><a aria-current="page" href="../../post/AI-Study-19-ML-One-Hot-Encoding/">[AI Study #19] ML - One-Hot Encoding</a></li></ol></details>
-<span class="series-pages">5/5 <a href="../../post/AI-Study-18-ML-nn.Module/" aria-label="시리즈 이전 글">‹</a> </span></div></section>
+<span class="series-pages">5/5 <a href="../../post/AI-Study-18-ML-nn.Module/" aria-label="Previous post in series">‹</a> </span></div></section>
 <img class="article-cover" src="../../media/f35aa6b3ea59e72c86421c3e.png" alt="" decoding="async">
 
-<div class="prose"><blockquote>
+<div class="prose" lang="ko"><blockquote>
 <p>Term</p>
 </blockquote>
 <ul>
@@ -78,6 +79,6 @@
 </li>
 </ul>
 </div>
-<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/AI-Study-19-ML-One-Hot-Encoding">Velog 원본 ↗</a></footer>
+<footer class="post-footer"><a href="../../">← All posts</a></footer>
 </article></main>
-<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>
+<footer class="site-footer"><a href="../../about/">oerreo's blog</a></footer></body></html>

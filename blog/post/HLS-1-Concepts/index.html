@@ -1,20 +1,21 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>[HLS #1] High-Level Synthesis | oerreo.log</title><meta name="description" content="앞으로 정리할 HLS 내용은 아래를 기반으로 함. **Catapult HLS** **HLS Blue Book** **HLS Libs** **Parallel Programming for FPGAs - The HLS Book** **Vivado Design Suite User Guide: High-Level Synthesis (UG902)**">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[HLS #1] High-Level Synthesis | oerreo's blog</title><meta name="description" content="앞으로 정리할 HLS 내용은 아래를 기반으로 함. **Catapult HLS** **HLS Blue Book** **HLS Libs** **Parallel Programming for FPGAs - The HLS Book** **Vivado Design Suite User Guide: High-Level Synthesis (UG902)**">
+<link rel="canonical" href="https://oerreo.github.io/taehun-portfolio/blog/post/HLS-1-Concepts/">
 <script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
 <link rel="stylesheet" href="../../assets/blog.css">
 <script src="../../assets/ui.js" defer></script></head>
-<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<body><a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="site-bar">
-<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M10 20v-6h4v6"/></svg><span>oerreo's blog</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<a class="wordmark" href="../../about/" aria-label="Home: About"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M10 20v-6h4v6"/></svg><span>oerreo's blog</span></a><div class="site-actions"><a href="../../../">Portfolio</a><button id="theme-toggle" type="button" aria-label="Dark mode" title="Switch to dark mode" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
 <main id="main" class="blog-wrap article-wrap"><article>
-<header class="article-header"><h1>[HLS #1] High-Level Synthesis</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2026-04-29T06:49:59.306Z">2026년 4월 29일</time></div>
-<ul class="tags" aria-label="태그"><li><a href="../../?tag=HLS">HLS</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=HLS">HLS</a></h2><div class="series-meta">
-<details><summary>목록 보기</summary><ol><li><a aria-current="page" href="../../post/HLS-1-Concepts/">[HLS #1] High-Level Synthesis</a></li></ol></details>
+<header class="article-header"><h1 lang="ko">[HLS #1] High-Level Synthesis</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time lang="en" datetime="2026-04-29T06:49:59.306Z">April 29, 2026</time></div>
+<ul class="tags" aria-label="Tags"><li><a href="../../?tag=HLS">HLS</a></li></ul></header><section class="series-box" aria-label="Series"><h2><a href="../../?series=HLS">HLS</a></h2><div class="series-meta">
+<details><summary>View posts</summary><ol><li><a aria-current="page" href="../../post/HLS-1-Concepts/">[HLS #1] High-Level Synthesis</a></li></ol></details>
 <span class="series-pages">1/1  </span></div></section>
 <img class="article-cover" src="../../media/6c6b5c1e1db663e2b4c124ac.png" alt="" decoding="async">
-<aside class="toc"><details><summary>목차</summary><ul><li data-level="1"><a href="#1%EF%B8%8F%E2%83%A3hls-high-level-synthesis">1️⃣HLS (High-Level Synthesis)</a></li><li data-level="1"><a href="#2%EF%B8%8F%E2%83%A3xilinx-vitis">2️⃣Xilinx Vitis</a></li><li data-level="1"><a href="#3%EF%B8%8F%E2%83%A3workflow">3️⃣Workflow</a></li><li data-level="1"><a href="#4%EF%B8%8F%E2%83%A3optimization-techniques">4️⃣Optimization Techniques</a></li><li data-level="1"><a href="#5%EF%B8%8F%E2%83%A3axi-%EA%B8%B0%EC%B4%88-%EC%A7%80%EC%8B%9D">5️⃣AXI 기초 지식</a></li><li data-level="2"><a href="#axi">AXI</a></li><li data-level="3"><a href="#write-operation">Write Operation</a></li><li data-level="3"><a href="#read-operation">Read Operation</a></li><li data-level="2"><a href="#axi-lite">AXI Lite</a></li><li data-level="2"><a href="#axi-stream">AXI Stream</a></li></ul></details></aside>
-<div class="prose"><blockquote>
+<aside class="toc"><details><summary>Table of contents</summary><ul><li data-level="1"><a href="#1%EF%B8%8F%E2%83%A3hls-high-level-synthesis">1️⃣HLS (High-Level Synthesis)</a></li><li data-level="1"><a href="#2%EF%B8%8F%E2%83%A3xilinx-vitis">2️⃣Xilinx Vitis</a></li><li data-level="1"><a href="#3%EF%B8%8F%E2%83%A3workflow">3️⃣Workflow</a></li><li data-level="1"><a href="#4%EF%B8%8F%E2%83%A3optimization-techniques">4️⃣Optimization Techniques</a></li><li data-level="1"><a href="#5%EF%B8%8F%E2%83%A3axi-%EA%B8%B0%EC%B4%88-%EC%A7%80%EC%8B%9D">5️⃣AXI 기초 지식</a></li><li data-level="2"><a href="#axi">AXI</a></li><li data-level="3"><a href="#write-operation">Write Operation</a></li><li data-level="3"><a href="#read-operation">Read Operation</a></li><li data-level="2"><a href="#axi-lite">AXI Lite</a></li><li data-level="2"><a href="#axi-stream">AXI Stream</a></li></ul></details></aside>
+<div class="prose" lang="ko"><blockquote>
 <p>앞으로 정리할 HLS 내용은 아래를 기반으로 함.</p>
 </blockquote>
 <ul>
@@ -150,6 +151,6 @@
 <li>ADC, DAC, Video처럼 연속적인 대량의 데이터 처리에 적합</li>
 </ul>
 </div>
-<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/HLS-1-Concepts">Velog 원본 ↗</a></footer>
+<footer class="post-footer"><a href="../../">← All posts</a></footer>
 </article></main>
-<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>
+<footer class="site-footer"><a href="../../about/">oerreo's blog</a></footer></body></html>
