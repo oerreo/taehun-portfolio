@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-133",
+  "title": "[Semicon Insights #133] Miniature CIS, MRAM MCU",
+  "date": "2026-10-22",
+  "issueDate": "2026-10-22",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #133] Miniature CIS, MRAM MCU\n\n📅 2026.10.22 (Thu)\n\n# 💡Today Keyword\n\n- Miniature CIS\n- MRAM MCU\n- Trench Capacitance\n- Z-Angle Memory\n\n---\n\n# 📢[Sony, 5m 디지털 전송을 지원하는 1mm 내시경 이미지 센서 공개](https://www.sony-semicon.com/en/news/2026/2026102201.html)\n\n- ✔️발표 기업: Sony Semiconductor Solutions\n- ✔️발표 일자: 26.10.22\n- ✔️발표 기술 분야: CMOS Image Sensor, Digital Video, Medical Imaging\n\n- ✔️핵심 내용\n\n1️⃣ IMX742는 일회용 내시경 카메라를 위한 1mm 정사각형 CMOS 센서로 유효 화소 수는 약 51만이다.  \n2️⃣ 센서 내부에서 A/D 변환을 처리하며 영상과 제어 신호를 같은 케이블로 양방향 전송한다.  \n3️⃣ 소니는 AWG44 케이블을 사용하는 자사 시험 환경에서 최대 5m 전송과 60fps 동작을 제시했다.  \n4️⃣ 내시경 보드에서 아날로그 영상을 길게 끌어오지 않아도 되지만, 최종 기기 배선의 신호 품질은 설치 조건에서 다시 확인해야 한다.\n\n---\n\n# 📢[UMC·AP Memory, AI와 HPC용 실리콘 커패시터 공동 개발](https://www.umc.com/en/News/press_release/Content/technology_related/20261022)\n\n- ✔️발표 기업: UMC, AP Memory\n- ✔️발표 일자: 26.10.22\n- ✔️발표 기술 분야: Deep-Trench Capacitor, Power Delivery, Advanced Packaging\n\n- ✔️핵심 내용\n\n1️⃣ UMC의 심층 트렌치 커패시터 공정과 AP Memory의 실리콘 커패시터 설계를 결합하는 협력이다.  \n2️⃣ AP Memory의 개별형 S-SiCap Gen2D는 3분기에 테이프아웃과 초기 기능 검증을 끝냈다.  \n3️⃣ 다음 단계는 패키지 기판에 통합한 상태에서 성능과 신뢰성을 평가하는 것이며, 인터포저 내장형도 검토한다.  \n4️⃣ AI 가속기용 전원망에서는 정전용량 사양 외에도 패키지 내 위치와 전원 루프 인덕턴스가 과도 응답을 좌우한다.\n\n---\n\n# 📢[SAIMEMORY·SkyeChip, Z-Angle Memory 설계 협력](https://www.design-reuse.com/news/202531313-saimemory-and-skyechip-collaborate-on-next-generation-memory-zam-for-ai/)\n\n- ✔️발표 기업: SAIMEMORY, SkyeChip\n- ✔️발표 일자: 26.10.22\n- ✔️발표 기술 분야: AI Memory, Silicon IP, Memory Integration\n\n- ✔️핵심 내용\n\n1️⃣ SoftBank 계열 SAIMEMORY가 데이터센터 AI를 겨냥한 ZAM 개발에 SkyeChip을 참여시킨다.  \n2️⃣ ZAM은 대규모 모델 학습과 추론에서 용량과 대역폭을 늘리면서 소비전력을 낮추려는 메모리 프로그램이다.  \n3️⃣ SkyeChip의 역할은 설계 엔지니어링 지원과 맞춤형 실리콘 IP 제공이다.  \n4️⃣ 제품 성능이나 양산을 발표한 단계는 아니므로, HBM 대안으로 비교하려면 인터페이스·전력·실장 조건의 공개를 기다려야 한다.\n\n---\n\n# 📢[Renesas, 22nm 공정과 1MB 내장 MRAM을 적용한 RX74 MCU 출시](https://www.renesas.com/en/about/newsroom/renesas-launches-rx74m-and-rx74n-flagship-32-bit-mcus-first-rx-family-built-22nm-process-and)\n\n- ✔️발표 기업: Renesas\n- ✔️발표 일자: 26.10.22\n- ✔️발표 기술 분야: 22nm MCU, Embedded MRAM, Industrial Ethernet\n\n- ✔️핵심 내용\n\n1️⃣ Renesas는 최대 600MHz RXv3e 코어를 쓰는 32비트 MCU RX74M과 RX74N을 출시했다.  \n2️⃣ 두 칩은 22nm 공정으로 제조되며 1MB 비휘발성 MRAM, 대기 사이클 없는 256KB TCM, 1.5MB SRAM을 탑재했다.  \n3️⃣ 공장 자동화용 RX74M은 EtherCAT, TSN 지원 기가비트 이더넷, CAN FD를 단일 칩에서 지원한다.  \n4️⃣ MRAM은 내장 플래시와 달리 쓰기 전에 지울 필요가 없어, 제어 파라미터나 로그를 갱신하는 구간의 지연을 줄일 여지가 있다.\n\n---\n\n# 📢[Cadence·Nokia, 자체 환경에서 전자 시스템 설계 AI 가속](https://www.cadence.com/ko_KR/home/company/newsroom/press-releases/pr/2026/cadence-ai-super-agents-enable-nokia-to-accelerate-electronic.html)\n\n- ✔️발표 기업: Cadence, Nokia\n- ✔️발표 일자: 26.10.21\n- ✔️발표 기술 분야: Electronic Design Automation, GPU Simulation, On-Premises AI\n\n- ✔️핵심 내용\n\n1️⃣ Nokia가 Blackwell GPU 기반 Millennium M2000에서 Cadence AuraStack과 설계 시뮬레이션을 운용한다.  \n2️⃣ 에이전트는 회로도 작성, 배치, 배선과 다목적 최적화 작업을 조정한다.  \n3️⃣ GPU로 전원 무결성·열·전자기 분석 등을 가속하고, 엔지니어링 설계 데이터는 Nokia 환경에 유지한다.  \n4️⃣ 운영팀은 전체 프로젝트 기간에 대한 수치와 특정 시뮬레이션 단계의 가속 수치를 분리해 도입 효과를 정량화해야 한다.\n",
+  "html": "",
+  "description": "Miniature CIS · MRAM MCU · Trench Capacitance · Z-Angle Memory",
+  "issueNumber": 133
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-131",
+  "title": "[Semicon Insights #131] Synaptics Edge NPU, Optical Chiplets",
+  "date": "2026-10-20",
+  "issueDate": "2026-10-20",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #131] Synaptics Edge NPU, Optical Chiplets\n\n📅 2026.10.20 (Tue)\n\n# 💡Today Keyword\n\n- Synaptics Edge NPU\n- Optical Chiplets\n- 3nm Agentic EDA\n- Glass Via Packaging\n\n---\n\n# 📢[시냅틱스, 영상·음성 엣지 AI용 Astra SR200 MCU 공개](https://www.synaptics.com/company/news/synaptics-astra-sr200-series-multimodal-edge-ai-processors)\n\n- ✔️발표 기업: Synaptics\n- ✔️발표 일자: 26.10.20\n- ✔️발표 기술 분야: Edge NPU, Multimodal MCU, Embedded Memory\n\n- ✔️핵심 내용\n\n1️⃣ 시냅틱스가 영상과 음성 인식을 기기에서 처리하는 Astra SR200 시리즈를 발표했다.  \n2️⃣ Google Research의 Coral NPU IP를 반영한 Torq AI 엔진을 탑재하며, 제품군의 최대 추론 성능은 400 GOPS다.  \n3️⃣ 최대 8MB SRAM과 제품별 맞춤형 DRAM 구성을 제공하고 Zephyr RTOS와 오픈소스 NPU 컴파일러를 지원한다.  \n4️⃣ 실제 배터리 구동 비전 설계에서는 정격 연산량보다 모델이 온칩 메모리에 들어가는지와 DRAM 접근 시의 소비전력이 더 큰 제약이 될 수 있다.\n\n---\n\n# 📢[PFN·Tenstorrent, 광전 융합 AI xPU 연구 과제 선정](https://www.preferred.jp/en/news/pr20261020)\n\n- ✔️발표 기업: Preferred Networks, Tenstorrent, NEDO\n- ✔️발표 일자: 26.10.20\n- ✔️발표 기술 분야: Optical Interconnect, AI Chiplet, 3D Memory\n\n- ✔️핵심 내용\n\n1️⃣ 일본 NEDO가 Preferred Networks와 Tenstorrent의 광전 융합형 xPU 설계 제안을 선정했다.  \n2️⃣ 양사는 광전 융합과 첨단 패키징을 결합해 학습·추론용 프로세서를 시스템 수준에서 통합하는 기술을 5년간 연구한다.  \n3️⃣ PFN은 3D 메모리 적층을 적용한 AI 칩렛을, Tenstorrent는 기밀 컴퓨팅을 지원하는 개방형 CPU 칩렛을 개발한다.  \n4️⃣ 광 연결이 시스템 전력을 줄이는지 보려면 전기 신호를 광으로 바꾸는 비용과 패키지의 열 설계를 함께 검증해야 한다.\n\n---\n\n# 📢[Socionext·Cadence, 3nm SoC 물리 설계에 AI 에이전트 적용](https://www.socionext.com/en/pr/Agentic_AI/)\n\n- ✔️발표 기업: Socionext, Cadence\n- ✔️발표 일자: 26.10.20\n- ✔️발표 기술 분야: Physical Design, Agentic EDA, 3nm SoC\n\n- ✔️핵심 내용\n\n1️⃣ Socionext가 대규모 3nm SoC의 물리 설계 흐름에 Cadence InnoStack AI Super Agent를 적용하고 있다.  \n2️⃣ 기존 프런트엔드 설계·검증에 쓰던 AI 도입 범위를 물리 구현 단계로 넓히는 협력이다.  \n3️⃣ 내부 설계 지식을 검색 증강 생성으로 연결해 사내 절차와 노하우를 에이전트 작업에 반영한다.  \n4️⃣ 배치·배선 업무에 에이전트를 도입하더라도 효과는 반복 실행 시간과 최종 타이밍·전력·면적, 사인오프 결과로 검증해야 한다.\n\n---\n\n# 📢[TPK, 유리 관통 전극 파일럿 라인 완공과 양산 목표 제시](https://www.digitimes.com/news/a20261020PD209/tpk-holding-glass-substrate-tgv-investment-production.html)\n\n- ✔️발표 기업: TPK Holding\n- ✔️발표 일자: 26.10.20\n- ✔️발표 기술 분야: Through-Glass Via, Glass Substrate, Advanced Packaging\n\n- ✔️핵심 내용\n\n1️⃣ TPK가 대만 중리 공장에 유리 관통 전극을 가공하는 파일럿 생산 라인을 완공했다.  \n2️⃣ 반도체 패키징 업체와 초기 샘플을 공동 개발하고 검증하는 단계에 들어갔다.  \n3️⃣ 회사의 투자 계획은 60억 대만달러 규모이며, 목표는 2028년 양산이다.  \n4️⃣ 파일럿 라인 확보와 양산 수율 달성은 별개로, 비아 가공과 금속 충전이 유리 전면에서 균일한지를 검증해야 한다.\n\n---\n\n# 📢[Vadzo, AR0821 기반 USB 카메라에서 120dB 이상 HDR 검증](https://www.newswire.com/news/vadzo-imaging-validates-120-db-high-dynamic-range-on-falcon-821crs-8mp-22875326)\n\n- ✔️발표 기업: Vadzo Imaging\n- ✔️발표 일자: 26.10.20\n- ✔️발표 기술 분야: High Dynamic Range, Image Signal Processing, USB Video\n\n- ✔️핵심 내용\n\n1️⃣ Vadzo Imaging이 onsemi AR0821 기반 Falcon-821CRS에서 120dB 이상의 동적 범위를 검증했다고 밝혔다.  \n2️⃣ 8MP 센서가 HDR 영상을 얻고 모듈의 ISP가 색 보정과 노이즈 저감 등을 처리한 뒤 USB 3.2 Gen 1로 출력한다.  \n3️⃣ 공개된 결과는 제조사 평가이며, 이동 피사체에서는 롤링셔터에 따른 왜곡이 별도로 생길 수 있다.  \n4️⃣ 역광 영상에 인식 모델을 적용할 때는 수치상 동적 범위뿐 아니라 ISP 출력의 명암 보존과 움직임 아티팩트를 같이 확인해야 한다.\n",
+  "html": "",
+  "description": "Synaptics Edge NPU · Optical Chiplets · 3nm Agentic EDA · Glass Via Packaging",
+  "issueNumber": 131
+}

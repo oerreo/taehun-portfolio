@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-124",
+  "title": "[Semicon Insights #124] FDX Fusion, AI Fabric Links",
+  "date": "2026-10-09",
+  "issueDate": "2026-10-09",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #124] FDX Fusion, AI Fabric Links\n\n📅 2026.10.09 (Fri)\n\n# 💡Today Keyword\n\n- FDX Fusion\n- AI Fabric Links\n- DRAM IP\n- Video Super Scaling\n\n---\n\n# 📢[GlobalFoundries, 드레스덴 FDX Fusion 생산 로드맵 공개](https://gf.com/news-and-events/news/globalfoundries-marks-dresden-expansion-milestone-announces-next-generation-platform-for-physical-ai/)\n\n- ✔️발표 기업: GlobalFoundries\n- ✔️발표 일자: 26.10.09\n- ✔️발표 기술 분야: FD-SOI, 파운드리 증설, 피지컬 AI\n\n- ✔️핵심 내용\n\n1️⃣ GlobalFoundries가 드레스덴 팹의 SPRINT 증설 상량을 발표하고 차세대 FD-SOI 플랫폼 FDX Fusion을 공개했다.  \n2️⃣ 증설 투자액은 11억 유로이며 2028년 말까지 300mm 웨이퍼 연간 생산능력을 100만 장 이상으로 늘리는 것이 목표다.  \n3️⃣ 같은 거점에서 2028년 FDX Fusion 생산을 시작해 자동차·산업용 시스템에 적용할 계획이다.  \n4️⃣ 센서 입력, 연산, 통신을 함께 처리하는 엣지용 SoC에선 절대 성능뿐 아니라 대기전력과 센서·RF 블록 집적도도 공정 선택 기준이 된다.\n\n---\n\n# 📢[Credo, OCP에서 광·구리 AI 패브릭 인터커넥트 시연 예고](https://www.nasdaq.com/press-release/credo-showcase-broad-portfolio-connectivity-solutions-ai-scale-out-and-scale-fabrics)\n\n- ✔️발표 기업: Credo\n- ✔️발표 일자: 26.10.09\n- ✔️발표 기술 분야: AI 링크, 능동 전기 케이블, 광 트랜시버\n\n- ✔️핵심 내용\n\n1️⃣ Credo가 10월 12~15일 OCP 서밋에서 AI 클러스터용 광·구리 연결 기술을 시연한다고 발표했다.  \n2️⃣ 시연 목록에는 GPU 중심 시스템에서 랙 단위 PCIe 연결에 쓰는 Toucan Gen6 능동 전기 케이블이 포함된다.  \n3️⃣ 해당 시연에서는 PILOT을 활용한 실시간 텔레메트리와 고장 구간 분리 기능을 다룬다.  \n4️⃣ 링크가 늘어나는 AI 시스템은 대역폭 합계 외에도 오류 발생 시 장애 원인을 포트나 케이블 단위로 얼마나 빨리 좁히는지가 운영에 중요하다.\n\n---\n\n# 📢[미국 ITC, 337-TA-1472 DRAM 조사 종결 고시](https://www.govinfo.gov/content/pkg/FR-2026-10-09/html/2026-20716.htm)\n\n- ✔️발표 기업: 미국 국제무역위원회\n- ✔️발표 일자: 26.10.09\n- ✔️발표 기술 분야: DRAM, 반도체 지식재산, 수입 조사\n\n- ✔️핵심 내용\n\n1️⃣ 미국 ITC가 DRAM 소자와 관련 제품·부품을 다룬 337-TA-1472 사건의 종결을 관보에 고시했다.  \n2️⃣ Netlist의 제소로 시작된 이 사건은 일부 특허 청구항이 먼저 조사 범위에서 빠진 뒤 당사자 합의로 이어졌다.  \n3️⃣ 위원회는 합의에 따라 조사를 종결한 행정판사의 판단을 재심사하지 않기로 했다.  \n4️⃣ 종결은 해당 사건의 절차 결과로, 다른 조사 번호의 DRAM 분쟁이나 관련 특허 범위 전체에 대한 결론으로 확대 해석하면 안 된다.\n\n---\n\n# 📢[Sercomm·Broadcom, 4K 슈퍼스케일링 RDK 레퍼런스 기기 공개](https://www.prnewswire.com/news-releases/sercomm-makes-rdk-set-top-box-available-as-reference-hardware-302901819.html)\n\n- ✔️발표 기업: Sercomm, Broadcom\n- ✔️발표 일자: 26.10.08\n- ✔️발표 기술 분야: Video SoC, Super Scaling, Edge NPU\n\n- ✔️핵심 내용\n\n1️⃣ Sercomm이 Broadcom BCM74116 기반 4K 스트리밍 셋톱박스를 RDK 앱 개발·검증용 레퍼런스 하드웨어로 제공한다.  \n2️⃣ 플랫폼은 SDR·HDR 영상과 그래픽의 출력, 여러 화면 표시, 지능형 해상도 확대를 지원한다.  \n3️⃣ SoC에 엣지 AI용 NPU도 있지만 회사는 해상도 확대 알고리즘의 구조나 영상 화질 수치를 공개하지 않았다.  \n4️⃣ TV 앱 개발자는 동일한 장치에서 스케일링 후 디테일과 HDR 톤의 변화, 화면 합성 지연을 함께 비교할 수 있다.\n\n---\n\n# 📢[TSMC, 9월 매출 5118억6000만 대만달러 발표](https://www.sec.gov/Archives/edgar/data/1046179/000104617926000680/tsm-revenue20261008.htm)\n\n- ✔️발표 기업: TSMC\n- ✔️발표 일자: 26.10.08\n- ✔️발표 기술 분야: 파운드리, 생산 수요, 월간 매출\n\n- ✔️핵심 내용\n\n1️⃣ TSMC는 9월 연결 매출을 약 5118억6000만 대만달러로 발표했다.  \n2️⃣ 9월 매출은 전년 같은 달보다 54.6% 증가했다.  \n3️⃣ 직전 월과 비교하면 0.6% 감소해 전년 대비 추세와 월별 흐름이 달랐다.  \n4️⃣ 월간 매출은 수요 강도를 가늠하는 지표지만 특정 공정 노드의 가동률이나 고객별 웨이퍼 투입량을 직접 보여 주지는 않는다.\n",
+  "html": "",
+  "description": "FDX Fusion · AI Fabric Links · DRAM IP · Video Super Scaling",
+  "issueNumber": 124
+}

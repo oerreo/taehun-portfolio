@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-156",
+  "title": "[Semicon Insights #156] CVflow, DRAM Via Patterning",
+  "date": "2026-11-24",
+  "issueDate": "2026-11-24",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #156] CVflow, DRAM Via Patterning\n\n📅 2026.11.24 (Tue)\n\n# 💡Today Keyword\n\n- CVflow\n- DRAM Via Patterning\n- InP Photonics\n- Silicon Spin Qubits\n\n---\n\n# 📢[Ambarella와 Sigma Connectivity, 컴퓨터 비전·엣지 AI 제품 공동 개발](https://cn.ambarella.com/news/ambarella-and-sigma-connectivity-announce-strategic-collaboration-to-accelerate-the-development-and-industrialization-of-computer-vision-and-edge-ai-products/)\n\n- ✔️발표 기업: Ambarella · Sigma Connectivity\n- ✔️발표 일자: 26.11.24\n- ✔️발표 기술 분야: Computer Vision, Edge AI SoC, Video Encoding\n\n- ✔️핵심 내용\n\n1️⃣ 두 회사가 Ambarella의 CVflow와 Cooper 개발 환경을 활용해 엣지 AI 제품 개발과 양산 준비를 지원한다.  \n2️⃣ 카메라 입력과 영상 인코딩, CPU 및 AI 가속을 묶은 SoC와 독립형 X7 가속기까지 협력 범위에 포함한다.  \n3️⃣ X7은 3세대 CVflow를 Arm 또는 x86 호스트와 조합할 수 있게 하며, Sigma는 제품 설계와 양산 전환을 지원한다.  \n4️⃣ 영상 처리와 추론을 한 SoC에서 처리할지 별도 가속기로 분리할지는 기존 호스트 재사용 비용과 영상 메모리 대역폭을 비교해 결정할 수 있다.\n\n---\n\n# 📢[AlixLabs, 차세대 DRAM용 비아 패턴 미세화 시연](https://alixlabs.com/2026/11/24/alixlabs-demonstrates-advanced-via-patterning-for-future-dram-applications/)\n\n- ✔️발표 기업: AlixLabs\n- ✔️발표 일자: 26.11.24\n- ✔️발표 기술 분야: DRAM Patterning, Atomic Layer Etch, EUV\n\n- ✔️핵심 내용\n\n1️⃣ AlixLabs가 NY Creates와 함께 DRAM용 비아 개구를 좁히는 패터닝 공정을 시연했다.  \n2️⃣ EUV로 초기 비아를 만든 뒤 원자층 식각을 활용한 후속 공정으로 개구를 축소했다.  \n3️⃣ 이 접근은 좁고 깊은 홀을 요구하는 고종횡비 구조를 겨냥하지만, 이번 시연이 저장 셀의 양산 검증을 뜻하지는 않는다.  \n4️⃣ 양산 후보로 평가할 때는 개구 크기뿐 아니라 홀 깊이에 따른 직경 편차와 어레이 전반의 균일도도 확인해야 한다.\n\n---\n\n# 📢[AIXTRON과 Nokia, AI 네트워크용 InP 광소자 생산 협력 확대](https://www.aixtron.com/en/investors/news/ad-hoc-news/AIXTRON%20and%20Nokia%C2%A0expand%20collaboration%20to%20scale%C2%A0%20InP%C2%A0photonics%20for%20AI%20infrastructure_n8087995)\n\n- ✔️발표 기업: AIXTRON · Nokia\n- ✔️발표 일자: 26.11.24\n- ✔️발표 기술 분야: InP Photonics, MOCVD, Optical Interconnect\n\n- ✔️핵심 내용\n\n1️⃣ AIXTRON과 Nokia가 AI 인프라용 광통신 소자의 생산 역량을 늘리기 위해 협력을 확대했다.  \n2️⃣ Nokia는 인화인듐 기반 화합물반도체를 성장시키는 G10-AsP MOCVD 장비를 추가 주문했다.  \n3️⃣ 장비는 2027년에 걸쳐 납품될 예정이다.  \n4️⃣ 광소자 생산량을 늘릴 때는 증착 장비 대수뿐 아니라 반응기별 에피층 균일도와 광 특성 수율을 함께 관리해야 한다.\n\n---\n\n# 📢[미 상무부, Diraq의 실리콘 스핀 큐비트 개발에 최대 3,800만 달러 지원](https://www.nist.gov/system/files/documents/2026/11/24/Diraq%20Closing%20PR_vCHIPS_v02.pdf#page=1)\n\n- ✔️발표 기업: 미국 상무부 · Diraq\n- ✔️발표 일자: 26.11.24\n- ✔️발표 기술 분야: Quantum CMOS, Silicon Spin Qubits, Qubit Control\n\n- ✔️핵심 내용\n\n1️⃣ 미국 상무부가 Diraq의 실리콘 스핀 큐비트 기술 개발에 최대 3,800만 달러를 지원하는 최종 결정을 발표했다.  \n2️⃣ 지원 대상에는 큐비트를 묶어 제어하는 양자 논리 유닛과 새로운 큐비트 어레이 개발이 포함된다.  \n3️⃣ 공통 제어를 적용해 큐비트 수가 늘어날 때 제어 신호와 배선이 함께 급증하는 문제를 줄이는 것이 목표다.  \n4️⃣ 집적도를 높여도 큐비트별 보정과 동시 제어 정확도가 유지되는지 검증해야 확장성의 실효성을 판단할 수 있다.\n\n---\n\n# 📢[TSMC 계열사, 미국 텍사스 226억 달러 팹 후보지 세제 심사 신청](https://www.channelnewsasia.com/business/tsmc-unit-seeks-texas-property-tax-limit-proposed-226-billion-chip-making-facility-6577671)\n\n- ✔️발표 기업: TSMC\n- ✔️발표 일자: 26.11.24\n- ✔️발표 기술 분야: Foundry Capacity, Fab Investment, Supply Chain\n\n- ✔️핵심 내용\n\n1️⃣ TSMC 계열사가 텍사스 브래저스 카운티 반도체 생산시설 후보에 대해 재산세 부담 상한을 신청했다.  \n2️⃣ 신청 문서가 제시한 사업 규모는 약 226억 달러다.  \n3️⃣ 후보지와 세제 조건을 평가하는 단계로, 신청 자체가 투자 승인이나 착공 확정을 뜻하지 않는다.  \n4️⃣ 공급망 관점에서는 세제 문서 수치보다 최종 부지 확정, 전력·용수 확보와 장비 반입 일정이 실제 증설을 판단하는 데 중요하다.\n",
+  "html": "",
+  "description": "CVflow · DRAM Via Patterning · InP Photonics · Silicon Spin Qubits",
+  "issueNumber": 156
+}

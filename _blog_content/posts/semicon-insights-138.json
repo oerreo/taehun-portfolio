@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-138",
+  "title": "[Semicon Insights #138] Altera Agilex 2X, LOFIC HDR",
+  "date": "2026-10-29",
+  "issueDate": "2026-10-29",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #138] Altera Agilex 2X, LOFIC HDR\n\n📅 2026.10.29 (Thu)\n\n# 💡Today Keyword\n\n- Altera Agilex 2X\n- LOFIC HDR\n- Bluetooth HDT\n- Wafer Inspection\n\n---\n\n# 📢[Altera, 4K·8K 영상부터 고대역폭 처리까지 겨냥한 Agilex 2X 공개](https://www.altera.com/newsroom/agilex-2x)\n\n- ✔️발표 기업: Altera\n- ✔️발표 일자: 26.10.28\n- ✔️발표 기술 분야: FPGA, Tensor DSP, 4K/8K Video\n\n- ✔️핵심 내용\n\n1️⃣ Altera가 성능·전력·입출력 요구에 따라 27·25·23·22로 나뉘는 Agilex 2X FPGA 제품군을 공개했다.  \n2️⃣ 처음 공개한 Agilex 27은 3세대 HyperFlex 구조를 적용하며, 회사 발표 기준 이전 세대보다 와트당 성능이 1.8배 높다.  \n3️⃣ Agilex 25는 4K·8K 비디오와 저지연 센서 처리를 목표로 하고, 제품군 전체는 Quartus Prime 설계 환경을 공유한다.  \n4️⃣ 영상 파이프라인 설계에서는 해상도와 프레임률에 따른 DSP·외부 메모리 대역폭, 트랜시버 수를 함께 계산해 제품군을 고를 수 있다.\n\n---\n\n# 📢[SmartSens, 1배·2배 영상에서 LOFIC HDR 지원하는 5,000만 화소 센서 출시](https://www.smartsenstech.com/mpage?id=430)\n\n- ✔️발표 기업: SmartSens\n- ✔️발표 일자: 26.10.29\n- ✔️발표 기술 분야: CMOS Image Sensor, LOFIC HDR, High Frame Rate Video\n\n- ✔️핵심 내용\n\n1️⃣ SC5D8XS는 22nm 적층 공정을 적용한 스마트폰용 5,000만 화소 CMOS 이미지 센서다.  \n2️⃣ 회사 발표 기준 LOFIC 모드에서 1배와 2배 화각의 최대 동적 범위는 각각 110dB와 100dB다.  \n3️⃣ LOFIC 모드는 4K 60fps HDR을, PixGain HDR 모드는 4K 120fps 촬영을 지원한다.  \n4️⃣ 줌 전환 중 톤 매핑이나 노이즈가 갑자기 달라지지 않는지 ISP 단계에서 별도로 검증할 필요가 있다.\n\n---\n\n# 📢[Nordic, Bluetooth LE 속도를 높이는 HDT의 실리콘 동작 검증](https://www.nordicsemi.com/Nordic-news/2026/10/Nordic-Semiconductor-proves-Bluetooth-High-Data-Throughput-feature-in-silicon?lang=en)\n\n- ✔️발표 기업: Nordic Semiconductor\n- ✔️발표 일자: 26.10.29\n- ✔️발표 기술 분야: Bluetooth LE, Wireless SoC, High Data Throughput\n\n- ✔️핵심 내용\n\n1️⃣ Nordic은 차기 Bluetooth High Data Throughput 기능이 실리콘에서 동작하는 것을 검증했다고 밝혔다.  \n2️⃣ HDT는 한 번의 무선 전송에 담는 데이터와 패킷 길이를 늘리며, 회사는 최대 전송 속도가 기존 대비 약 4배에 이른다고 설명했다.  \n3️⃣ 발표 당시 Bluetooth SIG의 정식 규격 공개는 2026년 말로 예상됐고, Nordic은 기존 Bluetooth LE 개발 환경에서 기능을 지원할 계획이었다.  \n4️⃣ 웨어러블 설계에서는 피크 속도보다 실제 센서 데이터 전송 시 처리량·재전송률·소비전력을 함께 비교해야 한다.\n\n---\n\n# 📢[Intel, 데이터센터·AI 부문 78% 성장과 Xeon 공급 확대 우선순위 공개](https://www.intc.com/news-events/press-releases/detail/1786/intel-reports-third-quarter-2026-financial-results)\n\n- ✔️발표 기업: Intel\n- ✔️발표 일자: 26.10.29\n- ✔️발표 기술 분야: Server CPU, Data Center, CPU Supply\n\n- ✔️핵심 내용\n\n1️⃣ Intel의 3분기 매출은 165억달러로 전년 동기보다 21% 증가했다.  \n2️⃣ 데이터센터·AI 부문 매출은 73억달러로 78% 늘어난 반면 클라이언트·피지컬 AI 부문은 5% 감소했다.  \n3️⃣ 회사는 단기적으로 Xeon 추가 공급을 확보하는 일을 우선 과제로 제시했다.  \n4️⃣ 서버 구매팀은 CPU별 공급 리드타임에 맞춰 메모리와 메인보드까지 포함한 랙 투입 일정을 잡는 편이 안전하다.\n\n---\n\n# 📢[KLA, 선단 공정 제어 장비 수요에 분기 매출 41.4억달러](https://ir.kla.com/news-events/press-releases/detail/523/kla-corporation-reports-fiscal-2027-first-quarter-results)\n\n- ✔️발표 기업: KLA\n- ✔️발표 일자: 26.10.28\n- ✔️발표 기술 분야: Process Control, Wafer Inspection, Advanced Packaging\n\n- ✔️핵심 내용\n\n1️⃣ KLA의 2027회계연도 1분기 매출은 41억4,000만달러였다.  \n2️⃣ 반도체 공정 제어 부문 매출은 37억5,400만달러로 전년 동기 28억9,900만달러보다 늘었다.  \n3️⃣ 회사는 선단 메모리·파운드리와 첨단 패키징 고객의 장비 수요 증가를 성장 배경으로 설명했다.  \n4️⃣ 미세화와 적층을 병행하는 생산 라인은 웨이퍼뿐 아니라 패키징 중간 단계의 결함 검출 처리량도 함께 산정해야 한다.\n",
+  "html": "",
+  "description": "Altera Agilex 2X · LOFIC HDR · Bluetooth HDT · Wafer Inspection",
+  "issueNumber": 138
+}

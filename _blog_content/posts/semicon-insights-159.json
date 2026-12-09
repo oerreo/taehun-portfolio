@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-159",
+  "title": "[Semicon Insights #159] Die-to-Wafer Overlay, Red Micro LED",
+  "date": "2026-11-27",
+  "issueDate": "2026-11-27",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #159] Die-to-Wafer Overlay, Red Micro LED\n\n📅 2026.11.27 (Fri)\n\n# 💡Today Keyword\n\n- Die-to-Wafer Overlay\n- Red Micro LED\n- PSPI Capacity\n- SPAD LiDAR\n\n---\n\n# 📢[Lasertec, 다이-웨이퍼 적층용 OLIC 오버레이 계측 시스템 출시](https://www.lasertec.co.jp/en/news/2026/20261127_3944.html)\n\n- ✔️발표 기업: Lasertec\n- ✔️발표 일자: 26.11.27\n- ✔️발표 기술 분야: 첨단 패키징, 오버레이 계측, 적외선 광학\n\n- ✔️핵심 내용\n\n1️⃣ OLIC는 다이와 웨이퍼를 적층한 뒤 양쪽 정렬 마크의 위치 차이를 측정하도록 설계됐다.  \n2️⃣ 패키지 내 배선 밀도가 높아지면서 다이 가장자리 대신 칩 영역 안에 더 작은 마크를 넣어야 하는 경우가 늘고 있다.  \n3️⃣ 장비는 적외선과 전용 광학계를 이용해 미세한 마크의 영상 대비와 해상도를 확보하는 데 초점을 맞췄다.  \n4️⃣ 다이-웨이퍼 본딩 오버레이를 빠르게 확인하면 적층 공정에서 위치 오차가 발생한 구간을 좁히고 불량 누적을 줄이는 데 도움이 된다.\n\n---\n\n# 📢[Enkris, 200mm 실리콘 기반 적색 InGaN 마이크로 LED 배열 제작](https://en.enkris.com/index.php?c=show&id=147)\n\n- ✔️발표 기업: Enkris Semiconductor\n- ✔️발표 일자: 26.11.27\n- ✔️발표 기술 분야: 마이크로 LED, 선택 영역 에피택시, 디스플레이 소자\n\n- ✔️핵심 내용\n\n1️⃣ Enkris는 선택 영역 에피택시로 200mm 실리콘 웨이퍼에 적색 InGaN 마이크로 LED 배열을 제작했다고 밝혔다.  \n2️⃣ 기판 패턴으로 성장 영역을 제한해 마이크로미터급 픽셀 사이의 인듐 조성 차이와 발광 파장 편차를 줄이는 접근이다.  \n3️⃣ 회사는 별도로 6인치 GaAs에서 적색 AlGaInP 에피택시를 확보해 픽셀 크기와 요구 밝기에 따라 두 재료 경로를 제공한다는 구상이다.  \n4️⃣ AR용 고밀도 디스플레이에서 적색 균일도는 RGB 보정 부담을 좌우하지만, 웨이퍼 균일성 개선이 모듈 양산 수율을 보장하지는 않는다.\n\n---\n\n# 📢[Asahi Kasei와 JNC, 패키징용 감광성 폴리이미드 생산 협력](https://www.asahi-kasei.com/news/2026/e261127)\n\n- ✔️발표 기업: Asahi Kasei·JNC\n- ✔️발표 일자: 26.11.27\n- ✔️발표 기술 분야: 감광성 폴리이미드, 재배선층, 패키징 소재\n\n- ✔️핵심 내용\n\n1️⃣ 양사는 첨단 반도체용 감광성 폴리이미드 Pimel을 더 많이 공급하기 위해 일본 내 JNC 그룹 거점 활용에 합의했다.  \n2️⃣ 기존 시설을 어떻게 개조할지 검토하고, 여러 생산 거점에서 품질을 일관되게 관리할 체계를 마련할 계획이다.  \n3️⃣ 이 소재는 칩 보호막과 범프 패시베이션, 재배선층의 절연막 등에 쓰인다.  \n4️⃣ 패키지 공정에는 점도와 경화 특성의 재현성이 중요해, 생산선 다변화의 효과는 고객 공정에서 재검증을 마친 뒤 나타난다.\n\n---\n\n# 📢[RoboSense, 자체 Phoenix SPAD 기반 라이다를 양산 차량에 적용](https://www.inelectronics.co.uk/robosense-begins-commercial-deployment-of-phoenix-lidar-chipset/)\n\n- ✔️발표 기업: RoboSense\n- ✔️발표 일자: 26.11.27\n- ✔️발표 기술 분야: SPAD, 정밀 거리 영상, 차량용 라이다\n\n- ✔️핵심 내용\n\n1️⃣ Phoenix SPAD SoC를 사용한 라이다를 탑재한 첫 차량이 11월 중 생산과 인도에 들어갔다.  \n2️⃣ Phoenix는 개별 광자에 반응하는 검출기와 관련 처리 회로를 단일 칩에 통합하는 차량용 수광 구조다.  \n3️⃣ RoboSense는 선전의 신규 디지털 라이다 생산선 연간 설계 능력을 50만 대로 제시했다.  \n4️⃣ 차량용 거리 영상에서 수광 회로 통합은 접속 복잡도를 낮출 수 있지만, 완제품 성능은 광학 정렬과 양산 보정에도 좌우된다.\n\n---\n\n# 📢[Laboro.AI, 기존 설계 자산을 활용하는 반도체 설계 지원 도구 출시](https://prtimes.jp/main/html/rd/p/000000078.000027192.html)\n\n- ✔️발표 기업: Laboro.AI\n- ✔️발표 일자: 26.11.27\n- ✔️발표 기술 분야: 반도체 설계 자동화, 시뮬레이션, 설계 검증\n\n- ✔️핵심 내용\n\n1️⃣ Laboro.AI는 반도체 회사가 축적한 설계 자산을 AI가 참조할 수 있는 형태로 구조화하는 도구를 내놨다.  \n2️⃣ 숙련 엔지니어가 어떤 근거로 판단했는지와 기존 자산을 연결해 조직이 다시 사용할 수 있도록 구성한다.  \n3️⃣ 여러 AI 에이전트가 설계안 작성, 시뮬레이션, 검증 단계에서 엔지니어의 의사결정을 돕는 방식이다.  \n4️⃣ 기존 IP를 재사용할 때 판단 근거의 추적성을 높일 수 있지만, 새 공정이나 제약으로 바뀐 경우에는 독립 검증이 필요하다.\n",
+  "html": "",
+  "description": "Die-to-Wafer Overlay · Red Micro LED · PSPI Capacity · SPAD LiDAR",
+  "issueNumber": 159
+}

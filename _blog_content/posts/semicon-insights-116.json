@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-116",
+  "title": "[Semicon Insights #116] KIOXIA EPIC Memory R&D, Singapore FC-BGA",
+  "date": "2026-09-29",
+  "issueDate": "2026-09-29",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #116] KIOXIA EPIC Memory R&D, Singapore FC-BGA\n\n📅 2026.09.29 (Tue)\n\n# 💡Today Keyword\n\n- KIOXIA EPIC Memory R&D\n- Singapore FC-BGA\n- Automotive HDR Vision\n- 26-Cell Battery EIS\n\n---\n\n# 📢[Applied Materials·KIOXIA, EPIC 센터에서 차세대 메모리 공동 연구](https://ir.appliedmaterials.com/node/29666/pdf)\n\n- ✔️발표 기업: Applied Materials · KIOXIA\n- ✔️발표 일자: 26.09.29\n- ✔️발표 기술 분야: NAND 플래시, 다중 칩 적층, 재료 공학\n\n- ✔️핵심 내용\n\n1️⃣ KIOXIA가 실리콘밸리 Applied Materials EPIC 센터의 혁신 파트너로 합류한다.  \n2️⃣ 공동 연구 범위는 메모리 셀 및 구조 형성, 다중 칩 적층 아키텍처와 소재 공정이다.  \n3️⃣ 두 회사는 AI 시스템에 필요한 메모리 밀도와 성능을 높이는 것을 연구 목표로 제시했다.  \n4️⃣ 장비 업체와 메모리 업체가 초기 공정 실험을 공유하면 적층, 막질, 장비 조건의 상호 영향을 양산 설계 전에 평가하기 쉬워진다.\n\n---\n\n# 📢[AST, 싱가포르에 대형 FC-BGA 기판 공장 개소](https://investors.broadcom.com/node/64741/pdf)\n\n- ✔️발표 기업: Advanced Substrate Technologies · TOPPAN · Broadcom\n- ✔️발표 일자: 26.09.29\n- ✔️발표 기술 분야: FC-BGA, 다층 패키지 기판, AI 가속기\n\n- ✔️핵심 내용\n\n1️⃣ AST가 싱가포르에 고사양 FC-BGA 기판을 생산하는 신규 시설을 열었다.  \n2️⃣ TOPPAN 그룹의 일본 외 첫 해당 생산 거점으로 일본 니가타의 기존 생산 허브를 보완한다.  \n3️⃣ 시설은 AI 연산 및 네트워크 장치에 쓰이는 대형·고다층 기판 생산을 목표로 한다.  \n4️⃣ 대형 기판의 공급 거점이 늘면 지역 집중 위험을 낮출 수 있지만 실제 생산 다변화는 기판별 휨과 수율, 고객 승인에 달려 있다.\n\n---\n\n# 📢[oToBrite, onsemi AR0827 기반 8MP GMSL2 카메라 공개](https://www.prnewswire.com/news-releases/otobrite-teams-up-with-sintrones-at-apta-expo-2026-to-deliver-a-comprehensive-bus-safety-solution-302892624.html)\n\n- ✔️발표 기업: oToBrite · SINTRONES\n- ✔️발표 일자: 26.09.29\n- ✔️발표 기술 분야: 차량용 이미지 센서, GMSL2, HDR 컴퓨터 비전\n\n- ✔️핵심 내용\n\n1️⃣ oToCAM277 카메라 시리즈는 onsemi AR0827 8.3MP 차량용 이미지 센서를 사용한다.  \n2️⃣ 업체 발표 기준 130dB 플리커 억제 HDR과 60fps를 지원하는 구성이 포함된다.  \n3️⃣ oToBrite는 SINTRONES의 엣지 컴퓨팅 장치와 카메라 기반 버스 안전 솔루션을 함께 선보일 계획이다.  \n4️⃣ LED 표지판과 역광이 섞이는 환경에서는 HDR 수치뿐 아니라 실제 노출에서 플리커 억제와 프레임 지연을 함께 검증해야 한다.\n\n---\n\n# 📢[Nuvoton, EIS 내장 26셀 배터리 모니터 IC 발표](https://www.prnewswire.com/apac/news-releases/nuvoton-introduces-ka85010ua-gen-6-26-cell-eis-enabled-battery-monitoring-ic-302892271.html)\n\n- ✔️발표 기업: Nuvoton Technology Japan\n- ✔️발표 일자: 26.09.29\n- ✔️발표 기술 분야: 배터리 모니터 IC, 전기화학 임피던스, 혼합신호\n\n- ✔️핵심 내용\n\n1️⃣ KA85010UA는 26셀을 감시하는 6세대 배터리 모니터링 IC다.  \n2️⃣ 셀 전압 감시와 함께 전기화학 임피던스 분광법을 지원하도록 설계했다.  \n3️⃣ 샘플 공급은 2027년 1월에 시작할 예정이라 상용 팩의 검증 결과는 아직 공개되지 않았다.  \n4️⃣ BMS에서 임피던스 데이터를 활용하려면 셀 종류와 온도에 따라 달라지는 응답을 별도로 보정해야 상태 추정에 쓸 수 있다.\n\n---\n\n# 📢[Microchip, 10BASE-T1S 단일쌍 이더넷 부품군 확대](https://www.microchip.com/en-us/about/news-releases/products/microchip-expands-single-pair-ethernet-portfolio-with-new-10base-t1s-devices)\n\n- ✔️발표 기업: Microchip Technology\n- ✔️발표 일자: 26.09.29\n- ✔️발표 기술 분야: 10BASE-T1S, 이더넷 PHY, 엣지 연결\n\n- ✔️핵심 내용\n\n1️⃣ Microchip은 LAN8679와 LAN8680 물리계층 트랜시버를 추가했다.  \n2️⃣ LAN8660X·LAN8661X·LAN8662X 제품군은 트랜시버를 통합한 엔드포인트 구성을 제공한다.  \n3️⃣ 10BASE-T1S는 한 쌍의 배선으로 저속 엣지 장치를 연결하는 이더넷 방식이다.  \n4️⃣ 설계자는 단독 PHY와 통합형 엔드포인트 가운데 기존 마이컴 자원과 네트워크 관리 부담에 맞는 구성을 고를 수 있다.\n",
+  "html": "",
+  "description": "KIOXIA EPIC Memory R&D · Singapore FC-BGA · Automotive HDR Vision · 26-Cell Battery EIS",
+  "issueNumber": 116
+}

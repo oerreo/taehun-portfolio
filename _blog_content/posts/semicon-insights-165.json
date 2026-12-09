@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-165",
+  "title": "[Semicon Insights #165] Qualitas PHY, DDR5 IP",
+  "date": "2026-12-07",
+  "issueDate": "2026-12-07",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #165] Qualitas PHY, DDR5 IP\n\n📅 2026.12.07 (Mon)\n\n# 💡Today Keyword\n\n- Qualitas PHY\n- DDR5 IP\n- AI Inference Capacity\n- Die Bonding\n\n---\n\n# 📢[퀄리타스반도체, 삼성 2nm 카메라 PHY와 4nm 칩렛 IP 공급 공개](https://semiiphub.com/pulse/news/qualitas-interface-ip-ai-chiplet-markets)\n\n- ✔️발표 기업: Qualitas Semiconductor\n- ✔️발표 일자: 26.12.07\n- ✔️발표 기술 분야: MIPI C/D-PHY, UCIe, PCIe 6.0\n\n- ✔️핵심 내용\n\n1️⃣ 퀄리타스반도체가 삼성 파운드리 2nm용 MIPI C/D-PHY를 미국 엣지 AI 반도체 업체에 라이선스했다고 밝혔다.  \n2️⃣ 이 물리 계층은 센서 영상이 ISP·AI 가속기·영상 인코더를 갖춘 저전력 SoC로 들어가는 구간을 담당한다.  \n3️⃣ 별도의 미국 추론칩 업체에는 4nm용 32GT/s UCIe PHY·컨트롤러와 PCIe 6.0 PHY IP를 공급한다.  \n4️⃣ 영상 SoC 설계팀은 ISP와 코덱 처리량을 높이기 전에 여러 카메라를 동시에 연결했을 때 PHY 대역폭과 전력 예산이 맞는지 확인해야 한다.\n\n---\n\n# 📢[T2M, 미국 고객에 12FFC+ DDR5·LPDDR5 인터페이스 IP 라이선스](https://www.design-reuse.com/news/202531531-t2m-secures-major-tier-1-u-s-licensing-win-for-ddr5-lpddr5-memory-ip-on-12ffc/)\n\n- ✔️발표 기업: T2M\n- ✔️발표 일자: 26.12.07\n- ✔️발표 기술 분야: DDR5, LPDDR5, Memory PHY\n\n- ✔️핵심 내용\n\n1️⃣ T2M은 미국 Tier 1 고객이 12FFC+용 DDR5·LPDDR5 메모리 인터페이스 IP를 라이선스했다고 밝혔다.  \n2️⃣ 두 메모리 규격의 발표상 최대 전송률은 6,400MT/s이며, 호환 메모리 컨트롤러와의 연결에 DFI 5.1을 사용한다.  \n3️⃣ 타이밍 트레이닝과 기준 전압·임피던스 보정을 지원하며 채널 구성도 선택할 수 있다.  \n4️⃣ 엣지 추론칩은 최대 전송률이 같더라도 보드 배선과 채널 폭, 대기전력 조건이 다르므로 실제 모델에서 두 메모리 옵션을 비교해야 한다.\n\n---\n\n# 📢[Cerebras·Scala, 브라질 첫 AI 추론 인프라 배치 합의](https://www.cerebras.ai/press-release/scala-data-centers-to-host-cerebras-first-ai-inference-deployment-in-brazil)\n\n- ✔️발표 기업: Cerebras, Scala Data Centers\n- ✔️발표 일자: 26.12.07\n- ✔️발표 기술 분야: AI Inference, Wafer-Scale Computing, Data Center Capacity\n\n- ✔️핵심 내용\n\n1️⃣ Cerebras와 Scala Data Centers가 브라질 상파울루 광역권에 AI 추론 인프라를 배치하기로 합의했다.  \n2️⃣ 첫 배치의 핵심 IT 용량은 32.5MW이며, Cerebras에는 브라질 내 첫 데이터센터 거점이다.  \n3️⃣ 추론 장비는 Scala의 Tamboré 캠퍼스에 들어갈 예정이며, 발표는 고객 서비스 개시가 아닌 인프라 구축 합의다.  \n4️⃣ 현지 사용자는 리전 위치로부터 기대되는 네트워크 지연과 함께 실제 모델별 토큰 처리량과 서비스 가용성을 확인해야 한다.\n\n---\n\n# 📢[아스플로, 미국 텍사스 파일럿 팹에 반도체 배관 부품 첫 수주](https://www.thelec.kr/news/articleView.html?idxno=66424)\n\n- ✔️발표 기업: 아스플로\n- ✔️발표 일자: 26.12.07\n- ✔️발표 기술 분야: Fab Tubing, Weldments, Semiconductor Supply Chain\n\n- ✔️핵심 내용\n\n1️⃣ 아스플로가 미국 기술기업의 텍사스 오스틴 파일럿 팹에 배관 부품을 공급하는 계약을 확보한 것으로 알려졌다.  \n2️⃣ 보도된 규모는 수백만 달러이며 초도 물량은 12월 말부터 납품될 계획이다.  \n3️⃣ 이번 건은 장비업체 공급과 달리 팹 프로젝트를 대상으로 하며 최종 고객사는 공개되지 않았다.  \n4️⃣ 파일럿 팹 납품이 양산 팹으로 확장되는지는 납기뿐 아니라 청정도와 누설 검사 등 현장 인증 기준을 충족하는지에 달려 있다.\n\n---\n\n# 📢[Nikkiso, 전력·광소자·LED용 다이 본더 3개 시리즈 발표](https://prtimes.jp/main/html/rd/p/000000136.000017014.html)\n\n- ✔️발표 기업: Nikkiso\n- ✔️발표 일자: 26.12.07\n- ✔️발표 기술 분야: Die Bonding, Pressure Sintering, Power Semiconductor Packaging\n\n- ✔️핵심 내용\n\n1️⃣ Nikkiso가 반도체 조립용 다이 본더 DB300·DB200·DB100을 발표하고 2027년 1월 판매를 예고했다.  \n2️⃣ DB300은 전력반도체, DB200은 광소자, DB100은 LED 실장을 각각 겨냥한다.  \n3️⃣ DB300은 카메라로 칩 위치를 인식해 보정하며 기존 가압 소결 장비와 연계할 수 있다.  \n4️⃣ 전력모듈 생산팀은 다이 배치 오차와 소결 과정의 접합 공극을 한 라인에서 함께 검증해야 실제 수율을 비교할 수 있다.\n",
+  "html": "",
+  "description": "Qualitas PHY · DDR5 IP · AI Inference Capacity · Die Bonding",
+  "issueNumber": 165
+}

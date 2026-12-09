@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-142",
+  "title": "[Semicon Insights #142] Winbond CUBE-Lite, STM32G5 Digital Power",
+  "date": "2026-11-04",
+  "issueDate": "2026-11-04",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #142] Winbond CUBE-Lite, STM32G5 Digital Power\n\n📅 2026.11.04 (Wed)\n\n# 💡Today Keyword\n\n- Winbond CUBE-Lite\n- STM32G5 Digital Power\n- FRAMOS 8K Imaging\n- Aeva Silicon Photonics\n\n---\n\n# 📢[Winbond Introduces CUBE-Lite for Edge AI Applications](https://winbond.com/hq/about-winbond/news-and-events/news/2026_1104_winbond_cube_lite_edge_ai_applications?__locale=en)\n\n- ✔️발표 기업: Winbond\n- ✔️발표 일자: 26.11.04\n- ✔️발표 기술 분야: Edge AI Memory, AI-ISP, Memory PHY\n\n- ✔️핵심 내용\n\n1️⃣ Winbond가 AI-ISP와 웨어러블, MCU 기반 장치를 위한 반맞춤형 메모리 CUBE-Lite를 공개했습니다.  \n2️⃣ 회사 수치로는 최대 8GB/s에서 약 70mW, 접근 지연은 약 20ns입니다.  \n3️⃣ 메모리 인터페이스를 단순화해 LPDDR4X 대비 SoC 컨트롤러 전력과 PHY 면적을 줄이는 방향이며, 양산 목표는 2027년 상반기입니다.  \n4️⃣ 카메라 SoC에서는 최대 대역폭뿐 아니라 ISP와 NPU가 동시에 버퍼를 읽을 때의 지연과 소비전력을 실측해야 합니다.\n\n---\n\n# 📢[STMicroelectronics Unveils STM32G5 for Real-Time Power Control](https://rss.globenewswire.com/news-release/2026/11/04/3395008/0/en/stmicroelectronics-reveals-advanced-microcontrollers-for-real-time-power-control-in-ai-datacenters-and-robotics.html)\n\n- ✔️발표 기업: STMicroelectronics\n- ✔️발표 일자: 26.11.04\n- ✔️발표 기술 분야: Mixed-Signal MCU, Digital Power, Motor Control\n\n- ✔️핵심 내용\n\n1️⃣ STM32G5는 전원 관리와 모터 제어를 겨냥한 280MHz Cortex-M33 기반 MCU입니다.  \n2️⃣ 고해상도 타이머, 위치 인코더, 프로그램 가능한 로직을 내장해 스위칭과 센서 피드백을 처리합니다.  \n3️⃣ TrustZone과 보안 부팅을 지원하고 암호 엔진 및 양자내성 암호 라이브러리도 제공됩니다.  \n4️⃣ SiC·GaN 전원단에 쓸 경우 PWM 해상도와 더불어 ADC 샘플 시점의 변동과 과전류 차단 지연이 실제 제어 성능을 좌우합니다.\n\n---\n\n# 📢[FRAMOS Introduces FSM:GO IMX06A 8K Camera Module](https://framos.com/news/framos-introduces-fsmgo-imx06a-8k-camera-module/)\n\n- ✔️발표 기업: FRAMOS · Sony Semiconductor Solutions\n- ✔️발표 일자: 26.11.04\n- ✔️발표 기술 분야: CMOS Image Sensor, 8K Video, Embedded Vision\n\n- ✔️핵심 내용\n\n1️⃣ FRAMOS는 Sony의 1인치급 적층 IMX06A 센서를 활용하는 임베디드 카메라 모듈을 공개했습니다.  \n2️⃣ 센서는 약 50MP 해상도에 대응하며 모듈은 8K 영상용으로 제시됐습니다.  \n3️⃣ 사전 조립된 렌즈 구성을 선택할 수 있어 센서와 광학계의 초기 통합 작업을 줄였습니다.  \n4️⃣ 8K 입력을 선택하는 설계에서는 영상 인터페이스와 ISP 처리율에 더해 렌즈가 전체 화각에서 센서 해상도를 살리는지까지 점검해야 합니다.\n\n---\n\n# 📢[Aeva Expands Product Portfolio for Optical Connectivity Market](https://aeva.gcs-web.com/news-releases/news-release-details/aeva-expands-product-portfolio-optical-connectivity-market)\n\n- ✔️발표 기업: Aeva\n- ✔️발표 일자: 26.11.04\n- ✔️발표 기술 분야: Optical Sources, Silicon Photonics, CPO\n\n- ✔️핵심 내용\n\n1️⃣ Aeva가 AI 데이터센터용 고출력·저잡음 광원 제품군을 확대했습니다.  \n2️⃣ 공통 광원 플랫폼을 칩셋, 칩 배열, 다파장 배열, 다채널 모듈에 적용합니다.  \n3️⃣ 대상은 플러거블 트랜시버뿐 아니라 NPO, CPO, 광 칩 인터커넥트까지 포함합니다.  \n4️⃣ 다파장 광원을 채택할 때에는 채널별 출력 편차와 광 소자 결합 손실을 링크 예산에 함께 반영해야 합니다.\n\n---\n\n# 📢[Silvaco Reports 2nm MIPI Combo PHY Delivery](https://silvaco.gcs-web.com/news-releases/news-release-details/silvaco-reports-third-quarter-2026-financial-results)\n\n- ✔️발표 기업: Silvaco\n- ✔️발표 일자: 26.11.04\n- ✔️발표 기술 분야: MIPI PHY, 2nm Interface IP, Parasitic Extraction\n\n- ✔️핵심 내용\n\n1️⃣ Silvaco는 3분기 실적과 함께 2nm 공정용 MIPI C-PHY·D-PHY 콤보 솔루션을 공급했다고 밝혔습니다.  \n2️⃣ 기능 구현을 완료했다고 보고했으나 고객 칩의 양산이나 적용 제품은 공개하지 않았습니다.  \n3️⃣ 회사는 RC 기생성분 축소 도구 Jivaro Pro와 TCAD 제품의 신규 수주 확대도 발표했습니다.  \n4️⃣ 두 PHY 모드를 공유하는 카메라 인터페이스는 공통 패드의 기생성분과 각 모드의 채널 여유를 별도로 검증해야 합니다.\n",
+  "html": "",
+  "description": "Winbond CUBE-Lite · STM32G5 Digital Power · FRAMOS 8K Imaging · Aeva Silicon Photonics",
+  "issueNumber": 142
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-118",
+  "title": "[Semicon Insights #118] Mobilint Robotics ASIC, GPT-Synopsys EDA",
+  "date": "2026-10-01",
+  "issueDate": "2026-10-01",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #118] Mobilint Robotics ASIC, GPT-Synopsys EDA\n\n📅 2026.10.01 (Thu)\n\n# 💡Today Keyword\n\n- Mobilint Robotics ASIC\n- GPT-Synopsys EDA\n- Micron SOCAMM\n- High-Speed Machine Vision\n\n---\n\n# 📢[SEMIFIVE·Mobilint, 국내 로봇용 AI ASIC 턴키 개발 계약](https://www.prnewswire.com/news-releases/semifive-signs-turnkey-contract-with-mobilint-to-develop-robotics-ai-chip-under-k-on-device-ai-semiconductor-program-302895266.html)\n\n- ✔️발표 기업: SEMIFIVE · Mobilint\n- ✔️발표 일자: 26.10.01\n- ✔️발표 기술 분야: 로봇용 AI ASIC, LPDDR6, UCIe-S\n\n- ✔️핵심 내용\n\n1️⃣ SEMIFIVE와 Mobilint는 국내 온디바이스 AI 반도체 사업의 로봇용 ASIC을 공동 개발한다.  \n2️⃣ 계획된 인터페이스에는 LPDDR6, PCIe Gen6 및 표준 패키지용 UCIe-S가 포함된다.  \n3️⃣ 칩렛 구성이 가능하도록 공통 패키지 안의 기능별 칩 연결을 개발 범위에 넣었다.  \n4️⃣ 이 구조의 이점은 NPU 피크 연산량과 별도로 실제 영상 입력과 메모리 전송이 동일한 지연 예산을 충족하는지에 달려 있다.\n\n---\n\n# 📢[OpenAI·Synopsys, 반도체 EDA용 GPT-Synopsys 개발 협력](https://investor.synopsys.com/news/news-details/2026/OpenAI-and-Synopsys-Announce-GPT-Synopsys-Frontier-Intelligence-to-Revolutionize-Chip-Design/)\n\n- ✔️발표 기업: OpenAI · Synopsys\n- ✔️발표 일자: 26.09.30\n- ✔️발표 기술 분야: EDA, 에이전트형 설계, 검증 자동화\n\n- ✔️핵심 내용\n\n1️⃣ OpenAI와 Synopsys는 반도체 설계 작업에 특화한 GPT-Synopsys를 공동 개발한다고 발표했다.  \n2️⃣ 협력은 범용 AI의 추론과 Synopsys EDA의 설계·검증 도구 및 작업 흐름을 연결하는 방향이다.  \n3️⃣ 일부 반도체 고객과 초기 기술 협의에 들어갔지만 범용 상용 배포와는 구분된다.  \n4️⃣ 설계 변경을 제안하는 모델이 실제 흐름에 들어오면 결과를 재현할 수 있는 실행 조건과 기존 사인오프 기준을 함께 관리해야 한다.\n\n---\n\n# 📢[Micron, 회계 4분기 매출 542억 달러와 서버 SOCAMM 성장 공개](https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Fiscal-Fourth-Quarter-and-Full-Year-2026-Results/)\n\n- ✔️발표 기업: Micron Technology\n- ✔️발표 일자: 26.09.30\n- ✔️발표 기술 분야: 서버 메모리, SOCAMM, AI 인프라\n\n- ✔️핵심 내용\n\n1️⃣ Micron의 회계 4분기 매출은 542억3000만 달러로 직전 분기 414억6000만 달러보다 늘었다.  \n2️⃣ 회사에 따르면 분기 서버용 LPDDR SOCAMM 매출은 직전 분기 대비 두 배 이상 증가했다.  \n3️⃣ 회계 2026년 연간 매출은 1331억9000만 달러로 회사가 발표한 사상 최대치다.  \n4️⃣ 서버용 저전력 메모리 모듈은 HBM과 다른 메모리 경로이므로 시스템별 대역폭과 전력 요구에 맞춰 수요를 따로 봐야 한다.\n\n---\n\n# 📢[Vieworks, TDI 라인스캔 및 광섬유 CoaXPress 시연 예고](https://www.prnewswire.com/news-releases/vieworks-to-showcase-high-speed-machine-vision-technologies-at-vision-2026-302892693.html)\n\n- ✔️발표 기업: Vieworks\n- ✔️발표 일자: 26.10.01\n- ✔️발표 기술 분야: 산업용 머신비전, BSI TDI, CoaXPress-over-Fiber\n\n- ✔️핵심 내용\n\n1️⃣ Vieworks는 독일 VISION 2026에서 고속 검사 장비용 영상 솔루션을 선보인다고 발표했다.  \n2️⃣ VT Sense 라인스캔 카메라는 후면조사형 센서와 시간 지연 적분을 조합한다.  \n3️⃣ 카메라, 광섬유, 트랜시버, 프레임 그래버를 포함한 CoaXPress-over-Fiber 연결을 보여줄 계획이다.  \n4️⃣ 고속 인라인 검사에 적용하려면 스테이지 또는 컨베이어의 이송 속도와 TDI 타이밍을 맞추고 전송 거리에서 프레임 손실이 없는지 확인해야 한다.\n\n---\n\n# 📢[onsemi·Synaptics, 경쟁 제안 이후 인수합병 조건 수정](https://investor.onsemi.com/news-releases/news-release-details/onsemi-and-synaptics-announce-revised-merger-agreement)\n\n- ✔️발표 기업: onsemi · Synaptics\n- ✔️발표 일자: 26.10.01\n- ✔️발표 기술 분야: 전력·센싱, 엣지 AI, 반도체 M&A\n\n- ✔️핵심 내용\n\n1️⃣ onsemi와 Synaptics는 제3자의 경쟁 제안을 받은 뒤 6월에 발표한 합병 계약을 수정했다.  \n2️⃣ 수정 계약에는 주주에게 지급하는 거래 대가 조건의 변경이 포함된다.  \n3️⃣ onsemi의 전력·센싱 사업과 Synaptics의 엣지 연산·무선 연결을 한 회사에 묶는 거래지만 수정 시점에는 완료되지 않았다.  \n4️⃣ 제품 로드맵을 짜는 고객은 합병 조건과 별개로 부품 공급 기간과 소프트웨어 지원 정책의 변경 여부를 살펴야 한다.\n",
+  "html": "",
+  "description": "Mobilint Robotics ASIC · GPT-Synopsys EDA · Micron SOCAMM · High-Speed Machine Vision",
+  "issueNumber": 118
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-153",
+  "title": "[Semicon Insights #153] VDPU Video Search, Fluxless Panel TCB",
+  "date": "2026-11-19",
+  "issueDate": "2026-11-19",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #153] VDPU Video Search, Fluxless Panel TCB\n\n📅 2026.11.19 (Thu)\n\n# 💡Today Keyword\n\n- VDPU Video Search\n- Fluxless Panel TCB\n- Neoverse CSS\n- Hokkaido Photonics R&D\n\n---\n\n# 📢[디노티시아, VDPU ASIC으로 영상 260만 프레임 실시간 검색 시연](https://www.prnewswire.com/news-releases/dnotitia-presents-first-live-demonstration-of-its-vdpu-vector-search-asic-at-sc26-302945556.html)\n\n- ✔️발표 기업: Dnotitia\n- ✔️발표 일자: 26.11.19\n- ✔️발표 기술 분야: Vector Search ASIC, Video Retrieval, Data Offload\n\n- ✔️핵심 내용\n\n1️⃣ 디노티시아는 SC26에서 전용 VDPU 카드로 자연어 질의에 맞는 영상 프레임을 찾는 시연을 진행했다.  \n2️⃣ 이전 평가는 FPGA 기반이었고 이번 공개 시연에는 ASIC을 사용했다.  \n3️⃣ 검색 데이터 규모는 약 260만 프레임이며 회사는 같은 작업을 CPU만으로 처리할 때보다 호스트 CPU 사용량이 90% 이상 줄었다고 밝혔다.  \n4️⃣ 가속 대상은 영상을 재생하거나 인코딩하는 단계가 아니라 벡터 유사도 비교이므로 검색 품질과 호스트 자원 절감 효과를 나눠 평가해야 한다.\n\n---\n\n# 📢[K&S, 대형 패널용 무플럭스 열압착 접합 장비 출하 공개](https://filecache.investorroom.com/mr5ir_kns/394/Q4F26_Prepared_Remarks_KLIC.pdf#page=2)\n\n- ✔️발표 기업: Kulicke & Soffa\n- ✔️발표 일자: 26.11.19\n- ✔️발표 기술 분야: Thermo-compression Bonding, Panel-level Packaging, Chip-on-Substrate\n\n- ✔️핵심 내용\n\n1️⃣ K&S는 분기 실적 설명에서 무플럭스 패널용 APTURA WSX를 출하했다고 밝혔다.  \n2️⃣ 새 장비는 기판 위에 다이를 부착하는 칩온서브스트레이트 공정을 겨냥한다.  \n3️⃣ 회사는 두 고객과의 기판 접합 작업을 지원하며 기존 웨이퍼 및 기판 방식에 패널 방식을 더한다는 전략을 설명했다.  \n4️⃣ 패널 규모가 커질수록 기판 휨과 온도 편차가 접합 품질에 영향을 줄 수 있어 패널 단위 공정 균일성 확인이 중요하다.\n\n---\n\n# 📢[SkyeChip·SiPearl, Arm Neoverse CSS 기반 서버 플랫폼 공동 개발 검토](https://www.design-reuse.com/news/202531464-skyechip-and-sipearl-explore-collaboration-for-a-next-generation-arm-neoverse-css-compute-platform/)\n\n- ✔️발표 기업: SkyeChip·SiPearl\n- ✔️발표 일자: 26.11.19\n- ✔️발표 기술 분야: Arm Neoverse CSS, Server CPU, NoC & D2D\n\n- ✔️핵심 내용\n\n1️⃣ 두 회사가 Arm Neoverse CSS를 기반으로 차세대 컴퓨팅 플랫폼을 검토하는 비구속적 양해각서를 맺었다.  \n2️⃣ SiPearl의 서버 CPU 경험과 SkyeChip의 메모리 인터페이스·NoC·다이 간 연결 IP를 결합하는 구상이다.  \n3️⃣ 잠재적 목표 시장은 고성능컴퓨팅, AI 및 데이터센터이며 제품 사양이나 양산 시점은 확정되지 않았다.  \n4️⃣ 검증된 CPU 서브시스템을 활용해도 메모리 계층과 다이 간 인터페이스의 통합 검증은 최종 플랫폼 사양의 영향을 받는다.\n\n---\n\n# 📢[Microchip, RT PolarFire FPGA와 RISC-V SoC에 우주 비행 인증 추가](https://www.microchip.com/en-us/about/news-releases/products/microchip-expands-rt-polarfire-fpga-portfolio-with-new-spaceflight-qualifications)\n\n- ✔️발표 기업: Microchip Technology\n- ✔️발표 일자: 26.11.19\n- ✔️발표 기술 분야: Radiation-Tolerant FPGA, RISC-V SoC, QML\n\n- ✔️핵심 내용\n\n1️⃣ RTPF500ZT FPGA가 미국 DLA의 우주용 QML Class V 자격을 획득했다.  \n2️⃣ RTPFS460ZT는 프로그래머블 로직과 64비트 RISC-V 코어를 통합한 SoC FPGA다.  \n3️⃣ SoC 제품은 QML Class Q 및 MIL-STD-883 Class B 자격을 완료했다.  \n4️⃣ 우주 시스템은 부품의 자격 등급과 함께 실제 궤도에서 요구되는 오류 복구, 재구성 정책, 임무별 방사선 허용값을 따로 검토해야 한다.\n\n---\n\n# 📢[imec, 일본 홋카이도에 실리콘 포토닉스 공동연구 거점 확보](https://www.design-reuse.com/news/202531456-imec-expands-research-presence-in-hokkaido-to-support-japan-s-semiconductor-and-photonics-ambitions/)\n\n- ✔️발표 기업: imec·LSTC\n- ✔️발표 일자: 26.11.19\n- ✔️발표 기술 분야: Silicon Photonics, Co-Packaged Optics, R&D\n\n- ✔️핵심 내용\n\n1️⃣ imec이 일본 경제산업성과 LSTC의 지원을 받아 홋카이도 연구 활동을 확대한다.  \n2️⃣ 새 팀은 삿포로의 홋카이도대 캠퍼스를 거점으로 국가 포토닉스 연구 프로그램에 참여할 예정이다.  \n3️⃣ 실리콘 포토닉스와 공동 패키지 광학을 다루며 5년에 걸쳐 연구 인력 약 15명을 확보할 계획이다.  \n4️⃣ 광 칩과 로직의 결합은 칩 설계만으로 끝나지 않기 때문에 웨이퍼 공정과 패키징, 광 정렬을 공동 검증할 수 있는 연구 거점이 필요하다.\n",
+  "html": "",
+  "description": "VDPU Video Search · Fluxless Panel TCB · Neoverse CSS · Hokkaido Photonics R&D",
+  "issueNumber": 153
+}

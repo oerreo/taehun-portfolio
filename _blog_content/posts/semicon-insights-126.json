@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-126",
+  "title": "[Semicon Insights #126] Maskless RDL, 14nm MIPI PHY",
+  "date": "2026-10-13",
+  "issueDate": "2026-10-13",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #126] Maskless RDL, 14nm MIPI PHY\n\n📅 2026.10.13 (Tue)\n\n# 💡Today Keyword\n\n- Maskless RDL\n- 14nm MIPI PHY\n- SiGe Capacity\n- Embedded FPGA\n\n---\n\n# 📢[Nikon, 1.5µm 선폭의 패키징용 디지털 노광기 DSP-110 공개](https://www.nikon.com/company/news/2026/1013_01/)\n\n- ✔️발표 기업: Nikon\n- ✔️발표 일자: 26.10.13\n- ✔️발표 기술 분야: 마스크리스 노광, RDL, 패널 패키징\n\n- ✔️핵심 내용\n\n1️⃣ Nikon은 첨단 패키징용 디지털 노광기 DSP-110을 2027년 4월 출시할 계획이라고 발표했다.  \n2️⃣ 기본 사양은 1.5µm 선폭·간격과 ±0.3µm 이내 오버레이다.  \n3️⃣ 510×515mm 패널 기준 처리량은 시간당 72장으로, 1.0µm급 전작 DSP-100 대비 약 40% 높다는 설명이다.  \n4️⃣ RDL 설계에 1.0µm가 꼭 필요하지 않다면, 해상도 여유를 처리량과 공정 초점 여유로 바꿀 수 있는 선택지다.\n\n---\n\n# 📢[Faraday, UMC 14nm용 MIPI C/D 콤보 PHY IP 제공](https://rss.globenewswire.com/news-release/2026/10/13/3379357/0/en/faraday-powers-intelligent-sensing-with-new-14nm-mipi-c-d-combo-phy-ip.html)\n\n- ✔️발표 기업: Faraday Technology·UMC\n- ✔️발표 일자: 26.10.13\n- ✔️발표 기술 분야: MIPI C-PHY/D-PHY, 14nm FinFET, 카메라 인터페이스\n\n- ✔️핵심 내용\n\n1️⃣ Faraday가 UMC 14nm FinFET에서 실리콘 검증을 마친 카메라 인터페이스용 콤보 PHY를 제공한다.  \n2️⃣ C-PHY v2.0은 트리오당 최대 3.0Gsps, D-PHY v2.5는 레인당 최대 4.5Gbps를 제시했다.  \n3️⃣ 두 모드를 지원해 영상·센서 SoC에서 입출력 구성을 응용별로 선택할 수 있는 IP다.  \n4️⃣ 센서와 ISP를 연결할 때는 심볼률과 비트율을 구분해 유효 데이터 대역폭을 계산하고, 패키지 핀과 레인 수도 함께 맞춰야 한다.\n\n---\n\n# 📢[Tower·Semtech, 데이터센터용 SiGe 전용 생산능력 확대](https://towerjazz.gcs-web.com/news-releases/news-release-details/tower-semiconductor-and-semtech-expand-sige-partnership-scale)\n\n- ✔️발표 기업: Tower Semiconductor·Semtech\n- ✔️발표 일자: 26.10.13\n- ✔️발표 기술 분야: SiGe, 고속 아날로그, 광 트랜시버\n\n- ✔️핵심 내용\n\n1️⃣ Semtech가 수년짜리 확대 계약을 통해 Tower의 SiGe 웨이퍼 생산능력을 확보한다.  \n2️⃣ 전용 생산능력은 미국·이스라엘·일본의 Tower 팹에 걸쳐 분산된다.  \n3️⃣ 대상은 광 수신용 TIA, 변조기·레이저 드라이버와 선형 이퀄라이저 등 고속 아날로그 부품이다.  \n4️⃣ 가속기 공급량이 늘어도 광모듈용 아날로그 칩 공급이 막히면 랙 배치가 늦어질 수 있어, 관련 공정의 장기 생산능력 확보가 중요하다.\n\n---\n\n# 📢[QuickLogic, 16nm 자동차·산업용 SoC eFPGA IP 계약](https://ir.quicklogic.com/press-releases/detail/783/quicklogic-secures-six-figure-efpga-ip-contract-for)\n\n- ✔️발표 기업: QuickLogic\n- ✔️발표 일자: 26.10.13\n- ✔️발표 기술 분야: eFPGA, 혼합형 SoC, 산업 제어\n\n- ✔️핵심 내용\n\n1️⃣ QuickLogic이 16nm 자동차용 공정 기반의 프로그램 가능 SoC에 eFPGA 하드 IP를 공급하는 계약을 발표했다.  \n2️⃣ 배터리 관리, 정밀 모터 제어, 산업용 로봇을 대상으로 한다.  \n3️⃣ Australis IP 생성기를 이용해 고객이 요구하는 성능·전력·면적에 맞춰 프로그래머블 패브릭을 구성한다.  \n4️⃣ 수명이 긴 제어 장치는 칩을 다시 설계하지 않고 일부 로직을 바꿀 수 있지만, 변경 가능 영역의 검증과 타이밍 기준은 별도로 잡아야 한다.\n\n---\n\n# 📢[Eliyan, microVCSEL 기반 NuLight 광 인터커넥트 발표](https://eliyan.com/press-release/eliyan-introduces-nulight/)\n\n- ✔️발표 기업: Eliyan\n- ✔️발표 일자: 26.10.13\n- ✔️발표 기술 분야: microVCSEL, 광 칩렛, OSFP·XPO\n\n- ✔️핵심 내용\n\n1️⃣ Eliyan이 2차원 microVCSEL 어레이를 이용하는 NuLight 광 연결 플랫폼을 공개했다.  \n2️⃣ Nexus와 Oscar 두 칩렛을 기반으로 모듈 구성을 확장하는 형태다.  \n3️⃣ 발표는 1.6Tb/s OSFP부터 12.8Tb/s XPO까지의 모듈 구성을 대상으로 한다.  \n4️⃣ 개별 레인을 계속 빠르게 만드는 대신 광 채널을 병렬화하는 접근은 전력과 거리 측면의 여지를 만들지만, 어레이 결합·수율이 함께 확보돼야 한다.\n",
+  "html": "",
+  "description": "Maskless RDL · 14nm MIPI PHY · SiGe Capacity · Embedded FPGA",
+  "issueNumber": 126
+}

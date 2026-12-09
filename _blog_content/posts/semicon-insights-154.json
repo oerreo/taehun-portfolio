@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-154",
+  "title": "[Semicon Insights #154] MARS Memory Rack, Micron HBM Tool-in",
+  "date": "2026-11-20",
+  "issueDate": "2026-11-20",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #154] MARS Memory Rack, Micron HBM Tool-in\n\n📅 2026.11.20 (Fri)\n\n# 💡Today Keyword\n\n- MARS Memory Rack\n- Micron HBM Tool-in\n- FPD-Link Vision\n- TSMC Export Screening\n\n---\n\n# 📢[SK하이닉스, CXL 메모리 풀을 결합한 AI 랙 MARS 전시](https://news.skhynix.com/en/sc26-ai-hpc-exhibition/)\n\n- ✔️발표 기업: SK hynix\n- ✔️발표 일자: 26.11.20\n- ✔️발표 기술 분야: CXL Pooled Memory, KV Cache, AI Rack\n\n- ✔️핵심 내용\n\n1️⃣ SK하이닉스는 SC26에서 컴퓨팅과 메모리·저장을 분리해 운영하는 MARS 랙 구상을 소개했다.  \n2️⃣ 여러 AI 세션이 CXL 메모리 풀의 KV 캐시를 공유하고 재사용하도록 설계했다.  \n3️⃣ 상용 DRAM을 활용한 연산 방식과 맞춤형 HBM 어레이 개념도 별도로 전시했다.  \n4️⃣ 공유 캐시를 시스템에 도입할 때 모델 응답 지연뿐 아니라 세션 간 격리와 캐시 재사용 비율을 함께 측정해야 한다.\n\n---\n\n# 📢[Micron, 싱가포르 HBM 후공정 공장에 첫 공정 장비 반입](https://www.globalsmt.net/asia-industry-news/micron-singapore-celebrated-the-first-tool-move-in-at-our-hbm-advanced-packaging-facility-marking-another-step-toward-its-initial-output-in-early-calendar-2027/)\n\n- ✔️발표 기업: Micron Technology\n- ✔️발표 일자: 26.11.20\n- ✔️발표 기술 분야: HBM, Advanced Packaging, Equipment Move-in\n\n- ✔️핵심 내용\n\n1️⃣ Micron이 싱가포르 HBM 첨단 패키징 시설의 클린룸에 첫 공정 장비를 들여왔다.  \n2️⃣ 시설 건설은 2025년 초 시작됐으며 장비 설치를 위한 주요 기반 설비 구축 뒤 진행한 단계다.  \n3️⃣ Micron은 2027년 초 초기 생산을 목표로 하고 있으며 장비 반입은 양산 개시와는 구분된다.  \n4️⃣ HBM 공급량 전망에는 장비 반입 시점과 함께 공정 검증, 수율 상승 및 고객 인증 기간을 반영해야 한다.\n\n---\n\n# 📢[Vadzo, onsemi AR2020 기반 20MP FPD-Link III 비전 카메라 출시](https://www.newswire.com/news/vadzo-imaging-launches-armor-2020crs-fpd3-20mp-color-fpd-link-iii-22890751)\n\n- ✔️발표 기업: Vadzo Imaging·onsemi\n- ✔️발표 일자: 26.11.20\n- ✔️발표 기술 분야: CMOS Sensor, FPD-Link III, Machine Vision\n\n- ✔️핵심 내용\n\n1️⃣ Armor-2020CRS-FPD3는 onsemi AR2020을 장착한 20MP 컬러 카메라다.  \n2️⃣ 저조도용 Hyperlux LP 센서와 FPD-Link III를 결합해 원격 이미지 처리 장치로 영상을 보낸다.  \n3️⃣ 전원과 영상용 배선을 단일 연결에 묶고 여러 카메라를 운용할 수 있는 구성을 겨냥한다.  \n4️⃣ 고해상도 카메라를 여러 대 연결하려면 케이블 길이와 링크 오류율 외에 디시리얼라이저와 호스트의 동시 입력 대역폭을 확인해야 한다.\n\n---\n\n# 📢[TSMC, 미국 규정 변경에 일부 중국 고객의 첨단 칩 주문 제한](https://finance.yahoo.com/technology/ai/articles/tsmc-tightens-china-ai-chip-124653528.html)\n\n- ✔️발표 기업: TSMC\n- ✔️발표 일자: 26.11.19\n- ✔️발표 기술 분야: Foundry, Advanced AI Chips, Export Controls\n\n- ✔️핵심 내용\n\n1️⃣ TSMC가 미국 수출 규정 시행에 맞춰 중국 설계업체가 맡긴 일부 첨단 반도체 주문을 중단했다고 관계자들이 전했다.  \n2️⃣ 보도에 따르면 영향을 받는 고객은 허가가 필요한 공정 주문을 이전과 같은 방식으로 진행하기 어려워졌다.  \n3️⃣ 일부 주문의 제한을 전체 고객이나 모든 공정으로 확대해 해석할 수는 없으며 최종 적용은 거래 조건에 따라 달라진다.  \n4️⃣ 해외 파운드리에 의존하는 설계팀은 테이프아웃 일정과 별개로 고객 심사 및 필요한 허가가 언제 끝나는지 관리해야 한다.\n\n---\n\n# 📢[삼성전자, 메모리·시스템LSI·DS 기술 책임자 교체](https://news.samsung.com/global/samsung-electronics-announces-new-leadership-5)\n\n- ✔️발표 기업: Samsung Electronics\n- ✔️발표 일자: 26.11.20\n- ✔️발표 기술 분야: Memory Business, System LSI, Process Development\n\n- ✔️핵심 내용\n\n1️⃣ 삼성전자가 황상준 사장을 메모리 사업부장, 조상연 사장을 시스템LSI 사업부장으로 선임한다고 발표했다.  \n2️⃣ 황 사업부장은 DRAM과 HBM을 포함한 메모리 개발을 총괄했던 인물이다.  \n3️⃣ 이종명 사장은 DS 부문 CTO로 선임됐으며 이전에는 DRAM·NAND·파운드리 공정 개발을 맡았다.  \n4️⃣ 인사 발표만으로 신규 공정 일정이나 양산 목표가 바뀌었다고 볼 수 없으며 부문별 기술 로드맵은 후속 발표를 확인해야 한다.\n",
+  "html": "",
+  "description": "MARS Memory Rack · Micron HBM Tool-in · FPD-Link Vision · TSMC Export Screening",
+  "issueNumber": 154
+}

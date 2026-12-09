@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-127",
+  "title": "[Semicon Insights #127] GlobalFoundries 300mm, Samsung zHBM",
+  "date": "2026-10-14",
+  "issueDate": "2026-10-14",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #127] GlobalFoundries 300mm, Samsung zHBM\n\n📅 2026.10.14 (Wed)\n\n# 💡Today Keyword\n\n- GlobalFoundries 300mm\n- Samsung zHBM\n- Always-On Vision\n- Lithography Demand\n\n---\n\n# 📢[글로벌파운드리스, 미·일 투자로 뉴욕 신규 300mm 팹 2곳 운영 추진](https://www.globenewswire.com/news-release/2026/10/14/3380721/0/en/globalfoundries-selected-to-operate-two-new-semiconductor-fabs-in-new-york-under-landmark-u-s-japan-initiative.html)\n\n- ✔️발표 기업: GlobalFoundries\n- ✔️발표 일자: 26.10.14\n- ✔️발표 기술 분야: Foundry, 300mm Wafer, Manufacturing Capacity\n\n- ✔️핵심 내용\n\n1️⃣ 글로벌파운드리스가 미·일 투자 협력에 따라 뉴욕주 몰타에 들어설 반도체 팹 두 곳의 기술 제공 및 운영을 맡는다.  \n2️⃣ 일본이 최대 210억 달러 규모의 자금을 제공하며, 첫 팹의 가동 목표는 2029년이다.  \n3️⃣ 첫 팹이 완전 가동될 경우 300mm 웨이퍼를 연간 약 90만 장 생산할 것으로 회사는 전망했다.  \n4️⃣ 자동차나 산업용 칩 고객에게는 건설 착수뿐 아니라 해당 공정의 인증과 수율 안정화 시점이 실제 공급선 다변화를 좌우한다.\n\n---\n\n# 📢[삼성전자, AI 프로세서 위에 HBM 쌓는 zHBM 구조 공개](https://www.etnews.com/20261014000426)\n\n- ✔️발표 기업: 삼성전자\n- ✔️발표 일자: 26.10.14\n- ✔️발표 기술 분야: HBM, 3D Integration, AI Accelerator\n\n- ✔️핵심 내용\n\n1️⃣ 삼성전자가 SEDEX에서 AI 프로세서 바로 위에 HBM을 올리는 zHBM 구조를 선보였다.  \n2️⃣ 같은 평면에 프로세서와 HBM을 나란히 두는 배치와 달리 두 칩 사이의 연결 경로를 수직으로 줄이는 구상이다.  \n3️⃣ 공개된 것은 구조를 보여주는 전시 모형으로, 양산 시점이나 고객 제품의 성능은 확인되지 않았다.  \n4️⃣ 연결 거리를 줄여 얻는 이득을 검증하려면 프로세서 열이 메모리 적층을 통과할 때의 온도와 전력을 함께 측정해야 한다.\n\n---\n\n# 📢[알리바바 Qwen N1 안경, Himax 상시 비전 프로세서 채택](https://www.globenewswire.com/news-release/2026/10/14/3380540/8267/en/index.html)\n\n- ✔️발표 기업: Himax Technologies, Alibaba\n- ✔️발표 일자: 26.10.14\n- ✔️발표 기술 분야: Computer Vision, Wearable SoC, Edge NPU\n\n- ✔️핵심 내용\n\n1️⃣ 알리바바 Qwen Glasses N1이 Himax의 초저전력 비전 프로세서 HX6538을 탑재했다.  \n2️⃣ Arm Cortex-M55와 Ethos-U55를 쓰는 프로세서가 호스트를 켜지 않은 상태에서도 사람과 이벤트를 감지한다.  \n3️⃣ Himax는 해당 감지 동작의 전력 소모가 5mW라고 밝혔으며, 후속 처리가 필요한 경우에만 호스트를 깨운다.  \n4️⃣ 상시 감지 단계에서 오탐을 얼마나 줄이느냐가 고전력 호스트의 기동 횟수와 실제 배터리 수명에 직접 영향을 준다.\n\n---\n\n# 📢[ASML, 3분기 순매출 117억 유로와 4분기 전망 발표](https://investor.asml.com/news-releases/news-release-details/asml-reports-eu11.7-billion-total-net-sales-and-eu5.0-billion-net-income-q3-2026)\n\n- ✔️발표 기업: ASML\n- ✔️발표 일자: 26.10.14\n- ✔️발표 기술 분야: Lithography, Wafer Fab Equipment, Capital Spending\n\n- ✔️핵심 내용\n\n1️⃣ ASML의 3분기 순매출은 117억 유로, 순이익은 50억 유로였다.  \n2️⃣ 회사는 4분기 순매출을 142억~152억 유로, 매출총이익률을 약 57%로 예상했다.  \n3️⃣ 2026년 연간 순매출 전망은 440억~450억 유로이며 예상 매출총이익률은 약 56%다.  \n4️⃣ 노광 장비 매출은 발주보다 늦게 잡힐 수 있어, 실적만으로 팹별 신규 장비 발주량이나 생산능력 증가를 단정하기는 어렵다.\n\n---\n\n# 📢[마이크로칩, 위성 탑재 처리장치용 20A GaN 전원 컨버터 공개](https://www.microchip.com/en-us/about/news-releases/products/microchip-expands-space-power-portfolio-with-new-radiation-tolerant-gan-pol-converter)\n\n- ✔️발표 기업: Microchip Technology\n- ✔️발표 일자: 26.10.14\n- ✔️발표 기술 분야: GaN Power, DC-DC Conversion, Power Integrity\n\n- ✔️핵심 내용\n\n1️⃣ 마이크로칩이 우주 환경의 탑재 처리장치를 위한 방사선 내성 전원 컨버터 POL-05-20S-T를 발표했다.  \n2️⃣ GaN 전력 소자를 사용하며 최대 20A 출력을 25g 표면실장 패키지에서 제공한다.  \n3️⃣ 원격 전압 센싱과 저전압·과전압 보호, 소프트 스타트 기능을 내장했다.  \n4️⃣ 전류가 급변하는 FPGA나 프로세서에 적용할 때는 정격 전류 외에도 실제 부하 위치의 전압 강하와 과도 응답을 확인해야 한다.\n",
+  "html": "",
+  "description": "GlobalFoundries 300mm · Samsung zHBM · Always-On Vision · Lithography Demand",
+  "issueNumber": 127
+}

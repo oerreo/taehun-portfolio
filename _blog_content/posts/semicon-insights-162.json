@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-162",
+  "title": "[Semicon Insights #162] Optical I/O, Atomic Layer Deposition",
+  "date": "2026-12-02",
+  "issueDate": "2026-12-02",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #162] Optical I/O, Atomic Layer Deposition\n\n📅 2026.12.02 (Wed)\n\n# 💡Today Keyword\n\n- Optical I/O\n- Atomic Layer Deposition\n- DDR5 Modules\n- FPGA Chiplets\n\n---\n\n# 📢[Ayar Labs·MediaTek, TSMC COUPE 기반 광엔진 설계 테이프아웃](https://www.mediatek.com/press-room/ayar-labs-and-mediatek-collaborate-to-tape-out-portfolio-of-optical-engines-on-tsmcs-coupe-platform)\n\n- ✔️발표 기업: Ayar Labs, MediaTek\n- ✔️발표 일자: 26.12.02\n- ✔️발표 기술 분야: Silicon Photonics, CPO, Optical I/O\n\n- ✔️핵심 내용\n\n1️⃣ Ayar Labs와 MediaTek이 TSMC의 COUPE 플랫폼에서 여러 광엔진 설계를 테이프아웃했다.  \n2️⃣ 이 설계는 전기 칩과 광 입출력을 가까이 배치해 패키지 외부로 나가는 연결을 광신호로 전환하는 데 쓰인다.  \n3️⃣ 테이프아웃은 제조용 설계가 전달된 시점이며, 실리콘 평가나 양산이 완료됐다는 의미는 아니다.  \n4️⃣ AI 가속기 업체가 채택 여부를 판단하려면 실제 실리콘의 비트당 전력, 링크 오류율, 광결합 수율을 함께 확인해야 한다.\n\n---\n\n# 📢[AIXTRON, 한국 원자층증착 장비사 ISAC Research 인수 계약](https://www.aixtron.com/en/investors/AIXTRON%20to%20acquire%20ALD%20company%20ISAC%20Research_n8088087)\n\n- ✔️발표 기업: AIXTRON, ISAC Research\n- ✔️발표 일자: 26.12.02\n- ✔️발표 기술 분야: ALD, Oxide Deposition, Semiconductor Equipment\n\n- ✔️핵심 내용\n\n1️⃣ AIXTRON이 대전에 기반을 둔 원자층증착 장비사 ISAC Research의 지분 전량을 인수하기로 계약했다.  \n2️⃣ ISAC Research가 보유한 산화물 증착 기술은 AIXTRON의 기존 증착 장비 포트폴리오를 보완한다.  \n3️⃣ 원자층증착은 전구체의 표면 반응을 반복해 얇은 막의 두께를 제어하는 공정이다.  \n4️⃣ 장비 고객은 인수 자체보다 쓰려는 재료에서 막 균일도와 처리량을 동시에 확보할 수 있는지에 주목할 필요가 있다.\n\n---\n\n# 📢[Micron, AI PC용 64GB DDR5 CUDIMM·CSODIMM 샘플 공급](https://www.micron.com/about/press/news/micron-expands-ai-pc-memory-portfolio)\n\n- ✔️발표 기업: Micron\n- ✔️발표 일자: 26.12.01\n- ✔️발표 기술 분야: DDR5, Client Memory, AI PC\n\n- ✔️핵심 내용\n\n1️⃣ Micron이 64GB DDR5 CUDIMM과 CSODIMM 모듈의 샘플 공급을 발표했다.  \n2️⃣ 모듈에 자사 1γ 공정의 32Gb DDR5 칩을 적용해 PC 한 슬롯에 들어가는 메모리 용량을 높였다.  \n3️⃣ 현재 샘플은 최대 8,000MT/s급이며, 발표에서 언급한 9,200MT/s는 향후 목표다.  \n4️⃣ 로컬 AI 개발용 PC에서는 모듈 속도뿐 아니라 CPU 메모리 컨트롤러가 해당 용량과 속도의 조합을 지원하는지도 확인해야 한다.\n\n---\n\n# 📢[QuickLogic, FPGA 칩렛 후속 계약으로 누적 프로그램 규모 확대](https://ir.quicklogic.com/press-releases/detail/787/quicklogic-expands-fpga-chiplet-program-to-~2-65-million)\n\n- ✔️발표 기업: QuickLogic\n- ✔️발표 일자: 26.12.01\n- ✔️발표 기술 분야: FPGA Chiplets, UCIe, 22FDX\n\n- ✔️핵심 내용\n\n1️⃣ QuickLogic이 FPGA 칩렛 개발에 대한 후속 계약을 확보해 전체 프로그램 규모를 약 265만 달러로 늘렸다.  \n2️⃣ 후속 단계에는 GlobalFoundries 22FDX 공정의 칩렛 개발이 포함된다.  \n3️⃣ 첫 단계에서 제작한 12LP FPGA 테스트 칩과 새 22FDX 칩렛을 같은 패키지에 넣을 계획이다.  \n4️⃣ 칩렛 통합에서 인터페이스 표준 지원은 출발점이며 실제 시스템의 다이 간 타이밍과 테스트 방법까지 검증해야 한다.\n\n---\n\n# 📢[TriSpark 연구팀, 영상 분류용 이벤트 구동 FPGA 가속기 공개](https://arxiv.org/abs/2612.01314)\n\n- ✔️발표 기업: TriSpark 연구팀\n- ✔️발표 일자: 26.12.01\n- ✔️발표 기술 분야: Computer Vision, FPGA Accelerator, Spiking Transformer\n\n- ✔️핵심 내용\n\n1️⃣ 연구팀이 엣지 FPGA에서 동작하는 희소 삼진 스파이킹 트랜스포머 TriSpark의 사전공개 논문을 발표했다.  \n2️⃣ 이 구조는 가중치를 세 가지 값으로 표현하고, 스파이크가 발생한 부분을 중심으로 처리를 수행한다.  \n3️⃣ 논문은 영상 분류 작업을 대상으로 모델 구조와 이벤트 구동 하드웨어를 함께 설계한 사례를 제시한다.  \n4️⃣ 제품 적용을 검토할 때는 평균 희소도뿐 아니라 복잡한 프레임에서 이벤트가 몰릴 때의 지연과 처리량을 별도로 측정해야 한다.\n",
+  "html": "",
+  "description": "Optical I/O · Atomic Layer Deposition · DDR5 Modules · FPGA Chiplets",
+  "issueNumber": 162
+}

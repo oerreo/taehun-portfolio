@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-139",
+  "title": "[Semicon Insights #139] MediaTek AI ASIC, Embedded HDR",
+  "date": "2026-10-30",
+  "issueDate": "2026-10-30",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #139] MediaTek AI ASIC, Embedded HDR\n\n📅 2026.10.30 (Fri)\n\n# 💡Today Keyword\n\n- MediaTek AI ASIC\n- Embedded HDR\n- Neuromorphic AI\n- Fab Equipment\n\n---\n\n# 📢[MediaTek, 두 번째 데이터센터 AI ASIC의 2028년 1분기 양산 목표 재확인](https://www.mediatek.com/hubfs/MediaTek-Assets/Pdfs/Quarterly%20Earnings%20Release/2026/Quarterly%20Earnings%20Release-2026Q3/%E8%AF%B4%E6%98%8E%E4%BC%9A%E9%80%90%E5%AD%97%E7%A8%BF.pdf#page=1)\n\n- ✔️발표 기업: MediaTek\n- ✔️발표 일자: 26.10.30\n- ✔️발표 기술 분야: Custom AI ASIC, Chiplet, 448G SerDes\n\n- ✔️핵심 내용\n\n1️⃣ MediaTek은 3분기 실적 발표에서 두 번째 맞춤형 AI 가속기의 2028년 1분기 양산 목표를 유지했다.  \n2️⃣ 이 가속기는 멀티다이 구조이며 일부 다이는 이미 테이프아웃했고, 더 큰 다이의 테이프아웃은 남아 있다고 설명했다.  \n3️⃣ 첫 번째 가속기는 9월 소량 출하를 시작했으며, 별도로 448G SerDes와 3.5D 패키징, 광학 공동 패키징도 개발 중이다.  \n4️⃣ 멀티다이 칩은 테이프아웃 완료 시점이 서로 달라 패키지 조립과 시스템 검증 일정을 다이별로 관리해야 한다.\n\n---\n\n# 📢[Vadzo, 15m GMSL2 링크와 내장 ISP를 갖춘 4K HDR 카메라 공개](https://www.newswire.com/news/vadzo-imaging-launches-armor-821crs-onsemi-ar0821-8mp-hdr-gmsl2-camera-22879704)\n\n- ✔️발표 기업: Vadzo Imaging\n- ✔️발표 일자: 26.10.29\n- ✔️발표 기술 분야: GMSL2, Camera ISP, Embedded Vision\n\n- ✔️핵심 내용\n\n1️⃣ Armor-821CRS는 onsemi의 AR0821 센서를 탑재한 800만 화소 HDR 카메라 모듈이다.  \n2️⃣ GMSL2를 통해 최대 15m 거리에서 4K 30fps 영상을 전송하며, 모듈 내 ISP가 자동 노출과 화이트밸런스를 처리한다.  \n3️⃣ 여러 카메라를 NVIDIA Jetson Orin NX나 AGX Orin 호스트에 연결하는 구성을 지원한다.  \n4️⃣ 멀티카메라 시스템에서는 링크 거리 외에도 역직렬화기 대역폭, 카메라 동기, 호스트가 받는 픽셀 포맷을 검증해야 한다.\n\n---\n\n# 📢[BrainChip, AKD1500 이벤트 기반 추론을 Raspberry Pi 5에서 평가하는 키트 출시](https://brainchip.com/press/brainchip-launches-akd1500-raspberry-pi-5-kit-giving-developers-a-direct-path-from-prototype-to-production/)\n\n- ✔️발표 기업: BrainChip\n- ✔️발표 일자: 26.10.29\n- ✔️발표 기술 분야: Neuromorphic Processor, Edge AI, On-Chip Learning\n\n- ✔️핵심 내용\n\n1️⃣ 키트는 Raspberry Pi 5와 AKD1500 가속기를 탑재한 M.2 보드를 묶는다.  \n2️⃣ AKD1500은 의미 있는 입력 이벤트 중심으로 처리해 상시 감지 시스템을 겨냥한다.  \n3️⃣ 온칩 학습을 지원해 새 키워드나 제스처 클래스를 추가할 때 데이터를 클라우드로 전송하지 않아도 된다.  \n4️⃣ 상시 비전 프로토타입에서는 입력 이벤트 빈도에 따른 소비전력과 감지 누락률을 함께 측정해야 실제 제품 적합성을 판단할 수 있다.\n\n---\n\n# 📢[SK하이닉스, 일본 소재·장비·후공정 파트너에 메모리 로드맵 공유](https://news.skhynix.com/en/2026-partners-day-japan/)\n\n- ✔️발표 기업: SK하이닉스\n- ✔️발표 일자: 26.10.30\n- ✔️발표 기술 분야: Memory Supply Chain, Fab Materials, Packaging & Test\n\n- ✔️핵심 내용\n\n1️⃣ SK하이닉스가 29일 일본 지바에서 현지 주요 협력사 20곳 이상과 첫 일본 파트너스 데이를 열었다.  \n2️⃣ 신에쓰와 SUMCO 등 소재사, TEL·SCREEN 등 장비사, DISCO·Advantest 등 후공정·테스트 업체가 참여했다.  \n3️⃣ 경영진과 개발 조직은 중장기 사업 방향과 개발 중인 기술의 로드맵을 공유했다.  \n4️⃣ 메모리 생산 확대를 추진할 때 웨이퍼와 공정 장비뿐 아니라 후공정 검사 능력과 인증 일정도 초기에 맞춰야 한다.\n\n---\n\n# 📢[Tokyo Electron, AI 서버 수요 반영해 회계연도 매출 3.7조엔 제시](https://www.tel.com/ir/irta3a00000006g5-att/fy27q2tanshin-e.pdf)\n\n- ✔️발표 기업: Tokyo Electron\n- ✔️발표 일자: 26.10.30\n- ✔️발표 기술 분야: Wafer Fab Equipment, AI Server Supply Chain, Fab Capex\n\n- ✔️핵심 내용\n\n1️⃣ 2027회계연도 상반기 연결 매출은 1조6,675억엔으로 전년 동기보다 41.3% 증가했다.  \n2️⃣ 같은 기간 영업이익은 약 5,068억엔으로 67.2% 증가했다.  \n3️⃣ 회사는 데이터센터용 AI 서버 수요와 고객 투자 동향을 반영해 연간 매출 3조7,000억엔을 전망했다.  \n4️⃣ 장비 실적은 팹 투자 속도를 읽는 지표지만, 실제 생산능력 확대로 잡으려면 납품 이후 설치와 공정 인증 시점도 확인해야 한다.\n",
+  "html": "",
+  "description": "MediaTek AI ASIC · Embedded HDR · Neuromorphic AI · Fab Equipment",
+  "issueNumber": 139
+}

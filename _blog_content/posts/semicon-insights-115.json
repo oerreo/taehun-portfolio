@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-115",
+  "title": "[Semicon Insights #115] Singapore 300mm Foundry, Efinix RV64",
+  "date": "2026-09-28",
+  "issueDate": "2026-09-28",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #115] Singapore 300mm Foundry, Efinix RV64\n\n📅 2026.09.28 (Mon)\n\n# 💡Today Keyword\n\n- Singapore 300mm Foundry\n- Efinix RV64\n- PCIe 6.0 Compliance\n- Edge Vision ISP\n\n---\n\n# 📢[VSMC, 싱가포르 첫 300mm 팹 개소](https://www.globenewswire.com/news-release/2026/09/28/3369483/0/en/vsmc-celebrates-the-grand-opening-of-its-first-300mm-fab-in-singapore.html)\n\n- ✔️발표 기업: VSMC · Vanguard International Semiconductor · NXP\n- ✔️발표 일자: 26.09.28\n- ✔️발표 기술 분야: 파운드리, 300mm 웨이퍼, 혼합신호\n\n- ✔️핵심 내용\n\n1️⃣ Vanguard International Semiconductor와 NXP가 세운 합작사 VSMC가 싱가포르 탐피니스에 첫 300mm 팹을 열었다.  \n2️⃣ 신규 거점은 성숙 공정 기반의 아날로그 및 혼합신호 제품을 생산하기 위한 시설이다.  \n3️⃣ 개소는 생산 기반을 확보한 단계로, 고객 제품의 인증과 본격 출하는 별도로 확인해야 한다.  \n4️⃣ 자동차나 산업용 공급망에서 새 파운드리 거점을 쓰려면 공정 이원화뿐 아니라 제품별 재인증 계획도 필요하다.\n\n---\n\n# 📢[Efinix, FPGA용 Sapphire RV64 소프트 SoC 공개](https://embeddedcomputing.com/technology/processing/chips-and-socs/efinix-announces-new-sapphire-rv64-soc-bringing-64-bit-risc-v-performance-to-embedded-fpga-designs)\n\n- ✔️발표 기업: Efinix\n- ✔️발표 일자: 26.09.28\n- ✔️발표 기술 분야: RISC-V, FPGA, 임베디드 SoC\n\n- ✔️핵심 내용\n\n1️⃣ Sapphire RV64는 Efinix FPGA에 구성할 수 있는 64비트 RISC-V 프로세서 플랫폼이다.  \n2️⃣ 온칩 RAM과 명령·데이터 캐시를 구성할 수 있고 일부 구성은 L2 캐시와 프리페치도 선택할 수 있다.  \n3️⃣ 외부 메모리 컨트롤러는 DDR3, HyperRAM, LPDDR4X 선택지를 제공한다.  \n4️⃣ 데이터 크기와 지연 요구에 따라 온칩 메모리나 외부 DRAM을 선택할 수 있지만 CPU 구성에 쓰는 자원만큼 가속 로직 가용 영역이 줄어든다.\n\n---\n\n# 📢[Cadence, PCIe 6.0 IP 첫 적합성 시험 통과](https://www.design-reuse.com/news/202531184-cadence-pcie-6-0-clears-first-pass-compliance-testing/)\n\n- ✔️발표 기업: Cadence\n- ✔️발표 일자: 26.09.28\n- ✔️발표 기술 분야: PCIe 6.0, SerDes, 상호운용성\n\n- ✔️핵심 내용\n\n1️⃣ Cadence는 자사 PCIe 6.0 IP가 첫 적합성 시험을 통과했다고 발표했다.  \n2️⃣ PCIe 6.0은 레인당 64 GT/s 속도에서 PAM4 전송을 사용한다.  \n3️⃣ IP 수준의 적합성은 사양 준수를 보여 주는 단계로 실제 제품 보드의 신호 품질이나 시스템 상호운용성 검증을 대체하지 않는다.  \n4️⃣ 제품에 적용할 때는 링크 레벨 검증 결과와 별도로 보드·커넥터·리타이머가 만드는 채널 손실을 평가해야 한다.\n\n---\n\n# 📢[Vadzo, Jetson AGX Orin에서 20MP MIPI 카메라 검증](https://markets.financialcontent.com/ibtimes/article/accwirecq-2026-9-28-vadzo-imaging-validates-bolt-2020crs-onsemi-hyperlux-lp-ar2020-20mp-color-mipi-camera-with-nvidia-jetson-agx-orin-platform)\n\n- ✔️발표 기업: Vadzo Imaging\n- ✔️발표 일자: 26.09.28\n- ✔️발표 기술 분야: CMOS 이미지 센서, MIPI CSI-2, ISP 튜닝\n\n- ✔️핵심 내용\n\n1️⃣ Bolt-2020CRS는 onsemi HyperLux LP AR2020 기반의 20MP 컬러 롤링셔터 카메라다.  \n2️⃣ Vadzo는 NVIDIA Jetson AGX Orin에서 모듈의 직접 연결과 영상 처리 경로를 검증했다고 발표했다.  \n3️⃣ 장치 트리 오버레이, Linux 드라이버와 ISP 튜닝 파일도 통합 지원에 포함된다.  \n4️⃣ 고해상도 멀티카메라 제품에서는 센서 해상도만이 아니라 CSI 레인 대역폭과 ISP의 동시 스트림 처리량도 확인해야 한다.\n\n---\n\n# 📢[미국 정부, Navitas에 차세대 10kV SiC 개발 과제 부여](https://www.globenewswire.com/news-release/2026/09/28/3370264/0/en/U-S-Government-Selects-Navitas-to-Develop-Next-Generation-10-kV-SiC-Power-Semiconductors.html)\n\n- ✔️발표 기업: Navitas Semiconductor\n- ✔️발표 일자: 26.09.28\n- ✔️발표 기술 분야: SiC MOSFET, 고전압 전력 변환, 소자 개발\n\n- ✔️핵심 내용\n\n1️⃣ Navitas가 미국 정부 과제로 10kV급 SiC 전력 반도체를 개발한다고 발표했다.  \n2️⃣ 회사 발표는 기존 6.5kV급 SiC MOSFET 개발·공급 경험을 후속 개발의 기반으로 제시했다.  \n3️⃣ 10kV는 개발 대상의 정격 범주이며 새 제품의 양산 개시나 실장 성능이 확인됐다는 의미는 아니다.  \n4️⃣ 고전압 전력 시스템에 실제 적용하려면 스위칭 손실뿐 아니라 패키지 절연과 과도 서지 내성도 함께 검증해야 한다.\n",
+  "html": "",
+  "description": "Singapore 300mm Foundry · Efinix RV64 · PCIe 6.0 Compliance · Edge Vision ISP",
+  "issueNumber": 115
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-125",
+  "title": "[Semicon Insights #125] 8-Inch GaN, USFP Optics",
+  "date": "2026-10-12",
+  "issueDate": "2026-10-12",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #125] 8-Inch GaN, USFP Optics\n\n📅 2026.10.12 (Mon)\n\n# 💡Today Keyword\n\n- 8-Inch GaN\n- USFP Optics\n- HBM Test Integration\n- Autofocus Vision\n\n---\n\n# 📢[Polar·imec, 미국에서 8인치 GaN-on-Si 생산 협력](https://staging.imec-int.com/en/press/polar-collaborates-ic-link-imec-manufacture-8-inch-gan-technology)\n\n- ✔️발표 기업: Polar Semiconductor·imec\n- ✔️발표 일자: 26.10.12\n- ✔️발표 기술 분야: GaN-on-Si, 200mm 웨이퍼, 전력반도체\n\n- ✔️핵심 내용\n\n1️⃣ Polar가 미국 미네소타주 블루밍턴 공장에서 8인치 웨이퍼 기반 노멀리오프 GaN 소자를 생산할 계획이다.  \n2️⃣ imec의 GaN-on-Si 공정과 소자, 에피택시 기술을 라이선스로 이전하는 방식이다.  \n3️⃣ 초기 협력 범위는 40~650V이며 IC-Link가 고객사 초기 설계와 시제품 접근을 지원한다.  \n4️⃣ 설계 지원과 양산 거점이 함께 제공되면 새 전력소자의 평가를 시작한 뒤 생산처를 전환하는 부담을 줄일 수 있다.\n\n---\n\n# 📢[NVIDIA·Cisco, 400Gb/s 전기 레인용 USFP 광모듈 폼팩터 제안](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-and-Cisco-Introduce-New-Pluggable-Optics-Form-Factor-to-Scale-AI-Factories/default.aspx)\n\n- ✔️발표 기업: NVIDIA·Cisco\n- ✔️발표 일자: 26.10.12\n- ✔️발표 기술 분야: 플러거블 광모듈, Ethernet, 400G 전기 레인\n\n- ✔️핵심 내용\n\n1️⃣ NVIDIA와 Cisco가 AI 클러스터를 위한 USFP 광모듈 폼팩터 계획을 발표했다.  \n2️⃣ 초기 모듈은 OSFP 크기에 전기 신호 레인 16개를 넣고 레인당 400Gb/s를 지원하는 설계다.  \n3️⃣ 발표상 양방향 용량 합산 목표가 12.8Tb/s이며, 양사는 TE Connectivity·Amphenol과 커넥터 등 생태계를 만들고 있다.  \n4️⃣ 높은 포트 밀도와 현장 교체 편의성을 함께 노린 규격이지만, 실제 채택은 커넥터 신호 무결성과 스위치의 냉각 한도에 달려 있다.\n\n---\n\n# 📢[FormFactor·Teradyne, HBM·실리콘 포토닉스 테스트 공동개발](https://rss.globenewswire.com/news-release/2026/10/12/3379221/0/en/formfactor-and-teradyne-announce-strategic-collaboration-to-accelerate-next-generation-semiconductor-testing.html)\n\n- ✔️발표 기업: FormFactor·Teradyne\n- ✔️발표 일자: 26.10.12\n- ✔️발표 기술 분야: 웨이퍼 테스트, ATE, HBM\n\n- ✔️핵심 내용\n\n1️⃣ FormFactor와 Teradyne가 차세대 반도체 검사 기술을 함께 개발하는 협력을 발표했다.  \n2️⃣ FormFactor의 프로브, 인터페이스, 소자 특성화 기술을 Teradyne의 자동 검사 장비와 결합한다.  \n3️⃣ 대상은 고성능 컴퓨팅용 칩, HBM, 첨단 패키지, 실리콘 포토닉스다.  \n4️⃣ 패키지 조립 전에 불량 다이를 찾는 능력을 높이려면 테스트 프로그램과 프로브 접촉·측정 조건을 독립적으로 최적화하기보다 함께 검증해야 한다.\n\n---\n\n# 📢[Lattice, 양자내성 암호를 지원하는 Sentry 5.0 발표](https://ir.latticesemi.com/node/27326/pdf)\n\n- ✔️발표 기업: Lattice Semiconductor\n- ✔️발표 일자: 26.10.12\n- ✔️발표 기술 분야: FPGA, 플랫폼 펌웨어, 양자내성 암호\n\n- ✔️핵심 내용\n\n1️⃣ Lattice는 FPGA 기반 펌웨어 복원력과 장치 검증을 제공하는 Sentry 5.0을 발표했다.  \n2️⃣ 스택은 BIOS·BMC 등 보드 펌웨어의 보호, 변경 감지와 복구를 다룬다.  \n3️⃣ ML-DSA와 ML-KEM 같은 양자내성 알고리즘뿐 아니라 SPDM 기반 장치 검증도 지원한다.  \n4️⃣ 서버 부팅 체인을 설계할 때는 검증 블록의 로직 자원, 복구 이미지 저장 공간, 키 교체 절차를 시스템 수준에서 함께 잡아야 한다.\n\n---\n\n# 📢[The Imaging Source, Aptiris 산업용 자동초점 카메라 양산](https://www.theimagingsource.com/en-us/resource/news/2026/10/12/)\n\n- ✔️발표 기업: The Imaging Source\n- ✔️발표 일자: 26.10.12\n- ✔️발표 기술 분야: 머신비전, 적층형 CMOS, 자동초점\n\n- ✔️핵심 내용\n\n1️⃣ Aptiris 산업용 카메라가 시리즈 생산에 들어갔다.  \n2️⃣ 1/1.8형 이면조사 적층 CMOS 센서는 3840×2160 해상도에서 촬영한다.  \n3️⃣ 전동 M12 렌즈 마운트를 사용하며 소프트웨어가 한 번의 명령으로 초점을 맞추는 방식을 지원한다.  \n4️⃣ 검사 대상까지의 거리가 바뀌는 라인에서 고정초점보다 유연하지만, 초점 재설정에 걸리는 시간은 검사 주기와 함께 검증해야 한다.\n",
+  "html": "",
+  "description": "8-Inch GaN · USFP Optics · HBM Test Integration · Autofocus Vision",
+  "issueNumber": 125
+}

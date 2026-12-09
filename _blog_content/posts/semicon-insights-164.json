@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-164",
+  "title": "[Semicon Insights #164] TSMC Arizona, EMIB-T",
+  "date": "2026-12-04",
+  "issueDate": "2026-12-04",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #164] TSMC Arizona, EMIB-T\n\n📅 2026.12.04 (Fri)\n\n# 💡Today Keyword\n\n- TSMC Arizona\n- EMIB-T\n- 500 nm RDL\n- 4K Low-Light Imaging\n\n---\n\n# 📢[TSMC, 애리조나 다섯 번째 팹과 남부 캠퍼스 건설 이정표 공개](https://pr.tsmc.com/english/news/3358)\n\n- ✔️발표 기업: TSMC\n- ✔️발표 일자: 26.12.04\n- ✔️발표 기술 분야: Foundry Capacity, Arizona Fabs, Advanced Packaging\n\n- ✔️핵심 내용\n\n1️⃣ TSMC가 미국 애리조나의 다섯 번째 팹과 남부 캠퍼스 관련 건설 이정표를 발표했다.  \n2️⃣ 애리조나 프로젝트는 미국 내 웨이퍼 생산과 후공정 기반을 단계적으로 확대하는 계획이다.  \n3️⃣ 이번 발표는 건설 진척에 관한 것으로, 다섯 번째 팹의 양산 개시를 뜻하지 않는다.  \n4️⃣ 미국 생산을 계획하는 팹리스는 팹 건설 완료와 별개로 공정 인증, 패키징 경로, 초기 웨이퍼 공급 시점을 확인해야 한다.\n\n---\n\n# 📢[Intel, HBM 통합용 9레티클 EMIB-T 초대형 패키지 생산 착수](https://www.mt.co.kr/en/tech/2026/12/04/2026120413044230357)\n\n- ✔️발표 기업: Intel\n- ✔️발표 일자: 26.12.04\n- ✔️발표 기술 분야: EMIB-T, HBM Integration, 2.5D Packaging\n\n- ✔️핵심 내용\n\n1️⃣ Intel이 한국에서 열린 간담회에서 9레티클급 EMIB-T 패키지의 초기 생산 진척을 공개했다.  \n2️⃣ EMIB-T는 패키지 기판 안의 실리콘 브리지를 이용해 로직 다이와 HBM을 짧은 배선으로 연결한다.  \n3️⃣ Intel은 삼성전자, SK hynix, Micron의 HBM에 대한 검증도 언급했지만 구체적인 고객은 공개하지 않았다.  \n4️⃣ 이 정도 크기의 패키지는 HBM 개수와 대역폭뿐 아니라 기판 휨, 전력 공급, 냉각까지 패키지 단위로 검증해야 한다.\n\n---\n\n# 📢[Taiyo Holdings·imec, 300mm 웨이퍼에서 500nm 재배선층 구현](https://www.prnewswire.com/news-releases/using-next-generation-semiconductor-packaging-material-fpim-series-taiyo-holdings-successfully-forms-rdls-with-500-nm-cd-on-12-inch-wafer-for-first-time-302957707.html)\n\n- ✔️발표 기업: Taiyo Holdings, imec\n- ✔️발표 일자: 26.12.04\n- ✔️발표 기술 분야: RDL, Photosensitive Dielectrics, Wafer-Level Packaging\n\n- ✔️핵심 내용\n\n1️⃣ Taiyo Holdings와 imec가 12인치 웨이퍼 위에 임계치수 500nm의 재배선층을 형성했다고 발표했다.  \n2️⃣ 감광성 절연재 FPIM과 듀얼 다마신 공정을 활용해 패키지 배선의 미세화 가능성을 검증했다.  \n3️⃣ 이번 결과는 연구 공정에서의 구현을 뜻하며 고양산 수율이나 제품 신뢰성 수치까지 입증한 것은 아니다.  \n4️⃣ 실제 칩렛 배선에 쓰려면 웨이퍼 전역의 선폭 분포와 금속 충전 결함, 전기적 신뢰성을 평가해야 한다.\n\n---\n\n# 📢[VTT, 200·300mm 반도체와 양자칩 파일럿 허브 추진](https://www.prnewswire.com/news-releases/new-chip-and-quantum-technology-hub-to-sharpen-finlands-global-edge-and-boost-growth-opportunities---vtts-historys-biggest-project-starting-302957907.html)\n\n- ✔️발표 기업: VTT\n- ✔️발표 일자: 26.12.04\n- ✔️발표 기술 분야: Pilot Lines, 200/300mm Wafers, Quantum Hardware\n\n- ✔️핵심 내용\n\n1️⃣ 핀란드 VTT가 반도체와 양자 기술을 위한 Kvanttinova 연구·파일럿 허브 사업을 발표했다.  \n2️⃣ 시설은 200mm와 300mm 웨이퍼 공정을 지원하는 공동 실증 기반으로 계획됐다.  \n3️⃣ 연구용 소자 제작과 기업의 공정 검증을 한곳에서 연결하는 것이 사업의 목적이다.  \n4️⃣ 기업 입장에서는 자체 양산 라인을 투자하기 전에 웨이퍼 단위 공정의 재현성과 기존 장비 호환성을 확인할 수 있는 경로가 된다.\n\n---\n\n# 📢[Vadzo Imaging, STARVIS 2 기반 4K GigE 저조도 카메라 통합 사양 공개](https://www.newswire.com/newsroom/en/electronics-and-engineering/vadzo-imaging-positions-innova-imx678-4k-gige-camera-with-starvis-2-sensitivi-1548773)\n\n- ✔️발표 기업: Vadzo Imaging, Sony\n- ✔️발표 일자: 26.12.04\n- ✔️발표 기술 분야: 4K Imaging, STARVIS 2, GigE Vision\n\n- ✔️핵심 내용\n\n1️⃣ Vadzo Imaging이 Sony IMX678 센서를 탑재한 Innova 4K GigE 카메라의 저조도 통합 사양을 공개했다.  \n2️⃣ 센서는 STARVIS 2 후면조사 기술을 적용하며 이전에 나온 소자를 산업용 모듈에 통합한 사례다.  \n3️⃣ GigE 인터페이스를 활용해 영상 획득 장치와 호스트를 이더넷으로 연결할 수 있다.  \n4️⃣ 저조도 모니터링 장비에서는 감도와 함께 움직임 번짐을 줄일 수 있는 노출 시간, 네트워크 사용량, 실제 출력 모드를 비교해야 한다.\n",
+  "html": "",
+  "description": "TSMC Arizona · EMIB-T · 500 nm RDL · 4K Low-Light Imaging",
+  "issueNumber": 164
+}

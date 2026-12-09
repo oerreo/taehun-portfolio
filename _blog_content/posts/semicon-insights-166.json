@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-166",
+  "title": "[Semicon Insights #166] RISC-V HPC, 4K Vision SoC",
+  "date": "2026-12-08",
+  "issueDate": "2026-12-08",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #166] RISC-V HPC, 4K Vision SoC\n\n📅 2026.12.08 (Tue)\n\n# 💡Today Keyword\n\n- RISC-V HPC\n- 4K Vision SoC\n- Rapidus CORE\n- Precision Motion\n\n---\n\n# 📢[InspireSemi, 1,536코어 RISC-V Thunderbird 칩의 TSMC 생산 진행 공개](https://inspiresemi.com/33598-2/)\n\n- ✔️발표 기업: Inspire Semiconductor, TSMC\n- ✔️발표 일자: 26.12.08\n- ✔️발표 기술 분야: RISC-V, FP64 HPC, Datacenter Accelerators\n\n- ✔️핵심 내용\n\n1️⃣ Inspire Semiconductor가 Thunderbird 가속기 칩의 웨이퍼 제조가 TSMC에서 진행 중이라고 밝혔다.  \n2️⃣ 한 칩에 1,536개 RISC-V CPU 코어를 배치했으며, 각 코어는 FP64 연산을 지원한다.  \n3️⃣ 완성된 PCIe 카드의 고객 출하는 회사 발표상 2027년 초가 목표다.  \n4️⃣ 시뮬레이션이나 과학연산에 적용하려면 발표 연산량과 별개로 메모리 접근 병목, 병렬화 효율, 카드 전력 한계를 측정해야 한다.\n\n---\n\n# 📢[HiSilicon Hi3403V100, 4K ISP와 60fps H.264·H.265 코덱 통합](https://www.cnx-software.com/2026/12/08/hisilicon-hi3403v100-4k-ai-vision-soc-offers-cortex-a55-cores-10-4-tops-of-ai-performance-motor-control-block/)\n\n- ✔️발표 기업: HiSilicon\n- ✔️발표 일자: 26.12.08\n- ✔️발표 기술 분야: 4K ISP, H.264/H.265, Vision NPU\n\n- ✔️핵심 내용\n\n1️⃣ HiSilicon Hi3403V100의 공개 사양에는 쿼드코어 Cortex-A55와 최대 10.4TOPS급 AI 연산부가 포함된다.  \n2️⃣ 4K ISP는 디지털 영상 안정화와 롤링셔터 보정을 지원하며, 그래픽 엔진은 여러 카메라 영상의 크기 조정과 합성을 맡는다.  \n3️⃣ 하드웨어 비디오 코덱은 H.264와 H.265의 최대 4K 60fps 인코딩·디코딩을 지원한다.  \n4️⃣ 여러 입력을 받는 엣지 비전 시스템에서는 ISP와 NPU, 코덱을 동시에 켰을 때 메모리 대역폭이 각 블록에 충분한지 검증해야 한다.\n\n---\n\n# 📢[Rapidus, 2nm 생태계에 IP·EDA·클라우드·칩렛 파트너 추가](https://www.rapidus.inc/en/news_topics/news-info/20261208-1/)\n\n- ✔️발표 기업: Rapidus, MIPS 등\n- ✔️발표 일자: 26.12.08\n- ✔️발표 기술 분야: 2nm Foundry, Design Ecosystem, Chiplet Integration\n\n- ✔️핵심 내용\n\n1️⃣ Rapidus가 첨단 반도체 설계·생산을 지원하는 CORE 생태계를 5개 분야, 총 37개 협력사로 확대했다.  \n2️⃣ 기존 설계 솔루션에 IP, EDA, 클라우드, 칩렛 솔루션 분야가 새로 추가됐다.  \n3️⃣ MIPS는 IP 협력사로 합류했으며, 프로그램은 설계부터 생산까지 필요한 외부 기술을 연결하는 데 초점을 둔다.  \n4️⃣ 팹리스는 협력사 수보다 실제 PDK 버전에서 목표 IP와 검증 도구를 함께 쓸 수 있는 시점에 주목해야 한다.\n\n---\n\n# 📢[Mitsubishi Electric, 반도체 장비용 나노미터급 비접촉 구동기 개발](https://www.mitsubishielectric.com/en/pr/2026/1208_rd/)\n\n- ✔️발표 기업: Mitsubishi Electric\n- ✔️발표 일자: 26.12.08\n- ✔️발표 기술 분야: Magnetic Levitation, Precision Positioning, Semiconductor Equipment\n\n- ✔️핵심 내용\n\n1️⃣ Mitsubishi Electric이 반도체 장비용 자기부상 방식의 6자유도 구동기를 개발했다.  \n2️⃣ 내부 검증에서 X축 ±1nm, Y축 ±2nm 수준의 위치 안정성을 제시했다.  \n3️⃣ 기계적 접촉을 줄이는 설계의 목적은 마찰과 진동이 초정밀 위치 제어에 미치는 영향을 낮추는 것이다.  \n4️⃣ 노광이나 검사 장비 개발에서는 정지 상태 수치뿐 아니라 반복 이동 시 안정화 시간과 온도 변화에 따른 위치 오차도 측정해야 한다.\n\n---\n\n# 📢[Silicom, 양자내성암호 전환용 재구성형 FPGA 가속 카드 공급](https://www.silicom-usa.com/news/silicom-highlights-immediate-availability-of-its-crypto-agile-hardware-accelerator-for-post-quantum-migration/)\n\n- ✔️발표 기업: Silicom\n- ✔️발표 일자: 26.12.08\n- ✔️발표 기술 분야: FPGA Acceleration, Post-Quantum Cryptography, Network Hardware\n\n- ✔️핵심 내용\n\n1️⃣ Silicom이 양자내성암호 전환을 지원하는 SACA 하드웨어 가속 카드의 즉시 공급을 발표했다.  \n2️⃣ 카드의 FPGA는 암호 연산을 호스트에서 분리하며, 장비를 교체하지 않고 지원 알고리즘을 바꿀 수 있는 구조다.  \n3️⃣ 표준과 시스템 요구가 바뀌는 과도기에 여러 알고리즘을 같은 하드웨어에서 지원하는 것이 제품의 목적이다.  \n4️⃣ 네트워크 장비에 도입할 때는 카드 단독 연산량보다 실제 연결 건수에서의 처리 지연과 펌웨어 업데이트 검증이 중요하다.\n",
+  "html": "",
+  "description": "RISC-V HPC · 4K Vision SoC · Rapidus CORE · Precision Motion",
+  "issueNumber": 166
+}

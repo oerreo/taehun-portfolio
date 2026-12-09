@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-150",
+  "title": "[Semicon Insights #150] AMD Lux HPC, CXL Photonic Memory",
+  "date": "2026-11-16",
+  "issueDate": "2026-11-16",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #150] AMD Lux HPC, CXL Photonic Memory\n\n📅 2026.11.16 (Mon)\n\n# 💡Today Keyword\n\n- AMD Lux HPC\n- CXL Photonic Memory\n- Laparoscopic 4K ISP\n- Space-grade FPGA\n\n---\n\n# 📢[AMD, EPYC·MI355X 기반 Lux 슈퍼컴퓨터 연구 이용 개시](https://newsroom.amd.com/news/sc26-amd-expands-frontier-scientific-computing/)\n\n- ✔️발표 기업: AMD · Oak Ridge National Laboratory · HPE\n- ✔️발표 일자: 26.11.16\n- ✔️발표 기술 분야: HPC, AI Accelerator, Scale-Out Network\n\n- ✔️핵심 내용\n\n1️⃣ AMD가 미국 오크리지 국립연구소에서 과학 연구자들에게 Lux 슈퍼컴퓨터를 개방했다고 밝혔다.  \n2️⃣ HPE가 구축한 시스템에 AMD EPYC CPU, Instinct MI355X GPU, Pensando 네트워크와 ROCm을 결합했다.  \n3️⃣ Lux는 공개 시점 TOP500에서 HPL 실측 220.79페타플롭스로 14위에 올랐다.  \n4️⃣ HPL은 연산 성능의 기준점이지만 AI와 시뮬레이션을 함께 실행할 때는 GPU 메모리 사용률과 노드 간 데이터 전송 지연도 따로 측정해야 한다.\n\n---\n\n# 📢[Marvell·Penguin Solutions, CXL DDR4 확장과 랙 간 광 메모리 풀링 추진](https://www.marvell.com/company/newsroom/marvell-penguin-solutions-data-center-ai-memory-inference.html)\n\n- ✔️발표 기업: Marvell·Penguin Solutions\n- ✔️발표 일자: 26.11.16\n- ✔️발표 기술 분야: CXL, Photonic Interconnect, Memory Pooling\n\n- ✔️핵심 내용\n\n1️⃣ 두 회사는 서버에 직접 연결하는 메모리 확장과 랙 여러 대가 공유하는 광 메모리 풀을 별도 단계로 개발한다.  \n2️⃣ 직접 확장 카드에는 Marvell Structera X 컨트롤러를 넣어 기존 DDR4를 PCIe 5.0과 CXL 2.0으로 연결할 계획이다.  \n3️⃣ 랙 단위로는 Marvell의 광 인터커넥트 기반 메모리 모듈과 NIC를 Penguin 시스템에 통합한다.  \n4️⃣ 추론 서비스는 KV 캐시 가운데 지연에 민감한 부분을 로컬에 두고 용량이 큰 부분만 확장 계층에 배치하는 등 지연과 비용을 함께 따져야 한다.\n\n---\n\n# 📢[OMNIVISION·HTIC, 의료용 센서 기반 4K 복강경 영상 플랫폼 공개](https://www.ovt.com/press-releases/omnivision-and-healthcare-technology-innovation-centre-jointly-introduce-laparoscopic-4k-imaging-processing-platform/)\n\n- ✔️발표 기업: OMNIVISION·HTIC\n- ✔️발표 일자: 26.11.16\n- ✔️발표 기술 분야: CMOS Image Sensor, ISP, Medical Imaging\n\n- ✔️핵심 내용\n\n1️⃣ 복강경 카메라용 처리 플랫폼은 OMNIVISION의 의료용 MIPI 이미지 센서를 바로 입력으로 받을 수 있다.  \n2️⃣ HTIC는 ISP 튜닝과 시스템 통합을 맡아 센서와 영상 제어 장치를 연결한다.  \n3️⃣ 개발팀은 4K 60fps에서 카메라부터 화면까지의 지연을 100ms 미만으로 제시했다.  \n4️⃣ 내시경 제조사는 센서를 바꿀 때 해상도 외에도 광원과 ISP 설정, 실제 디스플레이까지 포함한 지연을 다시 검증해야 한다.\n\n---\n\n# 📢[Lattice Nexus FPGA, TESAT 광통신 단말에서 궤도 작동 1년 돌파](https://www.latticesemi.com/About/Newsroom/PressReleases/2026/Lattice-Extends-Space-Heritage-with-On-Orbit-Milestone-in-TESAT-Optical-Communication-Terminals)\n\n- ✔️발표 기업: Lattice Semiconductor·TESAT\n- ✔️발표 일자: 26.11.16\n- ✔️발표 기술 분야: FPGA, Radiation Resilience, Optical Communications\n\n- ✔️핵심 내용\n\n1️⃣ Lattice는 Nexus 계열 저전력 FPGA가 TESAT 광통신 단말에 실려 1년 넘게 작동했다고 밝혔다.  \n2️⃣ TESAT 단말은 레이저로 데이터를 전달하며 해당 발표는 지상 시험이 아닌 궤도 사용 이력을 근거로 한다.  \n3️⃣ Lattice는 Certus-NX·CertusPro-NX·CrossLink-NX의 우주용 제품군과 방사선 특성 자료를 제공한다.  \n4️⃣ 같은 FPGA 계열이더라도 실제 적용에서는 임무 궤도와 요구 수명에 맞춰 방사선 내성과 오류 대응을 별도로 검증해야 한다.\n\n---\n\n# 📢[ADEKA·Entegris, 일본에서 3D 반도체용 첨단 소재 생산 협력](https://www.adeka.co.jp/en/news/en/pdf/261116_e.pdf#page=1)\n\n- ✔️발표 기업: ADEKA·Entegris\n- ✔️발표 일자: 26.11.16\n- ✔️발표 기술 분야: Semiconductor Materials, 3D Integration, Supply Chain\n\n- ✔️핵심 내용\n\n1️⃣ 두 회사는 3차원 반도체 구조에 필요한 첨단 소재를 일본에서 제조하기로 했다.  \n2️⃣ 생산 시설은 이바라키현 ADEKA 가시마 공장에 건설 중이며 예정 면적은 5,996㎡다.  \n3️⃣ 준공 목표는 2027년 6월, 상업 생산 시작 목표는 같은 해 10월이다.  \n4️⃣ 공정 소재를 다변화하려는 팹은 공급 계약뿐 아니라 현지 생산품의 불순물·로트 편차·기존 레시피 호환성을 확인해야 한다.\n",
+  "html": "",
+  "description": "AMD Lux HPC · CXL Photonic Memory · Laparoscopic 4K ISP · Space-grade FPGA",
+  "issueNumber": 150
+}
