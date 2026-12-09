@@ -66,7 +66,7 @@ function rewrite(value,kind,base) {
 }
 const count=(n)=>new Intl.NumberFormat('ko-KR').format(n);
 const css=base=>base+'assets/blog.css';
-const logo=`<svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg>`;
+const logo=`<svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M10 20v-6h4v6"/></svg>`;
 const switcher=`<button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button>`;
 function shell({base='',title,description='',content,math=false}) {
   const home=base||'./';
@@ -78,7 +78,7 @@ function shell({base='',title,description='',content,math=false}) {
 <script src="${base}assets/ui.js" defer></script></head>
 <body><a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="site-header"><div class="site-bar">
-<a class="wordmark" href="${home}">${logo}<span>oerreo.log</span></a><div class="site-actions"><a href="${base}../">포트폴리오</a>${switcher}</div></div></header>
+<a class="wordmark" href="${home}">${logo}<span>oerreo's blog</span></a><div class="site-actions"><a href="${base}../">포트폴리오</a>${switcher}</div></div></header>
 ${content}
 <footer class="site-footer"><a href="${home}">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>\n`;
 }
