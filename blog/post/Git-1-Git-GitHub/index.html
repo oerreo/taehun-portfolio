@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[Git #1] Git? GitHub? | oerreo.log</title><meta name="description" content="💡Concepts **Fork** GitHub에서 다른 사람의 저장소를 내 GitHub 계정으로 복사하는 것 **Clone** 원격 저장소(GitHub의 저장소, 서버)를 로컬 컴퓨터로 다운로드하는 것 보통 **origin**이 서버임 GitHub에 있는 레포를 내 로컬 컴퓨터로 가져오고 거기서 작업 가능 물론 최신 현황이 계속 반영되는">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[Git #1] Git? GitHub?</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2026-05-01T15:33:58.401Z">2026년 5월 2일</time></div>
+<ul class="tags" aria-label="태그"><li><a href="../../?tag=git">git</a></li><li><a href="../../?tag=github">github</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=Git">Git</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a aria-current="page" href="../../post/Git-1-Git-GitHub/">[Git #1] Git? GitHub?</a></li><li><a href="../../post/Git-2-Git-Workflow/">[Git #2] Git Workflow</a></li><li><a href="../../post/Git-3-Git-Flow-vs-GitHub-Flow/">[Git #3] Git Flow vs GitHub Flow</a></li></ol></details>
+<span class="series-pages">1/3  <a href="../../post/Git-2-Git-Workflow/" aria-label="시리즈 다음 글">›</a></span></div></section>
+
+<aside class="toc"><details><summary>목차</summary><ul><li data-level="1"><a href="#%F0%9F%92%A1concepts">💡Concepts</a></li><li data-level="3"><a href="#%EC%A3%BC%EC%9D%98%EC%82%AC%ED%95%AD-fetch--mergepull%ED%95%A0-%EB%95%8C-%EC%A3%BC%EC%9D%98%EC%82%AC%ED%95%AD">주의사항: Fetch / Merge(Pull)할 때 주의사항</a></li><li data-level="1"><a href="#%E2%9A%99%EF%B8%8Fsetting">⚙️Setting</a></li><li data-level="2"><a href="#0-%EC%B6%94%EA%B0%80-%EC%84%A4%EC%A0%95%EB%93%A4">0. 추가 설정들</a></li><li data-level="2"><a href="#1-%EA%B8%B0%EB%B3%B8-%EC%97%90%EB%94%94%ED%84%B0-%EC%84%A4%EC%A0%95">1. 기본 에디터 설정</a></li><li data-level="2"><a href="#2-%EC%9C%A0%EC%A0%80-%EC%A0%95%EB%B3%B4-%EC%84%A4%EC%A0%95">2. 유저 정보 설정</a></li><li data-level="2"><a href="#3-github-%EC%9D%B8%EC%A6%9D">3. GitHub 인증</a></li><li data-level="3"><a href="#1-github-cli">1) GitHub CLI</a></li><li data-level="3"><a href="#2-token">2) Token</a></li><li data-level="3"><a href="#3-ssh">3) SSH</a></li><li data-level="2"><a href="#4-git-init">4. Git init</a></li><li data-level="1"><a href="#%F0%9F%92%A1%EC%8B%A4%EB%AC%B4-%EC%84%B8%ED%8C%85-%EC%98%88%EC%8B%9C">💡실무 세팅 예시</a></li></ul></details></aside>
+<div class="prose"><h2 id="💡concepts">💡Concepts</h2>
+<ul>
+<li><strong>Fork</strong>
+<ul>
+<li>GitHub에서 다른 사람의 저장소를 내 GitHub 계정으로 복사하는 것</li>
+</ul>
+</li>
+<li><strong>Clone</strong>
+<ul>
+<li>원격 저장소(GitHub의 저장소, 서버)를 로컬 컴퓨터로 다운로드하는 것
+<ul>
+<li>보통 <strong>origin</strong>이 서버임</li>
+</ul>
+</li>
+<li>GitHub에 있는 레포를 내 로컬 컴퓨터로 가져오고 거기서 작업 가능</li>
+<li>물론 최신 현황이 계속 반영되는 건 아님. 클론 시점에 상태를 가져오는 것
+<ul>
+<li>그래서, 업데이트 하려면 계속 동기화(Pull)를 해줘야됨.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">나중에</span><span style="color:#ECC48D"> 세팅하면서</span><span style="color:#ECC48D"> 다루겠음.</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>
+<p><strong>branch</strong></p>
+<ul>
+<li>한 프로젝트에서 여러 작업 흐름? 만드는 거. 가지치기</li>
+<li>브랜치 만들면 메인 브랜치(메인 코드? 디렉토리?)랑 똑같은 거 생김</li>
+<li>이때, '특정 부분만 변경/작업'하면 그 부분만 메인 브랜치에 반영할 수 있음.
+<ul>
+<li>커밋, 푸시로</li>
+</ul>
+</li>
+<li>브랜치에서 실수하면 걍 지워버리면 돼서 안전함.</li>
+<li>브랜치명을 브랜치-타입/기능 이런 식으로 함.
+<ul>
+<li>feature/login</li>
+</ul>
+</li>
+<li>브랜치 타입은 FLOW 따라 다름.
+<ul>
+<li>feature, hot-fix 이런 거</li>
+</ul>
+</li>
+<li>main에 작업 브랜치 합쳐지면 브랜치 지워주기
+<ul>
+<li>서버에서 지울 거면 web PR페이지에서 지우면 됨.</li>
+<li>서버 지우고 → 로컬 지우기</li>
+</ul>
+</li>
+<li><code>git fetch --prune</code>: 서버에 없는 브랜치 정보를 내 컴퓨터에서도 삭제
+<ul>
+<li>서버랑 브랜치 정보 동기화해주기</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Checkout</strong></p>
+<ul>
+<li>다른 브랜치로 이동하기</li>
+</ul>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># 방법 1: 만들고(branch) + 이동하기(checkout)</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> branch</span><span style="color:#ECC48D"> 브랜치-타입/기능</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> checkout</span><span style="color:#ECC48D"> 브랜치-타입/기능</span><span style="color:#637777;font-style:italic"> # 브랜치명을 feature/login 이런 식으로</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 방법 2: 위 두 과정을 한 번에 하기 (실무에서 가장 많이 씀)</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> checkout</span><span style="color:#82AAFF"> -b</span><span style="color:#ECC48D"> 브랜치-타입/기능</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 삭제: 다른 브랜치(main 등)로 이동한 뒤 삭제</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> checkout</span><span style="color:#ECC48D"> main</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> branch</span><span style="color:#82AAFF"> -d</span><span style="color:#ECC48D"> 브랜치명</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># -d는 merge 안 된 거 있음 멈춤. -D는 강제</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li><strong>Commit</strong>
+<ul>
+<li>세이브 포인트</li>
+<li>변경 사항을 확정해서 로컬에 기록을 남기는 것</li>
+<li>내가 뭘 변경했는지 내용을 남길 수 있고, 여기로 돌아갈 수도 있음</li>
+</ul>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> add</span><span style="color:#ECC48D"> .</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> commit</span><span style="color:#82AAFF"> -m</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">feat: 기능 추가/수정</span><span style="color:#D9F5DD">"</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li><strong>Push</strong>
+<ul>
+<li>커밋한 내용을 원격 저장소(깃헙 서버)로 보내는 것</li>
+<li>보통 커밋을 틈틈이 남기면서 작업하다가 한 번에 푸시함.
+<ul>
+<li>어느정도 기능적 단위??</li>
+<li>보통 내 branch에서 작업함.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># 처음 한 번만 하면 되는 명령어</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> push</span><span style="color:#82AAFF"> -u</span><span style="color:#ECC48D"> origin</span><span style="color:#ECC48D"> 브랜치-타입/기능</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># -u는 서버에 같은 작업브랜치랑 매칭 시키는 거</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 그래서 그 다음부터는 그냥 push만 해도 됨</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> push</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li><strong>PR(Pull Request)</strong>
+<ul>
+<li>내가 Push한 거 프로젝트에 합쳐줘~</li>
+<li>CLI나 GUI로 PR(풀리퀘) 보냄</li>
+<li>그럼 코드 리뷰 해서 반영할지 안 할지 검토/피드백</li>
+</ul>
+</li>
+<li><strong>Merge</strong>
+<ul>
+<li>걍 PR 와서 검토 끝난 거 메인 프로젝트에 합치는 것</li>
+</ul>
+</li>
+<li><strong>Pull</strong>
+<ul>
+<li>원격(서버)에 있는 최신 변경 사항을 로컬로 가져와서 합치는 것</li>
+<li>팀원이 업데이트 한 거, 내 거에 동기화하는 거임.</li>
+<li>작업 시작 전에는 항상 Pull 해줘야됨.</li>
+<li>위험하지만, 편리함.</li>
+</ul>
+</li>
+<li><strong>Fetch &amp; Merge</strong>
+<ul>
+<li>Pull = Fetch + Merge</li>
+<li>확인 안 하고 합쳐버리는 Pull 대신 각각 나눠서</li>
+<li>Fetch로 확인하고, Merge로 합쳐야 안전함.</li>
+<li>Fetch하면 반영은 안 되고, 먼저 확인할 수 있음.</li>
+</ul>
+</li>
+<li><strong>Rebase</strong>
+<ul>
+<li>커밋들이 쌓여있는 줄기의 뿌리를 통째로 뽑아서 다른 곳으로 옮기는 것</li>
+<li>그냥 내가 작업한 부분만 가지고 메인 브랜치의 최신 버전에 갖다 붙이는 거.</li>
+<li>깔끔하지만 위험할 수도 있음.</li>
+</ul>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># 내 브랜치에 있는 상태에서 바로 실행</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> pull</span><span style="color:#82AAFF"> --rebase</span><span style="color:#ECC48D"> origin</span><span style="color:#ECC48D"> main</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>
+<p><strong>Conflict</strong></p>
+<ul>
+<li>충돌</li>
+<li>보통 협업할 때, 각자 맡은 부분만 건드려서 괜찮을 수 있는데,(업무분담)</li>
+<li>갑자기 같은 파일, 같은 부분 동시에 수정하면 어떤 걸 반영해야 될지 못 정해서 출돌남.
+<ul>
+<li>Merge 시: 내 브랜치랑 메인 브랜치 합치려는데
+A를 가져와서 B로 수정했는데 메인 브랜치가 A'일떄..</li>
+<li>Pull 시: 최신 코드 받아왔는데 내 컴퓨터에서 수정한 거랑 겹칠 때</li>
+</ul>
+</li>
+<li><strong>자주 Pull 하고, 브랜치 잘 나누고 업무분담(파일 동시에 건드리기 X)</strong></li>
+</ul>
+</li>
+<li>
+<p><strong>Remote Repository</strong></p>
+<ul>
+<li>GitHub에 있는 원격 저장소</li>
+</ul>
+</li>
+</ul>
+<h4 id="주의사항-fetch--mergepull할-때-주의사항">주의사항: Fetch / Merge(Pull)할 때 주의사항</h4>
+<ul>
+<li>정석 4단계</li>
+</ul>
+<ol>
+<li>먼저 작업 중이던 branch 말고 main으로 이동</li>
+<li>여기서 서버(origin)의 최신 내용을 로컬의 main에 가져옴. Pull.</li>
+<li>다시 작업 중이던 branch로 돌아감.</li>
+<li>최신 상태가된 로컬 main을 다시 작업 브랜치에 Merge 함.</li>
+</ol>
+<ul>
+<li>빠르게</li>
+</ul>
+<ol>
+<li>내 작업 브랜치에서 origin → main으로 바로 pull함.</li>
+<li>pull + rebase로</li>
+</ol>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># 내 브랜치에 있는 상태에서 바로 실행</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> pull</span><span style="color:#82AAFF"> --rebase</span><span style="color:#ECC48D"> origin</span><span style="color:#ECC48D"> main</span></span>
+<span class="line"></span></code></pre>
+<h2 id="⚙️setting">⚙️Setting</h2>
+<ul>
+<li>Git 기본 문법 → Linux 체계</li>
+<li>설정 확인</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># 모든 설정 확인</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> config</span><span style="color:#82AAFF"> --list</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 특정 설정 확인</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> config</span><span style="color:#ECC48D"> user.name</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> config</span><span style="color:#ECC48D"> user.email</span></span>
+<span class="line"></span></code></pre>
+<h3 id="0-추가-설정들">0. 추가 설정들</h3>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># 디폴트 브랜치를 main으로</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> config</span><span style="color:#82AAFF"> --global</span><span style="color:#ECC48D"> init.defaultBranch</span><span style="color:#ECC48D"> main</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 이거하면 git init을 했을 때 첫 커밋이 main에 생성됨.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 줄바꿈 문제 방지</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> config</span><span style="color:#82AAFF"> --global</span><span style="color:#ECC48D"> core.autocrlf</span><span style="color:#ECC48D"> input</span></span>
+<span class="line"></span></code></pre>
+<h3 id="1-기본-에디터-설정">1. 기본 에디터 설정</h3>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> config</span><span style="color:#82AAFF"> --global</span><span style="color:#ECC48D"> core.editor</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">편집기 실행 파일 경로 or 편집기 이름</span><span style="color:#D9F5DD">"</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> config</span><span style="color:#82AAFF"> --global</span><span style="color:#ECC48D"> core.editor</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">vim</span><span style="color:#D9F5DD">"</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> config</span><span style="color:#82AAFF"> --global</span><span style="color:#ECC48D"> core.editor</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">code --wait</span><span style="color:#D9F5DD">"</span><span style="color:#637777;font-style:italic"> # commit 메시지 작성 시 VSCode</span></span>
+<span class="line"></span></code></pre>
+<h3 id="2-유저-정보-설정">2. 유저 정보 설정</h3>
+<ul>
+<li>글로벌</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">gh</span><span style="color:#ECC48D"> auth</span><span style="color:#ECC48D"> login</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">권한얻기</span><span style="color:#D9F5DD">"</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> config</span><span style="color:#82AAFF"> --global</span><span style="color:#ECC48D"> user.name</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">이름</span><span style="color:#D9F5DD">"</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> config</span><span style="color:#82AAFF"> --global</span><span style="color:#ECC48D"> user.email</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">이메일</span><span style="color:#D9F5DD">"</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>로컬
+<ul>
+<li>특정 프로젝트에서 다른 유저 정보 쓰고 싶을 때</li>
+<li>글로벌보다 우선순위 높음</li>
+</ul>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> config</span><span style="color:#ECC48D"> user.name</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">이름</span><span style="color:#D9F5DD">"</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> config</span><span style="color:#ECC48D"> user.email</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">이메일</span><span style="color:#D9F5DD">"</span></span>
+<span class="line"></span></code></pre>
+<h3 id="3-github-인증">3. GitHub 인증</h3>
+<h4 id="1-github-cli">1) GitHub CLI</h4>
+<ul>
+<li>브라우저 로그인 연동</li>
+<li>토큰 자동 관리</li>
+<li>젤 편함.
+<ul>
+<li>보조 도구 정도로 쓰면 좋음</li>
+<li>PR, repo 생성, 이슈 관리 가능</li>
+</ul>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">gh</span><span style="color:#ECC48D"> auth</span><span style="color:#ECC48D"> login</span></span>
+<span class="line"></span></code></pre>
+<h4 id="2-token">2) Token</h4>
+<ul>
+<li>Personal Access Token (PAT)</li>
+<li>HTTPS 사용</li>
+<li>이건 토큰 발급받고 저장해둔 다음에 커밋할 때마다 계속 써야됨.</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">Username:</span><span style="color:#ECC48D"> github</span><span style="color:#ECC48D"> 아이디</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">Password:</span><span style="color:#ECC48D"> Personal</span><span style="color:#ECC48D"> Access</span><span style="color:#ECC48D"> Token</span></span>
+<span class="line"></span></code></pre>
+<h4 id="3-ssh">3) SSH</h4>
+<ul>
+<li>공개키를 GitHub에 등록 후 사용</li>
+<li>초기 설정만 해두면 쓸 때마다 인증 안 해도 됨</li>
+<li>실무에서 많이 사용</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># SSH 키 생성</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">ssh-keygen</span><span style="color:#82AAFF"> -t</span><span style="color:#ECC48D"> ed25519</span><span style="color:#82AAFF"> -C</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">이메일</span><span style="color:#D9F5DD">"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 공개키 확인(GitHub에 키 등록용)</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">cat</span><span style="color:#ECC48D"> ~/.ssh/id_ed25519.pub</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>GitHub 키 등록 방법
+<ul>
+<li>GitHub 접속</li>
+<li>Settings → SSH and GPG keys → New SSH key</li>
+<li>위에서 복사한 키 붙여넣기</li>
+</ul>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># 연결 테스트</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">ssh</span><span style="color:#82AAFF"> -T</span><span style="color:#ECC48D"> git@github.com</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># Hi 유저명! You've successfully authenticated...</span></span>
+<span class="line"></span></code></pre>
+<h3 id="4-git-init">4. Git init</h3>
+<ul>
+<li>git의 작업 환경을 초기화할 수 있음.
+<ul>
+<li>즉, 비어있는 깃 저장소 생성하는 거</li>
+<li><code>.git</code> 폴더 생성하고 보통 <code>main</code>이나 <code>master</code> 브랜치 하나 생김</li>
+</ul>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> init</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>Git Flow 브랜치 전략을 자동 적용함.
+<ul>
+<li><code>git init</code> 안 하고 바로 해도 되고, 하고 해도 됨.</li>
+</ul>
+</li>
+<li>브랜치 자동 생성
+<ul>
+<li>develop 브랜치 자동으로 만들어주고 checkout 시켜줌</li>
+<li>Prefix(약속)설정 해줌
+<ul>
+<li>기능 개발은 'feature/기능'으로 한다 이런 거.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> flow</span><span style="color:#ECC48D"> init</span></span>
+<span class="line"></span></code></pre>
+<h2 id="💡실무-세팅-예시">💡실무 세팅 예시</h2>
+<ul>
+<li>인증: SSH</li>
+<li>협업/자동화: GitHub CLI
+<ul>
+<li>레포 만들고 풀리퀘 하는 건 그냥 웹 GUI로</li>
+</ul>
+</li>
+<li>에디터: VSCode</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># 기본 설정</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> config</span><span style="color:#82AAFF"> --global</span><span style="color:#ECC48D"> user.name</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">이름</span><span style="color:#D9F5DD">"</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> config</span><span style="color:#82AAFF"> --global</span><span style="color:#ECC48D"> user.email</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">이메일</span><span style="color:#D9F5DD">"</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> config</span><span style="color:#82AAFF"> --global</span><span style="color:#ECC48D"> core.editor</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">code --wait</span><span style="color:#D9F5DD">"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># CLI 로그인</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">gh</span><span style="color:#ECC48D"> auth</span><span style="color:#ECC48D"> login</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># SSH 키 설정</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">ssh-keygen</span><span style="color:#82AAFF"> -t</span><span style="color:#ECC48D"> ed25519</span><span style="color:#82AAFF"> -C</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">이메일</span><span style="color:#D9F5DD">"</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 복사 후 등록</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">cat</span><span style="color:#ECC48D"> ~/.ssh/id_ed25519.pub</span><span style="color:#D6DEEB"> </span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 테스트</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">ssh</span><span style="color:#82AAFF"> -T</span><span style="color:#ECC48D"> git@github.com</span></span>
+<span class="line"></span></code></pre>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/Git-1-Git-GitHub">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

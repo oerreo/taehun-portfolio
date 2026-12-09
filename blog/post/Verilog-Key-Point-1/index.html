@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[Verilog KeyPoint #1] assign vs always vs generate | oerreo.log</title><meta name="description" content="1. assign continuous assignment 단순 combinational 연결에 사용 항상 활성 (continuous) **wire**에만 사용 상태 없음 한 줄 **데이터 흐름** 표현 단순 연산일 때 bit slicing / concatenation일 때 간단한 mux일 때 2. always @(*) combination">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[Verilog KeyPoint #1] assign vs always vs generate</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2026-04-16T10:58:55.023Z">2026년 4월 16일</time></div>
+<ul class="tags" aria-label="태그"><li><a href="../../?tag=Verilog">Verilog</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=Verilog%20%2F%20SystemVerilog">Verilog / SystemVerilog</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a aria-current="page" href="../../post/Verilog-Key-Point-1/">[Verilog KeyPoint #1] assign vs always vs generate</a></li><li><a href="../../post/Verilog-SystemVerilog-1/">[Verilog/SystemVerilog #1] Basics &amp; Verification</a></li><li><a href="../../post/Verilog-SystemVerilog-2-Modules/">[Verilog/SystemVerilog #2] Modules</a></li></ol></details>
+<span class="series-pages">1/3  <a href="../../post/Verilog-SystemVerilog-1/" aria-label="시리즈 다음 글">›</a></span></div></section>
+
+<aside class="toc"><details><summary>목차</summary><ul><li data-level="1"><a href="#1-assign">1. assign</a></li><li data-level="1"><a href="#2-always-">2. always @(*)</a></li><li data-level="1"><a href="#3-always-posedge-clk">3. always @(posedge clk)</a></li><li data-level="1"><a href="#4-generate">4. generate</a></li><li data-level="2"><a href="#generate--parameter">generate + parameter</a></li><li data-level="3"><a href="#n%EB%B9%84%ED%8A%B8-bit-reversal">N비트 bit reversal</a></li><li data-level="3"><a href="#%EB%B3%91%EB%A0%AC-%EC%9C%A0%EB%8B%9B">병렬 유닛</a></li><li data-level="3"><a href="#%EB%AA%A8%EB%93%88-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-%EB%B0%98%EB%B3%B5-%EC%83%9D%EC%84%B1">모듈 인스턴스 반복 생성</a></li><li data-level="3"><a href="#%EC%A1%B0%EA%B1%B4%EB%B6%80-generate-parameter-%EA%B8%B0%EB%B0%98-%EA%B5%AC%EC%A1%B0-%EB%B3%80%EA%B2%BD">조건부 generate (parameter 기반 구조 변경)</a></li></ul></details></aside>
+<div class="prose"><h2 id="1-assign">1. assign</h2>
+<ul>
+<li>
+<p>continuous assignment</p>
+</li>
+<li>
+<p>단순 combinational 연결에 사용</p>
+</li>
+<li>
+<p>항상 활성 (continuous)</p>
+</li>
+<li>
+<p><strong>wire</strong>에만 사용</p>
+</li>
+<li>
+<p>상태 없음</p>
+</li>
+<li>
+<p>한 줄 <strong>데이터 흐름</strong> 표현</p>
+</li>
+</ul>
+<pre class="blog-code shiki night-owl" data-language="text"><code>assign y = a &amp; b;
+assign out = {in[7:0], in[15:8]};
+assign zero = ~|data;   // reduction;
+assign out = sel ? a : b;
+</code></pre>
+<ul>
+<li>단순 연산일 때</li>
+<li>bit slicing / concatenation일 때</li>
+<li>간단한 mux일 때</li>
+</ul>
+<h2 id="2-always-">2. always @(*)</h2>
+<ul>
+<li>
+<p>combinational logic</p>
+</li>
+<li>
+<p><strong>조건/분기/복잡한 combinational</strong></p>
+</li>
+<li>
+<p><strong>reg</strong> 타입 사용</p>
+</li>
+<li>
+<p><strong>if / case</strong> 가능</p>
+</li>
+<li>
+<p>복잡한 로직 표현 가능</p>
+</li>
+</ul>
+<pre class="blog-code shiki night-owl" data-language="text"><code>always @(*) begin
+    if (sel)
+        out = a;
+    else
+        out = b;
+end
+</code></pre>
+<pre class="blog-code shiki night-owl" data-language="text"><code>always @(*) begin
+    case(op)
+        2'b00: y = a + b;
+        2'b01: y = a - b;
+        default: y = 0;
+    endcase
+end
+</code></pre>
+<ul>
+<li>
+<p>조건 분기 많을 때</p>
+</li>
+<li>
+<p>가독성이 assign보다 좋을 때</p>
+</li>
+<li>
+<p>ALU, control logic일 때</p>
+</li>
+<li>
+<p><strong>모든 경로에서 값 할당</strong>해야 함 (안 하면 latch 생성)</p>
+</li>
+</ul>
+<h2 id="3-always-posedge-clk">3. always @(posedge clk)</h2>
+<ul>
+<li>
+<p><strong>sequential</strong> logic</p>
+</li>
+<li>
+<p><strong>레지스터 / FSM / 상태 저장</strong></p>
+</li>
+<li>
+<p><strong>클럭 기반</strong></p>
+</li>
+<li>
+<p><strong>상태를 가짐</strong></p>
+</li>
+</ul>
+<pre class="blog-code shiki night-owl" data-language="text"><code>always @(posedge clk) begin
+    state &lt;= next_state;
+end
+</code></pre>
+<ul>
+<li>register</li>
+<li>pipeline</li>
+<li>FSM</li>
+<li>클럭 사용할 때.</li>
+</ul>
+<h2 id="4-generate">4. generate</h2>
+<ul>
+<li>
+<p>구조 반복 생성</p>
+</li>
+<li>
+<p><strong>컴파일 타임</strong>에 코드 생성</p>
+</li>
+<li>
+<p><strong>반복 구조</strong> 생성용</p>
+</li>
+<li>
+<p><strong>하드웨어 구조를 늘리는</strong> 개념</p>
+</li>
+<li>
+<p>genvar는 컴파일 시에만 존재하는 index 변수(read-only)</p>
+<ul>
+<li>genvar는 generate for문에서만 쓰이는 컴파일 타임 변수</li>
+<li>synthesis 전에 unroll(펼쳐짐) 됨</li>
+<li>runtime에서 값이 변하지 않음</li>
+</ul>
+</li>
+<li>
+<p>루프 내에 named begin-end(named for-loops?) 해야 디버깅하기에 편함.</p>
+</li>
+</ul>
+<pre class="blog-code shiki night-owl" data-language="text"><code>// bit reversal
+genvar i;
+generate
+    for (i = 0; i &lt; 8; i = i + 1) begin : rev
+        assign out[i] = in[7-i];
+    end
+endgenerate
+</code></pre>
+<pre class="blog-code shiki night-owl" data-language="text"><code>// 모듈 n개
+generate
+    for (i = 0; i &lt; 4; i = i + 1) begin
+        my_module u (.in(a[i]), .out(b[i]));
+    end
+endgenerate
+</code></pre>
+<ul>
+<li>반복되는 구조 (N개)</li>
+<li>parameter 기반 설계</li>
+<li>scalable RTL</li>
+</ul>
+<h3 id="generate--parameter">generate + parameter</h3>
+<ul>
+<li>병렬 유닛, 버스 폭, 메모리 depth, N-way 예시</li>
+</ul>
+<h4 id="n비트-bit-reversal">N비트 bit reversal</h4>
+<pre class="blog-code shiki night-owl" data-language="text"><code>module bit_reverse #(
+    parameter N = 8
+)(
+    input  [N-1:0] in,
+    output [N-1:0] out
+);
+
+    genvar i;
+    generate
+        for (i = 0; i &lt; N; i = i + 1) begin : gen_rev
+            assign out[i] = in[N-1-i];
+        end
+    endgenerate
+
+endmodule
+</code></pre>
+<h4 id="병렬-유닛">병렬 유닛</h4>
+<ul>
+<li>N개의 연산 유닛 병렬 생성</li>
+<li>bit reversal과 유사해보이지만, 합성 시에 연산에 필요한 gate를 병렬로 처리</li>
+</ul>
+<pre class="blog-code shiki night-owl" data-language="text"><code>module parallel_add #(
+    parameter N = 4
+)(
+    input  [N-1:0] a,
+    input  [N-1:0] b,
+    output [N-1:0] y
+);
+
+    genvar i;
+    generate
+        for (i = 0; i &lt; N; i = i + 1) begin : gen_add
+            assign y[i] = a[i] + b[i];  // 예: + Sumation
+        end
+    endgenerate
+
+endmodule
+</code></pre>
+<ul>
+<li>SIMD 구조</li>
+<li>MAC array</li>
+</ul>
+<h4 id="모듈-인스턴스-반복-생성">모듈 인스턴스 반복 생성</h4>
+<ul>
+<li>동일한 submodule 여러 개 생성</li>
+</ul>
+<pre class="blog-code shiki night-owl" data-language="text"><code>module top #(
+    parameter N = 4
+)(
+    input  [N-1:0] in,
+    output [N-1:0] out
+);
+
+    genvar i;
+    generate
+        for (i = 0; i &lt; N; i = i + 1) begin : gen_blk
+            my_unit u (
+                .in  (in[i]),
+                .out (out[i])
+            );
+        end
+    endgenerate
+
+endmodule
+</code></pre>
+<h4 id="조건부-generate-parameter-기반-구조-변경">조건부 generate (parameter 기반 구조 변경)</h4>
+<ul>
+<li>
+<p>if문이랑 같이 씀.</p>
+</li>
+<li>
+<p>옵션 기능 ON/OFF</p>
+<ul>
+<li>pipeline 넣을지 말지</li>
+<li>register stage 추가할지 말지</li>
+<li>debug logic 넣을지 말지</li>
+</ul>
+</li>
+<li>
+<p>인터페이스/구조 선택</p>
+<ul>
+<li>AXI 등 사용할지</li>
+</ul>
+</li>
+<li>
+<p>데이터 경로 구조 변경(성능/면적 trade-off 조절)</p>
+<ul>
+<li>parallel vs serial</li>
+<li>tree 구조 vs linear 구조</li>
+</ul>
+</li>
+<li>
+<p>작고, 단순하고, 구조가 고정되어 있고, 한 프로젝트 내에서만 쓰면 XXX</p>
+</li>
+</ul>
+<pre class="blog-code shiki night-owl" data-language="text"><code>module example #(
+    parameter USE_PIPE = 1
+)(
+    input clk,
+    input d,
+    output reg q
+);
+
+generate
+    if (USE_PIPE) begin
+        always @(posedge clk)
+            q &lt;= d;
+    end else begin
+        always @(*)
+            q = d;
+    end
+endgenerate
+
+endmodule
+</code></pre>
+<ul>
+<li>parameter 값에 따라 구조 자체가 바뀜</li>
+<li>synthesis 시점에 결정됨</li>
+</ul>
+<ol>
+<li>버스/데이터 폭 가변 설계
+<ul>
+<li>AXI (32/64/128bit)</li>
+<li>BRAM width</li>
+</ul>
+</li>
+<li>병렬 구조
+<ul>
+<li>N-way processing</li>
+<li>vector 연산</li>
+<li>MAC array</li>
+</ul>
+</li>
+<li>반복 구조
+<ul>
+<li>FIFO array</li>
+<li>register bank</li>
+<li>pipeline stage</li>
+</ul>
+</li>
+<li>IP 설계 / reusable RTL
+<ul>
+<li>parameterizable module</li>
+</ul>
+</li>
+</ol>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/Verilog-Key-Point-1">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

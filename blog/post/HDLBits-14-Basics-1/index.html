@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[HDLBits #1~4] Basics - 1 | oerreo.log</title><meta name="description" content="#1 Getting Started 학습 방법, 채점 기준 등 설명 1만 drive하도록 output 설정 #2 Output Zero no input, only 1 output output is 0 (constant) #3 Simple wire In verilog, wire is directional (방향성을 가짐) from (usuall">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[HDLBits #1~4] Basics - 1</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2025-07-14T10:21:09.061Z">2025년 7월 14일</time></div>
+<ul class="tags" aria-label="태그"><li><a href="../../?tag=RTL">RTL</a></li><li><a href="../../?tag=Verilog">Verilog</a></li><li><a href="../../?tag=VerilogHDL">VerilogHDL</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=Verilog%20Coding%20Test">Verilog Coding Test</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a aria-current="page" href="../../post/HDLBits-14-Basics-1/">[HDLBits #1~4] Basics - 1</a></li><li><a href="../../post/HDLBits-510-Basics-2/">[HDLBits #5~10] Basics - 2</a></li><li><a href="../../post/HDLBits-1115-Vectors-1/">[HDLBits #11~15] Vectors - 1</a></li><li><a href="../../post/HDLBits-1619-Vectors-2/">[HDLBits #16~19] Vectors - 2</a></li></ol></details>
+<span class="series-pages">1/4  <a href="../../post/HDLBits-510-Basics-2/" aria-label="시리즈 다음 글">›</a></span></div></section>
+<img class="article-cover" src="../../media/d8fc0584e4f1569e05c95d3b.png" alt="" decoding="async">
+<aside class="toc"><details><summary>목차</summary><ul><li data-level="1"><a href="#1-getting-started">#1 Getting Started</a></li><li data-level="1"><a href="#2-output-zero">#2 Output Zero</a></li><li data-level="1"><a href="#3-simple-wire">#3 Simple wire</a></li><li data-level="1"><a href="#4-four-wires">#4 Four wires</a></li></ul></details></aside>
+<div class="prose"><h2 id="1-getting-started">#1 Getting Started</h2>
+<ul>
+<li>학습 방법, 채점 기준 등 설명</li>
+<li>1만 drive하도록 output 설정</li>
+</ul>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">module</span><span style="color:#D6DEEB"> top_module( </span><span style="color:#C792EA">output</span><span style="color:#C5E478"> one</span><span style="color:#D6DEEB"> );</span></span>
+<span class="line"><span style="color:#D6DEEB">	</span></span>
+<span class="line"><span style="color:#C792EA">	assign</span><span style="color:#C5E478"> one</span><span style="color:#7FDBCA"> =</span><span style="color:#F78C6C"> 1'b1</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#D6DEEB">	</span></span>
+<span class="line"><span style="color:#C792EA">endmodule</span></span>
+<span class="line"></span></code></pre>
+<h2 id="2-output-zero">#2 Output Zero</h2>
+<ul>
+<li>no input, only 1 output</li>
+<li>output is 0 (constant)</li>
+</ul>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">module</span><span style="color:#D6DEEB"> top_module ( </span><span style="color:#C792EA">output</span><span style="color:#C5E478"> zero</span><span style="color:#D6DEEB"> );</span></span>
+<span class="line"><span style="color:#D6DEEB">	</span></span>
+<span class="line"><span style="color:#C792EA">	assign</span><span style="color:#C5E478"> zero</span><span style="color:#7FDBCA"> =</span><span style="color:#F78C6C"> 1'b0</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#D6DEEB">	</span></span>
+<span class="line"><span style="color:#C792EA">endmodule</span></span>
+<span class="line"></span></code></pre>
+<h2 id="3-simple-wire">#3 Simple wire</h2>
+<ul>
+<li>In verilog, wire is directional (방향성을 가짐)
+<ul>
+<li>from (usually one) source to the sinks</li>
+</ul>
+</li>
+<li>source =  driver (that drives a value onto a wire)
+<ul>
+<li>In module, input port == source  / output port == sinks</li>
+</ul>
+</li>
+<li>assign문은 continuous assignment. 할당하는 값이 바뀌면 계속 반영됨.</li>
+</ul>
+<p><img src="../../media/d8fc0584e4f1569e05c95d3b.png" alt="" loading="lazy" decoding="async" /></p>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">module</span><span style="color:#D6DEEB"> top_module( </span><span style="color:#C792EA">input</span><span style="color:#C5E478"> in</span><span style="color:#D6DEEB">, </span><span style="color:#C792EA">output</span><span style="color:#C5E478"> out</span><span style="color:#D6DEEB"> );</span></span>
+<span class="line"><span style="color:#D6DEEB">	</span></span>
+<span class="line"><span style="color:#C792EA">	assign</span><span style="color:#C5E478"> out</span><span style="color:#7FDBCA"> =</span><span style="color:#C5E478"> in</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">	// Note that wires are directional, so "assign in = out" is not equivalent.</span></span>
+<span class="line"><span style="color:#D6DEEB">	</span></span>
+<span class="line"><span style="color:#C792EA">endmodule</span></span>
+<span class="line"></span></code></pre>
+<h2 id="4-four-wires">#4 Four wires</h2>
+<ul>
+<li>4개의 wire 연결</li>
+<li>3 in, 4 out
+<img src="../../media/42019265e134f1453c168a59.png" alt="" loading="lazy" decoding="async" /></li>
+</ul>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">module</span><span style="color:#D6DEEB"> top_module (</span></span>
+<span class="line"><span style="color:#C792EA">	input</span><span style="color:#C5E478"> a</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">	input</span><span style="color:#C5E478"> b</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">	input</span><span style="color:#C5E478"> c</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">	output</span><span style="color:#C5E478"> w</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">	output</span><span style="color:#F78C6C"> x</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">	output</span><span style="color:#C5E478"> y</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">	output</span><span style="color:#F78C6C"> z</span><span style="color:#D6DEEB">  );</span></span>
+<span class="line"><span style="color:#D6DEEB">	</span></span>
+<span class="line"><span style="color:#C792EA">	assign</span><span style="color:#C5E478"> w</span><span style="color:#7FDBCA"> =</span><span style="color:#C5E478"> a</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">	assign</span><span style="color:#F78C6C"> x</span><span style="color:#7FDBCA"> =</span><span style="color:#C5E478"> b</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">	assign</span><span style="color:#C5E478"> y</span><span style="color:#7FDBCA"> =</span><span style="color:#C5E478"> b</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">	assign</span><span style="color:#F78C6C"> z</span><span style="color:#7FDBCA"> =</span><span style="color:#C5E478"> c</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic">	// If we're certain about the width of each signal, using </span></span>
+<span class="line"><span style="color:#637777;font-style:italic">	// the concatenation operator is equivalent and shorter:</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">	// assign {w,x,y,z} = {a,b,b,c};</span></span>
+<span class="line"><span style="color:#D6DEEB">	</span></span>
+<span class="line"><span style="color:#C792EA">endmodule</span></span>
+<span class="line"></span></code></pre>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/HDLBits-14-Basics-1">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

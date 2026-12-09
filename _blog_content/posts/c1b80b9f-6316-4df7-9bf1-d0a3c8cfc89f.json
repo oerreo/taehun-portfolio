@@ -1,0 +1,14 @@
+{
+  "slug": "CC-4-GDB",
+  "title": "[C/C++ #4] GDB",
+  "date": "2026-04-28T14:01:15.202Z",
+  "originalUrl": "https://velog.io/@oerreo/CC-4-GDB",
+  "series": "C/C++",
+  "tags": [
+    "debugging",
+    "gdb"
+  ],
+  "thumbnail": "",
+  "markdown": "# 💡What is GDB?\n- GNU Debugger\n- 실행 파일을 분석하고 디버깅할 수 있도록 해주는 도구(on Linux)\n\n\n\n# Debugging with gdb\n- 컴파일 시 디버그 모드 `-g` 옵션\n\n\n```bash\ngcc -g main.c -o main\n\ngdb ./main\n```\n\n- 실행한 후에 아래 명령어로 확인\n\n```bash\nlist # 현재 위치에서 소스 파일의 내용을 10줄, list 2, 15 : 소스 파일의2 ~ 15 까지 보여줌\n\nrun # 프로그램 시작(있으면 break까지)\n\nrun arg # 새로운 인수를 갖고 시작. \n# arg: *나 […]포함 가능. 쉘의 사용까지 확장 가능. “<”,“>” , “>>”같은 입출력 방향 재지정 기호 가능\n\nbreak # 멈출 지점 설정(특정 줄이나 함수)\n\nbreak function** # 현재 파일 안의 함수 function에 설정\n\nbreak file:function # file안의 function에 설정\n\nwatch 변수명 # 감시, 이벤트 발생 시에 자동 중단(변수 값이 바뀔 때 자동 중단)\n\nuntil # 실행중 line까지 실행\n\nclear # break point 삭제\n\ndelete # break point나 자동 출력문 삭제\n\nnext이나 n # 다음 행 수행(어셈블리도) 서브루틴 호출 가능(한 번에)\n\nnext n # n번 next\n\nstep이나 s # 한 줄씩 실행. 함수를 포함하고 있으면 함수 내부로 들어가서 한 줄씩 실행.\n\nprint 변수명 # 변수 값 확인\n\nx/s 포인터\t# 문자열(포인터) 출력\n\ncontinue나 cont # breakpoint까지 실행\n\ndisplay # 현재 display된 명령의 목록 확인\n\nbt # 함수 호출 스택 추적 (backtrace)\n\nkill # 디버깅 중인 프로그램의 실행 취소\n\nhelp # 도움말\n\nquit # gdb 종료\n\ninfo args # 현재 함수의 인자 보기\n\ninfo locals # 현재 함수 내 지역변수 보기\n```",
+  "html": ""
+}

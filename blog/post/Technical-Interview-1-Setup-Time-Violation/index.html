@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[Technical Interview #1] Setup Time Violation | oerreo.log</title><meta name="description" content="❓ **Setup time(설정 시간)과 Hold time(유지 시간)의 개념에 대해 설명하고,** **만약 실제 설계 과정에서 Setup time violation이 발생했다면 이를 해결하기 위해 적용할 수 있는 설계적 방안들을 구체적으로 말씀해 주세요.** 💬 ## 최종 답안 Setup time은 클럭의 유효 엣지(Rising Edg">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[Technical Interview #1] Setup Time Violation</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2026-04-23T05:16:02.489Z">2026년 4월 23일</time></div>
+<ul class="tags" aria-label="태그"><li><a href="../../?tag=Technical%20Interview">Technical Interview</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=Technical%20Interview">Technical Interview</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a aria-current="page" href="../../post/Technical-Interview-1-Setup-Time-Violation/">[Technical Interview #1] Setup Time Violation</a></li><li><a href="../../post/Technical-Interview-2-CDC-Metastability/">[Technical Interview #2] CDC - Metastability</a></li><li><a href="../../post/Technical-Interview-3-Digital-Logic-Circuit/">[Technical Interview #3] Digital Logic Circuit
+</a></li><li><a href="../../post/Technical-Interview-4-Computer-Structure/">[Technical Interview #4] Computer Structure</a></li><li><a href="../../post/Technical-Interview-5-Micro-electronics-MOSFET/">[Technical Interview #5] Micro electronics - MOSFET</a></li><li><a href="../../post/Technical-Interview-6-System-on-Chip/">[Technical Interview #6] System-on-Chip</a></li><li><a href="../../post/Technical-Interview-7-AI/">[Technical Interview #7] AI</a></li><li><a href="../../post/Technical-Interview-8-NPU/">[Technical Interview #8] NPU</a></li><li><a href="../../post/Technical-Interview-9-FPGA/">[Technical Interview #9] FPGA</a></li><li><a href="../../post/Technical-Interview-10-RTL/">[Technical Interview #10] RTL</a></li><li><a href="../../post/Technical-Interview-11-HW-SW-Co-design-Verification/">[Technical Interview #11] HW-SW Co-design / Verification</a></li></ol></details>
+<span class="series-pages">1/11  <a href="../../post/Technical-Interview-2-CDC-Metastability/" aria-label="시리즈 다음 글">›</a></span></div></section>
+
+<aside class="toc"><details><summary>목차</summary><ul><li data-level="1"><a href="#%E2%9D%93">❓</a></li><li data-level="1"><a href="#%F0%9F%92%AC">💬</a></li><li data-level="2"><a href="#%EC%B5%9C%EC%A2%85-%EB%8B%B5%EC%95%88">최종 답안</a></li><li data-level="3"><a href="#setup-time%EC%9D%80">Setup time은</a></li><li data-level="3"><a href="#hold-time%EC%9D%80">Hold time은</a></li><li data-level="3"><a href="#%EA%B7%B8%EB%A6%AC%EA%B3%A0-setup-violation%EC%9D%80">그리고, Setup Violation은</a></li><li data-level="3"><a href="#%EC%B2%AB%EC%A7%B8-%EC%84%A4%EA%B3%84-%EC%B5%9C%EC%A0%81%ED%99%94%EC%9E%85%EB%8B%88%EB%8B%A4">첫째, 설계 최적화입니다.</a></li><li data-level="3"><a href="#%EB%91%98%EC%A7%B8-%ED%81%B4%EB%9F%AD-%EB%B0%8F-%ED%83%80%EC%9D%B4%EB%B0%8D-%EC%A0%9C%EC%96%B4%EC%9E%85%EB%8B%88%EB%8B%A4">둘째, 클럭 및 타이밍 제어입니다.</a></li><li data-level="3"><a href="#%EC%85%8B%EC%A7%B8-%EB%AC%BC%EB%A6%AC%EC%A0%81-%EC%B5%9C%EC%A0%81%ED%99%94%EC%9E%85%EB%8B%88%EB%8B%A4">셋째, 물리적 최적화입니다.</a></li><li data-level="2"><a href="#%EB%B2%88%EC%99%B8-1-hold-time-violation">번외 1. Hold Time Violation</a></li><li data-level="2"><a href="#%EB%B2%88%EC%99%B8-2-skew">번외 2. Skew</a></li><li data-level="2"><a href="#%EB%B2%88%EC%99%B8-3-slack">번외 3. Slack</a></li></ul></details></aside>
+<div class="prose"><h2 id="❓">❓</h2>
+<ul>
+<li><strong>Setup time(설정 시간)과 Hold time(유지 시간)의 개념에 대해 설명하고,</strong></li>
+<li><strong>만약 실제 설계 과정에서 Setup time violation이 발생했다면 이를 해결하기 위해 적용할 수 있는 설계적 방안들을 구체적으로 말씀해 주세요.</strong></li>
+</ul>
+<h2 id="💬">💬</h2>
+<blockquote>
+<h3 id="최종-답안">최종 답안</h3>
+</blockquote>
+<h4 id="setup-time은">Setup time은</h4>
+<p>클럭의 유효 엣지(Rising Edge) 이전에 데이터가 안정적으로 유지되어야 하는 최소 시간이며,</p>
+<h4 id="hold-time은">Hold time은</h4>
+<p>엣지 이후 유지되어야 하는 최소 시간을 말합니다.</p>
+<h4 id="그리고-setup-violation은">그리고, Setup Violation은</h4>
+<p>데이터 패스의 지연이 길어 데이터가 요구되는 시간**(Data Required Time)** 내에 도착하지 못할 때 발생합니다.</p>
+<ul>
+<li>이를 해결하기 위해 크게 세 가지 관점에서 접근해보겠습니다.</li>
+</ul>
+<h4 id="첫째-설계-최적화입니다">첫째, <strong>설계 최적화</strong>입니다.</h4>
+<p>Logic Depth를 줄이는 로직 최적화를 진행하거나, <strong>Pipelining</strong>을 도입하여 Critical Path를 분할함으로써 한 사이클 내의 지연 시간을 단축합니다. 이때 발생하는 Latency와 면적 증가의 Trade-off를 고려해야 합니다.</p>
+<h4 id="둘째-클럭-및-타이밍-제어입니다">둘째, <strong>클럭 및 타이밍 제어</strong>입니다.</h4>
+<p>클럭 주기를 늘려 마진을 확보하거나, 가까운 FF의 Clock Skew Margin을 사용하는 <strong>Useful Skew</strong>를 적용해 클럭 도착 시점을 조정할 수 있습니다.</p>
+<h4 id="셋째-물리적-최적화입니다">셋째, <strong>물리적 최적화</strong>입니다.</h4>
+<p>P&amp;R 단계에서 배치 최적화를 수행하거나, 셀 사이징을 조정하여 속도를 개선할 수 있을 것입니다.</p>
+<h3 id="번외-1-hold-time-violation">번외 1. Hold Time Violation</h3>
+<ul>
+<li>원인: 데이터가 클럭 엣지 이후 빠르게 바뀐 것.
+<ul>
+<li>데이터가 <strong>너무 빨리 도착해서 덮어씀</strong></li>
+<li>클럭 edge 직후 바로 데이터가 바뀜</li>
+</ul>
+<ol>
+<li>combinational logic 거의 없음 (wire만 있으면 그럼)</li>
+<li>positive skew</li>
+<li>fast cell (drive strength 과도)</li>
+</ol>
+</li>
+</ul>
+<h3 id="번외-2-skew">번외 2. Skew</h3>
+<ul>
+<li>Synchronous(동기식) 디지털 회로에서 <strong>동일한 클럭이 구성 요소들(FF 등)에 서로 다른 시간에 도달</strong>하는 현상</li>
+<li>한 마디로, 가장 빨리 도달하는 clock과 가장 늦게 도달하는 clock의 차이
+<ul>
+<li>원인: clock path, 물리적 거리, 배선 지연, 온도 차이, 전압 등</li>
+<li>Negative Skew: Capture Clock(저장) &lt; Launch Clock(생성)
+<ul>
+<li>Setup Time 불리</li>
+<li>Hold Time 유리</li>
+</ul>
+</li>
+<li>Positive Skew: Capture Clock(저장) &gt; Launch Clock(생성)
+<ul>
+<li>Setup Time 유리</li>
+<li>Hold Time 불리</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="번외-3-slack">번외 3. Slack</h3>
+<ul>
+<li>" 어느 정도의 <strong>timing margin</strong>이 있는가 "
+<ul>
+<li><strong>timing constraint</strong>를 만족하는지 여부를 slack으로 판단</li>
+<li>Negative Slack: 신호가 도착해야 할 기한보다 <strong>늦게 도착</strong>
+<strong>→ Violation</strong></li>
+<li>Positive Slack: 신호가 도착해야 할 기한보다 <strong>일찍 도착(여유 시간)</strong></li>
+</ul>
+</li>
+</ul>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/Technical-Interview-1-Setup-Time-Violation">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

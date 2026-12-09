@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[Python Study #3] 24.10.28~11.03 | oerreo.log</title><meta name="description" content="**프로그래밍 언어 제대로 사용하기** 프로그래밍 언어 스펙트럼 High Level에 가까울수록 사용자 친화적, Low Level에 가까울수록 기계(컴퓨터) 친화적 자세한 언어(Low) : 어셈블리어, C 단점: 코드를 작성하거나 고치는 게 힘들고 오래 걸린다. 장점: 프로그램을 만들기만 하면 컴퓨터가 실행하는 속도는 매우 빠르다. 성능이">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[Python Study #3] 24.10.28~11.03</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2024-11-03T12:26:30.262Z">2024년 11월 3일</time></div>
+</header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=Study%20-%20Python%20Data%20Analysis">Study - Python Data Analysis</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a href="../../post/Python-Study1-24.10.713/">[Python Study #1] 24.10.07~27</a></li><li><a href="../../post/Python-Study-2-24.10.1420/">[Python Study #2] 24.10.07~27</a></li><li><a aria-current="page" href="../../post/Python-Study-3-24.10.2811.03/">[Python Study #3] 24.10.28~11.03</a></li><li><a href="../../post/Python-Study-3-24.11.0411.10/">[Python Study #4] 24.11.04~11.10</a></li><li><a href="../../post/Python-Study-4-24.11.0411.10/">[Python Study #5] 24.11.04~11.10</a></li><li><a href="../../post/Python-Study-5-24.11.1111.17/">[Python Study #6] 24.11.11~11.17</a></li><li><a href="../../post/DA-Study-1-24.11.1111.17/">[DA Study #1] 24.11.11~11.17</a></li><li><a href="../../post/DA-Study-2-24.11.1811.24/">[DA Study #2] 24.11.18~11.24</a></li><li><a href="../../post/DA-Study-3-24.11.2512.01/">[DA Study #3] 24.11.25~12.01</a></li></ol></details>
+<span class="series-pages">3/9 <a href="../../post/Python-Study-2-24.10.1420/" aria-label="시리즈 이전 글">‹</a> <a href="../../post/Python-Study-3-24.11.0411.10/" aria-label="시리즈 다음 글">›</a></span></div></section>
+
+<aside class="toc"><details><summary>목차</summary><ul><li data-level="2"><a href="#%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D-%EC%96%B8%EC%96%B4-%EC%A0%9C%EB%8C%80%EB%A1%9C-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0">프로그래밍 언어 제대로 사용하기</a></li><li data-level="2"><a href="#%ED%8C%8C%EC%9D%B4%EC%8D%AC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8-%EA%B8%B0%EB%B3%B8-%EA%B0%9C%EB%85%90">파이썬 프로그램 기본 개념</a></li><li data-level="2"><a href="#%ED%8C%8C%EC%9D%B4%EC%8D%AC-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8-%EA%B8%B0%EB%B3%B8-%EA%B0%9C%EB%85%90-1">파이썬 프로그램 기본 개념</a></li><li data-level="2"><a href="#%EC%9E%90%EB%A3%8C%ED%98%95">자료형</a></li><li data-level="2"><a href="#%EC%B6%94%EC%83%81%ED%99%94">추상화</a></li><li data-level="2"><a href="#%EC%A0%9C%EC%96%B4%EB%AC%B8">제어문</a></li></ul></details></aside>
+<div class="prose"><h3 id="프로그래밍-언어-제대로-사용하기"><strong>프로그래밍 언어 제대로 사용하기</strong></h3>
+<ul>
+<li>프로그래밍 언어 스펙트럼
+<ul>
+<li>High Level에 가까울수록 사용자 친화적, Low Level에 가까울수록 기계(컴퓨터) 친화적</li>
+<li>자세한 언어(Low) : 어셈블리어, C
+<ul>
+<li>단점: 코드를 작성하거나 고치는 게 힘들고 오래 걸린다.</li>
+<li>장점: 프로그램을 만들기만 하면 컴퓨터가 실행하는 속도는 매우 빠르다. 성능이 안 좋은 컴퓨터에 적용하기 좋다.</li>
+</ul>
+</li>
+<li>체계적인 언어(Low, High 사이) : Java, C++ ⇒ Static
+<ul>
+<li>단점: '자세한 언어'보다는 낫지만, 여전히 문법이 완전 쉽지는 않다. 코드를 작성하는 시간보다도 체계적으로 설계하는 데에 시간이 오래 걸릴 수 있다.</li>
+<li>장점: 짜임새와 협업이 중요한, 규모가 큰 프로젝트에 적합하다. 객체 지향 개념이 적용되어서, “자세한 언어”보다 유지보수 하기가 편하다.</li>
+</ul>
+</li>
+<li>쉬운 언어(High) : Python, Ruby ⇒ Dynamic
+<ul>
+<li>장점: 진입 장벽이 낮다. 배우기 쉽다. 코드를 읽거나 수정하기가 가장 간편하다. 코드를 빨리 작성할 수 있다.</li>
+<li>단점: 코드 작성 시간은 짧지만, 컴퓨터의 코드 실행 속도가 느리다. 성능 제약이 심한 곳에서 빠른 속도를 내야 하는 경우는 사용할 수 없다. 프로그래밍 코드 문법에 제약이 너무 없어서, 큰 규모의 프로젝트에서 실수를 방지하기가 어렵다. 많은 사람들의 협업에는 부적합할 수 있다.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>가독성이 좋은 코드
+<ul>
+<li>변수 이름</li>
+<li>주석</li>
+<li>스타일 가이드</li>
+</ul>
+</li>
+<li>디자인 패턴
+<ul>
+<li>프로그래밍을 할 때 특정 상황에서 발생하는 고질적인 문제에 대한 해결책을 정리한 것</li>
+</ul>
+</li>
+<li>라이브러리
+<ul>
+<li>pandas, numpy 등 이미 누가 만들어 둔 도구를 가져와서 사용하는 것</li>
+</ul>
+</li>
+<li>프레임워크
+<ul>
+<li>라이브러리와 유사하지만, 어느 정도 완성된 프로그램에 일부분을 채워 넣으면 원하는 프로그램이 된다.</li>
+<li>큰 틀이 정해져 있고, 세부 내용만 바뀔 때 효과적(최소한의 노력)</li>
+</ul>
+</li>
+<li>좋은 코드를 찾을 수 있는 곳
+<ul>
+<li>라이브러리</li>
+<li>개발 문선</li>
+<li>커뮤니티</li>
+</ul>
+</li>
+</ul>
+<h3 id="파이썬-프로그램-기본-개념">파이썬 프로그램 기본 개념</h3>
+<ul>
+<li>Interpreter
+<ul>
+<li>일종의 번역기</li>
+</ul>
+</li>
+<li>IDE
+<ul>
+<li>통합 개발 환경</li>
+</ul>
+</li>
+<li>다음 배울 내용 개요</li>
+</ul>
+<h3 id="파이썬-프로그램-기본-개념-1">파이썬 프로그램 기본 개념</h3>
+<ul>
+<li>
+<p>Interpreter</p>
+<ul>
+<li>일종의 번역기</li>
+</ul>
+</li>
+<li>
+<p>IDE</p>
+<ul>
+<li>통합 개발 환경</li>
+</ul>
+</li>
+<li>
+<p>다음 배울 내용 개요</p>
+</li>
+<li>
+<p>변수</p>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># 여기에 코드를 작성하세요.</span></span>
+<span class="line"><span style="color:#D6DEEB">kitkat </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 190</span></span>
+<span class="line"><span style="color:#D6DEEB">oreos </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 502</span></span>
+<span class="line"><span style="color:#D6DEEB">cheetos </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 485</span></span>
+<span class="line"><span style="color:#D6DEEB">pringles </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 292</span></span>
+<span class="line"><span style="color:#D6DEEB">twix </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 135.9</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 다양한 과자 조합</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">kitkat </span><span style="color:#C792EA">+</span><span style="color:#82AAFF"> oreos </span><span style="color:#C792EA">*</span><span style="color:#F78C6C"> 2</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">cheetos </span><span style="color:#C792EA">*</span><span style="color:#F78C6C"> 4</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">pringles </span><span style="color:#C792EA">+</span><span style="color:#82AAFF"> oreos </span><span style="color:#C792EA">+</span><span style="color:#82AAFF"> twix</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">pringles </span><span style="color:#C792EA">*</span><span style="color:#F78C6C"> 3</span><span style="color:#C792EA"> +</span><span style="color:#82AAFF"> oreos </span><span style="color:#C792EA">*</span><span style="color:#F78C6C"> 2</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span></code></pre>
+</li>
+<li>
+<p>함수</p>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># 코드를 작성하세요. </span></span>
+<span class="line"><span style="color:#C792EA">def</span><span style="color:#82AAFF;font-style:italic"> cafe_mocha_recipe</span><span style="color:#D9F5DD">()</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#C5E478">    print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">1. 준비된 컵에 초코 소스를 넣는다.</span><span style="color:#F78C6C">\n</span><span style="color:#ECC48D">2. 에스프레소를 추출하고 잔에 부어 준다.</span><span style="color:#F78C6C">\n</span><span style="color:#ECC48D">3. 초코 소스와 커피를 잘 섞어 준다.</span><span style="color:#F78C6C">\n</span><span style="color:#ECC48D">4. 거품기로 우유 거품을 내고, 잔에 부어 준다.</span><span style="color:#F78C6C">\n</span><span style="color:#ECC48D">5. 생크림을 얹어 준다.</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 테스트 코드</span></span>
+<span class="line"><span style="color:#B2CCD6">cafe_mocha_recipe</span><span style="color:#D6DEEB">()</span></span>
+<span class="line"><span style="color:#B2CCD6">cafe_mocha_recipe</span><span style="color:#D6DEEB">()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">def</span><span style="color:#82AAFF;font-style:italic"> cafe_mocha_recipe</span><span style="color:#D9F5DD">()</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#C5E478">    print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">1. 준비된 컵에 초코 소스를 넣는다.</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478">    print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">2. 에스프레소를 추출하고 잔에 부어 준다.</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478">    print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">3. 초코 소스와 커피를 잘 섞어 준다.</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478">    print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">4. 거품기로 우유 거품을 내고, 잔에 부어 준다.</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478">    print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">5. 생크림을 얹어 준다.</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span></code></pre>
+</li>
+<li>
+<p>여러 개의 파라미터</p>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># 코드를 작성하세요. </span></span>
+<span class="line"><span style="color:#C792EA">def</span><span style="color:#82AAFF;font-style:italic"> multiply_three_numbers</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">a</span><span style="color:#D6DEEB">,</span><span style="color:#7FDBCA">b</span><span style="color:#D6DEEB">,</span><span style="color:#7FDBCA">c</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#C5E478">    print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">a</span><span style="color:#C792EA">*</span><span style="color:#82AAFF">b</span><span style="color:#C792EA">*</span><span style="color:#82AAFF">c</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 테스트 코드</span></span>
+<span class="line"><span style="color:#B2CCD6">multiply_three_numbers</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">7</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 3</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 5</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#B2CCD6">multiply_three_numbers</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">21</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 4</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 9</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#B2CCD6">multiply_three_numbers</span><span style="color:#D6DEEB">(</span><span style="color:#C792EA">-</span><span style="color:#F78C6C">7</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 6</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 3</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span></code></pre>
+</li>
+</ul>
+<h3 id="자료형">자료형</h3>
+<ul>
+<li>
+<p>숫자형</p>
+<ul>
+<li>사칙연산</li>
+<li>round(), 버림 나눗셈(//) , modulo(%)</li>
+</ul>
+</li>
+<li>
+<p>문자열</p>
+<ul>
+<li>concat</li>
+<li>곱셈 가능</li>
+<li>\’, \”으로 따옴표 사용 가능</li>
+</ul>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># 여기에 코드를 작성하세요</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">영화 </span><span style="color:#F78C6C">\'</span><span style="color:#ECC48D">신세계</span><span style="color:#F78C6C">\'</span><span style="color:#ECC48D">에서 </span><span style="color:#F78C6C">\"</span><span style="color:#ECC48D">드루와~</span><span style="color:#F78C6C">\"</span><span style="color:#ECC48D">라는 대사가 유행했다.</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span></code></pre>
+</li>
+<li>
+<p>형 변환(Type Conversion, Casting)</p>
+<ul>
+<li>str(), int(), float() 등</li>
+</ul>
+</li>
+<li>
+<p>formatting</p>
+<ul>
+<li><code>print(”{}{}{:.2f}”.format(a,b,c))</code>  : :.2f로 원하는 소수점 자리 표현 가능</li>
+<li><code>test = "{}{}{}"  print(test.format(a,b,c+1))</code>  : 변수도 사용 가능</li>
+<li><code>print(”{1}{0}{2}”.format(”가”,”나”,”다”))</code>  : 인덱싱 가능</li>
+</ul>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">name </span><span style="color:#C792EA">=</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">최지웅</span><span style="color:#D9F5DD">"</span></span>
+<span class="line"><span style="color:#D6DEEB">age </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 32</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">제 이름은 </span><span style="color:#82AAFF">%s</span><span style="color:#ECC48D">이고 </span><span style="color:#82AAFF">%d</span><span style="color:#ECC48D">살입니다.</span><span style="color:#D9F5DD">"</span><span style="color:#C792EA"> %</span><span style="color:#82AAFF"> (name, age)</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">name </span><span style="color:#C792EA">=</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">최지웅</span><span style="color:#D9F5DD">"</span></span>
+<span class="line"><span style="color:#D6DEEB">age </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 32</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">제 이름은 </span><span style="color:#82AAFF">{}</span><span style="color:#ECC48D">이고 </span><span style="color:#82AAFF">{}</span><span style="color:#ECC48D">살입니다.</span><span style="color:#D9F5DD">"</span><span style="color:#82AAFF">.</span><span style="color:#B2CCD6">format</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">name</span><span style="color:#D9F5DD">,</span><span style="color:#82AAFF"> age</span><span style="color:#D6DEEB">))</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">name </span><span style="color:#C792EA">=</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">최지웅</span><span style="color:#D9F5DD">"</span></span>
+<span class="line"><span style="color:#D6DEEB">age </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 32</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#C792EA">f</span><span style="color:#ECC48D">"제 이름은 </span><span style="color:#82AAFF">{name}</span><span style="color:#ECC48D">이고 </span><span style="color:#82AAFF">{age}</span><span style="color:#ECC48D">살입니다."</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">wage </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 5</span><span style="color:#637777;font-style:italic">  # 시급 (1시간에 5달러)</span></span>
+<span class="line"><span style="color:#D6DEEB">exchange_rate </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 1142.16</span><span style="color:#637777;font-style:italic">  # 환율 (1달러에 1142.16원)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># "1시간에 5달러 벌었습니다." 출력</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#82AAFF">{}</span><span style="color:#ECC48D">시간에 </span><span style="color:#82AAFF">{}{}</span><span style="color:#ECC48D"> 벌었습니다.</span><span style="color:#D9F5DD">"</span><span style="color:#82AAFF">.</span><span style="color:#B2CCD6">format</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">1</span><span style="color:#D9F5DD">,</span><span style="color:#82AAFF"> wage </span><span style="color:#C792EA">*</span><span style="color:#F78C6C"> 1</span><span style="color:#D9F5DD">,</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">달러</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">))</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># "5시간에 25달러 벌었습니다." 출력</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#82AAFF">{}</span><span style="color:#ECC48D">시간에 </span><span style="color:#82AAFF">{}{}</span><span style="color:#ECC48D"> 벌었습니다.</span><span style="color:#D9F5DD">"</span><span style="color:#82AAFF">.</span><span style="color:#B2CCD6">format</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">5</span><span style="color:#D9F5DD">,</span><span style="color:#82AAFF"> wage </span><span style="color:#C792EA">*</span><span style="color:#F78C6C"> 5</span><span style="color:#D9F5DD">,</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">달러</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">))</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># "1시간에 5710.8원 벌었습니다." 출력</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#82AAFF">{}</span><span style="color:#ECC48D">시간에 </span><span style="color:#82AAFF">{}{}</span><span style="color:#ECC48D"> 벌었습니다.</span><span style="color:#D9F5DD">"</span><span style="color:#82AAFF">.</span><span style="color:#B2CCD6">format</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">1</span><span style="color:#D9F5DD">,</span><span style="color:#82AAFF"> exchange_rate </span><span style="color:#C792EA">*</span><span style="color:#82AAFF"> wage </span><span style="color:#C792EA">*</span><span style="color:#F78C6C"> 1</span><span style="color:#D9F5DD">,</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">원</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">))</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># "5시간에 28554.0원 벌었습니다." 출력</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#82AAFF">{}</span><span style="color:#ECC48D">시간에 </span><span style="color:#82AAFF">{}{}</span><span style="color:#ECC48D"> 벌었습니다.</span><span style="color:#D9F5DD">"</span><span style="color:#82AAFF">.</span><span style="color:#B2CCD6">format</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">5</span><span style="color:#D9F5DD">,</span><span style="color:#82AAFF"> exchange_rate </span><span style="color:#C792EA">*</span><span style="color:#82AAFF"> wage </span><span style="color:#C792EA">*</span><span style="color:#F78C6C"> 5</span><span style="color:#D9F5DD">,</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">원</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">))</span></span>
+<span class="line"></span>
+<span class="line"></span></code></pre>
+</li>
+<li>
+<p>Boolean, bool 대수</p>
+<ul>
+<li>Ture, False</li>
+<li>비교 연산자</li>
+<li>and, or, not</li>
+</ul>
+</li>
+<li>
+<p>type()</p>
+<ul>
+<li>어떤 자료형인지 확인 가능</li>
+<li>4/2 등 나누어 떨어지더라도 float</li>
+</ul>
+</li>
+</ul>
+<h3 id="추상화">추상화</h3>
+<ul>
+<li>
+<p>지정 연산자</p>
+</li>
+<li>
+<p>함수의 Call과 Return</p>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">def</span><span style="color:#82AAFF;font-style:italic"> first</span><span style="color:#D9F5DD">()</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#D6DEEB">    message </span><span style="color:#C792EA">=</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">코드잇</span><span style="color:#D9F5DD">"</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    return</span><span style="color:#D6DEEB"> message</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">def</span><span style="color:#82AAFF;font-style:italic"> second</span><span style="color:#D9F5DD">()</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#D6DEEB">    message </span><span style="color:#C792EA">=</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">codeit</span><span style="color:#D9F5DD">"</span></span>
+<span class="line"><span style="color:#C5E478">    print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">message</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">def</span><span style="color:#82AAFF;font-style:italic"> third</span><span style="color:#D9F5DD">()</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#D6DEEB">    message </span><span style="color:#C792EA">=</span><span style="color:#FF5874"> None</span></span>
+<span class="line"><span style="color:#C5E478">    print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">message</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    return</span><span style="color:#D6DEEB"> message</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 테스트 코드</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#B2CCD6">first</span><span style="color:#D6DEEB">())</span></span>
+<span class="line"><span style="color:#B2CCD6">second</span><span style="color:#D6DEEB">()</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#B2CCD6">third</span><span style="color:#D6DEEB">())</span></span>
+<span class="line"></span></code></pre>
+</li>
+<li>
+<p>파라미터에 '기본값(default value)'을 설정</p>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">def</span><span style="color:#82AAFF;font-style:italic"> myself</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">name</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">age</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">nationality=</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">한국</span><span style="color:#D9F5DD">"</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#C5E478">    print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">내 이름은 </span><span style="color:#82AAFF">{}</span><span style="color:#D9F5DD">"</span><span style="color:#82AAFF">.</span><span style="color:#B2CCD6">format</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">name</span><span style="color:#D6DEEB">))</span></span>
+<span class="line"><span style="color:#C5E478">    print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">나이는 </span><span style="color:#82AAFF">{}</span><span style="color:#ECC48D">살</span><span style="color:#D9F5DD">"</span><span style="color:#82AAFF">.</span><span style="color:#B2CCD6">format</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">age</span><span style="color:#D6DEEB">))</span></span>
+<span class="line"><span style="color:#C5E478">    print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">국적은 </span><span style="color:#82AAFF">{}</span><span style="color:#D9F5DD">"</span><span style="color:#82AAFF">.</span><span style="color:#B2CCD6">format</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">nationality</span><span style="color:#D6DEEB">))</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B2CCD6">myself</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">코드잇</span><span style="color:#D9F5DD">"</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 1</span><span style="color:#D9F5DD">,</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">미국</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">)  </span><span style="color:#637777;font-style:italic"># 옵셔널 파라미터에 값을 제공하는 경우</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">()</span></span>
+<span class="line"><span style="color:#B2CCD6">myself</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">코드잇</span><span style="color:#D9F5DD">"</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 1</span><span style="color:#D6DEEB">)  </span><span style="color:#637777;font-style:italic"># 옵셔널 파라미터에 값을 제공하지 않는 경우</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li><strong>옵셔널 파라미터는 꼭 마지막에 넣기!!!</strong></li>
+</ul>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">def</span><span style="color:#82AAFF;font-style:italic"> myself</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">name</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">nationality=</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">한국</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">age</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#C5E478">    print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">내 이름은 </span><span style="color:#82AAFF">{}</span><span style="color:#D9F5DD">"</span><span style="color:#82AAFF">.</span><span style="color:#B2CCD6">format</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">name</span><span style="color:#D6DEEB">))</span></span>
+<span class="line"><span style="color:#C5E478">    print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">나이는 </span><span style="color:#82AAFF">{}</span><span style="color:#ECC48D">살</span><span style="color:#D9F5DD">"</span><span style="color:#82AAFF">.</span><span style="color:#B2CCD6">format</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">age</span><span style="color:#D6DEEB">))</span></span>
+<span class="line"><span style="color:#C5E478">    print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">국적은 </span><span style="color:#82AAFF">{}</span><span style="color:#D9F5DD">"</span><span style="color:#82AAFF">.</span><span style="color:#B2CCD6">format</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">nationality</span><span style="color:#D6DEEB">))</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B2CCD6">myself</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">코드잇</span><span style="color:#D9F5DD">"</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 1</span><span style="color:#D6DEEB">)  </span><span style="color:#637777;font-style:italic"># 기본값이 설정된 파라미터를 바꾸지 않을 때</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">()</span></span>
+<span class="line"><span style="color:#B2CCD6">myself</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">코드잇</span><span style="color:#D9F5DD">"</span><span style="color:#D9F5DD">,</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">미국</span><span style="color:#D9F5DD">"</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 1</span><span style="color:#D6DEEB">)  </span><span style="color:#637777;font-style:italic"># 기본값이 설정된 파라미터를 바꾸었을 때</span></span>
+<span class="line"></span></code></pre>
+</li>
+<li>
+<p>Syntactic Sugar(+=, -= 등)</p>
+</li>
+<li>
+<p>변수의 scope(범위)</p>
+<ul>
+<li>local : 변수를 정의한 함수 내에서만 사용 가능</li>
+<li>global : 모든 곳에서 사용 가능</li>
+</ul>
+</li>
+<li>
+<p>상수 : 대문자로 사용</p>
+</li>
+<li>
+<p>스타일</p>
+<ul>
+<li>코멘트, 대문자, 변수명, 함수 등을 조합하여 스타일대로 작성</li>
+</ul>
+</li>
+<li>
+<p>파이썬 스타일 가이드</p>
+<ul>
+<li>
+<p>이름</p>
+<ul>
+<li>모든 변수와 함수 이름은 소문자로 쓰고, 여러 단어일 경우 <code>_</code>로 나누기</li>
+<li>모든 상수 이름은 대문자로 쓰고, 여러 단어일 경우 <code>_</code>로 나누기</li>
+<li>의미 있는 이름(변수)</li>
+<li>의미 있는 이름(함수)</li>
+</ul>
+</li>
+<li>
+<p>화이트 스페이스</p>
+<ul>
+<li>들여쓰기 사이즈(tab) : 스페이스 4개</li>
+<li>함수 정의 : 함수 정의 위아래로 빈 줄이 두 개씩 있어야 함.</li>
+<li>괄호 바로 안에는 띄어쓰기를 하지 않음.</li>
+<li>함수를 정의하거나 호출할 때, 함수 이름과 괄호 사이에 띄어쓰기를 하지 않음.</li>
+<li>쉼표 앞에는 띄어쓰기를 하지 않음.</li>
+<li>지정 연산자 앞뒤로 띄어쓰기를 하나씩 넣음.</li>
+<li>기본적으로는 연산자 앞뒤로 띄어쓰기를 하나씩 함.</li>
+</ul>
+<p>→ 연산의 '우선 순위'를 강조하기 위해서는, 연산자 앞뒤로 띄어쓰기를 붙이는 것을 권장</p>
+<ul>
+<li>일반 코드와 같은 줄에 코멘트를 쓸 경우, 코멘트 앞에 띄어쓰기 최소 두 개를 입력</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>짝수 홀수 판별</p>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">def</span><span style="color:#82AAFF;font-style:italic"> is_evenly_divisible</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">number</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">    # 여기에 코드를 작성하세요</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    return</span><span style="color:#D6DEEB"> number</span><span style="color:#C792EA">%</span><span style="color:#F78C6C">2</span><span style="color:#C792EA"> ==</span><span style="color:#F78C6C"> 0</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 테스트 코드</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#B2CCD6">is_evenly_divisible</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">3</span><span style="color:#D6DEEB">))</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#B2CCD6">is_evenly_divisible</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">7</span><span style="color:#D6DEEB">))</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#B2CCD6">is_evenly_divisible</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">8</span><span style="color:#D6DEEB">))</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#B2CCD6">is_evenly_divisible</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">218</span><span style="color:#D6DEEB">))</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#B2CCD6">is_evenly_divisible</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">317</span><span style="color:#D6DEEB">))</span></span>
+<span class="line"></span></code></pre>
+</li>
+</ul>
+<h3 id="제어문">제어문</h3>
+<ul>
+<li>
+<p>조건 부분은 boolean</p>
+</li>
+<li>
+<p>while</p>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># 여기에 코드를 작성하세요</span></span>
+<span class="line"><span style="color:#D6DEEB">x </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 2</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">while</span><span style="color:#D6DEEB"> x</span><span style="color:#C792EA">&lt;=</span><span style="color:#F78C6C">100</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#C5E478">    print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">x</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">    x </span><span style="color:#C792EA">+=</span><span style="color:#F78C6C"> 2</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">i </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 100</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 여기에 코드를 작성하세요</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">while</span><span style="color:#F78C6C"> 1</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    if</span><span style="color:#D6DEEB"> i</span><span style="color:#C792EA">%</span><span style="color:#F78C6C">23</span><span style="color:#C792EA"> ==</span><span style="color:#F78C6C"> 0</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#C5E478">        print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">i</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        break</span></span>
+<span class="line"><span style="color:#D6DEEB">    i </span><span style="color:#C792EA">+=</span><span style="color:#F78C6C"> 1</span></span>
+<span class="line"></span></code></pre>
+</li>
+<li>
+<p>if, elif, else</p>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">def</span><span style="color:#82AAFF;font-style:italic"> print_grade</span><span style="color:#D9F5DD">(</span><span style="color:#7FDBCA">midterm_score</span><span style="color:#D6DEEB">, </span><span style="color:#7FDBCA">final_score</span><span style="color:#D9F5DD">)</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#D6DEEB">    total </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> midterm_score </span><span style="color:#C792EA">+</span><span style="color:#D6DEEB"> final_score</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">    # 여기에 코드를 작성하세요</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    if</span><span style="color:#D6DEEB"> total </span><span style="color:#C792EA">&gt;=</span><span style="color:#F78C6C"> 90</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#C5E478">        print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">A</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    elif</span><span style="color:#D6DEEB"> total </span><span style="color:#C792EA">&gt;=</span><span style="color:#F78C6C"> 80</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#C5E478">        print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">B</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    elif</span><span style="color:#D6DEEB"> total </span><span style="color:#C792EA">&gt;=</span><span style="color:#F78C6C"> 70</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#C5E478">        print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">C</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    elif</span><span style="color:#D6DEEB"> total </span><span style="color:#C792EA">&gt;=</span><span style="color:#F78C6C"> 60</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#C5E478">        print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">D</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    else</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#C5E478">        print</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">F</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 테스트 코드</span></span>
+<span class="line"><span style="color:#B2CCD6">print_grade</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">40</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 45</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#B2CCD6">print_grade</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">20</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 35</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#B2CCD6">print_grade</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">30</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 32</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#B2CCD6">print_grade</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">50</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 45</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># 여기에 코드를 작성하세요</span></span>
+<span class="line"><span style="color:#D6DEEB">x </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 1</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">while</span><span style="color:#D6DEEB"> x </span><span style="color:#C792EA">&lt;=</span><span style="color:#F78C6C"> 100</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    if</span><span style="color:#D6DEEB"> x</span><span style="color:#C792EA">%</span><span style="color:#F78C6C">8</span><span style="color:#C792EA"> ==</span><span style="color:#F78C6C"> 0</span><span style="color:#C792EA">  and</span><span style="color:#D6DEEB"> x</span><span style="color:#C792EA">%</span><span style="color:#F78C6C">12</span><span style="color:#C792EA"> !=</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#C5E478">        print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">x</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">    x </span><span style="color:#C792EA">+=</span><span style="color:#F78C6C"> 1</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># 여기에 코드를 작성하세요</span></span>
+<span class="line"><span style="color:#D6DEEB">x </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 1</span></span>
+<span class="line"><span style="color:#D6DEEB">result </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 0</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">while</span><span style="color:#D6DEEB"> x </span><span style="color:#C792EA">&lt;</span><span style="color:#F78C6C"> 1000</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    if</span><span style="color:#D6DEEB"> x</span><span style="color:#C792EA">%</span><span style="color:#F78C6C">2</span><span style="color:#C792EA"> ==</span><span style="color:#F78C6C"> 0</span><span style="color:#C792EA"> or</span><span style="color:#D6DEEB"> x</span><span style="color:#C792EA">%</span><span style="color:#F78C6C">3</span><span style="color:#C792EA"> ==</span><span style="color:#F78C6C"> 0</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#D6DEEB">        result </span><span style="color:#C792EA">+=</span><span style="color:#D6DEEB"> x</span></span>
+<span class="line"><span style="color:#D6DEEB">    x </span><span style="color:#C792EA">+=</span><span style="color:#F78C6C"> 1</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">result</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># 여기에 코드를 작성하세요</span></span>
+<span class="line"><span style="color:#D6DEEB">x </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 1</span></span>
+<span class="line"><span style="color:#D6DEEB">y </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 120</span></span>
+<span class="line"><span style="color:#D6DEEB">count </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 0</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">while</span><span style="color:#D6DEEB"> x </span><span style="color:#C792EA">&lt;=</span><span style="color:#F78C6C"> 120</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    if</span><span style="color:#D6DEEB"> y</span><span style="color:#C792EA">%</span><span style="color:#D6DEEB">x </span><span style="color:#C792EA">==</span><span style="color:#F78C6C"> 0</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#C5E478">        print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">x</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">        count</span><span style="color:#C792EA">+=</span><span style="color:#F78C6C">1</span></span>
+<span class="line"><span style="color:#D6DEEB">    x</span><span style="color:#C792EA">+=</span><span style="color:#F78C6C">1</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#C792EA">f</span><span style="color:#ECC48D">"120의 약수는 총 </span><span style="color:#82AAFF">{count}</span><span style="color:#ECC48D">개입니다."</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># 여기에 코드를 작성하세요</span></span>
+<span class="line"><span style="color:#D6DEEB">x </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 1</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">while</span><span style="color:#D6DEEB"> x</span><span style="color:#C792EA">&lt;</span><span style="color:#F78C6C">10</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#D6DEEB">    y </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 1</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    while</span><span style="color:#D6DEEB"> y</span><span style="color:#C792EA">&lt;</span><span style="color:#F78C6C">10</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#C5E478">        print</span><span style="color:#D6DEEB">(</span><span style="color:#C792EA">f</span><span style="color:#ECC48D">"</span><span style="color:#82AAFF">{x}</span><span style="color:#ECC48D"> * </span><span style="color:#82AAFF">{y}</span><span style="color:#ECC48D"> = </span><span style="color:#82AAFF">{x</span><span style="color:#C792EA">*</span><span style="color:#82AAFF">y}</span><span style="color:#ECC48D">"</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">        y</span><span style="color:#C792EA">+=</span><span style="color:#F78C6C">1</span></span>
+<span class="line"><span style="color:#D6DEEB">    x </span><span style="color:#C792EA">+=</span><span style="color:#F78C6C"> 1</span></span>
+<span class="line"></span></code></pre>
+</li>
+<li>
+<p>택이의 우승 상금</p>
+<ul>
+<li>
+<p>문제</p>
+<p>1988년 쌍문동에 사는 택이는 바둑 대회 우승 상금으로 5,000만 원을 받았습니다.</p>
+<p>이 돈을 어떻게 할지 고민하던 택이는, 이웃인 동일 아저씨와 미란 아주머니의 의견 중 하나를 선택하려 합니다.</p>
+<ol>
+<li>
+<p><strong>동일 아저씨 의견</strong></p>
+<blockquote>
+<p><strong>이자가 붙은 원금에 다시 이자가 붙는</strong> 연복리 예금에 넣기</p>
+</blockquote>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA"> &lt;</span><span style="color:#D6DEEB">연복리 예금 상품 정보</span><span style="color:#C792EA">&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB"> 원금: </span><span style="color:#F78C6C">50</span><span style="color:#D6DEEB">,</span><span style="color:#F78C6C">000</span><span style="color:#D6DEEB">,</span><span style="color:#F78C6C">000</span><span style="color:#D6DEEB"> 원</span></span>
+<span class="line"><span style="color:#D6DEEB"> 연 이율: </span><span style="color:#F78C6C">12</span><span style="color:#C792EA">%</span></span>
+<span class="line"><span style="color:#FFFFFF"> 1년</span><span style="color:#D6DEEB"> 뒤 은행 잔고: </span><span style="color:#F78C6C">50</span><span style="color:#D6DEEB">,</span><span style="color:#F78C6C">000</span><span style="color:#D6DEEB">,</span><span style="color:#F78C6C">000</span><span style="color:#C792EA"> *</span><span style="color:#D6DEEB"> (</span><span style="color:#F78C6C">1</span><span style="color:#C792EA"> +</span><span style="color:#F78C6C"> 12</span><span style="color:#C792EA">%</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 56</span><span style="color:#D6DEEB">,</span><span style="color:#F78C6C">000</span><span style="color:#D6DEEB">,</span><span style="color:#F78C6C">000</span><span style="color:#D6DEEB"> 원</span></span>
+<span class="line"><span style="color:#FFFFFF"> 2년</span><span style="color:#D6DEEB"> 뒤 은행 잔고: </span><span style="color:#F78C6C">50</span><span style="color:#D6DEEB">,</span><span style="color:#F78C6C">000</span><span style="color:#D6DEEB">,</span><span style="color:#F78C6C">000</span><span style="color:#C792EA"> *</span><span style="color:#D6DEEB"> (</span><span style="color:#F78C6C">1</span><span style="color:#C792EA"> +</span><span style="color:#F78C6C"> 12</span><span style="color:#C792EA">%</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">*</span><span style="color:#D6DEEB"> (</span><span style="color:#F78C6C">1</span><span style="color:#C792EA"> +</span><span style="color:#F78C6C"> 12</span><span style="color:#C792EA">%</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 62</span><span style="color:#D6DEEB">,</span><span style="color:#F78C6C">720</span><span style="color:#D6DEEB">,</span><span style="color:#F78C6C">000</span><span style="color:#D6DEEB"> 원</span></span>
+<span class="line"><span style="color:#82AAFF"> ...</span></span>
+<span class="line"></span></code></pre>
+</li>
+<li>
+<p><strong>미란 아주머니 의견</strong></p>
+<blockquote>
+<p><strong>아파트 가치 상승을 고려하여</strong> 당시 매매가 5000만 원인 은마 아파트 사기</p>
+</blockquote>
+</li>
+</ol>
+<p>2016년 기준 은마아파트의 매매가는 11억 원인데요. 1988년 은행에 5,000만 원을 넣었을 경우 2016년에는 얼마가 있을지 계산하여,</p>
+<ul>
+<li>은행에 저축해 둔 금액이 더 크면, <code>*원 차이로 동일 아저씨 말씀이 맞습니다.</code>를 출력하고</li>
+<li>은마아파트의 가격이 더 크면, <code>*원 차이로 미란 아주머니 말씀이 맞습니다.</code>를 출력하는 코드를 작성해 보세요.</li>
+<li>유의 사항
+<ol>
+<li>
+<p>금액은 정확한 표기를 위해 아래 값을 복사해서 이용하시는 걸 권장합니다.</p>
+<pre class="blog-code shiki night-owl" data-language="text"><code>1100000000
+</code></pre>
+<pre class="blog-code shiki night-owl" data-language="text"><code>50000000
+</code></pre>
+</li>
+<li>
+<p>2016년에 은행에 저축해 둔 금액 계산은 <code>while</code> 문을 이용한 반복문으로 계산해주세요.</p>
+</li>
+<li>
+<p>은마아파트 가격과 은행에 저축해 둔 금액을 비교 후 메시지 출력시에는 <code>if</code> 문을 사용해주세요.</p>
+</li>
+<li>
+<p>최종 결과에서 1원 미만은 계산하지 않습니다.</p>
+</li>
+</ol>
+</li>
+</ul>
+</li>
+</ul>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># 여기에 코드를 작성하세요</span></span>
+<span class="line"><span style="color:#D6DEEB">x </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 2016</span><span style="color:#C792EA"> -</span><span style="color:#F78C6C"> 1988</span></span>
+<span class="line"><span style="color:#D6DEEB">method1 </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 50000000</span><span style="color:#D6DEEB">    </span></span>
+<span class="line"><span style="color:#D6DEEB">method2 </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 1100000000</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">while</span><span style="color:#D6DEEB"> x</span><span style="color:#C792EA">&gt;</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#D6DEEB">    method1 </span><span style="color:#C792EA">*=</span><span style="color:#F78C6C"> 1.12</span></span>
+<span class="line"><span style="color:#D6DEEB">    x </span><span style="color:#C792EA">-=</span><span style="color:#F78C6C"> 1</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">if</span><span style="color:#D6DEEB"> method1 </span><span style="color:#C792EA">&gt;</span><span style="color:#D6DEEB"> method2:</span></span>
+<span class="line"><span style="color:#C5E478">    print</span><span style="color:#D6DEEB">(</span><span style="color:#C792EA">f</span><span style="color:#ECC48D">"</span><span style="color:#82AAFF">{</span><span style="color:#C5E478">int</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">method1</span><span style="color:#C792EA">-</span><span style="color:#82AAFF">method2</span><span style="color:#D6DEEB">)</span><span style="color:#82AAFF">}</span><span style="color:#ECC48D">원 차이로 동일 아저씨 말씀이 맞습니다."</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">else</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#C5E478">    print</span><span style="color:#D6DEEB">(</span><span style="color:#C792EA">f</span><span style="color:#ECC48D">"</span><span style="color:#82AAFF">{method1</span><span style="color:#C792EA">-</span><span style="color:#82AAFF">method2}</span><span style="color:#ECC48D">원 차이로 미란 아주머니 말씀이 맞습니다."</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span></code></pre>
+</li>
+<li>
+<p>피보나치 수열 출력</p>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">previous </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 0</span></span>
+<span class="line"><span style="color:#D6DEEB">current </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 1</span></span>
+<span class="line"><span style="color:#D6DEEB">i </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 1</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">while</span><span style="color:#D6DEEB"> i </span><span style="color:#C792EA">&lt;=</span><span style="color:#F78C6C"> 50</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#C5E478">    print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">current</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">    previous, current </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> current, current </span><span style="color:#C792EA">+</span><span style="color:#D6DEEB"> previous</span></span>
+<span class="line"><span style="color:#D6DEEB">    i </span><span style="color:#C792EA">+=</span><span style="color:#F78C6C"> 1</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">x </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 0</span></span>
+<span class="line"><span style="color:#D6DEEB">prev </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 0</span></span>
+<span class="line"><span style="color:#D6DEEB">value </span><span style="color:#C792EA">=</span><span style="color:#F78C6C"> 0</span></span>
+<span class="line"><span style="color:#C5E478">next</span><span style="color:#C792EA"> =</span><span style="color:#F78C6C"> 1</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">while</span><span style="color:#D6DEEB"> x</span><span style="color:#C792EA">&lt;</span><span style="color:#F78C6C">50</span><span style="color:#D6DEEB">:</span></span>
+<span class="line"><span style="color:#D6DEEB">    prev </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> value</span></span>
+<span class="line"><span style="color:#D6DEEB">    value </span><span style="color:#C792EA">=</span><span style="color:#C5E478"> next</span></span>
+<span class="line"><span style="color:#C5E478">    print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">value</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478">    next</span><span style="color:#C792EA"> =</span><span style="color:#D6DEEB"> prev </span><span style="color:#C792EA">+</span><span style="color:#D6DEEB"> value</span></span>
+<span class="line"><span style="color:#D6DEEB">    x </span><span style="color:#C792EA">+=</span><span style="color:#F78C6C"> 1</span></span>
+<span class="line"></span></code></pre>
+</li>
+<li>
+<p>break와 continue</p>
+<ul>
+<li>만약 <code>while</code>문의 조건 부분과 상관없이 반복문에서 나오고 싶으면, <code>break</code>문을 사용</li>
+<li>현재 진행되고 있는 작동 부분을 중단하고 바로 조건 부분을 확인하고 싶으면 <code>continue</code>문을 사용</li>
+</ul>
+</li>
+</ul>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/Python-Study-3-24.10.2811.03">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

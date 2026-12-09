@@ -1,0 +1,13 @@
+{
+  "slug": "AI-Study-20-DL-Concepts",
+  "title": "[AI Study #20] DL - Concepts\n",
+  "date": "2026-04-17T17:50:39.554Z",
+  "originalUrl": "https://velog.io/@oerreo/AI-Study-20-DL-Concepts",
+  "series": "Deep Learning",
+  "tags": [
+    "AI"
+  ],
+  "thumbnail": "https://velog.velcdn.com/images/oerreo/post/e978b7f5-9d21-4fe8-88ac-cb7cda2a9dfe/image.png",
+  "markdown": "<aside>\n💡 논문리뷰 참고!\n\n[@nochesita님 Velog](https://velog.io/@nochesita/posts)\n\n</aside>\n\n## Term\n\n<aside>\n💡 ML에서 부터 자주 쓰이는 기본 개념 / 용어는 ML - Concepts참고\n\n</aside>\n\n> Aritificial Neural Network, ANN (인공 신경망)\n\n- Layer : ML이나 DL에서 각 단계\n    - Input Layer : 입력층\n    - Output Layer : 출력층\n    - Hidden Layer : 은닉층\n    \n\n> Deep Neural Network, DNN (심층 신경망)\n\n- Hidden Layer가 2개 이상인 신경망\n- Deep Learning : 학습을 시키는 인공 신경망이 심층 신경망인 경우\n\n![](https://velog.velcdn.com/images/oerreo/post/e978b7f5-9d21-4fe8-88ac-cb7cda2a9dfe/image.png)\n\n\n> Feed Forward Neural Network\n\n- 은닉층에서 활성화 함수를 지난 값은 오직 출력층 방향으로만 향함.\n\n---\n\n<aside>\n💡 기초 → 링크 참고!\nhttps://glanceyes.com/entry/Deep-Learning-최적화Optimization\n\n</aside>",
+  "html": ""
+}

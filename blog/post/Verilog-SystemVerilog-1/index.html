@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[Verilog/SystemVerilog #1] Basics &amp; Verification | oerreo.log</title><meta name="description" content="설계 스타일 재정립을 위해 처음으로 돌아가서 기초부터 할 예정. VerilogHDL 기반으로 정리 후, SystemVerilog와의 차이점을 기술할 예정. 🔎Vivado Simulator ✅ RTL Simulation Flow 1) Compile: 소스 컴파일 Verilog/SystemVerilog 소스 코드를 시뮬레이터가 이해할 수 있">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[Verilog/SystemVerilog #1] Basics &amp; Verification</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2026-05-04T08:28:48.642Z">2026년 5월 4일</time></div>
+<ul class="tags" aria-label="태그"><li><a href="../../?tag=VerilogHDL">VerilogHDL</a></li><li><a href="../../?tag=systemverilog">systemverilog</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=Verilog%20%2F%20SystemVerilog">Verilog / SystemVerilog</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a href="../../post/Verilog-Key-Point-1/">[Verilog KeyPoint #1] assign vs always vs generate</a></li><li><a aria-current="page" href="../../post/Verilog-SystemVerilog-1/">[Verilog/SystemVerilog #1] Basics &amp; Verification</a></li><li><a href="../../post/Verilog-SystemVerilog-2-Modules/">[Verilog/SystemVerilog #2] Modules</a></li></ol></details>
+<span class="series-pages">2/3 <a href="../../post/Verilog-Key-Point-1/" aria-label="시리즈 이전 글">‹</a> <a href="../../post/Verilog-SystemVerilog-2-Modules/" aria-label="시리즈 다음 글">›</a></span></div></section>
+
+<aside class="toc"><details><summary>목차</summary><ul><li data-level="1"><a href="#%F0%9F%94%8Evivado-simulator">🔎Vivado Simulator</a></li><li data-level="2"><a href="#%E2%9C%85-rtl-simulation-flow">✅ RTL Simulation Flow</a></li><li data-level="3"><a href="#1-compile-%EC%86%8C%EC%8A%A4-%EC%BB%B4%ED%8C%8C%EC%9D%BC">1) Compile: 소스 컴파일</a></li><li data-level="3"><a href="#2-elaboration-%EC%8B%9C%EB%AE%AC%EB%A0%88%EC%9D%B4%EC%85%98-%ED%99%98%EA%B2%BD-%EC%A4%80%EB%B9%84">2) Elaboration: 시뮬레이션 환경 준비</a></li><li data-level="3"><a href="#3-simulation-run-%EC%8B%9C%EB%AE%AC%EB%A0%88%EC%9D%B4%EC%85%98-%EC%8B%A4%ED%96%89">3) Simulation Run: 시뮬레이션 실행</a></li><li data-level="3"><a href="#%EC%97%90%EB%9F%AC-%EB%82%98%EB%A9%B4">에러 나면?</a></li><li data-level="1"><a href="#%F0%9F%94%8Emakefile-%EC%9E%90%EB%8F%99%ED%99%94">🔎Makefile 자동화</a></li><li data-level="2"><a href="#%E2%9C%85-%ED%95%B5%EC%8B%AC-%EA%B0%9C%EB%85%90">✅ 핵심 개념</a></li><li data-level="2"><a href="#%E2%9A%99%EF%B8%8F%EA%B8%B0%EB%B3%B8-makefile-%EA%B5%AC%EC%A1%B0">⚙️기본 Makefile 구조</a></li><li data-level="2"><a href="#%E2%9A%99%EF%B8%8Fstamp-%EA%B8%B0%EB%B0%98-makefile">⚙️Stamp 기반 Makefile</a></li><li data-level="2"><a href="#%F0%9F%A7%A9ex-vivado-simulator%EC%9A%A9-makefile">🧩Ex: Vivado Simulator용 Makefile</a></li><li data-level="2"><a href="#%E2%9A%A0%EF%B8%8F%EC%A3%BC%EC%9D%98%EC%82%AC%ED%95%AD">⚠️주의사항</a></li><li data-level="1"><a href="#%F0%9F%94%8Etestbench">🔎Testbench</a></li><li data-level="2"><a href="#%E2%9C%85-%ED%95%B5%EC%8B%AC-%EA%B0%9C%EB%85%90-1">✅ 핵심 개념</a></li><li data-level="2"><a href="#%E2%9A%99%EF%B8%8Fclock">⚙️Clock</a></li><li data-level="2"><a href="#%E2%9A%99%EF%B8%8Freset">⚙️Reset</a></li><li data-level="3"><a href="#synchronous-reset">Synchronous reset</a></li><li data-level="3"><a href="#asynchronous-reset">Asynchronous reset</a></li><li data-level="3"><a href="#reset-%EC%97%AD%ED%95%A0">Reset 역할</a></li><li data-level="2"><a href="#%E2%9A%99%EF%B8%8Fx-z-dont-care">⚙️X, Z, Don&#39;t Care</a></li><li data-level="3"><a href="#x">X</a></li><li data-level="3"><a href="#z">Z</a></li><li data-level="3"><a href="#dont-care">Don&#39;t Care</a></li><li data-level="2"><a href="#%E2%9A%99%EF%B8%8F%EA%B8%B0%EB%B3%B8-%EC%B6%9C%EB%A0%A5-display">⚙️기본 출력: $display</a></li><li data-level="2"><a href="#timescale">timescale</a></li><li data-level="2"><a href="#%EC%A3%BC%EC%9D%98">주의</a></li><li data-level="1"><a href="#%F0%9F%94%8Edut-%EA%B2%80%EC%A6%9D-%EA%B5%AC%EC%A1%B0">🔎DUT 검증 구조</a></li><li data-level="2"><a href="#%E2%9C%85dut">✅DUT</a></li><li data-level="2"><a href="#%E2%9C%85stimulus">✅Stimulus</a></li><li data-level="2"><a href="#%E2%9C%85checker">✅Checker</a></li><li data-level="2"><a href="#%F0%9F%92%A1verilog-hdl-%EA%B8%B0%EC%A4%80">💡Verilog HDL 기준</a></li><li data-level="3"><a href="#verilog-testbench-%ED%8A%B9%EC%A7%95">Verilog testbench 특징</a></li><li data-level="2"><a href="#%F0%9F%92%A1systemverilog-%EA%B8%B0%EC%A4%80">💡SystemVerilog 기준</a></li><li data-level="3"><a href="#logic">logic</a></li><li data-level="3"><a href="#always_ff-always_comb">always_ff, always_comb</a></li><li data-level="3"><a href="#interface">interface</a></li><li data-level="3"><a href="#task--function">task &amp; Function</a></li><li data-level="3"><a href="#systemverilog-assertions-sva">SystemVerilog Assertions (SVA)</a></li><li data-level="3"><a href="#fatal-error">$fatal, $error</a></li><li data-level="3"><a href="#%EA%B5%AC%EC%A1%B0%EC%A0%81-testbench-object-oriented">구조적 Testbench (Object-Oriented)</a></li><li data-level="2"><a href="#%F0%9F%94%81verilog-hdl-vs-systemverilog">🔁Verilog HDL vs SystemVerilog</a></li><li data-level="2"><a href="#%F0%9F%A7%A9ex-1-dut">🧩Ex #1) DUT</a></li><li data-level="2"><a href="#%F0%9F%A7%A9ex-2-verilog-testbench">🧩Ex #2) Verilog Testbench</a></li><li data-level="2"><a href="#%F0%9F%A7%A9ex-3-systemverilog-procedural-testbench">🧩Ex #3) SystemVerilog Procedural Testbench</a></li><li data-level="2"><a href="#%F0%9F%A7%A9ex-4-systemverilog-assertion-%EA%B0%84%EB%8B%A8-%EC%98%88%EC%8B%9C">🧩Ex #4) SystemVerilog Assertion 간단 예시</a></li></ul></details></aside>
+<div class="prose"><ul>
+<li>설계 스타일 재정립을 위해 처음으로 돌아가서 기초부터 할 예정.</li>
+<li>VerilogHDL 기반으로 정리 후, SystemVerilog와의 차이점을 기술할 예정.</li>
+</ul>
+<h2 id="🔎vivado-simulator">🔎Vivado Simulator</h2>
+<h3 id="✅-rtl-simulation-flow">✅ RTL Simulation Flow</h3>
+<pre class="blog-code shiki night-owl" data-language="text"><code>compile -&gt; Elaboration -&gt; Simulation Run
+xvlog  -&gt;  xelab  -&gt;  xsim
+</code></pre>
+<h4 id="1-compile-소스-컴파일">1) Compile: 소스 컴파일</h4>
+<ul>
+<li>Verilog/SystemVerilog 소스 코드를 시뮬레이터가 이해할 수 있는 중간 형태로 변환</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">xvlog</span><span style="color:#ECC48D"> design.v</span><span style="color:#ECC48D"> tb_design.v</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>
+<p>코드를 문법 검사 + 중간 형태로 변환</p>
+<ul>
+<li>문법 검사</li>
+<li>모듈 정의 수집</li>
+<li>시뮬레이션용 work library에 컴파일 결과 저장</li>
+<li>실행 X, hierarchy 연결 X</li>
+<li>macro/include 처리</li>
+</ul>
+</li>
+<li>
+<p>SystemVerilog일 경우 옵션 사용</p>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">xvlog</span><span style="color:#82AAFF"> -sv</span><span style="color:#ECC48D"> design.sv</span><span style="color:#ECC48D"> tb_design.sv</span></span>
+<span class="line"></span></code></pre>
+<h4 id="2-elaboration-시뮬레이션-환경-준비">2) Elaboration: 시뮬레이션 환경 준비</h4>
+<ul>
+<li>컴파일된 파일을 기반으로 elaborate 수행</li>
+<li>시뮬레이션에 필요한 연결 및 초기화 작업 처리
+<ul>
+<li>설계 + 테스트벤치 연결해서 실행 가능하게 만듦</li>
+</ul>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">xelab</span><span style="color:#ECC48D"> tb_design</span><span style="color:#82AAFF"> -debug</span><span style="color:#ECC48D"> typical</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>실제 수행 동작들
+<ul>
+<li>top module 선택</li>
+<li>DUT와 testbench instance 연결</li>
+<li>parameter 값 확정</li>
+<li>generate block 전개</li>
+<li>module hierarchy 생성(연결)</li>
+<li>port 연결 검사</li>
+<li>시뮬레이션 snapshot 생성</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><code>-debug typical</code> 옵션</p>
+</blockquote>
+<ul>
+<li>파형 보기 가능하도록 정보 유지</li>
+<li><code>none</code>: 빠름, 디버그 불가</li>
+<li><code>typical</code>: 일반적인 디버깅</li>
+<li><code>all</code>: 전체 신호 추적 (느림)</li>
+</ul>
+<h4 id="3-simulation-run-시뮬레이션-실행">3) Simulation Run: 시뮬레이션 실행</h4>
+<ul>
+<li>실제 시뮬레이션을 실행하여 로그 및 파형 파일 생성
+<ul>
+<li>initial 블록 실행</li>
+<li>always 블록 스케줄링</li>
+<li>이벤트 기반 시뮬레이션 진행(event scheduling)</li>
+<li>clock generation</li>
+<li>reset sequence 적용</li>
+<li>stimulus 입력</li>
+<li>checker 동작</li>
+<li>$display, $monitor, $finish 실행</li>
+<li>waveform database 생성 가능</li>
+</ul>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">xsim</span><span style="color:#ECC48D"> tb_design</span><span style="color:#82AAFF"> -R</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li><code>-R</code>
+<ul>
+<li>실행 후 자동으로 run</li>
+<li>GUI 없이 바로 끝까지 수행
+<ul>
+<li>batch mode로 빠르게 검증</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h4 id="에러-나면">에러 나면?</h4>
+<ul>
+<li><code>xvlog</code>
+<ul>
+<li>문법 오류</li>
+</ul>
+</li>
+<li><code>xelab</code>
+<ul>
+<li>port mismatch, top module 미존재, parameter 문제</li>
+</ul>
+</li>
+<li><code>xsim</code>
+<ul>
+<li>logic 문제: 출력 mismatch, deadlock, reset 문제</li>
+</ul>
+</li>
+</ul>
+<h2 id="🔎makefile-자동화">🔎Makefile 자동화</h2>
+<h3 id="✅-핵심-개념">✅ 핵심 개념</h3>
+<ul>
+<li>
+<p><code>make run</code> 실행</p>
+</li>
+<li>
+<p>의존성 기반으로 <strong>xvlog → xelab → xsim</strong> 단계를 반드시 거치도록 하기</p>
+</li>
+<li>
+<p><strong>디렉토리나 옵션을 바꿀 수 있게</strong>, 어디서나 빠르게 실행해볼 수 있게 하기(재현성)</p>
+<ul>
+<li>개발 시에는 <strong>디렉토리나 옵션을 고정</strong>해서 실수 없이, 빠르게</li>
+</ul>
+</li>
+<li>
+<p>아래처럼 tcl 추가할 수도 있음.</p>
+<ul>
+<li>시뮬레이션 제어 가능해서 유용함.</li>
+<li>특정 시간 실행</li>
+<li>파형 추가</li>
+<li>조건부 종료</li>
+<li>dump 제어</li>
+</ul>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">xsim</span><span style="color:#ECC48D"> tb_top</span><span style="color:#82AAFF"> -tclbatch</span><span style="color:#ECC48D"> run.tcl</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># run.tcl</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">run</span><span style="color:#ECC48D"> 100ns</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">add_wave</span><span style="color:#7FDBCA"> *</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">run</span><span style="color:#ECC48D"> 900ns</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">quit</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>기본 목적
+<ul>
+<li>명령어 실수 감소</li>
+<li>반복 실행 속도 향상</li>
+<li>프로젝트 구조 표준화</li>
+<li>수정된 파일만 기준으로 필요한 단계만 다시 실행</li>
+<li>로그와 build 결과물 관리</li>
+</ul>
+</li>
+</ul>
+<h3 id="⚙️기본-makefile-구조">⚙️기본 Makefile 구조</h3>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">TOP</span><span style="color:#ECC48D">     =</span><span style="color:#ECC48D"> tb_top</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">DEBUG</span><span style="color:#ECC48D">   ?=</span><span style="color:#ECC48D"> typical</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">RTL_DIR</span><span style="color:#ECC48D"> =</span><span style="color:#ECC48D"> ../rtl</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">TB_DIR</span><span style="color:#ECC48D">  =</span><span style="color:#ECC48D"> ../tb</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">SRC</span><span style="color:#ECC48D"> =</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">RTL_DIR</span><span style="color:#D6DEEB">)</span><span style="color:#ECC48D">/</span><span style="color:#7FDBCA">*</span><span style="color:#ECC48D">.v</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">TB_DIR</span><span style="color:#D6DEEB">)</span><span style="color:#ECC48D">/</span><span style="color:#7FDBCA">*</span><span style="color:#ECC48D">.v</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">all:</span><span style="color:#ECC48D"> run</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">compile:</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">	xvlog</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">SRC</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">elab:</span><span style="color:#ECC48D"> compile</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">	xelab</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">TOP</span><span style="color:#D6DEEB">) </span><span style="color:#82AAFF">-debug</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">DEBUG</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">run:</span><span style="color:#ECC48D"> elab</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">	xsim</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">TOP</span><span style="color:#D6DEEB">) </span><span style="color:#82AAFF">-R</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">wave:</span><span style="color:#ECC48D"> elab</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">	xsim</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">TOP</span><span style="color:#D6DEEB">) </span><span style="color:#82AAFF">-gui</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">clean:</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">	rm</span><span style="color:#82AAFF"> -rf</span><span style="color:#ECC48D"> xsim.dir</span><span style="color:#7FDBCA"> *</span><span style="color:#ECC48D">.log</span><span style="color:#7FDBCA"> *</span><span style="color:#ECC48D">.jou</span><span style="color:#7FDBCA"> *</span><span style="color:#ECC48D">.pb</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>매번 compile과 elaboration을 다시 수행</li>
+</ul>
+<h3 id="⚙️stamp-기반-makefile">⚙️Stamp 기반 Makefile</h3>
+<ul>
+<li>
+<p>Stamp 파일: 특정 단계가 성공적으로 완료되었음을 나타내는 파일</p>
+<ul>
+<li>생성 시간 기준으로 보통 판단함.</li>
+</ul>
+</li>
+<li>
+<p>Ex) compile이 성공 시</p>
+<ul>
+<li><code>../build/compile.stamp</code> 생성</li>
+</ul>
+</li>
+<li>
+<p>Make는 이 stamp 파일의 수정 시간과 source 파일의 수정 시간을 비교함.</p>
+<ul>
+<li>source 파일이 stamp보다 나중에 생성 시(수정) compile 다시 수행</li>
+<li>source 파일이 stamp보다 오래되었으면(먼저 생성, 이미 컴파일) compile 생략</li>
+</ul>
+</li>
+<li>
+<p><strong>dependency의 기준</strong>이 됨.</p>
+</li>
+</ul>
+<h3 id="🧩ex-vivado-simulator용-makefile">🧩Ex: Vivado Simulator용 Makefile</h3>
+<ul>
+<li><code>.PHONY</code>로 지정된 타겟은 동일한 이름의 파일 존재 여부와 상관없이 항상 명령어를 실행하도록 강제함.</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># =========================</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">DEBUG</span><span style="color:#ECC48D">   ?=</span><span style="color:#ECC48D"> typical</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">RTL_DIR</span><span style="color:#ECC48D"> =</span><span style="color:#ECC48D"> ../rtl</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">TB_DIR</span><span style="color:#ECC48D">  =</span><span style="color:#ECC48D"> ../tb</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">INC_DIR</span><span style="color:#ECC48D"> =</span><span style="color:#ECC48D"> ../include</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">BUILD_DIR</span><span style="color:#ECC48D"> =</span><span style="color:#ECC48D"> ../build</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">LOG_DIR</span><span style="color:#ECC48D">   =</span><span style="color:#ECC48D"> ../logs</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">SRC</span><span style="color:#ECC48D"> =</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">wildcard</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">RTL_DIR</span><span style="color:#D6DEEB">)</span><span style="color:#ECC48D">/</span><span style="color:#7FDBCA">*</span><span style="color:#ECC48D">.v</span><span style="color:#D6DEEB">) </span><span style="color:#F78C6C">\</span></span>
+<span class="line"><span style="color:#D6DEEB">      $(</span><span style="color:#82AAFF;font-style:italic">wildcard</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">TB_DIR</span><span style="color:#D6DEEB">)</span><span style="color:#ECC48D">/</span><span style="color:#7FDBCA">*</span><span style="color:#ECC48D">.v</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">COMPILE_STAMP</span><span style="color:#ECC48D"> =</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">BUILD_DIR</span><span style="color:#D6DEEB">)</span><span style="color:#ECC48D">/compile.stamp</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">ELAB_STAMP</span><span style="color:#ECC48D">    =</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">BUILD_DIR</span><span style="color:#D6DEEB">)</span><span style="color:#ECC48D">/elab.stamp</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">XVLOG_OPTS</span><span style="color:#ECC48D"> =</span><span style="color:#82AAFF"> -i</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">INC_DIR</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">XELAB_OPTS</span><span style="color:#ECC48D"> =</span><span style="color:#82AAFF"> -debug</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">DEBUG</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">XSIM_OPTS</span><span style="color:#ECC48D">  =</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># =========================</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># Default Target</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># =========================</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">.PHONY:</span><span style="color:#ECC48D"> all</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">all:</span><span style="color:#ECC48D"> run</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># =========================</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># Directory Setup</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># =========================</span></span>
+<span class="line"><span style="color:#D6DEEB">$(</span><span style="color:#82AAFF;font-style:italic">BUILD_DIR</span><span style="color:#D6DEEB">):</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">	mkdir</span><span style="color:#82AAFF"> -p</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">BUILD_DIR</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">$(</span><span style="color:#82AAFF;font-style:italic">LOG_DIR</span><span style="color:#D6DEEB">):</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">	mkdir</span><span style="color:#82AAFF"> -p</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">LOG_DIR</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># =========================</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># Compile</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># =========================</span></span>
+<span class="line"><span style="color:#D6DEEB">$(</span><span style="color:#82AAFF;font-style:italic">COMPILE_STAMP</span><span style="color:#D6DEEB">): $(</span><span style="color:#82AAFF;font-style:italic">SRC</span><span style="color:#D6DEEB">) </span><span style="color:#7FDBCA">|</span><span style="color:#82AAFF;font-style:italic"> $(BUILD_DIR</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">	xvlog</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">XVLOG_OPTS</span><span style="color:#D6DEEB">) $(</span><span style="color:#82AAFF;font-style:italic">SRC</span><span style="color:#D6DEEB">) </span><span style="color:#7FDBCA">&gt;</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">LOG_DIR</span><span style="color:#D6DEEB">)</span><span style="color:#ECC48D">/compile.log</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">	touch</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">COMPILE_STAMP</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># =========================</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># Elaboration</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># =========================</span></span>
+<span class="line"><span style="color:#D6DEEB">$(</span><span style="color:#82AAFF;font-style:italic">ELAB_STAMP</span><span style="color:#D6DEEB">): $(</span><span style="color:#82AAFF;font-style:italic">COMPILE_STAMP</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">	xelab</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">TOP</span><span style="color:#D6DEEB">) $(</span><span style="color:#82AAFF;font-style:italic">XELAB_OPTS</span><span style="color:#D6DEEB">) </span><span style="color:#7FDBCA">&gt;</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">LOG_DIR</span><span style="color:#D6DEEB">)</span><span style="color:#ECC48D">/elab.log</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">	touch</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">ELAB_STAMP</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># =========================</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># Run Simulation</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># =========================</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">.PHONY:</span><span style="color:#ECC48D"> run</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">run:</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">ELAB_STAMP</span><span style="color:#D6DEEB">) </span><span style="color:#7FDBCA">|</span><span style="color:#82AAFF;font-style:italic"> $(LOG_DIR</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">	xsim</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">TOP</span><span style="color:#D6DEEB">) </span><span style="color:#82AAFF">-R</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">XSIM_OPTS</span><span style="color:#D6DEEB">) </span><span style="color:#7FDBCA">&gt;</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">LOG_DIR</span><span style="color:#D6DEEB">)</span><span style="color:#ECC48D">/run.log</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># =========================</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># Run Simulation with TCL</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># =========================</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">.PHONY:</span><span style="color:#ECC48D"> run_tcl</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">run_tcl:</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">ELAB_STAMP</span><span style="color:#D6DEEB">) </span><span style="color:#7FDBCA">|</span><span style="color:#82AAFF;font-style:italic"> $(LOG_DIR</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">	xsim</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">TOP</span><span style="color:#D6DEEB">) </span><span style="color:#82AAFF">-tclbatch</span><span style="color:#ECC48D"> run.tcl</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">XSIM_OPTS</span><span style="color:#D6DEEB">) </span><span style="color:#7FDBCA">&gt;</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">LOG_DIR</span><span style="color:#D6DEEB">)</span><span style="color:#ECC48D">/run_tcl.log</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># =========================</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># Waveform GUI</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># =========================</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">.PHONY:</span><span style="color:#ECC48D"> wave</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">wave:</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">ELAB_STAMP</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">	xsim</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">TOP</span><span style="color:#D6DEEB">) </span><span style="color:#82AAFF">-gui</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># =========================</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># Clean</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># =========================</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">.PHONY:</span><span style="color:#ECC48D"> clean</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">clean:</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">	rm</span><span style="color:#82AAFF"> -rf</span><span style="color:#D6DEEB"> $(</span><span style="color:#82AAFF;font-style:italic">BUILD_DIR</span><span style="color:#D6DEEB">) $(</span><span style="color:#82AAFF;font-style:italic">LOG_DIR</span><span style="color:#D6DEEB">) </span><span style="color:#ECC48D">xsim.dir</span><span style="color:#7FDBCA"> *</span><span style="color:#ECC48D">.log</span><span style="color:#7FDBCA"> *</span><span style="color:#ECC48D">.jou</span><span style="color:#7FDBCA"> *</span><span style="color:#ECC48D">.pb</span><span style="color:#7FDBCA"> *</span><span style="color:#ECC48D">.wdb</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># =========================</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># Force Rebuild</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># =========================</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">.PHONY:</span><span style="color:#ECC48D"> rebuild</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">rebuild:</span><span style="color:#ECC48D"> clean</span><span style="color:#ECC48D"> all</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>아래 dependency 추가 가능</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">include</span><span style="color:#ECC48D"> file:</span><span style="color:#7FDBCA"> *</span><span style="color:#ECC48D">.vh</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">package</span><span style="color:#ECC48D"> file:</span><span style="color:#7FDBCA"> *</span><span style="color:#ECC48D">.svh,</span><span style="color:#7FDBCA"> *</span><span style="color:#ECC48D">.pkg.sv</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">compile</span><span style="color:#ECC48D"> option</span><span style="color:#ECC48D"> 변경</span><span style="color:#ECC48D"> 여부</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">filelist</span><span style="color:#ECC48D"> 변경</span><span style="color:#ECC48D"> 여부</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">simulator</span><span style="color:#ECC48D"> option</span><span style="color:#ECC48D"> 변경</span><span style="color:#ECC48D"> 여부</span></span>
+<span class="line"></span></code></pre>
+<blockquote>
+<h3 id="⚠️주의사항">⚠️주의사항</h3>
+</blockquote>
+<ul>
+<li><strong>강제 리빌드/재컴파일</strong>
+<ul>
+<li>옵션 변경까지 자동으로 완벽히 추적하지는 못함.</li>
+<li><code>DEBUG=typical</code>에서 <code>DEBUG=all</code>로 바꾸었는데 stamp가 그대로라면 elab이 다시 수행되지 않을 수 있다는 것.</li>
+<li><code>make rebuild DEBUG=all</code>로 강제 리빌드 하는 게 안전함.</li>
+</ul>
+</li>
+<li><strong>로그 관리 / 기록</strong>
+<ul>
+<li><code>$(LOG_DIR)</code>가 없으면 redirection 자체가 실패
+<ul>
+<li>compile rule에도 <code>$(LOG_DIR)</code> dependency를 넣는 것이 안전</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>compile 실패 후 stamp 생성 방지</strong>
+<ul>
+<li>Make는 첫 번째 명령이 실패하면 다음 줄을 실행하지 않음.</li>
+<li>shell command를 <code>;</code>로 한 줄에 묶거나 에러를 무시하면 잘못된 Stamp 생길 수 있으니 주의할 것.</li>
+</ul>
+</li>
+</ul>
+<h2 id="🔎testbench">🔎Testbench</h2>
+<h3 id="✅-핵심-개념-1">✅ 핵심 개념</h3>
+<ul>
+<li>DUT가 의도한 대로 동작하는지 검증하기 위한 simulation-only 코드</li>
+<li>기본 구성</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">1.</span><span style="color:#ECC48D"> Clock</span><span style="color:#ECC48D"> generation</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">2.</span><span style="color:#ECC48D"> Reset</span><span style="color:#ECC48D"> generation</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">3.</span><span style="color:#ECC48D"> DUT</span><span style="color:#ECC48D"> instance</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">4.</span><span style="color:#ECC48D"> Stimulus</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">5.</span><span style="color:#ECC48D"> Checker</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">6.</span><span style="color:#ECC48D"> Simulation</span><span style="color:#ECC48D"> control</span></span>
+<span class="line"></span></code></pre>
+<h3 id="⚙️clock">⚙️Clock</h3>
+<ul>
+<li>sequential logic 동작 기준</li>
+<li>frequency: (Hz) 1초에 몇 번 클럭이 오냐
+<ul>
+<li>Over Clock = Operation Freq 동작 주파수 키우기</li>
+</ul>
+</li>
+<li>참고로 Clock은 전력 소모 때문에 Gating을 해야됨(Enable)
+<ul>
+<li>이건 그냥 라이브러리에서 보통 가져다 씀.</li>
+</ul>
+</li>
+</ul>
+<h3 id="⚙️reset">⚙️Reset</h3>
+<ul>
+<li>초기 상태 강제</li>
+<li>Unknown 상태를 해결함.
+<ul>
+<li>특정 값으로 초기화하니까.</li>
+</ul>
+</li>
+</ul>
+<h4 id="synchronous-reset">Synchronous reset</h4>
+<ul>
+<li>clock edge에서 reset 적용</li>
+</ul>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">always</span><span style="color:#D6DEEB"> @(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">begin</span></span>
+<span class="line"><span style="color:#C792EA">    if</span><span style="color:#D6DEEB"> (</span><span style="color:#7FDBCA">!</span><span style="color:#C5E478">rst_n</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478">        q</span><span style="color:#7FDBCA"> &lt;=</span><span style="color:#F78C6C"> 1'b0</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">    else</span></span>
+<span class="line"><span style="color:#C5E478">        q</span><span style="color:#7FDBCA"> &lt;=</span><span style="color:#C5E478"> d</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">end</span></span>
+<span class="line"></span></code></pre>
+<h4 id="asynchronous-reset">Asynchronous reset</h4>
+<ul>
+<li>reset edge에 즉시 반응</li>
+</ul>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">always</span><span style="color:#D6DEEB"> @(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#C792EA"> or</span><span style="color:#C792EA"> negedge</span><span style="color:#C5E478"> rst_n</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">begin</span></span>
+<span class="line"><span style="color:#C792EA">    if</span><span style="color:#D6DEEB"> (</span><span style="color:#7FDBCA">!</span><span style="color:#C5E478">rst_n</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478">        q</span><span style="color:#7FDBCA"> &lt;=</span><span style="color:#F78C6C"> 1'b0</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">    else</span></span>
+<span class="line"><span style="color:#C5E478">        q</span><span style="color:#7FDBCA"> &lt;=</span><span style="color:#C5E478"> d</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">end</span></span>
+<span class="line"></span></code></pre>
+<h4 id="reset-역할">Reset 역할</h4>
+<ul>
+<li>simulation 시작 시 register가 <code>X</code>로 보이는 문제 해결</li>
+<li>FSM state가 정의되지 않는 문제 해결</li>
+<li>valid/data pipeline 초기 상태 불명확 문제 해결
+<ul>
+<li>데이터 pipeline register는 reset하지 않고 valid만 reset하는 스타일도 많이 사용</li>
+</ul>
+</li>
+</ul>
+<h3 id="⚙️x-z-dont-care">⚙️X, Z, Don't Care</h3>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">Status</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">  -</span><span style="color:#ECC48D"> 0:</span><span style="color:#ECC48D"> Low</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">  -</span><span style="color:#ECC48D"> 1:</span><span style="color:#ECC48D"> High</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">  -</span><span style="color:#ECC48D"> x:</span><span style="color:#ECC48D"> Unknown,</span><span style="color:#ECC48D"> Don</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">t Care</span></span>
+<span class="line"><span style="color:#ECC48D">  - z: High Impedance</span></span>
+<span class="line"></span></code></pre>
+<h4 id="x">X</h4>
+<ul>
+<li>초기화되지 않은 register</li>
+<li>reset 누락</li>
+<li>multiple driver 충돌</li>
+<li>case문 default 누락</li>
+<li>timing violation simulation</li>
+</ul>
+<h4 id="z">Z</h4>
+<ul>
+<li>일반적인 FPGA 내부 RTL
+<ul>
+<li>tri-state를 내부 fabric에 직접 구현하지 않는 경우가 많고, 보통 mux로 변환</li>
+</ul>
+</li>
+<li>입출력 pin이나 bus modeling에서는 Z 사용 가능</li>
+</ul>
+<h4 id="dont-care">Don't Care</h4>
+<ul>
+<li><strong>합성 최적화</strong>를 위해 “<strong>0이어도 되고 1이어도 되는 조건</strong>”을 표현
+<ul>
+<li>X를 잘 사용했을 때 = 그룹핑을 많이 할수록 로직사이즈가 줄어듦.</li>
+</ul>
+</li>
+<li>하지만, simulation의 <code>x</code>와 synthesis optimization의 <code>don't care</code>가 항상 같은 의미는 아님.</li>
+<li>RTL에서 무분별하게 <code>1'bx</code>를 대입하면 simulation과 synthesis 결과 해석이 달라질 수 있으니 조심해야 됨.</li>
+</ul>
+<h3 id="⚙️기본-출력-display">⚙️기본 출력: $display</h3>
+<ul>
+<li><code>$display</code> 써서 출력함.</li>
+<li><code>$time</code> 쓰면 현재 진행된 시간 볼 수 있음.</li>
+<li>C언어처럼 <code>%0d</code> 사용 가능</li>
+</ul>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C5E478">$display</span><span style="color:#D6DEEB">(</span><span style="color:#ECC48D">"Current time = %0t"</span><span style="color:#D6DEEB">, </span><span style="color:#C5E478">$time</span><span style="color:#D6DEEB">);</span></span>
+<span class="line"><span style="color:#C5E478">$display</span><span style="color:#D6DEEB">(</span><span style="color:#ECC48D">"i_data=%0d, o_data+1=%0d"</span><span style="color:#D6DEEB">, </span><span style="color:#C5E478">i_data</span><span style="color:#D6DEEB">, </span><span style="color:#C5E478">o_data</span><span style="color:#7FDBCA"> +</span><span style="color:#F78C6C"> 1</span><span style="color:#D6DEEB">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">initial</span><span style="color:#C792EA"> begin</span></span>
+<span class="line"><span style="color:#C5E478">    $display</span><span style="color:#D6DEEB">(</span><span style="color:#ECC48D">"[%0t] Simulation start"</span><span style="color:#D6DEEB">, </span><span style="color:#C5E478">$time</span><span style="color:#D6DEEB">);</span></span>
+<span class="line"><span style="color:#C792EA">end</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="cpp" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">%</span><span style="color:#F78C6C">0</span><span style="color:#FFEB95">d</span><span style="color:#D6DEEB"> : </span><span style="color:#F78C6C">10</span><span style="color:#D6DEEB">진수 출력</span></span>
+<span class="line"><span style="color:#C792EA">%</span><span style="color:#FFFFFF">0b</span><span style="color:#D6DEEB"> : </span><span style="color:#F78C6C">2</span><span style="color:#D6DEEB">진수 출력</span></span>
+<span class="line"><span style="color:#C792EA">%</span><span style="color:#F78C6C">0</span><span style="color:#FFEB95">h</span><span style="color:#D6DEEB"> : </span><span style="color:#F78C6C">16</span><span style="color:#D6DEEB">진수 출력</span></span>
+<span class="line"><span style="color:#C792EA">%</span><span style="color:#F78C6C">0</span><span style="color:#FFEB95">t</span><span style="color:#D6DEEB"> : </span><span style="color:#C5E478">simulation</span><span style="color:#C5E478"> time</span><span style="color:#D6DEEB"> 출력</span></span>
+<span class="line"><span style="color:#C792EA">%</span><span style="color:#C5E478">s</span><span style="color:#D6DEEB">  : 문자열 출력</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li><code>$finish</code>으로 시뮬레이션 종료</li>
+</ul>
+<h3 id="timescale">timescale</h3>
+<ul>
+<li>시간축의 딜레이를 표현
+<ul>
+<li>1ns는 delay의 단위
+<ul>
+<li>#5 이렇게 하면 5ns를 말함</li>
+</ul>
+</li>
+<li>1ps는 precision
+<ul>
+<li>1ps까지 표현가능하니까 #5.555까지만 가능함.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">`timescale</span><span style="color:#D6DEEB"> 1ns </span><span style="color:#7FDBCA">/</span><span style="color:#D6DEEB"> 1ps</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">module</span><span style="color:#D6DEEB"> tb_clock_generator;</span></span>
+<span class="line"><span style="color:#C792EA">reg</span><span style="color:#C5E478"> clk</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">always</span><span style="color:#C792EA"> begin</span></span>
+<span class="line"><span style="color:#F78C6C">    #5</span><span style="color:#C5E478"> clk</span><span style="color:#7FDBCA"> =</span><span style="color:#7FDBCA"> ~</span><span style="color:#C5E478">clk</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">end</span></span>
+<span class="line"><span style="color:#D6DEEB">    </span></span>
+<span class="line"><span style="color:#C792EA">initial</span><span style="color:#C792EA"> begin</span></span>
+<span class="line"><span style="color:#C5E478">    clk</span><span style="color:#7FDBCA"> &lt;=</span><span style="color:#F78C6C"> 0</span><span style="color:#D6DEEB">; </span><span style="color:#637777;font-style:italic">// 클럭이 0부터 시작함.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F78C6C">    #100</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C5E478">$finish</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">end</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">endmodule</span></span>
+<span class="line"></span></code></pre>
+<blockquote>
+<h3 id="주의">주의</h3>
+<ul>
+<li><code>always #5 clk = ~clk;</code>는 testbench-only 코드</li>
+<li>실제 FPGA/ASIC 설계</li>
+</ul>
+</blockquote>
+<ul>
+<li>clock은 외부 clock pin, PLL/MMCM, clocking resource 등을 통해 공급</li>
+</ul>
+<h2 id="🔎dut-검증-구조">🔎DUT 검증 구조</h2>
+<h3 id="✅dut">✅DUT</h3>
+<ul>
+<li>Design Under Test</li>
+<li>검증 대상 회로</li>
+<li>실제 설계한 RTL 모듈</li>
+<li>Stimulus에서 입력을 받고, 처리 결과를 출력함.</li>
+</ul>
+<h3 id="✅stimulus">✅Stimulus</h3>
+<ul>
+<li>DUT에 넣어주는 입력 신호</li>
+<li>Clock, Reset, Input data, valid 신호 등</li>
+<li>정상 입력, 경계 조건, 예외 상황을 만들어서 Verification</li>
+</ul>
+<h3 id="✅checker">✅Checker</h3>
+<ul>
+<li>Stimulus가 DUT 통해서 나오는 출력</li>
+<li>DUT 출력값과 예상값을 비교</li>
+<li>오류가 있으면 mismatch, error message 등을 출력</li>
+<li>자동 검증 구조로 만드는 것이 베스트</li>
+</ul>
+<h3 id="💡verilog-hdl-기준">💡Verilog HDL 기준</h3>
+<ul>
+<li><code>reg</code>로 입력 stimulus 생성</li>
+<li><code>wire</code>로 DUT 출력 연결</li>
+<li><code>initial</code> block으로 reset/input sequence 작성</li>
+<li><code>always</code> block으로 clock 생성</li>
+<li><code>$display</code>로 error 출력</li>
+</ul>
+<h4 id="verilog-testbench-특징">Verilog testbench 특징</h4>
+<ul>
+<li>간단하고 직관적</li>
+<li>작은 module 검증에 충분</li>
+<li>자동화 checker를 직접 작성해야 함</li>
+<li>assertion, interface, class 기반 구조는 제한적</li>
+</ul>
+<h3 id="💡systemverilog-기준">💡SystemVerilog 기준</h3>
+<ul>
+<li>더 구조적인 testbench</li>
+<li>procedural testbench</li>
+</ul>
+<h4 id="logic"><code>logic</code></h4>
+<ul>
+<li><code>reg</code>와 <code>wire</code>를 하나로 통합</li>
+<li>4-state(0, 1, X, Z) 데이터 타입</li>
+<li><strong>Single Driver</strong> 조건만 만족하면 거의 모든 곳에 사용 가능
+<ul>
+<li>입출력 포트에서 여러 신호가 충돌하는 Net 형식의 경우 여전히 <code>wire</code>나 <code>tri</code>가 필요</li>
+</ul>
+</li>
+</ul>
+<h4 id="always_ff-always_comb"><code>always_ff, always_comb</code></h4>
+<ul>
+<li>
+<p><code>always @*</code>은 sensitivity list 누락 등 실수 가능</p>
+</li>
+<li>
+<p><code>always_comb</code></p>
+<ul>
+<li>Combinational Logic 전용</li>
+<li>모든 입력 변화를 자동으로 감지</li>
+<li>내부에 Latch가 생기면 경고해줌.</li>
+</ul>
+</li>
+<li>
+<p><code>always_ff</code></p>
+<ul>
+<li>Sequential Logic 전용</li>
+<li>반드시 <code>@(posedge clk)</code>와 같은 에지 트리거가 있어야 됨.</li>
+</ul>
+</li>
+<li>
+<p><code>always_latch</code></p>
+<ul>
+<li>의도적으로 래치 만들 때</li>
+</ul>
+</li>
+</ul>
+<h4 id="interface"><code>interface</code></h4>
+<ul>
+<li>관련 있는 신호들을 하나의 묶음으로 정의하고</li>
+<li>모듈 간 연결을 단순화해줌.</li>
+<li>Bus 프로토콜(AMBA AXI, UART)을 하나의 인터페이스로 정의함.</li>
+<li><code>modport</code>
+<ul>
+<li>동일한 인터페이스 내에서도</li>
+<li>Master는 출력이지만 Slave는 입력인 상황을 설정할 수 있음.</li>
+</ul>
+</li>
+<li>포트 리스트가 획기적으로 줄어들고, 유지보수가 매우 쉬워짐.</li>
+</ul>
+<h4 id="task--function"><code>task</code> &amp; <code>Function</code></h4>
+<ul>
+<li>Testbench에서 반복되는을 동작 캡슐화해줌.
+<ul>
+<li>특정 패킷 전송 같은 거</li>
+</ul>
+</li>
+</ul>
+<h5 id="task"><code>task</code></h5>
+<ul>
+<li>time-consuming(시간 소비) 가능</li>
+<li><code>@(posedge clk)</code>나 <code>#10</code>, <code>wait</code> 같은 딜레이 포함 가능함.
+<ul>
+<li>시나리오 짜기 좋음.</li>
+</ul>
+</li>
+<li>주로 입력 신호 생성이나 복잡한 동작 시퀀스를 정의할 때 사용함.</li>
+<li>직접적인 Return값은 없지만, output이나 inout을 매개변수로 해서 값 전달 가능함.</li>
+<li>다른 <code>task</code>나 <code>initial</code>, <code>always</code> 블록 내에서 호출할 수 있음.</li>
+</ul>
+<pre data-language="systemverilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">task</span><span style="color:#C792EA;font-style:italic"> automatic</span><span style="color:#82AAFF;font-style:italic"> apply_data</span><span style="color:#D6DEEB">(</span><span style="color:#C5E478">input</span><span style="color:#C792EA"> logic</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">7</span><span style="color:#C792EA">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">data</span><span style="color:#D6DEEB">);</span></span>
+<span class="line"><span style="color:#7FDBCA">    @</span><span style="color:#D6DEEB">(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#D6DEEB">); </span><span style="color:#637777;font-style:italic">// 클럭을 기다림 (시간 소모)</span></span>
+<span class="line"><span style="color:#C5E478">    i_data</span><span style="color:#C792EA"> &lt;=</span><span style="color:#C5E478"> data</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">endtask</span></span>
+<span class="line"></span></code></pre>
+<h5 id="function"><code>function</code></h5>
+<ul>
+<li>즉각적으로 값을 반환(실행 즉시 결과 출력). 그래서 시간 소비 못함.(Zero time에 실행)
+<ul>
+<li>반드시 하나의 값을 반환함.</li>
+</ul>
+</li>
+<li>수학적 계산이나 상태 체크, 논리 연산에 주로 사용함.</li>
+<li><code>task</code>, <code>assign</code> 등 다른 로직 내부에서 자유롭게 호출할 수 있음.</li>
+</ul>
+<pre data-language="systemverilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">function</span><span style="color:#C792EA;font-style:italic"> automatic</span><span style="color:#C792EA"> logic</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">7</span><span style="color:#C792EA">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#82AAFF;font-style:italic">add_one</span><span style="color:#D6DEEB">(</span><span style="color:#C5E478">input</span><span style="color:#C792EA"> logic</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">7</span><span style="color:#C792EA">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">val</span><span style="color:#D6DEEB">);</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    return</span><span style="color:#C5E478"> val</span><span style="color:#C792EA"> +</span><span style="color:#F78C6C"> 1</span><span style="color:#D6DEEB">; </span><span style="color:#637777;font-style:italic">// 즉시 계산하여 반환</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">endfunction</span></span>
+<span class="line"></span></code></pre>
+<h5 id="automatic"><code>automatic</code></h5>
+<ul>
+<li>동적 메모리 할당</li>
+<li>task와 function은 기본으로 static임.
+<ul>
+<li>즉, 같은 애를 여러 번 호출해도 메모리 상의 변수 공간을 딱 하나만 만들고 공유함.</li>
+<li>만약 재귀 호출이나 병렬 실행된다면, 내부 변수 값이 꼬일 수 있음.</li>
+</ul>
+</li>
+<li>그래서 <code>automatic</code>을 사용함.
+<ul>
+<li>호출될 때마다 동적으로 메모리를 할당함.</li>
+</ul>
+</li>
+</ul>
+<h4 id="systemverilog-assertions-sva">SystemVerilog Assertions (SVA)</h4>
+<ul>
+<li>설계가 의도대로 동작하는지 실시간으로 체크함. CCTV 같은 느낌?</li>
+</ul>
+<h5 id="immediate-assert--assert">Immediate Assert : <code>assert</code></h5>
+<ul>
+<li>증명해야 할 목표 (Target)</li>
+<li><code>assert</code>로 if문처럼 특정 시점에 즉시 조건을 체크
+<ul>
+<li>코드 라인 실행 시 즉시</li>
+</ul>
+</li>
+<li><code>always</code>, <code>initial</code> 블록 내부</li>
+<li>현재 시점의 값만 체크</li>
+</ul>
+<pre data-language="systemverilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic">// 주로 procedural 블록(always, initial) 내부에서 현재 상태를 체크</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">always_ff</span><span style="color:#7FDBCA"> @</span><span style="color:#D6DEEB">(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA;font-style:italic">begin</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        if</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">req</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA;font-style:italic">begin</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">            // req가 하이일 때, data가 'X' 상태가 아닌지 즉시 확인</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">            assert</span><span style="color:#D6DEEB"> (</span><span style="color:#C792EA">!</span><span style="color:#C5E478">$isunknown</span><span style="color:#D6DEEB">(</span><span style="color:#C5E478">data</span><span style="color:#D6DEEB">)) </span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">                else</span><span style="color:#C5E478"> $error</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">Immediate Assert Fail: Data is unknown when req is high!</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">);</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        end</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">end</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>변수 값 검증, Zero-division 방지 등에 사용됨.</li>
+</ul>
+<h5 id="concurrent-assert--property">Concurrent Assert : <code>property</code></h5>
+<ul>
+<li><code>property</code>를 사용하여 여러 클락 주기에 걸친 복잡한 시퀀스를 감시함.</li>
+<li>클락 에지(Sampling Edge) 기준으로 체크함.</li>
+<li>모듈 내부 어디든 가능한데, 주로 외부에 사용.</li>
+<li>여러 사이클에 걸친 흐름 체크해서 시간 개념 있음.</li>
+</ul>
+<pre data-language="systemverilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic">// 프로퍼티 정의: req가 발생(LHS)하면, 1~3 클럭 이내에 ack이 발생(RHS)해야 함</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">property</span><span style="color:#C5E478"> p_req_ack</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#7FDBCA">    @</span><span style="color:#D6DEEB">(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#D6DEEB">) </span></span>
+<span class="line"><span style="color:#C792EA">    disable</span><span style="color:#C792EA;font-style:italic"> iff</span><span style="color:#D6DEEB"> (</span><span style="color:#C792EA">!</span><span style="color:#C5E478">rst_n</span><span style="color:#D6DEEB">) </span><span style="color:#637777;font-style:italic">// 리셋 중에는 검사하지 않음</span></span>
+<span class="line"><span style="color:#C5E478">    req</span><span style="color:#C792EA"> |-&gt;</span><span style="color:#7FDBCA"> ##</span><span style="color:#D6DEEB">[</span><span style="color:#F78C6C">1</span><span style="color:#C792EA">:</span><span style="color:#F78C6C">3</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">ack</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">endproperty</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic">// 어설션 실행 및 레이블 지정</span></span>
+<span class="line"><span style="color:#D6DEEB">A_REQ_ACK_CHECK</span><span style="color:#7FDBCA">:</span><span style="color:#C792EA"> assert</span><span style="color:#82AAFF;font-style:italic"> property</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">p_req_ack</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    else</span><span style="color:#C5E478"> $display</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">[</span><span style="color:#82AAFF">%0t</span><span style="color:#ECC48D">] Concurrent Assert Fail: ACK timeout!</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">, </span><span style="color:#C5E478">$time</span><span style="color:#D6DEEB">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic">// 커버리지 체크 (해당 시나리오가 실제 시뮬레이션에서 발생했는지 확인)</span></span>
+<span class="line"><span style="color:#D6DEEB">C_REQ_ACK_PASS</span><span style="color:#7FDBCA">:</span><span style="color:#C792EA"> cover</span><span style="color:#82AAFF;font-style:italic"> property</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">p_req_ack</span><span style="color:#D6DEEB">);</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>
+<p><code>property</code>는 선언일 뿐임.</p>
+<ul>
+<li>그래서 실제로 감시를 시작하려면 <code>assert property</code>를 써야됨.</li>
+<li></li>
+</ul>
+</li>
+<li>
+<p><strong>① Implication Operator (|-&gt;)</strong></p>
+<ul>
+<li>선행 조건(Antecedent): req가 참인지 먼저 확인하고</li>
+<li>결과 조건(Consequent): req가 <strong>참이면</strong>, 그 뒤의 ##[1:3] ack을 <strong>검사</strong>함.</li>
+<li>만약 req가 거짓이라면? 이 어설션은 검사 자체를 X, '<strong>Vacuously Success</strong>(무의미한 성공)'로 처리됨.</li>
+</ul>
+</li>
+<li>
+<p><strong>② 클락 지연 (##[1:3])</strong></p>
+<ul>
+<li>##1: 바로 다음 클락 에지</li>
+<li>##[1:3]: 다음 1주기, 2주기, 또는 3주기 이내 중
+<ul>
+<li><strong>어느 한 번이라도 조건이 만족되면</strong> 성공.</li>
+<li>3주기가 지날 때까지 ack 안 오면 $error</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>③ disable iff (!rst_n)</strong></p>
+<ul>
+<li>회로가 리셋되는 동안에는 신호들이 불안정할 수 있음.</li>
+<li>이때 발생하는 <strong>가짜 에러(False Positive)</strong> 를 방지하기 위해</li>
+<li>리셋 구간 동안 어설션을 비활성화함.</li>
+</ul>
+</li>
+<li>
+<p>Bus 프로토콜(AXI, SPI 등) 검증 등에 사용됨.</p>
+</li>
+</ul>
+<h5 id="cover"><code>cover</code></h5>
+<ul>
+<li>커버리지 체크(Witness)</li>
+<li>특정 시나리오나 프로퍼티가 실행되었는지 기록함.</li>
+<li>즉, '얼마나 꼼꼼하게 검증했는가'로 활용할 수 있음.</li>
+<li><strong><code>cover property</code>로 해당 시나리오가 실제 시뮬레이션에서 발생했는지 확인함.</strong></li>
+</ul>
+<blockquote>
+<h5 id="assert랑-cover로-버그도-잡고-테스트-완료-보고서도-뽑는-구조"><code>assert</code>랑 <code>cover</code>로 "버그도 잡고 테스트 완료 보고서도 뽑는" 구조</h5>
+</blockquote>
+<h5 id="assume"><code>assume</code></h5>
+<ul>
+<li>검증의 <strong>전제 조건</strong>을 설정함. 일종의 Constraint(지켜야 할 제약 조건)</li>
+<li>주로 Formal Verification(수학적 증명 기법)에서 사용함.
+<ul>
+<li>가짜 데이터 생성 시에(외부 입력), <code>assume</code>으로 규칙을 제한하는 거임.</li>
+</ul>
+</li>
+<li>시뮬레이션에서는 assert랑 똑같이 동작함.
+<ul>
+<li>입력 인터페이스 규칙을 assume으로 정의</li>
+</ul>
+</li>
+</ul>
+<pre data-language="systemverilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic">// "리셋 중에는 i_data가 반드시 0이어야 한다"라고 가정함</span></span>
+<span class="line"><span style="color:#D6DEEB">assume_input_zero_during_reset</span><span style="color:#7FDBCA">:</span><span style="color:#C792EA"> assume</span><span style="color:#82AAFF;font-style:italic"> property</span><span style="color:#D6DEEB"> (</span><span style="color:#7FDBCA">@</span><span style="color:#D6DEEB">(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">!</span><span style="color:#C5E478">rst_n</span><span style="color:#C792EA"> |-&gt;</span><span style="color:#C5E478"> i_data</span><span style="color:#C792EA"> ==</span><span style="color:#F78C6C"> 0</span><span style="color:#D6DEEB">);</span></span>
+<span class="line"></span></code></pre>
+<blockquote>
+<h5 id="입력-인터페이스-규칙을-assume으로-출력-결과를-assert로-특이-케이스는-cover로">입력 인터페이스 규칙을 <code>assume</code>으로, 출력 결과를 <code>assert</code>로, 특이 케이스는 <code>cover</code>로</h5>
+</blockquote>
+<h4 id="fatal-error"><code>$fatal</code>, <code>$error</code></h4>
+<ul>
+<li>검증 과정에서 문제가 생기면, 시뮬 어떻게 중단할래?</li>
+<li><code>$info</code>: 단순 정보 출력</li>
+<li><code>$warning</code>: 잠재적 문제인 워닝 알려줌.</li>
+<li><code>$error</code>: 에러 발생 알림 (시뮬레이션은 계속 진행 가능함).</li>
+<li><code>$fatal</code>: 치명적인에러로, 즉시 시뮬 종료함.</li>
+</ul>
+<h4 id="구조적-testbench-object-oriented">구조적 Testbench (Object-Oriented)</h4>
+<ul>
+<li>Class 기반의 OOP 도입</li>
+<li><strong>Procedural Testbench</strong>
+<ul>
+<li>initial 블록 안에 순차적으로 코드를 짜는 방식</li>
+<li>작고 단순한 설계에 유리</li>
+</ul>
+</li>
+<li><strong>Structural Testbench</strong>
+<ul>
+<li>Driver, Monitor, Scoreboard, Generator 등을 클래스로 분리하여 구성함.</li>
+<li>UVM(Universal Verification Methodology) 표준</li>
+<li>코드 재사용성</li>
+</ul>
+</li>
+</ul>
+<h3 id="🔁verilog-hdl-vs-systemverilog">🔁Verilog HDL vs SystemVerilog</h3>
+<p>|항목|VerilogHDL|SystemVerilog|
+|::|::|::|
+|신호 타입|<code>reg</code>, <code>wire</code> 중심|<code>logic</code> 사용 가능|
+|순차 회로|<code>always @(posedge clk)</code>|<code>always_ff</code> 권장 가능|
+|조합 회로|<code>always @(*)</code>|<code>always_comb</code> 권장 가능|
+|검증 출력|<code>$display</code> 중심|<code>$error</code>, <code>$fatal</code> 사용 가능|
+|재사용 구조|task/function 제한적 사용|task, interface, package 등 강화|
+|assertion|제한적|SVA 사용 가능|
+|testbench 구조화|수동 구성|interface/task/assertion으로 개선 가능|</p>
+<h3 id="🧩ex-1-dut">🧩Ex #1) DUT</h3>
+<ul>
+<li>Synthesizable RTL</li>
+</ul>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">module</span><span style="color:#D6DEEB"> inc_by_one (</span></span>
+<span class="line"><span style="color:#C792EA">    input</span><span style="color:#C792EA">  wire</span><span style="color:#C5E478">       clk</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    input</span><span style="color:#C792EA">  wire</span><span style="color:#C5E478">       rst_n</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    input</span><span style="color:#C792EA">  wire</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">7</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">i_data</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    output</span><span style="color:#C792EA"> reg</span><span style="color:#D6DEEB">  [</span><span style="color:#F78C6C">7</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">o_data</span></span>
+<span class="line"><span style="color:#D6DEEB">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">    always</span><span style="color:#D6DEEB"> @(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#C792EA"> or</span><span style="color:#C792EA"> negedge</span><span style="color:#C5E478"> rst_n</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">begin</span></span>
+<span class="line"><span style="color:#C792EA">        if</span><span style="color:#D6DEEB"> (</span><span style="color:#7FDBCA">!</span><span style="color:#C5E478">rst_n</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478">            o_data</span><span style="color:#7FDBCA"> &lt;=</span><span style="color:#F78C6C"> 8'd0</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">        else</span></span>
+<span class="line"><span style="color:#C5E478">            o_data</span><span style="color:#7FDBCA"> &lt;=</span><span style="color:#C5E478"> i_data</span><span style="color:#7FDBCA"> +</span><span style="color:#F78C6C"> 8'd1</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">    end</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">endmodule</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>clock rising edge마다 <code>i_data + 1</code>을 <code>o_data</code>에 저장</li>
+<li>출력은 입력보다 <strong>1 clock 늦게</strong> 반영</li>
+</ul>
+<h3 id="🧩ex-2-verilog-testbench">🧩Ex #2) Verilog Testbench</h3>
+<ul>
+<li>Testbench-only / Simulation-only</li>
+</ul>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">`timescale</span><span style="color:#D6DEEB"> 1ns </span><span style="color:#7FDBCA">/</span><span style="color:#D6DEEB"> 1ps</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">module</span><span style="color:#D6DEEB"> tb_top;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">    reg</span><span style="color:#C5E478">        clk</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">    reg</span><span style="color:#C5E478">        rst_n</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">    reg</span><span style="color:#D6DEEB">  [</span><span style="color:#F78C6C">7</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">i_data</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">    wire</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">7</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">o_data</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">    reg</span><span style="color:#D6DEEB">  [</span><span style="color:#F78C6C">7</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">expected</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#CAECE6">    inc_by_one</span><span style="color:#CAECE6"> u_dut</span><span style="color:#D6DEEB"> (</span></span>
+<span class="line"><span style="color:#D6DEEB">        .</span><span style="color:#C5E478">clk</span><span style="color:#D6DEEB">    (</span><span style="color:#C5E478">clk</span><span style="color:#D6DEEB">),</span></span>
+<span class="line"><span style="color:#D6DEEB">        .</span><span style="color:#C5E478">rst_n</span><span style="color:#D6DEEB">  (</span><span style="color:#C5E478">rst_n</span><span style="color:#D6DEEB">),</span></span>
+<span class="line"><span style="color:#D6DEEB">        .</span><span style="color:#C5E478">i_data</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">i_data</span><span style="color:#D6DEEB">),</span></span>
+<span class="line"><span style="color:#D6DEEB">        .</span><span style="color:#C5E478">o_data</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">o_data</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">    );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic">    // Clock generation: 100 MHz</span></span>
+<span class="line"><span style="color:#C792EA">    initial</span><span style="color:#C792EA"> begin</span></span>
+<span class="line"><span style="color:#C5E478">        clk</span><span style="color:#7FDBCA"> =</span><span style="color:#F78C6C"> 1'b0</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">    end</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">    always</span><span style="color:#F78C6C"> #5</span><span style="color:#C5E478"> clk</span><span style="color:#7FDBCA"> =</span><span style="color:#7FDBCA"> ~</span><span style="color:#C5E478">clk</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic">    // Stimulus</span></span>
+<span class="line"><span style="color:#C792EA">    initial</span><span style="color:#C792EA"> begin</span></span>
+<span class="line"><span style="color:#C5E478">        rst_n</span><span style="color:#7FDBCA">  =</span><span style="color:#F78C6C"> 1'b0</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C5E478">        i_data</span><span style="color:#7FDBCA"> =</span><span style="color:#F78C6C"> 8'd0</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F78C6C">        #20</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C5E478">        rst_n</span><span style="color:#7FDBCA"> =</span><span style="color:#F78C6C"> 1'b1</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">        @(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#D6DEEB">);</span></span>
+<span class="line"><span style="color:#C5E478">        i_data</span><span style="color:#7FDBCA"> =</span><span style="color:#F78C6C"> 8'd10</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">        @(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#D6DEEB">);</span></span>
+<span class="line"><span style="color:#C5E478">        i_data</span><span style="color:#7FDBCA"> =</span><span style="color:#F78C6C"> 8'd20</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">        @(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#D6DEEB">);</span></span>
+<span class="line"><span style="color:#C5E478">        i_data</span><span style="color:#7FDBCA"> =</span><span style="color:#F78C6C"> 8'd30</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">        repeat</span><span style="color:#D6DEEB"> (</span><span style="color:#F78C6C">5</span><span style="color:#D6DEEB">) @(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#D6DEEB">);</span></span>
+<span class="line"><span style="color:#C5E478">        $finish</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">    end</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic">    // Expected value generation</span></span>
+<span class="line"><span style="color:#C792EA">    always</span><span style="color:#D6DEEB"> @(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#C792EA"> or</span><span style="color:#C792EA"> negedge</span><span style="color:#C5E478"> rst_n</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">begin</span></span>
+<span class="line"><span style="color:#C792EA">        if</span><span style="color:#D6DEEB"> (</span><span style="color:#7FDBCA">!</span><span style="color:#C5E478">rst_n</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478">            expected</span><span style="color:#7FDBCA"> &lt;=</span><span style="color:#F78C6C"> 8'd0</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">        else</span></span>
+<span class="line"><span style="color:#C5E478">            expected</span><span style="color:#7FDBCA"> &lt;=</span><span style="color:#C5E478"> i_data</span><span style="color:#7FDBCA"> +</span><span style="color:#F78C6C"> 8'd1</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">    end</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic">    // Checker</span></span>
+<span class="line"><span style="color:#C792EA">    always</span><span style="color:#D6DEEB"> @(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">begin</span></span>
+<span class="line"><span style="color:#C792EA">        if</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">rst_n</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">begin</span></span>
+<span class="line"><span style="color:#C792EA">            if</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">o_data</span><span style="color:#7FDBCA"> !==</span><span style="color:#C5E478"> expected</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">begin</span></span>
+<span class="line"><span style="color:#C5E478">                $display</span><span style="color:#D6DEEB">(</span><span style="color:#ECC48D">"[%0t] ERROR: i_data=%0d, o_data=%0d, expected=%0d"</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C5E478">                         $time</span><span style="color:#D6DEEB">, </span><span style="color:#C5E478">i_data</span><span style="color:#D6DEEB">, </span><span style="color:#C5E478">o_data</span><span style="color:#D6DEEB">, </span><span style="color:#C5E478">expected</span><span style="color:#D6DEEB">);</span></span>
+<span class="line"><span style="color:#C792EA">            end</span><span style="color:#C792EA"> else</span><span style="color:#C792EA"> begin</span></span>
+<span class="line"><span style="color:#C5E478">                $display</span><span style="color:#D6DEEB">(</span><span style="color:#ECC48D">"[%0t] PASS: o_data=%0d"</span><span style="color:#D6DEEB">, </span><span style="color:#C5E478">$time</span><span style="color:#D6DEEB">, </span><span style="color:#C5E478">o_data</span><span style="color:#D6DEEB">);</span></span>
+<span class="line"><span style="color:#C792EA">            end</span></span>
+<span class="line"><span style="color:#C792EA">        end</span></span>
+<span class="line"><span style="color:#C792EA">    end</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">endmodule</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>DUT가 sequential logic이면
+<ul>
+<li><code>o_data</code>는 현재 <code>i_data</code>가 아니라 이전 clock에서 capture된 값의 결과</li>
+<li>따라서 checker는 DUT latency를 반영해야함.</li>
+</ul>
+</li>
+</ul>
+<h3 id="🧩ex-3-systemverilog-procedural-testbench">🧩Ex #3) SystemVerilog Procedural Testbench</h3>
+<ul>
+<li>Testbench-only / Simulation-only</li>
+</ul>
+<pre data-language="systemverilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">`</span><span style="color:#5CA7E4">timescale</span><span style="color:#F78C6C"> 1ns</span><span style="color:#C792EA"> /</span><span style="color:#F78C6C"> 1ps</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">module</span><span style="color:#D6DEEB"> tb_top;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">    logic</span><span style="color:#C5E478">       clk</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">    logic</span><span style="color:#C5E478">       rst_n</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">    logic</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">7</span><span style="color:#C792EA">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">i_data</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">    logic</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">7</span><span style="color:#C792EA">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">o_data</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">    logic</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">7</span><span style="color:#C792EA">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">expected</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">    inc_by_one </span><span style="color:#C5E478">u_dut</span><span style="color:#D6DEEB"> (</span></span>
+<span class="line"><span style="color:#D6DEEB">        .</span><span style="color:#C5E478">clk</span><span style="color:#D6DEEB">    (</span><span style="color:#C5E478">clk</span><span style="color:#D6DEEB">),</span></span>
+<span class="line"><span style="color:#D6DEEB">        .</span><span style="color:#C5E478">rst_n</span><span style="color:#D6DEEB">  (</span><span style="color:#C5E478">rst_n</span><span style="color:#D6DEEB">),</span></span>
+<span class="line"><span style="color:#D6DEEB">        .</span><span style="color:#C5E478">i_data</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">i_data</span><span style="color:#D6DEEB">),</span></span>
+<span class="line"><span style="color:#D6DEEB">        .</span><span style="color:#C5E478">o_data</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">o_data</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">    );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    initial</span><span style="color:#C5E478"> clk</span><span style="color:#C792EA"> =</span><span style="color:#F78C6C"> 1'b0</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    always</span><span style="color:#7FDBCA"> #</span><span style="color:#F78C6C">5</span><span style="color:#C5E478"> clk</span><span style="color:#C792EA"> =</span><span style="color:#C792EA"> ~</span><span style="color:#C5E478">clk</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">    task</span><span style="color:#C792EA;font-style:italic"> automatic</span><span style="color:#82AAFF;font-style:italic"> apply_data</span><span style="color:#D6DEEB">(</span><span style="color:#C5E478">input</span><span style="color:#C792EA"> logic</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">7</span><span style="color:#C792EA">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">data</span><span style="color:#D6DEEB">);</span></span>
+<span class="line"><span style="color:#7FDBCA">        @</span><span style="color:#D6DEEB">(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#D6DEEB">);</span></span>
+<span class="line"><span style="color:#C5E478">        i_data</span><span style="color:#C792EA"> &lt;=</span><span style="color:#C5E478"> data</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    endtask</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    initial</span><span style="color:#C792EA;font-style:italic"> begin</span></span>
+<span class="line"><span style="color:#C5E478">        rst_n</span><span style="color:#C792EA">  =</span><span style="color:#F78C6C"> 1'b0</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C5E478">        i_data</span><span style="color:#C792EA"> =</span><span style="color:#F78C6C"> 8'd0</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">        repeat</span><span style="color:#D6DEEB"> (</span><span style="color:#F78C6C">2</span><span style="color:#D6DEEB">) </span><span style="color:#7FDBCA">@</span><span style="color:#D6DEEB">(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#D6DEEB">);</span></span>
+<span class="line"><span style="color:#C5E478">        rst_n</span><span style="color:#C792EA"> =</span><span style="color:#F78C6C"> 1'b1</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">        apply_data</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">8'd10</span><span style="color:#D6DEEB">);</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">        apply_data</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">8'd20</span><span style="color:#D6DEEB">);</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">        apply_data</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">8'd30</span><span style="color:#D6DEEB">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">        repeat</span><span style="color:#D6DEEB"> (</span><span style="color:#F78C6C">5</span><span style="color:#D6DEEB">) </span><span style="color:#7FDBCA">@</span><span style="color:#D6DEEB">(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#D6DEEB">);</span></span>
+<span class="line"><span style="color:#C5E478">        $finish</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    end</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    always_ff</span><span style="color:#7FDBCA"> @</span><span style="color:#D6DEEB">(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#C792EA"> or</span><span style="color:#C792EA"> negedge</span><span style="color:#C5E478"> rst_n</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA;font-style:italic">begin</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        if</span><span style="color:#D6DEEB"> (</span><span style="color:#C792EA">!</span><span style="color:#C5E478">rst_n</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478">            expected</span><span style="color:#C792EA"> &lt;=</span><span style="color:#F78C6C"> 8'd0</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        else</span></span>
+<span class="line"><span style="color:#C5E478">            expected</span><span style="color:#C792EA"> &lt;=</span><span style="color:#C5E478"> i_data</span><span style="color:#C792EA"> +</span><span style="color:#F78C6C"> 8'd1</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    end</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    always_ff</span><span style="color:#7FDBCA"> @</span><span style="color:#D6DEEB">(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA;font-style:italic">begin</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        if</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">rst_n</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA;font-style:italic">begin</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">            assert</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">o_data</span><span style="color:#C792EA"> ===</span><span style="color:#C5E478"> expected</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">                else</span><span style="color:#C5E478"> $error</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">[</span><span style="color:#82AAFF">%0t</span><span style="color:#ECC48D">] mismatch: o_data=</span><span style="color:#82AAFF">%0d</span><span style="color:#ECC48D"> expected=</span><span style="color:#82AAFF">%0d</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C5E478">                            $time</span><span style="color:#D6DEEB">, </span><span style="color:#C5E478">o_data</span><span style="color:#D6DEEB">, </span><span style="color:#C5E478">expected</span><span style="color:#D6DEEB">);</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        end</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    end</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">endmodule</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li><code>logic, always_ff, task automatic, assert, $error</code> 사용</li>
+</ul>
+<h3 id="🧩ex-4-systemverilog-assertion-간단-예시">🧩Ex #4) SystemVerilog Assertion 간단 예시</h3>
+<pre data-language="systemverilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">property</span><span style="color:#C5E478"> p_inc_by_one</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#7FDBCA">    @</span><span style="color:#D6DEEB">(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">disable</span><span style="color:#C792EA;font-style:italic"> iff</span><span style="color:#D6DEEB"> (</span><span style="color:#C792EA">!</span><span style="color:#C5E478">rst_n</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478">        o_data</span><span style="color:#C792EA"> ==</span><span style="color:#C5E478"> expected</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">endproperty</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">assert </span><span style="color:#C5E478">property</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">p_inc_by_one</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    else</span><span style="color:#C5E478"> $error</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">"</span><span style="color:#ECC48D">inc_by_one assertion failed</span><span style="color:#D9F5DD">"</span><span style="color:#D6DEEB">);</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>Assertion은 특정 조건이 항상 만족되어야 함을 표현한 것.</li>
+<li>작은 RTL module 검증에서는 UVM보다는 간단한 Assertion이 더 적합할 수 있음.</li>
+</ul>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/Verilog-SystemVerilog-1">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

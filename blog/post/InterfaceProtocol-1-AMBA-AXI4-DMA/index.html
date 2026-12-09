@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[Interface/Protocol #1] AMBA AXI4 &amp; DMA | oerreo.log</title><meta name="description" content="📍 AXI4 심화 AXI4 src to dst로 데이터를 잘 전송하려면 VALID/READY 핸드쉐이킹이 필요함. 준비 됐어? → 준비됐어. 🔗사진 출처 [마스터 → 슬레이브 READ] 1. M→S 읽고자하는 데이터의 주소를 먼저 보냄(VALID 1 설정하고, READY 1 될 때까지 기다림.) → 주소 채널 2. S→M 데이터 보냄(">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[Interface/Protocol #1] AMBA AXI4 &amp; DMA</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2026-06-18T15:03:00.689Z">2026년 6월 19일</time></div>
+<ul class="tags" aria-label="태그"><li><a href="../../?tag=AMBA%20AXI4">AMBA AXI4</a></li><li><a href="../../?tag=AXI4">AXI4</a></li><li><a href="../../?tag=dma">dma</a></li><li><a href="../../?tag=protocol">protocol</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=Interface%20%2F%20Protocol">Interface / Protocol</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a aria-current="page" href="../../post/InterfaceProtocol-1-AMBA-AXI4-DMA/">[Interface/Protocol #1] AMBA AXI4 &amp; DMA</a></li><li><a href="../../post/InterfaceProtocol-2-AMBA-AXI3/">[Interface/Protocol #2] AMBA AXI3</a></li></ol></details>
+<span class="series-pages">1/2  <a href="../../post/InterfaceProtocol-2-AMBA-AXI3/" aria-label="시리즈 다음 글">›</a></span></div></section>
+<img class="article-cover" src="../../media/9ffdc46ef958bf362af87e0f.png" alt="" decoding="async">
+<aside class="toc"><details><summary>목차</summary><ul><li data-level="1"><a href="#%F0%9F%93%8D-axi4-%EC%8B%AC%ED%99%94">📍 AXI4 심화</a></li><li data-level="2"><a href="#%EB%A7%88%EC%8A%A4%ED%84%B0--%EC%8A%AC%EB%A0%88%EC%9D%B4%EB%B8%8C-read">[마스터 → 슬레이브 READ]</a></li><li data-level="2"><a href="#%EB%A7%88%EC%8A%A4%ED%84%B0--%EC%8A%AC%EB%A0%88%EC%9D%B4%EB%B8%8C-write">[마스터 → 슬레이브 WRITE]</a></li><li data-level="2"><a href="#%EB%B2%84%EC%8A%A4%ED%8A%B8-%EB%AA%A8%EB%93%9C">[버스트 모드]</a></li><li data-level="2"><a href="#axi4-lite">[AXI4-lite]</a></li><li data-level="2"><a href="#axi4-full">[AXI4 full]</a></li><li data-level="2"><a href="#axi4-stream">[AXI4 Stream]</a></li><li data-level="2"><a href="#dma">[DMA]</a></li><li data-level="3"><a href="#axi4-lite-1">AXI4-lite</a></li><li data-level="3"><a href="#axi4-full-1">AXI4 Full</a></li><li data-level="3"><a href="#axi4-stream-1">AXI4 Stream</a></li><li data-level="3"><a href="#axi-dma-ip">AXI DMA IP</a></li><li data-level="3"><a href="#%F0%9F%9A%A8-%EC%A3%BC%EC%9D%98%ED%95%A0-%EC%A0%90">🚨 주의할 점</a></li><li data-level="3"><a href="#%EC%B0%B8%EA%B3%A0-memory-controller">참고: Memory Controller</a></li><li data-level="3"><a href="#%E2%9A%99%EF%B8%8F-register-direct-%EB%AA%A8%EB%93%9C-dma-%EB%8F%99%EC%9E%91-flow">⚙️ Register Direct 모드 DMA 동작 flow</a></li><li data-level="2"><a href="#%EC%B0%B8%EA%B3%A0-dma%EA%B0%80-ddr%EB%A1%9C%EB%B6%80%ED%84%B0-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0%EA%B9%8C%EC%A7%80">참고: DMA가 DDR로부터 가져오기까지</a></li><li data-level="2"><a href="#%F0%9F%92%A1-2-pass-%EA%B0%80%EC%86%8D%EA%B8%B0%EA%B0%80-%EC%9E%85%EB%A0%A5-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%A5%BC-2%EB%B2%88-%EC%9D%B4%EC%83%81-%EC%82%AC%EC%9A%A9%ED%95%98%EB%8A%94-%EA%B2%BD%EC%9A%B0">💡 2-Pass, 가속기가 입력 데이터를 2번 이상 사용하는 경우</a></li><li data-level="3"><a href="#%EC%84%A4%EA%B3%84-%EB%B0%A9%EB%B2%95">설계 방법</a></li><li data-level="2"><a href="#%F0%9F%92%A1scatter-gather-sg-dma">💡Scatter-Gather (SG) DMA</a></li><li data-level="2"><a href="#%F0%9F%92%A1custom-axi-master-%EA%B0%80%EC%86%8D%EA%B8%B0">💡Custom AXI Master 가속기</a></li><li data-level="3"><a href="#hls">HLS</a></li><li data-level="3"><a href="#rtl">RTL</a></li><li data-level="2"><a href="#csr--fsm">CSR &amp; FSM</a></li><li data-level="2"><a href="#%EB%A9%80%ED%8B%B0-fsm-multi-fsm">멀티 FSM (Multi-FSM)</a></li><li data-level="2"><a href="#ex-ps-pl-integrated-system-with-dma">Ex: PS-PL Integrated System with DMA</a></li></ul></details></aside>
+<div class="prose"><h2 id="📍-axi4-심화">📍 AXI4 심화</h2>
+<ul>
+<li>AXI4 src to dst로 데이터를 잘 전송하려면 VALID/READY 핸드쉐이킹이 필요함.
+<ul>
+<li>준비 됐어? → 준비됐어.</li>
+</ul>
+</li>
+</ul>
+<p>🔗사진 출처</p>
+<h3 id="마스터--슬레이브-read">[마스터 → 슬레이브 READ]</h3>
+<p><img src="../../media/dbdda3bce21de29d0f09b2dc.png" alt="" loading="lazy" decoding="async" /></p>
+<ol>
+<li>M→S 읽고자하는 데이터의 주소를 먼저 보냄(VALID 1 설정하고, READY 1 될 때까지 기다림.) → 주소 채널</li>
+<li>S→M 데이터 보냄(데이터와 주소는 독립된 채널) → 데이터 채널</li>
+</ol>
+<h3 id="마스터--슬레이브-write">[마스터 → 슬레이브 WRITE]</h3>
+<p><img src="../../media/d79f5b4fe10ed425049ecb45.png" alt="" loading="lazy" decoding="async" /></p>
+<ol>
+<li>M→S 쓸 주소와 제어 신호(VALID 1 설정하고, READY 1 될 때까지 기다림.) → 주소 채널</li>
+<li>M→S 쓸 데이터 보냄 → 데이터 채널</li>
+<li>S→M 잘 써졌다고 응답 보냄 → 응답 채널</li>
+</ol>
+<h3 id="버스트-모드">[버스트 모드]</h3>
+<p><img src="../../media/2a8f74cfcff0f107684b3591.png" alt="" loading="lazy" decoding="async" /></p>
+<ul>
+<li>마스터가 슬레이브에게 주소 주고, 거기서 계속 여러 데이터 읽는 것.
+<ul>
+<li>핸드쉐이킹을 주소 단위로 안 해도 됨.</li>
+</ul>
+</li>
+<li>EX: Burst length가 8회이고 Burst size가 64바이트라면 한번의 버스트 요청으로 512바이트 읽어옴
+(AxLen → ARLEN 또는 AWLEN)
+<ul>
+<li>FIXED, INCR, WRAP 타입 있음.</li>
+<li>INCR: 주소가 점점 커짐 버스트 크기만큼 = 연속적인 메모리 읽는 것.</li>
+</ul>
+</li>
+</ul>
+<h3 id="axi4-lite">[AXI4-lite]</h3>
+<ul>
+<li>양방향으로 제어/세팅 신호만 이동함.</li>
+<li>5개의 채널(AW, W, B, AR, R)</li>
+<li>메모리 맵드</li>
+</ul>
+<h3 id="axi4-full">[AXI4 full]</h3>
+<ul>
+<li>DDR이나 BRAM과의 메모리 접근
+<ul>
+<li>BRAM은 PL에 있어 빠르지만, 버스트 전송하려고 AXI4 full 사용함.</li>
+</ul>
+</li>
+<li>메모리맵드, 주소 있음.</li>
+<li>양방향임 = Read/Write 채널이 각각 있음.
+<ul>
+<li>Read/Write로 두 모드로 동작함.</li>
+<li>물론 Master가 하는 것.</li>
+</ul>
+</li>
+<li><strong>5개 독립 채널</strong> (AW, W, B, AR, R)임.
+<ul>
+<li>AW/AR: 쓰기/읽기 주소 채널</li>
+<li>W/R: 쓰기/읽기 데이터 채널</li>
+<li>B: 응답 채널(S2M)</li>
+</ul>
+</li>
+</ul>
+<h3 id="axi4-stream">[AXI4 Stream]</h3>
+<ul>
+<li>주소가 없음.</li>
+<li>단방향임 = 일방적으로 보내기만 할 수 있음.
+<ul>
+<li>Master to Slave</li>
+<li>주는 애가 Master</li>
+<li>받는 애가 Slave</li>
+</ul>
+</li>
+<li><strong>1개 채널</strong> (Data + 제어 신호)</li>
+</ul>
+<h3 id="dma">[DMA]</h3>
+<ul>
+<li>
+<p><strong>Direct Memory Access</strong></p>
+</li>
+<li>
+<p>CPU 거치지 않고 직접 메모리에 접근하는 것.</p>
+</li>
+<li>
+<p>AXI full, stream, lite 모두 사용함.</p>
+</li>
+<li>
+<p><strong>Register Direct 모드</strong></p>
+<ul>
+<li><strong>CPU가 통제</strong></li>
+</ul>
+</li>
+<li>
+<p><strong>Scatter-Gather (SG) DMA</strong></p>
+</li>
+<li>
+<p><strong>Custom AXI Master</strong></p>
+<ul>
+<li>가속기 IP Wrapper 내부에 DMA 기능(주소 생성기 등)을 아예 내장시킴</li>
+<li>CPU가 가속기한테만 시킴.</li>
+<li>"여기 CSR에 DDR 시작 주소 적어줄 테니까 너가 알아서 해~”</li>
+</ul>
+</li>
+</ul>
+<h4 id="axi4-lite-1">AXI4-lite</h4>
+<ul>
+<li>CPU랑 연결됨.</li>
+<li>CPU가 세팅/제어함.
+<ul>
+<li>DDR 어디 주소에서</li>
+<li>데이터 얼만큼 읽어서 (MM2S)</li>
+<li>가속기한테 Stream으로 전달해.</li>
+<li>그리고 가속기가 뱉는 결과는 Stream으로 받아서</li>
+<li>DDR 어디 주소에 써. (S2MM)</li>
+</ul>
+</li>
+<li>위처럼 CPU가 DMA한테 명령하는 동시에</li>
+<li>CPU가 가속기에게도 “곧 데이터 올 거야”라고 제어함.
+<ul>
+<li>근데 그냥 가속기를 항상 켜둘 수도 잇음.</li>
+</ul>
+</li>
+<li>가속기 처리 끝나고 DDR에 다 저장하면, DMA가 인터럽트 신호 보냄.
+<ul>
+<li>DMA 내부의 상태 FSM이</li>
+<li>"S2MM Transfer Done" 상태</li>
+<li>s2mm_introut이 HIGH가 됨.</li>
+</ul>
+</li>
+</ul>
+<h4 id="axi4-full-1">AXI4 Full</h4>
+<ul>
+<li>메모리(DDR)와 연결</li>
+<li>주소 지정해야 되니까 Full임.</li>
+<li>양방향이고 Memory-mapped.</li>
+<li>이때 PS에 있는 DDR Controller IP랑 PL에 있는 DMA IP랑 연결함.</li>
+<li>버스트 전송 사용 → 가속기한테 첫 데이터 이후 Stall 없이 매 클록마다 데이터 넣어줄 수 있음.</li>
+<li>파이프라이닝을 위해서 입력 읽는 동안 출력 쓰려면 2개의 Bus가 필요함.</li>
+</ul>
+<blockquote>
+<p>⚠️ 이때 FPGA의 DDR 고속 접근 HP 포트가 몇개 있는지도 확인해야함!!!</p>
+</blockquote>
+<h4 id="axi4-stream-1">AXI4 Stream</h4>
+<ul>
+<li>가속기 IP와 연결 = 멈추지 않고 흐름.</li>
+<li>DMA한테는 주소 지정해줄 필요 없으니까 Stream 씀. (면적도 아끼)</li>
+<li>단방향이라 2개 연결해야 됨.</li>
+<li>DMA(M) → 가속기 IP(S) : 가속기에 DMA에서 읽어온 입력 흘려보내기</li>
+<li>가속기 IP(M) → DMA(S) : DMA에 가속기 출력 흘려보내기</li>
+</ul>
+<h4 id="axi-dma-ip">AXI DMA IP</h4>
+<p><img src="../../media/9e8427c3926cb9ba58613ae2.png" alt="" loading="lazy" decoding="async" /></p>
+<ul>
+<li>MM2S: <strong>Memory-Map to Stream</strong>
+<ul>
+<li>메모리에 있는 데이터 가져와서 스트림으로 내보내라.</li>
+<li>Read 동작임.</li>
+</ul>
+</li>
+<li>S2MM: <strong>Stream to Memory-Map</strong>
+<ul>
+<li>스트림 데이터를 받아서 메모리에 주소별로 저장해라.</li>
+<li>Write 동작임.</li>
+</ul>
+</li>
+<li>M_AXI_MM2S
+<ul>
+<li>DDR과 연결되어 Memory-Map으로 READ</li>
+</ul>
+</li>
+<li>M_AXIS_MM2S
+<ul>
+<li>가속기와 연결되어 Stream으로 가속기로 흘려보냄.</li>
+<li>흘려보내는 주체가 DMA라 마스터임. DMA가 주는 거니까.</li>
+</ul>
+</li>
+<li>M_AXI_S2MM
+<ul>
+<li>DDR과 연결되어 Memory-Map으로 WRITE</li>
+</ul>
+</li>
+<li>S_AXIS_S2MM
+<ul>
+<li>가속기와 연결되어 Stream으로 가속기로부터 흘러옴.</li>
+<li>흘려보내는 주체가 가속기라 슬레이브임. DMA가 받는 거니까.</li>
+</ul>
+</li>
+</ul>
+<h4 id="🚨-주의할-점">🚨 주의할 점</h4>
+<ul>
+<li>Stream에서 프로토콜 핸드쉐이크 구현해줘야 함.
+<ul>
+<li>FSM으로 <code>VALID</code>랑 <code>READY</code> 제어</li>
+<li>DMA에 <code>LAST</code> 신호로 데이터 끝을 알려줘야 함.</li>
+</ul>
+</li>
+<li><strong>DMA랑 가속기 속도/타이밍을 맞춰줘야 함.</strong>
+<ul>
+<li>FIFO 버퍼 둬서 가속기 연산 속도랑 DMA에서 읽고 쓰는 속도를 맞춰줘야 함.</li>
+</ul>
+</li>
+<li><strong>DMA의 버스 폭과 가속기의 Bit-width를 고려해야 됨.</strong>
+<ul>
+<li>만약에 8개 병렬화하고, 16비트 입력이라고 하면</li>
+<li>16bit * 8개 = 128비트로 한 번에 DMA에서 읽어오고</li>
+<li>이걸 다시 RTL에서 Data Width Converter 로직으로 쪼개거나 묶어줘야 함.</li>
+</ul>
+</li>
+<li><strong>CSR</strong>: 설정/제어를 위한 AXI4 Lite Slave 레지스터가 필요함.
+<ul>
+<li>가속기 내부에 CSR을 만들고</li>
+<li>AXI4-Lite Slave 프로토콜로 접근할 수 있게 해야 함.</li>
+</ul>
+</li>
+</ul>
+<h4 id="참고-memory-controller">참고: Memory Controller</h4>
+<ul>
+<li>
+<p>보통 IP를 사용함.</p>
+</li>
+<li>
+<p>DDR</p>
+<ul>
+<li>DDR 컨트롤러가 PS 영역에 하드 IP로 내장되어 있음.</li>
+<li>당연하게도 DDR은 PS에 있지 않고, 그냥 보드에 있는 메모리임.</li>
+<li><strong>DDR Native Signals</strong>
+<ul>
+<li>DMA의 AXI4 요청을 전기적 타이밍 신호로 변환함.</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>Pure FPGA의 경우 PL에 MIG (Memory Interface Generator) 같은 걸로 생성해야됨. (SW 로직)</strong></p>
+</blockquote>
+</li>
+<li>
+<p>BRAM</p>
+<ul>
+<li>AXI BRAM Controller IP가 PL 영역에서 불러올 수 있음. (소프트 IP)</li>
+<li>CPU가 접근 시 사용하는 것이고, 가속기 내부에 있는 건 딱히 사용하지 않음.</li>
+</ul>
+</li>
+</ul>
+<h4 id="⚙️-register-direct-모드-dma-동작-flow">⚙️ <strong>Register Direct 모드</strong> DMA 동작 flow</h4>
+<ul>
+<li>DMA랑 가속기 사이는 파이프 → 그냥 흘러 들어감.</li>
+</ul>
+<ol>
+<li>CPU → DMA “시작해. 가속기한테도 말할게”</li>
+<li>CPU → 가속기 “너도 시작해. DMA도 시켰어”</li>
+<li>DMA ← DDR: 데이터 읽어옴(FIFO에 대기)</li>
+<li>DMA → 가속기: FIFO에 대기 중인에 바로 하나씩 들어감.</li>
+<li>가속기에서 처리함.</li>
+<li>가속기 → DMA: 처리 결과를 내보냄.</li>
+<li>DMA → DDR: 데이터 씀</li>
+<li>3~7이 동시에 일어남(2-Pass 아닐 때)</li>
+<li>DMA랑 가속기가 스트림 끝나면 TLAST High</li>
+<li>DMA가 DDR에 쓰기 완료</li>
+<li>DMA → CPU: “다 끝났어”</li>
+</ol>
+<h3 id="참고-dma가-ddr로부터-가져오기까지">참고: DMA가 DDR로부터 가져오기까지</h3>
+<ol>
+<li>요청 전달: DMA가 주소랑 요청하면 DDR 메모리 컨트롤러까지 도달함. 5~10 사이클</li>
+<li>DDR 메모리 탐색: 컨트롤러가 DDR과 전기적 신호를 변환하면서 주고받음. 30~50 사이클</li>
+<li>데이터 반환: DDR에서 나온 데이터가 다시 컨트롤러 통해서 DMA의 FIFO로 들어옴. 5~10 사이클</li>
+<li>가속기로 전달: DMA의 FIFO에 첫 데이터 들어오는 순간 valid/ready 확인하고 데이터 보냄. 1~2 사이클</li>
+<li>여기까지 초기 딜레이가 걸림.</li>
+<li>그 이후부터는 파이프라이닝 가능, 동시에 저장까지함.</li>
+<li>저장할 때도 물론 DDR 쓰기 초기 Latency가 발생함. 20 사이클 정도?</li>
+</ol>
+<h3 id="💡-2-pass-가속기가-입력-데이터를-2번-이상-사용하는-경우">💡 2-Pass, 가속기가 입력 데이터를 2번 이상 사용하는 경우</h3>
+<ul>
+<li>가속기 처리가 2-Pass(2단계)로 나뉘어져 있으면(Softmax처럼)</li>
+<li><strong>가속기 내부 BRAM에 저장해야 함.</strong></li>
+</ul>
+<blockquote>
+<p>⚠️ DMA가 2번 읽어오는 건 매우매우매우 느림.</p>
+</blockquote>
+<h4 id="설계-방법">설계 방법</h4>
+<ol>
+<li>FSM 설계 시 DMA로부터 받는 데이터를 1단계 처리와 동시에 BRAM에 저장하게 함.</li>
+<li>2단계 처리 시 DMA를 쓰지 않고, BRAM에서 읽어서 가속기로 처리한 후에 DMA로 보냄.</li>
+</ol>
+<ul>
+<li><strong>1단계: DDR → 가속기 및 BRAM 저장</strong></li>
+<li><strong>2단계: 내부 BRAM → 2단계 연산 → DDR 쓰기</strong></li>
+</ul>
+<h3 id="💡scatter-gather-sg-dma"><strong>💡Scatter-Gather (SG) DMA</strong></h3>
+<ul>
+<li>Vivado의 <strong>AXI DMA IP</strong>를 그대로 불러온 뒤, GUI 설정 창에서 <strong>[Enable Scatter Gather]</strong> 체크</li>
+<li>추가 중</li>
+</ul>
+<h3 id="💡custom-axi-master-가속기"><strong>💡Custom AXI Master 가속기</strong></h3>
+<blockquote>
+<p><strong>가속기의 입출력 인터페이스를 전 세계 표준 규격(AXI4-Stream)으로 고정하는 것</strong></p>
+</blockquote>
+<ul>
+<li><strong>Vivado 마법사(Wizard) 이용</strong></li>
+<li>가속기가 직접 Master가 되어 주소를 날리고 데이터를 가져옴.</li>
+<li>DMA가 하던 DDR 접근을 가속기 wrapper가 직접 하는 것.
+<ul>
+<li>DMA에 있던 FIFO가 가속기 wrapper 내부에 있고 거기서 받아오는 구조</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p>DDR → (AXI4 Full) → [가속기 Wrapper {AXI Master FSM + FIFO + Core 전체 내장}]</p>
+</blockquote>
+<ul>
+<li>full-stream 변환 없어서 레이턴시가 줄어듦.</li>
+</ul>
+<h4 id="hls">HLS</h4>
+<ul>
+<li>입력 포인터 인자 위에</li>
+</ul>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic">// HLS 컴파일러가 이 포인터를 보고 알아서 풀 AXI Master RTL 인터페이스를 생성함</span></span>
+<span class="line"><span style="color:#D6DEEB">#</span><span style="color:#C5E478">pragma</span><span style="color:#C5E478"> HLS</span><span style="color:#C5E478"> interface</span><span style="color:#C5E478"> m_axi</span><span style="color:#C5E478"> port</span><span style="color:#7FDBCA">=</span><span style="color:#C5E478">input_data</span><span style="color:#C5E478"> offset</span><span style="color:#7FDBCA">=</span><span style="color:#C5E478">slave</span><span style="color:#C5E478"> bundle</span><span style="color:#7FDBCA">=</span><span style="color:#C5E478">gmem</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>이것만 추가해주면 됨.</li>
+</ul>
+<h4 id="rtl">RTL</h4>
+<ol>
+<li>[Tools] → [Create and Package New IP]</li>
+<li>Create a new AXI4 peripheral</li>
+<li></li>
+</ol>
+<h3 id="csr--fsm">CSR &amp; FSM</h3>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic">// 최상위 Wrapper 모듈</span></span>
+<span class="line"><span style="color:#C792EA">module</span><span style="color:#D6DEEB"> my_softmax_top (</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">    // 외부 CPU와 연결되는 AXI-Lite 포트들</span></span>
+<span class="line"><span style="color:#C792EA">    input</span><span style="color:#C792EA">  wire</span><span style="color:#C5E478">        S_AXI_ACLK</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    input</span><span style="color:#C792EA">  wire</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">4</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">]  </span><span style="color:#C5E478">S_AXI_AWADDR</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    input</span><span style="color:#C792EA">  wire</span><span style="color:#C5E478">        S_AXI_AWVALID</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    output</span><span style="color:#C792EA"> wire</span><span style="color:#C5E478">        S_AXI_AWREADY</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    input</span><span style="color:#C792EA">  wire</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">31</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">S_AXI_WDATA</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">    // ... (수많은 AXI-Lite 신호들)</span></span>
+<span class="line"><span style="color:#D6DEEB">    </span></span>
+<span class="line"><span style="color:#637777;font-style:italic">    // 외부 DDR과 연결되는 AXI4 Full 포트들</span></span>
+<span class="line"><span style="color:#C792EA">    output</span><span style="color:#C792EA"> wire</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">31</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">M_AXI_AWADDR</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">    // ...</span></span>
+<span class="line"><span style="color:#D6DEEB">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic">    // [핵심] CSR 모듈과 내 내부 로직을 연결해 줄 정제된 와이어 선언</span></span>
+<span class="line"><span style="color:#C792EA">    wire</span><span style="color:#C5E478">        w_start_trigger</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">    wire</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">31</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">w_base_address</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">    wire</span><span style="color:#C5E478">        w_clear_done</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">    wire</span><span style="color:#C5E478">        w_core_done</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic">    // 1. 복잡한 AXI-Lite 버스 신호는 이 CSR 모듈이 다 흡수함</span></span>
+<span class="line"><span style="color:#CAECE6">    my_softmax_v1_0_S00_AXI</span><span style="color:#CAECE6"> u_csr_block</span><span style="color:#D6DEEB"> (</span></span>
+<span class="line"><span style="color:#D6DEEB">        .</span><span style="color:#C5E478">S_AXI_ACLK</span><span style="color:#D6DEEB">    (</span><span style="color:#C5E478">S_AXI_ACLK</span><span style="color:#D6DEEB">),</span></span>
+<span class="line"><span style="color:#D6DEEB">        .</span><span style="color:#C5E478">S_AXI_AWADDR</span><span style="color:#D6DEEB">  (</span><span style="color:#C5E478">S_AXI_AWADDR</span><span style="color:#D6DEEB">),</span></span>
+<span class="line"><span style="color:#D6DEEB">        .</span><span style="color:#C5E478">S_AXI_AWVALID</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">S_AXI_AWVALID</span><span style="color:#D6DEEB">),</span></span>
+<span class="line"><span style="color:#D6DEEB">        .</span><span style="color:#C5E478">S_AXI_AWREADY</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">S_AXI_AWREADY</span><span style="color:#D6DEEB">),</span></span>
+<span class="line"><span style="color:#D6DEEB">        .</span><span style="color:#C5E478">S_AXI_WDATA</span><span style="color:#D6DEEB">   (</span><span style="color:#C5E478">S_AXI_WDATA</span><span style="color:#D6DEEB">), </span><span style="color:#637777;font-style:italic">// ... 버스 신호 매핑</span></span>
+<span class="line"><span style="color:#D6DEEB">        </span></span>
+<span class="line"><span style="color:#637777;font-style:italic">        // 내부 로직용으로 뱉어주는 이쁜 제어 신호선들</span></span>
+<span class="line"><span style="color:#D6DEEB">        .</span><span style="color:#C5E478">o_start_trigger</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">w_start_trigger</span><span style="color:#D6DEEB">),</span></span>
+<span class="line"><span style="color:#D6DEEB">        .</span><span style="color:#C5E478">o_base_address</span><span style="color:#D6DEEB">  (</span><span style="color:#C5E478">w_base_address</span><span style="color:#D6DEEB">),</span></span>
+<span class="line"><span style="color:#D6DEEB">        .</span><span style="color:#C5E478">i_core_done</span><span style="color:#D6DEEB">     (</span><span style="color:#C5E478">w_core_done</span><span style="color:#D6DEEB">) </span><span style="color:#637777;font-style:italic">// 코어 상태를 CSR에 반영하기 위해 넣어줌</span></span>
+<span class="line"><span style="color:#D6DEEB">    );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic">    // 2. 가속기 메인 제어 FSM 및 Core</span></span>
+<span class="line"><span style="color:#CAECE6">    my_softmax_core_fsm</span><span style="color:#CAECE6"> u_core_fsm</span><span style="color:#D6DEEB"> (</span></span>
+<span class="line"><span style="color:#D6DEEB">        .</span><span style="color:#C5E478">clk</span><span style="color:#D6DEEB">           (</span><span style="color:#C5E478">S_AXI_ACLK</span><span style="color:#D6DEEB">),</span></span>
+<span class="line"><span style="color:#D6DEEB">        .</span><span style="color:#C5E478">i_start</span><span style="color:#D6DEEB">       (</span><span style="color:#C5E478">w_start_trigger</span><span style="color:#D6DEEB">), </span><span style="color:#637777;font-style:italic">// CSR 모듈이 준 깨끗한 선을 받아서 씀!</span></span>
+<span class="line"><span style="color:#D6DEEB">        .</span><span style="color:#C5E478">i_base_addr</span><span style="color:#D6DEEB">   (</span><span style="color:#C5E478">w_base_address</span><span style="color:#D6DEEB">),</span></span>
+<span class="line"><span style="color:#D6DEEB">        .</span><span style="color:#C5E478">o_done</span><span style="color:#D6DEEB">        (</span><span style="color:#C5E478">w_core_done</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">    );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">endmodule</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>CPU→CSR→FSM→CORE→FSM→CSR→CPU
+<ul>
+<li>이때, 코어 처리 완료는 CSR의 BUSY랑 DONE으로 제어함.</li>
+<li>BUSY는 FSM에서 코어 상태 보고 정함.</li>
+<li>DONE은 끝났을 때, 1클럭에 FSM done된 고 보고 설정해둠.
+<ul>
+<li>CPU가 확인할 때까지 기다려야 함.</li>
+<li>W1C: Write 1 to Clear</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>2-Pass일 경우 FSM 스테이지
+<ul>
+<li><strong>ST_PASS1_READ_AND_EXEC</strong></li>
+<li><strong>ST_PASS2_CALC_AND_WRITE</strong></li>
+</ul>
+</li>
+</ul>
+<h3 id="멀티-fsm-multi-fsm"><strong>멀티 FSM (Multi-FSM)</strong></h3>
+<h3 id="ex-ps-pl-integrated-system-with-dma">Ex: PS-PL Integrated System with DMA</h3>
+<p><img src="../../media/9ffdc46ef958bf362af87e0f.png" alt="" loading="lazy" decoding="async" /></p>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/InterfaceProtocol-1-AMBA-AXI4-DMA">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

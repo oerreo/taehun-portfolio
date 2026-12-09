@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[HLS #1] High-Level Synthesis | oerreo.log</title><meta name="description" content="앞으로 정리할 HLS 내용은 아래를 기반으로 함. **Catapult HLS** **HLS Blue Book** **HLS Libs** **Parallel Programming for FPGAs - The HLS Book** **Vivado Design Suite User Guide: High-Level Synthesis (UG902)**">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[HLS #1] High-Level Synthesis</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2026-04-29T06:49:59.306Z">2026년 4월 29일</time></div>
+<ul class="tags" aria-label="태그"><li><a href="../../?tag=HLS">HLS</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=HLS">HLS</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a aria-current="page" href="../../post/HLS-1-Concepts/">[HLS #1] High-Level Synthesis</a></li></ol></details>
+<span class="series-pages">1/1  </span></div></section>
+<img class="article-cover" src="../../media/6c6b5c1e1db663e2b4c124ac.png" alt="" decoding="async">
+<aside class="toc"><details><summary>목차</summary><ul><li data-level="1"><a href="#1%EF%B8%8F%E2%83%A3hls-high-level-synthesis">1️⃣HLS (High-Level Synthesis)</a></li><li data-level="1"><a href="#2%EF%B8%8F%E2%83%A3xilinx-vitis">2️⃣Xilinx Vitis</a></li><li data-level="1"><a href="#3%EF%B8%8F%E2%83%A3workflow">3️⃣Workflow</a></li><li data-level="1"><a href="#4%EF%B8%8F%E2%83%A3optimization-techniques">4️⃣Optimization Techniques</a></li><li data-level="1"><a href="#5%EF%B8%8F%E2%83%A3axi-%EA%B8%B0%EC%B4%88-%EC%A7%80%EC%8B%9D">5️⃣AXI 기초 지식</a></li><li data-level="2"><a href="#axi">AXI</a></li><li data-level="3"><a href="#write-operation">Write Operation</a></li><li data-level="3"><a href="#read-operation">Read Operation</a></li><li data-level="2"><a href="#axi-lite">AXI Lite</a></li><li data-level="2"><a href="#axi-stream">AXI Stream</a></li></ul></details></aside>
+<div class="prose"><blockquote>
+<p>앞으로 정리할 HLS 내용은 아래를 기반으로 함.</p>
+</blockquote>
+<ul>
+<li><a href="https://www.siemens.com/en-us/products/ic/catapult-high-level-synthesis/"><strong>Catapult HLS</strong></a></li>
+<li><a href="https://resources.sw.siemens.com/en-US/e-book-high-level-synthesis-hls-blue-book/"><strong>HLS Blue Book</strong></a></li>
+<li><a href="https://github.com/hlslibs"><strong>HLS Libs</strong></a></li>
+<li><a href="https://kastner.ucsd.edu/wp-content/uploads/2018/03/admin/pp4fpgas.pdf"><strong>Parallel Programming for FPGAs - The HLS Book</strong></a></li>
+<li><a href="https://docs.amd.com/v/u/en-US/ug902-vivado-high-level-synthesis"><strong>Vivado Design Suite User Guide: High-Level Synthesis (UG902)</strong></a></li>
+<li><a href="https://wikidocs.net/book/4588"><strong>WikiDocs - Xilinx Vitis HLS</strong></a></li>
+</ul>
+<h2 id="1️⃣hls-high-level-synthesis">1️⃣HLS (High-Level Synthesis)</h2>
+<ul>
+<li>고급 언어(C/C++, SystemC 등)로 작성된 알고리즘을 RTL 코드(Verilog/VHDL)로 변환해주는 도구</li>
+<li><strong>개발 효율성</strong> → 알고리즘 검증과 수정 용이</li>
+<li><strong>자동 최적화</strong> → 파이프라인, 루프 언롤링 등 다양한 최적화 지시문(Directive)</li>
+<li><strong>재사용성</strong> → 알고리즘 변경 시 RTL을 처음부터 작성하는 부담이 없음</li>
+</ul>
+<h2 id="2️⃣xilinx-vitis">2️⃣Xilinx Vitis</h2>
+<ul>
+<li>FPGA 설계를 C/C++ 단계에서부터 작성하여 Vivado 등의 하드웨어 설계 툴과 연동할 수 있도록 제공하는 통합 소프트웨어 플랫폼</li>
+</ul>
+<h2 id="3️⃣workflow">3️⃣Workflow</h2>
+<ol>
+<li>알고리즘 설계 및 C/C++ 코드 작성
+<ul>
+<li>순수 C/C++ 알고리즘 표현</li>
+<li>HW architecture를 직접 기술 X → ‘어떤 연산을 하는지’에 집중</li>
+<li>e.g., Vector element-wise MAC</li>
+</ul>
+</li>
+<li>Testbench 작성
+<ul>
+<li>순수 SW 환경에서 원하는 연산이 맞는지 검증</li>
+<li>HLS 도구 내에서 C/C++ 시뮬레이션 및 검증을 위함</li>
+<li>함수 입력값(Test vector), 기대 출력값 등을 포함</li>
+<li>e.g., Vector element-wise MAC testbench</li>
+</ul>
+</li>
+<li>합성, Synthesis
+<ul>
+<li>Vitis HLS GUI 또는 터미널에서 vitis_hls 명령으로 프로젝트 생성 후, C/C++ 코드를 불러와 합성</li>
+<li>합성을 진행하면 Vitis HLS가 C/C++ 코드를 기반으로 최적의 HW 구조(파이프라인, 레지스터, 멀티플라이어 자원 사용 등)를 찾고 RTL(verilog/VHDL)을 생성</li>
+<li>여기서 Directive나 Pragma를 통해 세부 최적화 설정 가능
+<ul>
+<li>e.g., #pragma HLS PIPELINE, #pragma HLS UNROLL factor=2 등</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Co-simulation
+<ul>
+<li>합성한 RTL이 실제로 C/C++ 시뮬레이션 결과와 일치하는지 확인하기 위함.</li>
+<li>내부적으로 RTL 시뮬레이터(Vivado Simulator 등)를 활용하여, 합성된 RTL과 C 모델 결과를 비교 및 검증</li>
+</ul>
+</li>
+<li>RTL 코드 / IP Export
+<ul>
+<li>설계가 완전히 검증되었다면, RTL 코드를 Vivado 또는 Vitis IDE에서 통합하거나, IP 코어 형태로 내보냄</li>
+<li>IP 형태로 내보낸 뒤, System Integration(토플레벨 설계, DMA 연결, AXI 인터페이스 구성 등)을 통해 FPGA에 실제 배치</li>
+</ul>
+</li>
+<li>FPGA 구현 및 Bitstream 생성
+<ul>
+<li>Vivado(또는 Vitis)에서 종합(Synthesis) → 배치(P&amp;R)를 거쳐 .bit 파일 생성</li>
+<li>보드에 .bit를 다운로드하여 하드웨어 동작을 최종 검증</li>
+</ul>
+</li>
+</ol>
+<h2 id="4️⃣optimization-techniques">4️⃣Optimization Techniques</h2>
+<ol>
+<li>함수 인터페이스 설정
+<ul>
+<li>AXI4 Lite, AXI4 Stream 등 인터페이스 프로토콜을 맞춰야 FPGA 환경에서 올바르게 동작함</li>
+<li>Vitis HLS는 #pragma HLS INTERFACE를 통해 포트를 자동 생성</li>
+</ul>
+</li>
+<li>메모리 인터페이스
+<ul>
+<li>큰 배열을 전달할 때 BRAM이나 URAM, AXI4-m 인터페이스에 대응되도록 최적화 가능</li>
+<li>#pragma HLS ARRAY_PARTITION이나 #pragma HLS PIPELINE 등을 통한 데이터 병렬화 및 파이프라이닝</li>
+</ul>
+</li>
+<li>루프 구조
+<ul>
+<li>반복문이 많은 알고리즘에서는 #pragma HLS UNROLL과 같이 루프 전개(unrolling)를 활용해 연산 병렬도 증가</li>
+<li>#pragma HLS PIPELINE으로 각 스테이지를 파이프라인화하여 클록당 처리량을 높임</li>
+</ul>
+</li>
+<li>성능과 자원(resource) 간 trade off
+<ul>
+<li>병렬화(UNROLL, PIPELINE)를 과도하게 하면 LUT, BRAM, DSP 등의 사용량이 커질 수 있음</li>
+<li>[테스트벤치 → 합성 → Co-Simulation → 리소스 확인] 과정을 반복하며 균형점을 찾아야 함</li>
+</ul>
+</li>
+</ol>
+<h2 id="5️⃣axi-기초-지식">5️⃣AXI 기초 지식</h2>
+<ul>
+<li>Advanced eXtensible Interface</li>
+<li>FPGA의 PS-PL 통신 프로토콜</li>
+<li>vs APB. vs AHB</li>
+</ul>
+<h3 id="axi">AXI</h3>
+<ul>
+<li>5개의 channel
+<ul>
+<li>AW(Address Write)</li>
+<li>W(write)</li>
+<li>B(Write Response)</li>
+<li>AR(Address Read)</li>
+<li>R(Read)</li>
+</ul>
+</li>
+</ul>
+<h4 id="write-operation">Write Operation</h4>
+<p><img src="../../media/6c6b5c1e1db663e2b4c124ac.png" alt="" loading="lazy" decoding="async" /></p>
+<ol>
+<li>AW : Master가 Slave에게 주소랑 컨트롤 신호 주면 → Slave가 주소에 데이터를 씀(Master가 시킴)</li>
+<li>W : Master가 직접 Slave에 데이터를 씀</li>
+<li>B : 데이터를 잘 수신했는지 여부를 회신함.</li>
+</ol>
+<h4 id="read-operation">Read Operation</h4>
+<p><img src="../../media/879684516c40b09cbcc0edc7.png" alt="" loading="lazy" decoding="async" /></p>
+<ol>
+<li>AR : Master가 Slave에게 주소랑 컨트롤 신호 주면서 데이터 요청 → Slave가 주소에 있는 데이터를 가져다 줌.</li>
+<li>R : Slave가 Master가 요구한 데이터를 넘김</li>
+</ol>
+<h3 id="axi-lite">AXI Lite</h3>
+<ul>
+<li>Burst 기능 X : Address로 데이터를 다루는 기능이 빠짐</li>
+</ul>
+<h3 id="axi-stream">AXI Stream</h3>
+<ul>
+<li>ADC, DAC, Video처럼 연속적인 대량의 데이터 처리에 적합</li>
+</ul>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/HLS-1-Concepts">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

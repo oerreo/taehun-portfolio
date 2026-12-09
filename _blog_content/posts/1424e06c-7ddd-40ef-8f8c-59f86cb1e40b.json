@@ -1,0 +1,13 @@
+{
+  "slug": "AI-Study-18-ML-nn.Module",
+  "title": "[AI Study #18] ML - nn.Module\n",
+  "date": "2026-04-17T17:45:02.421Z",
+  "originalUrl": "https://velog.io/@oerreo/AI-Study-18-ML-nn.Module",
+  "series": "ML - Classification",
+  "tags": [
+    "AI"
+  ],
+  "thumbnail": "",
+  "markdown": "## Modeling\n\n> nn.Module로 구현하기\n\n- `nn.Linear()`의 결과를 `nn.Sigmoid()`를 거치게하면 로지스틱 회귀의 가설식이 됨.\n- `nn.Sequential()` : nn.Module 층을 차례로 쌓을 수 있도록 함.\n    - + 여러 함수들을 연결해주는 역할\n        - 여기서는 Linear()와 Sigmoid를 연결해줌.\n\n## Loss\n\n> BCE\n\n\n`cost = F.binary_cross_entropy(hypothesis, y_train)`",
+  "html": ""
+}

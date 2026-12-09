@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[Sensor/Network] SPEED Protocol | oerreo.log</title><meta name="description" content="Motivation SPEED protocol SNGF Stateless Non-Deterministic SPEED 프로토콜의 라우팅 엔진 각 홉마다 요구되는 전송 속도를 만족시키는 노드를 확률적으로 선택 현재 노드 i가 이웃 노드 j로 패킷을 보낼 때의 전송 속도를 위와 같이 정의함. Forwarding Candidate Set 노드는 ">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[Sensor/Network] SPEED Protocol</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2026-04-23T08:19:36.148Z">2026년 4월 23일</time></div>
+<ul class="tags" aria-label="태그"><li><a href="../../?tag=SensorNetwork">SensorNetwork</a></li><li><a href="../../?tag=speed">speed</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=Sensor%2FNetwork">Sensor/Network</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a href="../../post/SensorNetwork-Routing/">[Sensor/Network] Routing</a></li><li><a href="../../post/SensorNetwork-Steiner-Tree/">[Sensor/Network] Steiner Tree</a></li><li><a aria-current="page" href="../../post/SensorNetwork-SPEED-Protocol/">[Sensor/Network] SPEED Protocol</a></li></ol></details>
+<span class="series-pages">3/3 <a href="../../post/SensorNetwork-Steiner-Tree/" aria-label="시리즈 이전 글">‹</a> </span></div></section>
+<img class="article-cover" src="../../media/457c38efd2e72f46f5e27671.png" alt="" decoding="async">
+<aside class="toc"><details><summary>목차</summary><ul><li data-level="1"><a href="#motivation">Motivation</a></li><li data-level="1"><a href="#speed-protocol">SPEED protocol</a></li><li data-level="1"><a href="#sngf">SNGF</a></li><li data-level="2"><a href="#stateless-non-deterministic">Stateless Non-Deterministic</a></li><li data-level="2"><a href="#forwarding-candidate-set">Forwarding Candidate Set</a></li><li data-level="2"><a href="#non-deterministic-selection">Non-Deterministic Selection</a></li></ul></details></aside>
+<div class="prose"><h2 id="motivation">Motivation</h2>
+<p><img src="../../media/9a98a646a642eb6e8ea21f4e.png" alt="" loading="lazy" decoding="async" /></p>
+<h2 id="speed-protocol">SPEED protocol</h2>
+<p><img src="../../media/2b4d407014403f515631f7dd.png" alt="" loading="lazy" decoding="async" /></p>
+<p><img src="../../media/5ca667c6457feb84a2ef8f42.png" alt="" loading="lazy" decoding="async" /></p>
+<p><img src="../../media/2a0d6fe43e09a887be41ef63.png" alt="" loading="lazy" decoding="async" /></p>
+<p><img src="../../media/23b42fbacf306fc5e6b52ad5.png" alt="" loading="lazy" decoding="async" /></p>
+<h2 id="sngf">SNGF</h2>
+<h3 id="stateless-non-deterministic">Stateless Non-Deterministic</h3>
+<ul>
+<li>SPEED 프로토콜의 라우팅 엔진</li>
+<li>각 홉마다 요구되는 전송 속도를 만족시키는 노드를 확률적으로 선택</li>
+</ul>
+<p><img src="../../media/ca50ec1efb1057a687eafef9.png" alt="" loading="lazy" decoding="async" /></p>
+<ul>
+<li>현재 노드 i가 이웃 노드 j로  패킷을 보낼 때의 전송 속도를 위와 같이 정의함.</li>
+</ul>
+<h3 id="forwarding-candidate-set">Forwarding Candidate Set</h3>
+<ul>
+<li>노드는 패킷을 설정한 기준 속도를 만족하는 노드들만을 FCS로 추려 전송함.</li>
+<li>FCS에 노드가 없다면, void 상태로 판단</li>
+</ul>
+<h3 id="non-deterministic-selection">Non-Deterministic Selection</h3>
+<ul>
+<li>후보군(FCS) 내에서 하나를 확률적으로 선택함.</li>
+<li>지연 시간이 짧고 거리가 가까운(속도가 높은) 노드일수록 확률이 높게 가중치를 둠.</li>
+</ul>
+<p><img src="../../media/ca3fb4b691f428933506307f.png" alt="" loading="lazy" decoding="async" /></p>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/SensorNetwork-SPEED-Protocol">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

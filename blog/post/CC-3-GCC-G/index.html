@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[C/C++ #3] GCC / G++ | oerreo.log</title><meta name="description" content="GCC GNU Compiler Comllection (GNU C Compiler) 최적화 수행 자동 레지스터 할당 반복적인 코드 제거 상수 곱셈 최적화 실무 경고 많이 띄우기 입출력 리디렉션 표준 입력 대신할 파일 출력 결과 저장할 파일 여러 파일 컴파일 Makefile 예시 make 파일 사용 G++ C++용 컴파일러 GCC vs G++">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[C/C++ #3] GCC / G++</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2026-04-27T16:49:53.334Z">2026년 4월 28일</time></div>
+<ul class="tags" aria-label="태그"><li><a href="../../?tag=GCC">GCC</a></li><li><a href="../../?tag=g">g</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=C%2FC%2B%2B">C/C++</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a href="../../post/CC-1-Basic-C/">[C/C++ #1] Basic C++</a></li><li><a href="../../post/CC-2-C-Coding-Test/">[C/C++ #2] C++ Coding Test</a></li><li><a aria-current="page" href="../../post/CC-3-GCC-G/">[C/C++ #3] GCC / G++</a></li><li><a href="../../post/CC-4-GDB/">[C/C++ #4] GDB</a></li></ol></details>
+<span class="series-pages">3/4 <a href="../../post/CC-2-C-Coding-Test/" aria-label="시리즈 이전 글">‹</a> <a href="../../post/CC-4-GDB/" aria-label="시리즈 다음 글">›</a></span></div></section>
+
+<aside class="toc"><details><summary>목차</summary><ul><li data-level="1"><a href="#gcc">GCC</a></li><li data-level="2"><a href="#%EC%8B%A4%EB%AC%B4">실무</a></li><li data-level="2"><a href="#makefile-%EC%98%88%EC%8B%9C">Makefile 예시</a></li><li data-level="1"><a href="#g">G++</a></li><li data-level="1"><a href="#gcc-vs-g">GCC vs G++</a></li></ul></details></aside>
+<div class="prose"><h2 id="gcc">GCC</h2>
+<ul>
+<li>GNU Compiler Comllection (GNU C Compiler)</li>
+<li>최적화 수행
+<ul>
+<li>자동 레지스터 할당</li>
+<li>반복적인 코드 제거</li>
+<li>상수 곱셈 최적화</li>
+</ul>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">gcc</span><span style="color:#ECC48D"> file.c</span><span style="color:#82AAFF"> -o</span><span style="color:#ECC48D"> output</span></span>
+<span class="line"></span></code></pre>
+<h3 id="실무">실무</h3>
+<ul>
+<li>경고 많이 띄우기</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">gcc</span><span style="color:#82AAFF"> -Wall</span><span style="color:#82AAFF"> -Wextra</span><span style="color:#82AAFF"> -Werror</span><span style="color:#ECC48D"> main.c</span><span style="color:#82AAFF"> -o</span><span style="color:#ECC48D"> main</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>입출력 리디렉션
+<ul>
+<li>표준 입력 대신할 파일</li>
+<li>출력 결과 저장할 파일</li>
+</ul>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">./main</span><span style="color:#7FDBCA"> &lt;</span><span style="color:#ECC48D"> input.txt</span><span style="color:#7FDBCA"> &gt;</span><span style="color:#ECC48D"> output.txt</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>여러 파일 컴파일</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">gcc</span><span style="color:#ECC48D"> main.c</span><span style="color:#ECC48D"> util.c</span><span style="color:#82AAFF"> -o</span><span style="color:#ECC48D"> program</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">./program</span><span style="color:#637777;font-style:italic"> # 실행</span></span>
+<span class="line"></span></code></pre>
+<h3 id="makefile-예시">Makefile 예시</h3>
+<ul>
+<li>make 파일</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">all:</span><span style="color:#ECC48D"> main</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">main:</span><span style="color:#ECC48D"> main.o</span><span style="color:#ECC48D"> util.o</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">	gcc</span><span style="color:#ECC48D"> main.o</span><span style="color:#ECC48D"> util.o</span><span style="color:#82AAFF"> -o</span><span style="color:#ECC48D"> main</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">main.o:</span><span style="color:#ECC48D"> main.c</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">	gcc</span><span style="color:#82AAFF"> -c</span><span style="color:#ECC48D"> main.c</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">util.o:</span><span style="color:#ECC48D"> util.c</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">	gcc</span><span style="color:#82AAFF"> -c</span><span style="color:#ECC48D"> util.c</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">clean:</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">	rm</span><span style="color:#82AAFF"> -f</span><span style="color:#7FDBCA"> *</span><span style="color:#ECC48D">.o</span><span style="color:#ECC48D"> main</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>사용</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">make</span><span style="color:#637777;font-style:italic">       # 빌드</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">make</span><span style="color:#ECC48D"> clean</span><span style="color:#637777;font-style:italic"> # 정리</span></span>
+<span class="line"></span></code></pre>
+<h2 id="g">G++</h2>
+<ul>
+<li>C++용 컴파일러</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">g++</span><span style="color:#ECC48D"> file.cpp</span><span style="color:#82AAFF"> -o</span><span style="color:#ECC48D"> output</span></span>
+<span class="line"></span></code></pre>
+<h2 id="gcc-vs-g">GCC vs G++</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">GCC</th>
+<th style="text-align:center">G++</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">.c, .cpp을 각각 C와 C++로 컴파일</td>
+<td style="text-align:center">.c, .cpp을 모두 C++로 컴파일</td>
+</tr>
+<tr>
+<td style="text-align:center">C라이브러리와 링크</td>
+<td style="text-align:center">C++ 라이브러리에 링크</td>
+</tr>
+<tr>
+<td style="text-align:center">미리 정의된 매크로가 거의 없음</td>
+<td style="text-align:center">몇 가지 추가 매크로 존재</td>
+</tr>
+</tbody>
+</table>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/CC-3-GCC-G">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

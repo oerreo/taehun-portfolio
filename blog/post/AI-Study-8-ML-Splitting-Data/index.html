@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[AI Study #8] ML - Splitting Data
+ | oerreo.log</title><meta name="description" content="**Supervised Learning** Splitting Input &amp; Output using **zip()** 동일한 개수를 가지는 시퀀스 자료형에서 각 순서에 등장하는 원소들끼리 묶어주는 역할 ```python X, y = zip([&#39;a&#39;, 1], [&#39;b&#39;, 2], [&#39;c&#39;, 3]) ``` ```python 리스트의 리스트 또는 행">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[AI Study #8] ML - Splitting Data
+</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2026-04-17T11:37:39.856Z">2026년 4월 17일</time></div>
+</header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=ML%20-%20Data">ML - Data</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a href="../../post/AI-Study-7-ML-Data-Concepts/">[AI Study #7] ML - Data Concepts</a></li><li><a aria-current="page" href="../../post/AI-Study-8-ML-Splitting-Data/">[AI Study #8] ML - Splitting Data
+</a></li><li><a href="../../post/AI-Study-9-ML-Mini-Batch-and-Data-Load/">[AI Study #9] ML - Mini Batch and Data Load</a></li><li><a href="../../post/AI-Study-10-ML-Custom-Dataset/">[AI Study #10] ML - Custom Dataset
+</a></li><li><a href="../../post/AI-Study-11-ML-Data-Snooping-Bias/">[AI Study #11] ML - Data Snooping Bias</a></li></ol></details>
+<span class="series-pages">2/5 <a href="../../post/AI-Study-7-ML-Data-Concepts/" aria-label="시리즈 이전 글">‹</a> <a href="../../post/AI-Study-9-ML-Mini-Batch-and-Data-Load/" aria-label="시리즈 다음 글">›</a></span></div></section>
+<img class="article-cover" src="../../media/912a274765f7d85471a2279a.png" alt="" decoding="async">
+
+<div class="prose"><h3 id="supervised-learning"><strong>Supervised Learning</strong></h3>
+<blockquote>
+<p>Splitting Input &amp; Output</p>
+</blockquote>
+<ul>
+<li>
+<p>using <strong>zip()</strong></p>
+<ul>
+<li>동일한 개수를 가지는 시퀀스 자료형에서 각 순서에 등장하는 원소들끼리 묶어주는 역할</li>
+</ul>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">X, y </span><span style="color:#C792EA">=</span><span style="color:#C5E478"> zip</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">a</span><span style="color:#D9F5DD">'</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">1</span><span style="color:#D9F5DD">],</span><span style="color:#D9F5DD"> [</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">b</span><span style="color:#D9F5DD">'</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">2</span><span style="color:#D9F5DD">],</span><span style="color:#D9F5DD"> [</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">c</span><span style="color:#D9F5DD">'</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">3</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># 리스트의 리스트 또는 행렬 또는 뒤에서 배울 개념인 2D 텐서.</span></span>
+<span class="line"><span style="color:#D6DEEB">sequences </span><span style="color:#C792EA">=</span><span style="color:#D9F5DD"> [[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">a</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">1</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">b</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">2</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">c</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">3</span><span style="color:#D9F5DD">]]</span></span>
+<span class="line"><span style="color:#D6DEEB">X, y </span><span style="color:#C792EA">=</span><span style="color:#C5E478"> zip</span><span style="color:#D6DEEB">(</span><span style="color:#7FDBCA">*</span><span style="color:#82AAFF">sequences</span><span style="color:#D6DEEB">)  </span><span style="color:#637777;font-style:italic"># *은 unpacking</span></span>
+<span class="line"></span></code></pre>
+<p><code>X 데이터 : ('a', 'b', 'c')    y 데이터 : (1, 2, 3)</code></p>
+</li>
+<li>
+<p>usung <strong>DataFrame</strong></p>
+<ul>
+<li>df는 열의 이름으로 각 열에 접근이 가능</li>
+</ul>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">values </span><span style="color:#C792EA">=</span><span style="color:#D9F5DD"> [[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">당신에게 드리는 마지막 혜택!</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">1</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#D9F5DD">[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">내일 뵐 수 있을지 확인 부탁드...</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">0</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#D9F5DD">[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">도연씨. 잘 지내시죠? 오랜만입...</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">0</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#D9F5DD">[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">(광고) AI로 주가를 예측할 수 있다!</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">1</span><span style="color:#D9F5DD">]]</span></span>
+<span class="line"><span style="color:#D6DEEB">columns </span><span style="color:#C792EA">=</span><span style="color:#D9F5DD"> [</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">메일 본문</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">, </span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">스팸 메일 유무</span><span style="color:#D9F5DD">'</span><span style="color:#D9F5DD">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">df </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> pd.</span><span style="color:#B2CCD6">DataFrame</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">values</span><span style="color:#D9F5DD">,</span><span style="color:#D7DBE0"> columns</span><span style="color:#C792EA">=</span><span style="color:#82AAFF">columns</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">df</span></span>
+<span class="line"></span></code></pre>
+</li>
+</ul>
+<p><img src="../../media/912a274765f7d85471a2279a.png" alt="" loading="lazy" decoding="async" /></p>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">    X </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> df[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">메일 본문</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">]</span></span>
+<span class="line"><span style="color:#D6DEEB">    y </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> df[</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">스팸 메일 유무</span><span style="color:#D9F5DD">'</span><span style="color:#D6DEEB">]</span></span>
+<span class="line"></span></code></pre>
+<p><code>X 데이터 : ['당신에게 드리는 마지막 혜택!', '내일 뵐 수 있을지 확인 부탁드...', '도연씨. 잘 지내시죠? 오랜만입...', '(광고) AI로 주가를 예측할 수 있다!']     y 데이터 : [1, 0, 0, 1]</code></p>
+<ul>
+<li>
+<p>using <strong>Numpy</strong></p>
+<ul>
+<li>슬라이싱(slicing)을 사용</li>
+</ul>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">np_array </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> np.</span><span style="color:#B2CCD6">arange</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">0</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C">16</span><span style="color:#D6DEEB">).</span><span style="color:#B2CCD6">reshape</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">(</span><span style="color:#F78C6C">4</span><span style="color:#82AAFF">,</span><span style="color:#F78C6C">4</span><span style="color:#82AAFF">)</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span></code></pre>
+<p><code>전체 데이터 :   [[ 0  1  2  3]   [ 4  5  6  7]   [ 8  9 10 11]   [12 13 14 15]]</code></p>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">X </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> np_array[:, :</span><span style="color:#F78C6C">3</span><span style="color:#D6DEEB">]</span></span>
+<span class="line"><span style="color:#D6DEEB">y </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> np_array[:,</span><span style="color:#F78C6C">3</span><span style="color:#D6DEEB">]</span></span>
+<span class="line"></span></code></pre>
+<p><code>X 데이터 :   [[ 0  1  2]   [ 4  5  6]   [ 8  9 10]   [12 13 14]]   y 데이터 : [ 3  7 11 15]</code></p>
+</li>
+</ul>
+<blockquote>
+<p>Splitting Training &amp; Testing</p>
+</blockquote>
+<ul>
+<li>
+<p>using <strong>사이킷 런(sikitlearn, sklearn)</strong></p>
+<ul>
+<li>train_test_split()
+<ul>
+<li>X : 독립 변수 데이터. (배열이나 데이터프레임)</li>
+<li>y : 종속 변수 데이터. 레이블 데이터.</li>
+<li>test_size : 테스트용 데이터 개수 지정. 1 미만 실수는 비율.
+<ul>
+<li><strong>total - train :</strong> 따라서 둘 중 하나만 기재</li>
+</ul>
+</li>
+<li>train_size : 학습용 데이터의 개수 지정. 1 미만 실수는 비율.
+<ul>
+<li><strong>total - test :</strong> 따라서 둘 중 하나만 기재</li>
+</ul>
+</li>
+<li>random_state : 난수 시드
+<ul>
+<li>seed가 같으면 항상 동일한 훈련 데이터와 테스트 데이터를 얻음.</li>
+<li>값을 변경하면 다른 순서로 섞인 채 분리</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># 임의로 X와 y 데이터를 생성</span></span>
+<span class="line"><span style="color:#D6DEEB">X, y </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> np.</span><span style="color:#B2CCD6">arange</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">10</span><span style="color:#D6DEEB">).</span><span style="color:#B2CCD6">reshape</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">(</span><span style="color:#F78C6C">5</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">2</span><span style="color:#82AAFF">)</span><span style="color:#D6DEEB">), </span><span style="color:#C5E478">range</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">5</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span></code></pre>
+<p><code>X 전체 데이터 :   [[0 1]   [2 3]   [4 5]   [6 7]   [8 9]]   y 전체 데이터 :   [0, 1, 2, 3, 4]</code></p>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># 7:3의 비율로 훈련 데이터와 테스트 데이터 분리</span></span>
+<span class="line"><span style="color:#D6DEEB">X_train, X_test, y_train, y_test </span><span style="color:#C792EA">=</span><span style="color:#B2CCD6"> train_test_split</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">X</span><span style="color:#D9F5DD">,</span><span style="color:#82AAFF"> y</span><span style="color:#D9F5DD">,</span><span style="color:#D7DBE0"> test_size</span><span style="color:#C792EA">=</span><span style="color:#F78C6C">0.3</span><span style="color:#D9F5DD">,</span><span style="color:#D7DBE0"> random_state</span><span style="color:#C792EA">=</span><span style="color:#F78C6C">1234</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span></code></pre>
+<p><code>X 훈련 데이터 :   [[2 3]   [4 5]   [6 7]]    X 테스트 데이터 :   [[8 9]   [0 1]]</code></p>
+<p><code>y 훈련 데이터 :   [1, 2, 3]    y 테스트 데이터 :   [4, 0]</code></p>
+</li>
+<li>
+<p>수동으로 분리하기</p>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic">#훈련 데이터의 개수와 테스트 데이터의 개수 정하기</span></span>
+<span class="line"><span style="color:#D6DEEB">num_of_train </span><span style="color:#C792EA">=</span><span style="color:#C5E478"> int</span><span style="color:#D6DEEB">(</span><span style="color:#C5E478">len</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">X</span><span style="color:#D6DEEB">)</span><span style="color:#C792EA"> *</span><span style="color:#F78C6C"> 0.8</span><span style="color:#D6DEEB">) </span><span style="color:#637777;font-style:italic"># 데이터의 전체 길이의 80%에 해당하는 길이값을 구한다.</span></span>
+<span class="line"><span style="color:#D6DEEB">num_of_test </span><span style="color:#C792EA">=</span><span style="color:#C5E478"> int</span><span style="color:#D6DEEB">(</span><span style="color:#C5E478">len</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">X</span><span style="color:#D6DEEB">)</span><span style="color:#C792EA"> -</span><span style="color:#82AAFF"> num_of_train</span><span style="color:#D6DEEB">) </span><span style="color:#637777;font-style:italic"># 전체 길이에서 80%에 해당하는 길이를 뺀다.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic">#슬라이싱</span></span>
+<span class="line"><span style="color:#D6DEEB">X_test </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> X[num_of_train:] </span><span style="color:#637777;font-style:italic"># 전체 데이터 중에서 20%만큼 뒤의 데이터 저장</span></span>
+<span class="line"><span style="color:#D6DEEB">y_test </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> y[num_of_train:] </span><span style="color:#637777;font-style:italic"># 전체 데이터 중에서 20%만큼 뒤의 데이터 저장</span></span>
+<span class="line"><span style="color:#D6DEEB">X_train </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> X[:num_of_train] </span><span style="color:#637777;font-style:italic"># 전체 데이터 중에서 80%만큼 앞의 데이터 저장</span></span>
+<span class="line"><span style="color:#D6DEEB">y_train </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> y[:num_of_train] </span><span style="color:#637777;font-style:italic"># 전체 데이터 중에서 80%만큼 앞의 데이터 저장</span></span>
+<span class="line"></span></code></pre>
+</li>
+</ul>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/AI-Study-8-ML-Splitting-Data">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

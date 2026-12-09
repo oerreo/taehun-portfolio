@@ -1,0 +1,13 @@
+{
+  "slug": "Technical-Interview-4-Computer-Structure",
+  "title": "[Technical Interview #4] Computer Structure",
+  "date": "2026-05-14T15:05:55.739Z",
+  "originalUrl": "https://velog.io/@oerreo/Technical-Interview-4-Computer-Structure",
+  "series": "Technical Interview",
+  "tags": [
+    "Technical Interview"
+  ],
+  "thumbnail": "",
+  "markdown": "## 1) CPU의 기본 구성 요소는?\n\n- CPU는 ALU, Control Unit, Register File Program Counter, Data path 등으로 구성됩니다.\n- 보통 Instruction Fetch, Decode, Execute, Memory Access, Write Back의 총 5단계로 이뤄져있습니다.\n\n## 2) ALU의 역할은?\n\n- ALU는 arithmetic logic unit으로 산술, 논리, 비교 연산을 수행하는 유닛입니다.\n- Execute 단계에서 실제 계산을 담당합니다.\n\n## 3) Register와 Memory의 차이는?\n\n- 레지스터는 CPU 내부에 있는 작지만 빠른 저장 공간이고, 메모리는 상대적으로 크지만 접근 속도가 느린 저장공간입니다.\n- 연산 속도를 높이기 위해 자주 사용하는 데이터는 레지스터에 저장합니다.\n\n## 4) Instruction Cycle은 어떤 단계로 구성되는지?\n\n- Instruction Fetch, Decode, Execute, Memory Access, Write Back의 총 5단계로 이뤄져있습니다.\n- 파이프라인의 핵심이며, 여러 hazard 등의 동반되는 문제를 해결해야합니다.\n\n## 5) Pipeline이란?\n\n- 파이프라인은 연산 등 명령어의 실행 과정을 단계별로 세분화하고 그것을 병렬 실행하는 것을 말합니다.\n- 한 명령어의 latency가 줄지는 않지만, through-put을 높일 수 있습니다.\n\n## 6) Pipeline Hazard의 종류는?\n\n- Structural, Data, Control hazard로 나뉩니다.\n- Structural Hazard는 두 개 이상의 명령어가 메모리 등 동일한 물리적 자원에 접근할 때 발생합니다.\n- Dara Hazard는 Data Dependency에 의해 발생합니다. 특정 명령어의 결과값을 저장하기 전에, 다음 명령어가 그 데이터를 사용하려고 하면 발생합니다.\n- Control Hazard는 Branch나 Jump로 인해 다음 실행 명령어 주소가 안 정해졌을 때 발생합니다. 예를 들어, 조건문의 참/거짓이 정해지지 않으면 다음 명령어를 fetch하지 못할 수 있습니다.\n\n## 7) 각 Hazard의 해결방법은?\n\n- Structural은 메모리 분할 등 물리적 자원을 추가하거나, 파이프라인을 잠시 stall 시켜 해결할 수 있습니다.\n- Data는 Forwarding으로 연산 결과를 즉시 연산기의 다음 입력으로 넣어줘 해결할 수 있습니다.\n- Control은 Branch Prediction이나 의도적인 delay를 주어 해결할 수 있습니다.\n- 특히, Branch Prediction은 다음 명령어를 예상하여 미리 Fetch해두고 만약 틀리다면 Flush합니다.\n\n## 8) Cache Memory 사용 이유는?\n\n- Cache는 CPU와 Main Memory 사이의 데이터 전송 속도를 줄이기 위해 사용하는 고속 메모리입니다.\n- 보통 Main Memory는 용량은 크지만 속도가 느리기에 CPU의 동작속도보다 느려 병목이 될 수 있습니다. 그래서 자주 쓰는 데이터는 가깝고 빠른 Cache에 두어 효율을 높입니다.\n- Cache는 항상 Coherency를 유지해야 합니다.\n\n## 9) RISC와 CISC의 차이는?\n\n- RISC는 단순하고 고정길이인 명령어를 사용하고, CISC는 복잡하고 가변길이의 명령어를 사용합니다.\n- RISC는 대부분 한 클럭 안에 명령어가 수행되어 효율적인 파이프라인 설계에 유리합니다.\n\n## 10) **Harvard Architecture와 Von Neumann Architecture의 차이는?**\n\n- 하버드 아키텍쳐는 Instruction Memory와 Data Memory가 분리되어 있고, 폰 노이만은 한 메모리를 공유합니다.\n- 하버드 구조는 Instruction Fetch와 Data Access를 병렬 수행할 수 있어 유리합니다.",
+  "html": ""
+}

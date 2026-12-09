@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>수정 중 [AMD/Xillinx] Zynq7000 SoC | oerreo.log</title><meta name="description" content="💡Concepts **SoC**: **Zynq-7000 AP SoC** 내용 추가 Digilent와 AMD에서 제공하는 Reference Manual 기반으로 작성함. 1️⃣Zybo Z7 Reference Manual 2️⃣Zynq 7000 SoC Technical Reference Manual(UG585) 3️⃣Zynq-7000 SoC">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>수정 중 [AMD/Xillinx] Zynq7000 SoC</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2026-04-18T04:59:39.885Z">2026년 4월 18일</time></div>
+<ul class="tags" aria-label="태그"><li><a href="../../?tag=AMD">AMD</a></li><li><a href="../../?tag=FPGA">FPGA</a></li><li><a href="../../?tag=Xillinx">Xillinx</a></li><li><a href="../../?tag=Zynq7000">Zynq7000</a></li><li><a href="../../?tag=Zynq7020">Zynq7020</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=FPGA">FPGA</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a href="../../post/FPGA-Background/">[FPGA] Background</a></li><li><a aria-current="page" href="../../post/AMDXillinx-Zynq7000-SoC/">수정 중 [AMD/Xillinx] Zynq7000 SoC</a></li><li><a href="../../post/AMDXillinx-Zybo-Z7-20/">수정 중 [AMD/Xillinx] Zybo Z7 - 20</a></li><li><a href="../../post/AMDXillinx-Vivado-on-WSL/">[AMD/Xillinx] Vivado on WSL</a></li></ol></details>
+<span class="series-pages">2/4 <a href="../../post/FPGA-Background/" aria-label="시리즈 이전 글">‹</a> <a href="../../post/AMDXillinx-Zybo-Z7-20/" aria-label="시리즈 다음 글">›</a></span></div></section>
+<img class="article-cover" src="../../media/c4d1895b33a789a4f33268b2.png" alt="" decoding="async">
+<aside class="toc"><details><summary>목차</summary><ul><li data-level="1"><a href="#%F0%9F%92%A1concepts">💡Concepts</a></li><li data-level="1"><a href="#%F0%9F%93%96block-diagram--term">📖Block Diagram &amp; Term</a></li><li data-level="2"><a href="#1%EF%B8%8F%E2%83%A3processing-systemps-cpu-%EC%98%81%EC%97%AD">1️⃣Processing System(PS, CPU 영역)</a></li><li data-level="2"><a href="#2%EF%B8%8F%E2%83%A3io-peripherals-ps-%EB%82%B4%EB%B6%80-%EC%A3%BC%EB%B3%80%EC%9E%A5%EC%B9%98">2️⃣I/O Peripherals (PS 내부 주변장치)</a></li><li data-level="2"><a href="#3%EF%B8%8F%E2%83%A3central-interconnect-%ED%95%B5%EC%8B%AC-bus">3️⃣Central Interconnect (핵심 Bus)</a></li><li data-level="2"><a href="#4%EF%B8%8F%E2%83%A3programmable-logic-pl-fpga-%EC%98%81%EC%97%AD">4️⃣Programmable Logic (PL, FPGA 영역)</a></li><li data-level="2"><a href="#5%EF%B8%8F%E2%83%A3ps--pl-%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4-%ED%95%B5%EC%8B%AC-%ED%8F%AC%ED%8A%B8">5️⃣PS ↔ PL 인터페이스 (핵심 포트)</a></li><li data-level="2"><a href="#6%EF%B8%8F%E2%83%A3%EC%99%B8%EB%B6%80-%EC%97%B0%EA%B2%B0-%ED%95%80">6️⃣외부 연결 핀</a></li><li data-level="2"><a href="#7%EF%B8%8F%E2%83%A3%EC%95%84%EB%82%A0%EB%A1%9C%EA%B7%B8">7️⃣아날로그</a></li><li data-level="2"><a href="#8%EF%B8%8F%E2%83%A3%EB%B3%B4%EC%95%88--%EC%84%A4%EC%A0%95">8️⃣보안 / 설정</a></li><li data-level="2"><a href="#9%EF%B8%8F%E2%83%A3%ED%81%B4%EB%9F%AD--%EB%A6%AC%EC%85%8B">9️⃣클럭 / 리셋</a></li></ul></details></aside>
+<div class="prose"><h2 id="💡concepts">💡Concepts</h2>
+<ul>
+<li>
+<p><strong>SoC</strong>: <strong>Zynq-7000 AP SoC</strong></p>
+</li>
+<li>
+<p>내용 추가</p>
+</li>
+<li>
+<p>Digilent와 AMD에서 제공하는 Reference Manual 기반으로 작성함.
+1️⃣<a href="https://digilent.com/reference/programmable-logic/zybo-z7/reference-manual?srsltid=AfmBOoqotzrhngX0sGqfyO88fNmgHgs-TCZLT73XnyaYYpDakMZFEqNI">Zybo Z7 Reference Manual</a>
+2️⃣<a href="https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/Introduction?tocId=Hf6C7Oo5ABvv2hkWRoiihQ">Zynq 7000 SoC Technical Reference Manual(UG585)</a>
+3️⃣<a href="https://docs.amd.com/r/en-US/ug1165-zynq-embedded-design-tutorial/Zynq-7000-Embedded-Design-Tutorial-UG1165">Zynq-7000 SoC Embedded DesignTutorial (UG1165)</a>
+4️⃣<a href="https://github.com/Digilent/digilent-xdc/blob/master/Zybo-Z7-Master.xdc">Zybo-Z7-Master.xdc</a></p>
+</li>
+</ul>
+<h2 id="📖block-diagram--term">📖Block Diagram &amp; Term</h2>
+<p><img src="../../media/c80790830aebdfe9685b84d5.png" alt="" loading="lazy" decoding="async" /></p>
+<h3 id="1️⃣processing-systemps-cpu-영역">1️⃣Processing System(PS, CPU 영역)</h3>
+<ul>
+<li>
+<p><strong>CPU / 연산 유닛</strong></p>
+<ul>
+<li><strong>ARM Cortex-A9 CPU</strong>: 메인 프로세서(듀얼코어)</li>
+<li><strong>FPU (Floating Point Unit)</strong>: 부동소수점 연산 가속</li>
+<li><strong>NEON Engine</strong>: SIMD 벡터 연산(영상, 신호처리)
+<ul>
+<li><strong>SIMD(Single Instruction, Multiple Data)</strong>: 하나의 명령어로 여러 개의 데이터(벡터)를 병렬 처리</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>메모리 관련</strong></p>
+<ul>
+<li><strong>L1 Cache (32KB I-Cache / 32KB D-Cache)</strong>: CPU 바로 옆 초고속 캐시</li>
+<li><strong>L2 Cache (512KB)</strong></li>
+<li><strong>OCM (On-chip Mem, 256KB SRAM)</strong>: 칩 내부 RAM, 초저지연</li>
+<li><strong>DDR Contoller (DDR2/3, LPDDR2)</strong>: 외부 DRAM 제어</li>
+</ul>
+</li>
+<li>
+<p><strong>메모리 관리 / 시스템</strong></p>
+<ul>
+<li><strong>MMU (Memory Management Unit)</strong>: 가상 메모리 / 주소 변환</li>
+<li><strong>Snoop Control Unit</strong>: CPU 캐시 coherence 유지</li>
+</ul>
+</li>
+<li>
+<p><strong>인터럽트 / 타이머</strong></p>
+<ul>
+<li><strong>GIC (Generic Interrupt Controller)</strong>: 인터럽트 관리</li>
+<li><strong>Timer</strong>: 시간 측정</li>
+<li><strong>Watchdof (AWDT)</strong>: 시스템 멈춤 감지 후 리셋</li>
+</ul>
+</li>
+<li>
+<p><strong>데이터 이동</strong></p>
+<ul>
+<li><strong>DMA (Direct Memory Access)</strong>: CPU 개입 없이 메모리 전송</li>
+<li><strong>DMA 8 Channel</strong>: 8개 채널 동시 전송 가능</li>
+</ul>
+</li>
+<li>
+<p><strong>디버그 / 추적</strong></p>
+<ul>
+<li><strong>CoreSight Components</strong>: ARM 디버깅 시스템</li>
+<li><strong>DAP (Debug Access Port)</strong>: JTAG 디버깅 인터페이스</li>
+</ul>
+</li>
+<li>
+<p><strong>기타</strong></p>
+<ul>
+<li><strong>System Level Control Registers</strong>: 시스템 설정 레지스터</li>
+<li><strong>IRQ</strong>: 인터럽트 리퀘스트 신호 라인</li>
+</ul>
+</li>
+</ul>
+<h3 id="2️⃣io-peripherals-ps-내부-주변장치">2️⃣I/O Peripherals (PS 내부 주변장치)</h3>
+<ul>
+<li>
+<p><strong>통신</strong></p>
+<ul>
+<li><strong>UART</strong>: 시리얼 통신</li>
+<li><strong>SPI</strong>: 고속 동기식 통신</li>
+<li><strong>I2C</strong>: 저속 디바이스 통신</li>
+<li><strong>CAN</strong>: 차량 네트워크</li>
+</ul>
+</li>
+<li>
+<p><strong>네트워크 / 저장</strong></p>
+<ul>
+<li><strong>GigE (Ethernet)</strong>: 네트워크</li>
+<li><strong>USB</strong>: 범용 인터페이스</li>
+<li><strong>SD / SDIO</strong>: SD카드 / 확장 인터페이스</li>
+</ul>
+</li>
+<li>
+<p><strong>제어</strong></p>
+<ul>
+<li><strong>GPIO</strong>: 일반 입출력</li>
+</ul>
+</li>
+<li>
+<p><strong>메모리 인터페이스</strong></p>
+<ul>
+<li><strong>SRAM / NOR / NAND / QSPI</strong>: 외부 Flash / 메모리 연결</li>
+</ul>
+</li>
+</ul>
+<h3 id="3️⃣central-interconnect-핵심-bus">3️⃣Central Interconnect (핵심 Bus)</h3>
+<ul>
+<li><strong>Central Interconnect</strong>
+<ul>
+<li>AXI 기반 내부 데이터 고속도로</li>
+<li>CPU ↔ 메모리 ↔ 주변장치 ↔ FPGA 연결</li>
+</ul>
+</li>
+</ul>
+<h3 id="4️⃣programmable-logic-pl-fpga-영역">4️⃣Programmable Logic (PL, FPGA 영역)</h3>
+<ul>
+<li>
+<p><strong>주요 구성</strong></p>
+<ul>
+<li><strong>Programmable Logic</strong>: 사용자 정의 회로 영역, 커스텀</li>
+<li><strong>SelectIO Resources</strong>: FPGA I/O 핀 제어</li>
+</ul>
+</li>
+<li>
+<p><strong>연결 블록</strong></p>
+<ul>
+<li><strong>Programmable Logic to Memory Interconnect</strong>: PL ↔ DDR 연결 경로</li>
+</ul>
+</li>
+</ul>
+<h3 id="5️⃣ps--pl-인터페이스-핵심-포트">5️⃣PS ↔ PL 인터페이스 (핵심 포트)</h3>
+<ul>
+<li>
+<p><strong>GP (General Purpose Ports)</strong></p>
+<ul>
+<li>용도: 제어 신호</li>
+<li>방향: CPU ↔ FPGA</li>
+<li>특징: 느림, 레지스터 접근</li>
+</ul>
+</li>
+<li>
+<p><strong>HP (High Performance Ports)</strong></p>
+<ul>
+<li>용도: 대용량 데이터 전송</li>
+<li>방향: FPGA → DDR</li>
+<li>특징: 고속 AXI</li>
+</ul>
+</li>
+<li>
+<p><strong>ACP (Accelerator Coherency Port)</strong></p>
+<ul>
+<li>용도: CPU cache와 데이터 일관성 유지</li>
+<li>특징: cache-coherent access</li>
+</ul>
+</li>
+</ul>
+<h3 id="6️⃣외부-연결-핀">6️⃣외부 연결 핀</h3>
+<ul>
+<li>
+<p><strong>MIO (Multiplexed I/O)</strong></p>
+<ul>
+<li>PS에서 직접 핀으로 연결</li>
+</ul>
+</li>
+<li>
+<p><strong>EMIO (Extended MIO)</strong></p>
+<ul>
+<li>PS → FPGA → 핀</li>
+<li>FPGA 통해 확장</li>
+</ul>
+</li>
+</ul>
+<h3 id="7️⃣아날로그">7️⃣아날로그</h3>
+<ul>
+<li><strong>XADC (12-bit ADC)</strong>
+<ul>
+<li>아날로그 → 디지털 변환</li>
+</ul>
+</li>
+</ul>
+<h3 id="8️⃣보안--설정">8️⃣보안 / 설정</h3>
+<ul>
+<li>
+<p><strong>DevC (Device Configuration)</strong></p>
+<ul>
+<li>FPGA 설정 (bitstream 로딩)</li>
+</ul>
+</li>
+<li>
+<p><strong>Config AES/SHA</strong></p>
+<ul>
+<li>암호화 / 보안 부팅</li>
+</ul>
+</li>
+</ul>
+<h3 id="9️⃣클럭--리셋">9️⃣클럭 / 리셋</h3>
+<ul>
+<li>
+<p><strong>Clock Generation</strong></p>
+<ul>
+<li>시스템 클럭 생성</li>
+</ul>
+</li>
+<li>
+<p><strong>Reset</strong></p>
+<ul>
+<li>전체 리셋 제어</li>
+</ul>
+</li>
+</ul>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/AMDXillinx-Zynq7000-SoC">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

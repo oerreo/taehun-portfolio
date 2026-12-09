@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[Python Study #2] 24.10.07~27 | oerreo.log</title><meta name="description" content="**프로그래밍의 다양한 분야** 컴퓨터 사이언스 기본 객체 지향 프로그래밍 알고리즘 자료구조 컴퓨터 구조, 운영체제, 컴파일러 웹 개발, 데이터 베이스, 네트워크 소프트웨어 공학 기획, 제작, 테스트, 출시, 사후 관리 기획 : 어떤 것을 만들까 개발 : 기획한 것을 만듦 테스트 : 개발이 기획대로 잘 되었는지 확인 배포 : 개발된 제품/">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[Python Study #2] 24.10.07~27</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2024-10-25T08:25:20.853Z">2024년 10월 25일</time></div>
+</header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=Study%20-%20Python%20Data%20Analysis">Study - Python Data Analysis</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a href="../../post/Python-Study1-24.10.713/">[Python Study #1] 24.10.07~27</a></li><li><a aria-current="page" href="../../post/Python-Study-2-24.10.1420/">[Python Study #2] 24.10.07~27</a></li><li><a href="../../post/Python-Study-3-24.10.2811.03/">[Python Study #3] 24.10.28~11.03</a></li><li><a href="../../post/Python-Study-3-24.11.0411.10/">[Python Study #4] 24.11.04~11.10</a></li><li><a href="../../post/Python-Study-4-24.11.0411.10/">[Python Study #5] 24.11.04~11.10</a></li><li><a href="../../post/Python-Study-5-24.11.1111.17/">[Python Study #6] 24.11.11~11.17</a></li><li><a href="../../post/DA-Study-1-24.11.1111.17/">[DA Study #1] 24.11.11~11.17</a></li><li><a href="../../post/DA-Study-2-24.11.1811.24/">[DA Study #2] 24.11.18~11.24</a></li><li><a href="../../post/DA-Study-3-24.11.2512.01/">[DA Study #3] 24.11.25~12.01</a></li></ol></details>
+<span class="series-pages">2/9 <a href="../../post/Python-Study1-24.10.713/" aria-label="시리즈 이전 글">‹</a> <a href="../../post/Python-Study-3-24.10.2811.03/" aria-label="시리즈 다음 글">›</a></span></div></section>
+
+<aside class="toc"><details><summary>목차</summary><ul><li data-level="2"><a href="#%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D%EC%9D%98-%EB%8B%A4%EC%96%91%ED%95%9C-%EB%B6%84%EC%95%BC">프로그래밍의 다양한 분야</a></li><li data-level="2"><a href="#%ED%8A%B8%EB%A0%8C%EB%93%9C%EB%A5%BC-%EC%9D%BD%EB%8A%94-%EB%8A%A5%EB%A0%A5">트렌드를 읽는 능력</a></li><li data-level="2"><a href="#%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D-%EC%96%B8%EC%96%B4-%EC%82%B4%ED%8E%B4%EB%B3%B4%EA%B8%B0">프로그래밍 언어 살펴보기</a></li></ul></details></aside>
+<div class="prose"><h3 id="프로그래밍의-다양한-분야"><strong>프로그래밍의 다양한 분야</strong></h3>
+<ul>
+<li>컴퓨터 사이언스 기본
+<ul>
+<li>객체 지향 프로그래밍</li>
+<li>알고리즘</li>
+<li>자료구조</li>
+<li>컴퓨터 구조, 운영체제, 컴파일러</li>
+<li>웹 개발, 데이터 베이스, 네트워크</li>
+</ul>
+</li>
+<li>소프트웨어 공학
+<ul>
+<li>기획, 제작, 테스트, 출시, 사후 관리</li>
+<li>기획 : 어떤 것을 만들까</li>
+<li>개발 : 기획한 것을 만듦</li>
+<li>테스트 : 개발이 기획대로 잘 되었는지 확인</li>
+<li>배포 : 개발된 제품/서비스를 사용자가 사용하는 단계</li>
+<li>유지/보수 : 출시된 서비스를 변화시키는 단계</li>
+</ul>
+</li>
+<li>프로세스 관리
+<ul>
+<li>폭포수 : 수정 사항이 많이 생길 가능성이 높고,  개발자들이 수정사항 반영하기 힘듦.</li>
+<li>애자일 : 중간중간 사용하면서 발전 → 기능 변경이 유연함.</li>
+</ul>
+</li>
+<li>Git을 이용한 버전 관리의 중요성</li>
+<li>IDE : 통합 개발 환경
+<ul>
+<li>개발자들이 코딩할 때 도움이 되는 기능을 모아둔 프로그램</li>
+</ul>
+</li>
+</ul>
+<h3 id="트렌드를-읽는-능력">트렌드를 읽는 능력</h3>
+<ul>
+<li>활발한 기술
+<ul>
+<li>좋은 기술이 활발하다.</li>
+<li>활발할수록 좋은 토론과 자료들이 많다.</li>
+</ul>
+</li>
+<li>인정받는 기술
+<ul>
+<li>대세를 따라가는 것도 좋은 방법이다.</li>
+<li>기업에서 직접 만들거나 관리하는 기술은 안정적으로 성장할 가능성이 높다.</li>
+</ul>
+</li>
+<li>유망한 기술
+<ul>
+<li>IT 산업은 변화 속도가 빠르기 때문에 트렌드에 민감해져야 한다.</li>
+<li>가트너의 올해의 10대 전략 기술 트렌드를 살펴보자.</li>
+</ul>
+</li>
+</ul>
+<h3 id="프로그래밍-언어-살펴보기">프로그래밍 언어 살펴보기</h3>
+<ul>
+<li>특정 상황이나 프로젝트에 따라 더 유용하고 적합한 언어가 있다.</li>
+<li>추상화 정도</li>
+<li>객체 지향 프로그래밍
+<ul>
+<li>장점
+<ul>
+<li>유지 보수에 용이하다.</li>
+<li>가독성이 높다.</li>
+<li>재사용하기 좋다.</li>
+<li>테스트가 쉽다.</li>
+</ul>
+</li>
+<li>단점
+<ul>
+<li>설계가 어렵다.</li>
+<li>작은 규모의 프로그램에서는 객체 지향적으로 작성하는 것이 더 오래 걸릴 수 있다.</li>
+<li>극도로 빠르거나, 주어진 자원을 극도로 활용해야 하는 경우에는 좋지 않다.</li>
+<li>임베디드와 같은 특정 분야에는 부적합하다.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>변수의 패러다임
+<ul>
+<li>Dynamic typing
+<ul>
+<li>코딩 속도 빠름</li>
+<li>실행 속도 느림</li>
+<li>구조 파악 어려움</li>
+<li>민감한 업무나 성능이 좋지 않는 환경에서 안 좋음.</li>
+</ul>
+</li>
+<li>Static tying
+<ul>
+<li>코딩 속도 느림</li>
+<li>실행 속도 빠름</li>
+<li>구조 파악 쉬움</li>
+<li>임베디드, 실시간 투자, 인공 지능 분야 등 성능이 중요한 곳에서 좋음.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/Python-Study-2-24.10.1420">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

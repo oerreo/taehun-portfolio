@@ -1,0 +1,13 @@
+{
+  "slug": "AI-Study-6-ML-Loss-Function",
+  "title": "[AI Study #6] ML - Loss Function",
+  "date": "2026-04-17T11:30:31.148Z",
+  "originalUrl": "https://velog.io/@oerreo/AI-Study-6-ML-Loss-Function",
+  "series": "Machine Learning",
+  "tags": [
+    "AI"
+  ],
+  "thumbnail": "https://velog.velcdn.com/images/oerreo/post/1c940fe9-fc58-48e9-9e8f-8a5d6e1b14ef/image.png",
+  "markdown": "## Mean Squared Error, MSE (평균 제곱 오차)\n\n$$\ncost(W, b) = \\frac{1}{n} \\sum_{i=1}^{n} \\left[y_{i} - H(x_{i})\\right]^2\n$$\n\n## Cross Entropy, CE (크로스 엔트로피)\n\n> 1개의 데이터에 대해\n\n- y = 실제값, k = 클래스 개수\n- $y_j$ = 실제 값 원-핫 벡터의  $j$번째 인덱스\n- $p_{j}$ = 샘플 데이터가  $j$번째 클래스일 확률 →  $\\hat{y}_{j}$\n\n$$\ncost(W) = -\\sum_{j=1}^{k}y_{j}\\ log(p_{j})\n$$\n\n- c가 실제값 원-핫 벡터에서 1을 가진 원소의 인덱스라고 한다면, pc=1은 y^가 y 를 정확하게 예측한 경우가 됨.\n- 이를 식에 대입해보면 −1log(1)=0 이 되기 때문에, 결과적으로 y^가 y 를 정확하게 예측한 경우의 크로스 엔트로피 함수의 값은 0이 됨.\n- 즉, −∑j=1kyj log(pj)이 값을 최소화하는 방향으로 학습해야 함.\n\n> n개의 전체 데이터에 대한 평균\n> \n\n$$\ncost(W) = -\\frac{1}{n} \\sum_{i=1}^{n} \\sum_{j=1}^{k}y_{j}^{(i)}\\ log(p_{j}^{(i)})\n$$\n\n## Binary Cross Entropy, BCE (이진 크로스 엔트로피)\n\nhttps://wikidocs.net/59427\n\n- CE에서 k 가 2라고 가정하면 BCE\n\n![](https://velog.velcdn.com/images/oerreo/post/1c940fe9-fc58-48e9-9e8f-8a5d6e1b14ef/image.png)",
+  "html": ""
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "Technical-Interview-8-NPU",
+  "title": "[Technical Interview #8] NPU",
+  "date": "2026-05-16T11:33:59.878Z",
+  "originalUrl": "https://velog.io/@oerreo/Technical-Interview-8-NPU",
+  "series": "Technical Interview",
+  "tags": [
+    "Technical Interview"
+  ],
+  "thumbnail": "",
+  "markdown": "## 1) NPU란?\n\n- Neural Processing Unit으로 딥러닝 연산을 전용 하드웨어 가속기입니다.\n- CPU나 GPU보다 특정 AI 연산에 최적화되어 전성비와 면적 효율성이 좋습니다.\n- 주로 Matrix에 대한 연산을 가속합니다.\n\n## 2) CPU, GPU, NPU의 차이는?\n\n- CPU는 범용 제어나 순차적인 처리에 강하고,\n- GPU는 대규모 병렬 연산에 강한 범용 칩이고,\n- NPU는 신경망 연산에 특화된 구조입니다.\n- AI Inference에서는 MAC array, on-chip memory, data reuse 구조를 가진 NPU가 효율적입니다.\n\n## 3) NPU에서 MAC가 중요한 이유는?\n\n- MAC는 Multiply-accumulate 연산으로, 신경망의 컨볼루션이나 행렬곱의 핵심입니다.\n- 딥러닝 연산량의 대부분이 MAC로 구성되어 NPU의 성능과 직결됩니다.\n\n## 4) AI 모델에서 병목은?\n\n- Matrix Multiplication, Convolution, Softmax, Normalization, Activation, Memory Access 등이 있습니다.\n- 주로 많은 곱셈, 나눗셈, 로그, 지수 연산 등이 원인이 됩니다.\n- 또한, 실제로는 연산량뿐만 아니라 memory bandwitdh와 data 이동이 병목이 됩니다.\n\n## 5) NPU에서 Quantization을 사용하는 이유는?\n\n- 웨이트와 activation의 bit width를 줄여 연산 유닛과 메모리 사용량을 줄이기 위해 사용합니다.\n- 전력, 면적, bandwidth를 줄이면서 추론 성능을 높일 수 있습니다.\n\n## 6) 온디바이스 AI에서 NPU가 중요하는 이유는?\n\n- 온디바이스 AI는 클라우드가 아닌 엣지 디바이스에서 AI inference를 수행하는 방식입니다. 레이턴시, 전력 소모, 보안 등에서 NPU 기반 가속이 중요합니다.\n\n## 7) Weight Stationary와 Output Stationary의 차이는?\n\n- Weight Stationary는 웨이트를 PE(Processing Element) 내부에 고정해 재사용 하는 것이고,\n- Output Stationary는 partial sum을 PE 내부에 유지해 누적 결과를 재사용하는 것입니다.\n- NPU dataflow에서 메모리 엑세스를 줄이기 위해 어떤 데이터를 고정할지 잘 결정해야합니다.\n\n## 8) NPU 설계에서 Memory bandwidth가 중요한 이유는?\n\n- NPU는 대량의 파라미터와 input/output data를 반복적으로 읽고 써야 합니다.\n- 이때 메모리 대역폭이 부족하면 데이터 이동 병목으로 연산기는 쉬게 되고 throughput이 떨어집니다.\n- 따라서, 온-칩 버퍼, 타일링, data reuse, DMA 최적화가 중요합니다.\n\n## 9) Softmax 연산이 HW 구현에서 까다로운 이유는?\n\n- 소프트맥스는 exponential, summation, dividion이 포함되어 하드웨어 리소스와 레이턴시가 큽니다.\n- 특히, FXP 도메인에서는 오버플로우나 정밀도에 따라 정확도가 크게 변동합니다\n\n## 10) AI 가속기에서 PPA 최적화란?\n\n- AI accelerator에서 PPA 최적화는 추론 정확도를 유지하면서 전성비와 면적효율성을 높이는 설계 최적화를 말합니다.\n- 최적화 방법에는 양자화, 연산 근사화, 데이터 재사용, 파이프라인 설계 등이 있습니다.",
+  "html": ""
+}

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[DA Study #1] 24.11.11~11.17 | oerreo.log</title><meta name="description" content="데이터 사이언스 가치 있는 문제를 찾아내고 데이터를 이용해 해결 프로세스 1. 문제 정의 1. 목표 설정 2. 기간 설정 3. 평가 방법 설정 4. 필요한 데이터 설정 2. 데이터 수집 1. 웹 크롤링 2. 자료 수집 3. 파일 읽고 쓰기 3. 데이터 정제 1. 데이터 관찰 2. 데이터 오류 제거 3. 데이터 정리 4. 데이터 분석 1. ">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[DA Study #1] 24.11.11~11.17</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2024-11-18T00:58:28.270Z">2024년 11월 18일</time></div>
+</header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=Study%20-%20Python%20Data%20Analysis">Study - Python Data Analysis</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a href="../../post/Python-Study1-24.10.713/">[Python Study #1] 24.10.07~27</a></li><li><a href="../../post/Python-Study-2-24.10.1420/">[Python Study #2] 24.10.07~27</a></li><li><a href="../../post/Python-Study-3-24.10.2811.03/">[Python Study #3] 24.10.28~11.03</a></li><li><a href="../../post/Python-Study-3-24.11.0411.10/">[Python Study #4] 24.11.04~11.10</a></li><li><a href="../../post/Python-Study-4-24.11.0411.10/">[Python Study #5] 24.11.04~11.10</a></li><li><a href="../../post/Python-Study-5-24.11.1111.17/">[Python Study #6] 24.11.11~11.17</a></li><li><a aria-current="page" href="../../post/DA-Study-1-24.11.1111.17/">[DA Study #1] 24.11.11~11.17</a></li><li><a href="../../post/DA-Study-2-24.11.1811.24/">[DA Study #2] 24.11.18~11.24</a></li><li><a href="../../post/DA-Study-3-24.11.2512.01/">[DA Study #3] 24.11.25~12.01</a></li></ol></details>
+<span class="series-pages">7/9 <a href="../../post/Python-Study-5-24.11.1111.17/" aria-label="시리즈 이전 글">‹</a> <a href="../../post/DA-Study-2-24.11.1811.24/" aria-label="시리즈 다음 글">›</a></span></div></section>
+
+<aside class="toc"><details><summary>목차</summary><ul><li data-level="2"><a href="#%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%82%AC%EC%9D%B4%EC%96%B8%EC%8A%A4">데이터 사이언스</a></li><li data-level="3"><a href="#%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4">프로세스</a></li><li data-level="3"><a href="#%EA%B0%9C%EB%B0%9C-%ED%99%98%EA%B2%BD">개발 환경</a></li><li data-level="1"><a href="#numpy">numpy</a></li><li data-level="3"><a href="#numerical-python">numerical python</a></li><li data-level="3"><a href="#%EA%B8%B0%EB%B3%B8-%EB%AC%B8%EB%B2%95">기본 문법</a></li><li data-level="3"><a href="#%EC%9D%B8%EB%8D%B1%EC%8B%B1--%EC%8A%AC%EB%9D%BC%EC%9D%B4%EC%8B%B1">인덱싱 &amp; 슬라이싱</a></li><li data-level="3"><a href="#%EA%B8%B0%EB%B3%B8-%EC%97%B0%EC%82%B0">기본 연산</a></li><li data-level="3"><a href="#boolean">boolean</a></li><li data-level="3"><a href="#numpy-array-vs-python-list">numpy array vs python list</a></li><li data-level="2"><a href="#numpy-%EA%B8%B0%EB%B3%B8-%ED%86%B5%EA%B3%84">numpy 기본 통계</a></li></ul></details></aside>
+<div class="prose"><h3 id="데이터-사이언스">데이터 사이언스</h3>
+<ul>
+<li>가치 있는 문제를 찾아내고 데이터를 이용해 해결</li>
+</ul>
+<h4 id="프로세스">프로세스</h4>
+<ol>
+<li>문제 정의
+<ol>
+<li>목표 설정</li>
+<li>기간 설정</li>
+<li>평가 방법 설정</li>
+<li>필요한 데이터 설정</li>
+</ol>
+</li>
+<li>데이터 수집
+<ol>
+<li>웹 크롤링</li>
+<li>자료 수집</li>
+<li>파일 읽고 쓰기</li>
+</ol>
+</li>
+<li>데이터 정제
+<ol>
+<li>데이터 관찰</li>
+<li>데이터 오류 제거</li>
+<li>데이터 정리</li>
+</ol>
+</li>
+<li>데이터 분석
+<ol>
+<li>데이터 파악</li>
+<li>데이터 변형</li>
+<li>통계 분석</li>
+<li>인사이트 발견</li>
+<li>의미 도출</li>
+</ol>
+</li>
+<li>커뮤니케이션
+<ol>
+<li>다양한 시각화</li>
+<li>커뮤니케이션</li>
+<li>리포트</li>
+</ol>
+</li>
+</ol>
+<h4 id="개발-환경">개발 환경</h4>
+<ul>
+<li>anaconda</li>
+<li>jupyter
+<ul>
+<li>셀로 실행</li>
+<li>마크다운 설명</li>
+</ul>
+</li>
+</ul>
+<h2 id="numpy">numpy</h2>
+<h4 id="numerical-python">numerical python</h4>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> numpy </span><span style="color:#C792EA;font-style:italic">as</span><span style="color:#D6DEEB"> np </span><span style="color:#637777;font-style:italic"># as np는 aliasing</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">array1 </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> np.</span><span style="color:#B2CCD6">array</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">[</span><span style="color:#F78C6C">1</span><span style="color:#82AAFF">,</span><span style="color:#F78C6C">2</span><span style="color:#D9F5DD">],[</span><span style="color:#F78C6C">3</span><span style="color:#82AAFF">,</span><span style="color:#F78C6C">4</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478">type</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">array1</span><span style="color:#D6DEEB">) </span><span style="color:#637777;font-style:italic"># numpy.ndarray</span></span>
+<span class="line"><span style="color:#D6DEEB">array1.shape </span><span style="color:#637777;font-style:italic"># 2,2</span></span>
+<span class="line"><span style="color:#D6DEEB">array1.size </span><span style="color:#637777;font-style:italic"># 4</span></span>
+<span class="line"></span></code></pre>
+<h4 id="기본-문법">기본 문법</h4>
+<ul>
+<li><strong>모든 값이 0인 numpy array</strong></li>
+</ul>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">array1 </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> np.</span><span style="color:#B2CCD6">full</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">6</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 0</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">array2 </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> np.</span><span style="color:#B2CCD6">zeros</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">6</span><span style="color:#D9F5DD">,</span><span style="color:#D7DBE0"> dtype</span><span style="color:#C792EA">=</span><span style="color:#C5E478">int</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">    </span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">array1</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">()</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">array2</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D9F5DD">[</span><span style="color:#F78C6C">0</span><span style="color:#F78C6C"> 0</span><span style="color:#F78C6C"> 0</span><span style="color:#F78C6C"> 0</span><span style="color:#F78C6C"> 0</span><span style="color:#F78C6C"> 0</span><span style="color:#D9F5DD">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D9F5DD">[</span><span style="color:#F78C6C">0</span><span style="color:#F78C6C"> 0</span><span style="color:#F78C6C"> 0</span><span style="color:#F78C6C"> 0</span><span style="color:#F78C6C"> 0</span><span style="color:#F78C6C"> 0</span><span style="color:#D9F5DD">]</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li><strong>모든 값이 1</strong></li>
+</ul>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">array1 </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> np.</span><span style="color:#B2CCD6">full</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">6</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 1</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">array2 </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> np.</span><span style="color:#B2CCD6">ones</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">6</span><span style="color:#D9F5DD">,</span><span style="color:#D7DBE0"> dtype</span><span style="color:#C792EA">=</span><span style="color:#C5E478">int</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">    </span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">array1</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">()</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">array2</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D9F5DD">[</span><span style="color:#F78C6C">1</span><span style="color:#F78C6C"> 1</span><span style="color:#F78C6C"> 1</span><span style="color:#F78C6C"> 1</span><span style="color:#F78C6C"> 1</span><span style="color:#F78C6C"> 1</span><span style="color:#D9F5DD">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D9F5DD">[</span><span style="color:#F78C6C">1</span><span style="color:#F78C6C"> 1</span><span style="color:#F78C6C"> 1</span><span style="color:#F78C6C"> 1</span><span style="color:#F78C6C"> 1</span><span style="color:#F78C6C"> 1</span><span style="color:#D9F5DD">]</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li><strong>랜덤</strong></li>
+</ul>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">array1 </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> np.random.</span><span style="color:#B2CCD6">random</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">6</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">array2 </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> np.random.</span><span style="color:#B2CCD6">random</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">6</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">    </span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">array1</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">()</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">array2</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D9F5DD">[</span><span style="color:#F78C6C">0.42214929</span><span style="color:#F78C6C"> 0.45275673</span><span style="color:#F78C6C"> 0.57978413</span><span style="color:#F78C6C"> 0.61417065</span><span style="color:#F78C6C"> 0.39448558</span><span style="color:#F78C6C"> 0.03347601</span><span style="color:#D9F5DD">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D9F5DD">[</span><span style="color:#F78C6C">0.42521953</span><span style="color:#F78C6C"> 0.65091589</span><span style="color:#F78C6C"> 0.94045742</span><span style="color:#F78C6C"> 0.18138103</span><span style="color:#F78C6C"> 0.27150749</span><span style="color:#F78C6C"> 0.8450694</span><span style="color:#D9F5DD"> ]</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li><strong>연속된 값</strong></li>
+</ul>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">array1 </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> np.</span><span style="color:#B2CCD6">arange</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">6</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">array1</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D9F5DD">[</span><span style="color:#F78C6C">0</span><span style="color:#F78C6C"> 1</span><span style="color:#F78C6C"> 2</span><span style="color:#F78C6C"> 3</span><span style="color:#F78C6C"> 4</span><span style="color:#F78C6C"> 5</span><span style="color:#D9F5DD">]</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">array1 </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> np.</span><span style="color:#B2CCD6">arange</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">2</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 7</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">array1</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D9F5DD">[</span><span style="color:#F78C6C">2</span><span style="color:#F78C6C"> 3</span><span style="color:#F78C6C"> 4</span><span style="color:#F78C6C"> 5</span><span style="color:#F78C6C"> 6</span><span style="color:#D9F5DD">]</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">array1 </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> np.</span><span style="color:#B2CCD6">arange</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">3</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 17</span><span style="color:#D9F5DD">,</span><span style="color:#F78C6C"> 3</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">array1</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D9F5DD">[</span><span style="color:#F78C6C">3</span><span style="color:#F78C6C"> 6</span><span style="color:#F78C6C"> 9</span><span style="color:#F78C6C"> 12</span><span style="color:#F78C6C"> 15</span><span style="color:#D9F5DD">]</span></span>
+<span class="line"></span></code></pre>
+<h4 id="인덱싱--슬라이싱">인덱싱 &amp; 슬라이싱</h4>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">array1[n]</span></span>
+<span class="line"><span style="color:#D6DEEB">array1[</span><span style="color:#D9F5DD">[</span><span style="color:#F78C6C">1</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">3</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">4</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">]</span></span>
+<span class="line"><span style="color:#D6DEEB">array2 </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> np.</span><span style="color:#B2CCD6">array</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">[</span><span style="color:#F78C6C">2</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">1</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">3</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">array1[array2]</span></span>
+<span class="line"><span style="color:#D6DEEB">array[</span><span style="color:#F78C6C">2</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">11</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">3</span><span style="color:#D6DEEB">]</span></span>
+<span class="line"></span></code></pre>
+<h4 id="기본-연산">기본 연산</h4>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">array1 </span><span style="color:#C792EA">*</span><span style="color:#F78C6C"> 2</span><span style="color:#637777;font-style:italic">  # 각 요소에 2씩 곱해짐</span></span>
+<span class="line"><span style="color:#D6DEEB">array1 </span><span style="color:#C792EA">+</span><span style="color:#D6DEEB"> array2  </span><span style="color:#637777;font-style:italic"># 각 요소끼리 더함. </span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> numpy </span><span style="color:#C792EA;font-style:italic">as</span><span style="color:#D6DEEB"> np</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">revenue_in_yen </span><span style="color:#C792EA">=</span><span style="color:#D9F5DD"> [</span></span>
+<span class="line"><span style="color:#F78C6C">    300000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">340000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">320000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">360000</span><span style="color:#D6DEEB">, </span></span>
+<span class="line"><span style="color:#F78C6C">    440000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">140000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">180000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">340000</span><span style="color:#D6DEEB">, </span></span>
+<span class="line"><span style="color:#F78C6C">    330000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">290000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">280000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">380000</span><span style="color:#D6DEEB">, </span></span>
+<span class="line"><span style="color:#F78C6C">    170000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">140000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">230000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">390000</span><span style="color:#D6DEEB">, </span></span>
+<span class="line"><span style="color:#F78C6C">    400000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">350000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">380000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">150000</span><span style="color:#D6DEEB">, </span></span>
+<span class="line"><span style="color:#F78C6C">    110000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">240000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">380000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">380000</span><span style="color:#D6DEEB">, </span></span>
+<span class="line"><span style="color:#F78C6C">    340000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">420000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">150000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">130000</span><span style="color:#D6DEEB">, </span></span>
+<span class="line"><span style="color:#F78C6C">    360000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">320000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">250000</span></span>
+<span class="line"><span style="color:#D9F5DD">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 여기에 코드를 작성하세요</span></span>
+<span class="line"><span style="color:#D6DEEB">won_array </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> np.</span><span style="color:#B2CCD6">array</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">revenue_in_yen</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">*</span><span style="color:#F78C6C"> 10.08</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 테스트 코드</span></span>
+<span class="line"><span style="color:#D6DEEB">won_array</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> numpy </span><span style="color:#C792EA;font-style:italic">as</span><span style="color:#D6DEEB"> np</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">revenue_in_yen </span><span style="color:#C792EA">=</span><span style="color:#D9F5DD"> [</span></span>
+<span class="line"><span style="color:#F78C6C">    300000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">340000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">320000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">360000</span><span style="color:#D6DEEB">, </span></span>
+<span class="line"><span style="color:#F78C6C">    440000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">140000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">180000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">340000</span><span style="color:#D6DEEB">, </span></span>
+<span class="line"><span style="color:#F78C6C">    330000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">290000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">280000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">380000</span><span style="color:#D6DEEB">, </span></span>
+<span class="line"><span style="color:#F78C6C">    170000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">140000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">230000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">390000</span><span style="color:#D6DEEB">, </span></span>
+<span class="line"><span style="color:#F78C6C">    400000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">350000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">380000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">150000</span><span style="color:#D6DEEB">, </span></span>
+<span class="line"><span style="color:#F78C6C">    110000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">240000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">380000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">380000</span><span style="color:#D6DEEB">, </span></span>
+<span class="line"><span style="color:#F78C6C">    340000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">420000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">150000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">130000</span><span style="color:#D6DEEB">, </span></span>
+<span class="line"><span style="color:#F78C6C">    360000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">320000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">250000</span></span>
+<span class="line"><span style="color:#D9F5DD">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">revenue_in_dollar </span><span style="color:#C792EA">=</span><span style="color:#D9F5DD"> [</span></span>
+<span class="line"><span style="color:#F78C6C">    1200</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">1600</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">1400</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">1300</span><span style="color:#D6DEEB">, </span></span>
+<span class="line"><span style="color:#F78C6C">    2100</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">1400</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">1500</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">2100</span><span style="color:#D6DEEB">, </span></span>
+<span class="line"><span style="color:#F78C6C">    1500</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">1500</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">2300</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">2100</span><span style="color:#D6DEEB">, </span></span>
+<span class="line"><span style="color:#F78C6C">    2800</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">2600</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">1700</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">1400</span><span style="color:#D6DEEB">, </span></span>
+<span class="line"><span style="color:#F78C6C">    2100</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">2300</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">1600</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">1800</span><span style="color:#D6DEEB">, </span></span>
+<span class="line"><span style="color:#F78C6C">    2200</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">2400</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">2100</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">2800</span><span style="color:#D6DEEB">, </span></span>
+<span class="line"><span style="color:#F78C6C">    1900</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">2100</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">1800</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">2200</span><span style="color:#D6DEEB">, </span></span>
+<span class="line"><span style="color:#F78C6C">    2100</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">1600</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">1800</span></span>
+<span class="line"><span style="color:#D9F5DD">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 여기에 코드를 작성하세요</span></span>
+<span class="line"><span style="color:#D6DEEB">won_array </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> np.</span><span style="color:#B2CCD6">array</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">revenue_in_yen</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">*</span><span style="color:#F78C6C"> 10.08</span><span style="color:#C792EA"> +</span><span style="color:#D6DEEB"> np.</span><span style="color:#B2CCD6">array</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">revenue_in_dollar</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">*</span><span style="color:#F78C6C"> 1138</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 테스트 코드</span></span>
+<span class="line"><span style="color:#D6DEEB">won_array</span></span>
+<span class="line"></span></code></pre>
+<h4 id="boolean">boolean</h4>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">array1 </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> np.</span><span style="color:#B2CCD6">array</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">[</span><span style="color:#F78C6C">0</span><span style="color:#82AAFF">,</span><span style="color:#F78C6C">1</span><span style="color:#82AAFF">,</span><span style="color:#F78C6C">2</span><span style="color:#82AAFF">,</span><span style="color:#F78C6C">3</span><span style="color:#82AAFF">,</span><span style="color:#F78C6C">4</span><span style="color:#82AAFF">,</span><span style="color:#F78C6C">5</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># [0 1 2 3 4 5]</span></span>
+<span class="line"><span style="color:#D6DEEB">array1 </span><span style="color:#C792EA">%</span><span style="color:#F78C6C"> 2</span><span style="color:#C792EA"> =</span><span style="color:#F78C6C"> 0</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># array([True, False, True, False, True, False])</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#D6DEEB">booleans </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> np.</span><span style="color:#B2CCD6">array</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">[</span><span style="color:#FF5874">True</span><span style="color:#82AAFF">, </span><span style="color:#FF5874">True</span><span style="color:#82AAFF">, </span><span style="color:#FF5874">False</span><span style="color:#82AAFF">, </span><span style="color:#FF5874">True</span><span style="color:#82AAFF">, </span><span style="color:#FF5874">False</span><span style="color:#82AAFF">, </span><span style="color:#FF5874">False</span><span style="color:#82AAFF">, </span><span style="color:#FF5874">True</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">np.</span><span style="color:#B2CCD6">where</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">booleans</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># array([0,1,3,6])</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C5E478">filter</span><span style="color:#C792EA"> =</span><span style="color:#D6DEEB"> np.</span><span style="color:#B2CCD6">where</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">array1 </span><span style="color:#C792EA">&gt;</span><span style="color:#F78C6C"> 4</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">array[</span><span style="color:#C5E478">filter</span><span style="color:#D6DEEB">]</span></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 조건에 부합하는 값들만 필터링</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> numpy </span><span style="color:#C792EA;font-style:italic">as</span><span style="color:#D6DEEB"> np</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">revenue_in_yen </span><span style="color:#C792EA">=</span><span style="color:#D9F5DD"> [</span></span>
+<span class="line"><span style="color:#F78C6C">    300000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">340000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">320000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">360000</span><span style="color:#D6DEEB">, </span></span>
+<span class="line"><span style="color:#F78C6C">    440000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">140000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">180000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">340000</span><span style="color:#D6DEEB">, </span></span>
+<span class="line"><span style="color:#F78C6C">    330000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">290000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">280000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">380000</span><span style="color:#D6DEEB">, </span></span>
+<span class="line"><span style="color:#F78C6C">    170000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">140000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">230000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">390000</span><span style="color:#D6DEEB">, </span></span>
+<span class="line"><span style="color:#F78C6C">    400000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">350000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">380000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">150000</span><span style="color:#D6DEEB">, </span></span>
+<span class="line"><span style="color:#F78C6C">    110000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">240000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">380000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">380000</span><span style="color:#D6DEEB">, </span></span>
+<span class="line"><span style="color:#F78C6C">    340000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">420000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">150000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">130000</span><span style="color:#D6DEEB">, </span></span>
+<span class="line"><span style="color:#F78C6C">    360000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">320000</span><span style="color:#D6DEEB">, </span><span style="color:#F78C6C">250000</span></span>
+<span class="line"><span style="color:#D9F5DD">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">yen_array </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> np.</span><span style="color:#B2CCD6">array</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">revenue_in_yen</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">bad_days_revenue </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> yen_array[yen_array </span><span style="color:#C792EA">&lt;=</span><span style="color:#F78C6C"> 200000</span><span style="color:#D6DEEB">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">bad_days_revenue </span><span style="color:#637777;font-style:italic"># 정답 출력</span></span>
+<span class="line"></span></code></pre>
+<h4 id="numpy-array-vs-python-list">numpy array vs python list</h4>
+<ul>
+<li>numpy array
+<ul>
+<li>수치 계산 많고 복잡</li>
+<li>같은 자료형의 값들만 입력 가능</li>
+<li>행렬 같은 다차원 배열</li>
+</ul>
+</li>
+<li>python list
+<ul>
+<li>값을 추가, 제거</li>
+<li>여러 자료형 함께 입력 가능</li>
+</ul>
+</li>
+</ul>
+<h3 id="numpy-기본-통계">numpy 기본 통계</h3>
+<ul>
+<li>최대, 최소</li>
+</ul>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> numpy </span><span style="color:#C792EA;font-style:italic">as</span><span style="color:#D6DEEB"> np</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">array1 </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> np.</span><span style="color:#B2CCD6">array</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">[</span><span style="color:#F78C6C">14</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">6</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">13</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">21</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">23</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">31</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">9</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">5</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">array1.</span><span style="color:#B2CCD6">max</span><span style="color:#D6DEEB">()) </span><span style="color:#637777;font-style:italic"># 최댓값</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">array1.</span><span style="color:#B2CCD6">min</span><span style="color:#D6DEEB">()) </span><span style="color:#637777;font-style:italic"># 최솟값</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>평균</li>
+</ul>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> numpy </span><span style="color:#C792EA;font-style:italic">as</span><span style="color:#D6DEEB"> np</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">array1 </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> np.</span><span style="color:#B2CCD6">array</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">[</span><span style="color:#F78C6C">14</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">6</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">13</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">21</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">23</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">31</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">9</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">5</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">array1.</span><span style="color:#B2CCD6">mean</span><span style="color:#D6DEEB">()) </span><span style="color:#637777;font-style:italic"># 평균값</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>중앙값</li>
+</ul>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> numpy </span><span style="color:#C792EA;font-style:italic">as</span><span style="color:#D6DEEB"> np</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">array1 </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> np.</span><span style="color:#B2CCD6">array</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">[</span><span style="color:#F78C6C">8</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">12</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">9</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">15</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">16</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#D6DEEB">array2 </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> np.</span><span style="color:#B2CCD6">array</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">[</span><span style="color:#F78C6C">14</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">6</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">13</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">21</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">23</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">31</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">9</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">5</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">np.</span><span style="color:#B2CCD6">median</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">array1</span><span style="color:#D6DEEB">)) </span><span style="color:#637777;font-style:italic"># 중앙값</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">np.</span><span style="color:#B2CCD6">median</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">array2</span><span style="color:#D6DEEB">)) </span><span style="color:#637777;font-style:italic"># 중앙값</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>표준 편차, 분산</li>
+</ul>
+<pre data-language="python" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">import</span><span style="color:#D6DEEB"> numpy </span><span style="color:#C792EA;font-style:italic">as</span><span style="color:#D6DEEB"> np</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D6DEEB">array1 </span><span style="color:#C792EA">=</span><span style="color:#D6DEEB"> np.</span><span style="color:#B2CCD6">array</span><span style="color:#D6DEEB">(</span><span style="color:#D9F5DD">[</span><span style="color:#F78C6C">14</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">6</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">13</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">21</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">23</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">31</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">9</span><span style="color:#82AAFF">, </span><span style="color:#F78C6C">5</span><span style="color:#D9F5DD">]</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">array1.</span><span style="color:#B2CCD6">std</span><span style="color:#D6DEEB">()) </span><span style="color:#637777;font-style:italic"># 표준 편차</span></span>
+<span class="line"><span style="color:#C5E478">print</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF">array1.</span><span style="color:#B2CCD6">var</span><span style="color:#D6DEEB">()) </span><span style="color:#637777;font-style:italic"># 분산</span></span>
+<span class="line"></span></code></pre>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/DA-Study-1-24.11.1111.17">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

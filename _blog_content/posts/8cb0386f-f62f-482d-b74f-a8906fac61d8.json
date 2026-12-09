@@ -1,0 +1,13 @@
+{
+  "slug": "AI-Study-4-ML-Operating-Vector-and-Matrix",
+  "title": "[AI Study #4] ML - Operating Vector and Matrix",
+  "date": "2026-04-17T11:23:20.167Z",
+  "originalUrl": "https://velog.io/@oerreo/AI-Study-4-ML-Operating-Vector-and-Matrix",
+  "series": "Machine Learning",
+  "tags": [
+    "AI"
+  ],
+  "thumbnail": "",
+  "markdown": "## Ex) Mutivariable Linear Regression\n\n> Equation\n> \n\n$$\ny = w_1x_1 + w_2x_2 + w_3x_3 + ... + w_nx_n + b\n$$\n\n> Inner product of Input Vector and Weight Vector\n> \n\n$$\nH(X) = XW + B\n$$\n\n$$\n\\left[    \\begin{array}{c}      x_{11}\\ x_{12}\\ x_{13}\\ x_{14} \\\\      x_{21}\\ x_{22}\\ x_{23}\\ x_{24} \\\\      x_{31}\\ x_{32}\\ x_{33}\\ x_{34} \\\\      x_{41}\\ x_{42}\\ x_{43}\\ x_{44} \\\\      x_{51}\\ x_{52}\\ x_{53}\\ x_{54} \\\\    \\end{array}  \\right]\\left[    \\begin{array}{c}      w_{1} \\\\      w_{2} \\\\      w_{3} \\\\      w_{4} \\\\    \\end{array}  \\right]  =\\left[    \\begin{array}{c}      x_{11}w_{1}+ x_{12}w_{2}+ x_{13}w_{3}+ x_{14}w_{4} \\\\      x_{21}w_{1}+ x_{22}w_{2}+ x_{23}w_{3}+ x_{24}w_{4} \\\\      x_{31}w_{1}+ x_{32}w_{2}+ x_{33}w_{3}+ x_{34}w_{4} \\\\      x_{41}w_{1}+ x_{42}w_{2}+ x_{43}w_{3}+ x_{44}w_{4} \\\\      x_{51}w_{1}+ x_{52}w_{2}+ x_{53}w_{3}+ x_{54}w_{4} \\\\ \\end{array}  \\right]\n$$\n\n$$\n\\left[\n    \\begin{array}{c}\n      x_{11}w_{1}+ x_{12}w_{2}+ x_{13}w_{3}+ x_{14}w_{4} \\\\\n      x_{21}w_{1}+ x_{22}w_{2}+ x_{23}w_{3}+ x_{24}w_{4} \\\\\n      x_{31}w_{1}+ x_{32}w_{2}+ x_{33}w_{3}+ x_{34}w_{4} \\\\\n      x_{41}w_{1}+ x_{42}w_{2}+ x_{43}w_{3}+ x_{44}w_{4} \\\\\n      x_{51}w_{1}+ x_{52}w_{2}+ x_{53}w_{3}+ x_{54}w_{4} \\\\\n    \\end{array}\n  \\right]\n+\n\\left[\n    \\begin{array}{c}\n      b \\\\\n      b \\\\\n      b \\\\\n      b \\\\\n      b \\\\\n    \\end{array}\n  \\right]\n= \n\\left[\n    \\begin{array}{c}\n      y_{1}\\\\ y_{2}\\\\ y_{3}\\\\ y_{4}\\\\ y_{5} \\\\\n \\end{array}\n  \\right]\n$$\n\n> Inner product of Transpose\n> \n\n$$\n\\left[    \\begin{array}{c}      w_{1}\\ w_{2}\\ w_{3}\\ w_{4} \\\\    \\end{array}  \\right]\\left[    \\begin{array}{c} x_{11}\\ x_{21}\\ x_{31}\\ x_{41}\\ x_{51}\\\\x_{12}\\ x_{22}\\ x_{32}\\ x_{42}\\ x_{52}\\\\x_{13}\\ x_{23}\\ x_{33}\\ x_{43}\\ x_{53}\\\\x_{14}\\ x_{24}\\ x_{34}\\ x_{44}\\ x_{54}\\\\\\end{array}  \\right]+\\left[    \\begin{array}{c}      b\\ b\\ b\\ b\\ b \\\\    \\end{array}  \\right]=\\left[    \\begin{array}{c}      y_{1}\\ y_{2}\\ y_{3}\\ y_{4}\\ y_{5} \\\\    \\end{array}  \\right]\n$$\n\n",
+  "html": ""
+}

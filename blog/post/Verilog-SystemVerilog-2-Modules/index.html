@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[Verilog/SystemVerilog #2] Modules | oerreo.log</title><meta name="description" content="✅ 1. Combinational Logic 1) MUX 모든 출력 할당 우선순위 MUX인지 일반 MUX인지 구분 Verilog SystemVerilog assign문 말고, always_comb 사용함. 2:1 같이 한 줄 코딩은 assign 사용 2) Decoder Verilog latch 방지용으로 `i_en`이 0인 상황에서의 de">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[Verilog/SystemVerilog #2] Modules</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2026-05-25T09:38:07.839Z">2026년 5월 25일</time></div>
+<ul class="tags" aria-label="태그"><li><a href="../../?tag=Verilog">Verilog</a></li><li><a href="../../?tag=systemverilog">systemverilog</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=Verilog%20%2F%20SystemVerilog">Verilog / SystemVerilog</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a href="../../post/Verilog-Key-Point-1/">[Verilog KeyPoint #1] assign vs always vs generate</a></li><li><a href="../../post/Verilog-SystemVerilog-1/">[Verilog/SystemVerilog #1] Basics &amp; Verification</a></li><li><a aria-current="page" href="../../post/Verilog-SystemVerilog-2-Modules/">[Verilog/SystemVerilog #2] Modules</a></li></ol></details>
+<span class="series-pages">3/3 <a href="../../post/Verilog-SystemVerilog-1/" aria-label="시리즈 이전 글">‹</a> </span></div></section>
+
+<aside class="toc"><details><summary>목차</summary><ul><li data-level="1"><a href="#%E2%9C%85-1-combinational-logic">✅ 1. Combinational Logic</a></li><li data-level="2"><a href="#1-mux">1) MUX</a></li><li data-level="2"><a href="#2-decoder">2) Decoder</a></li><li data-level="2"><a href="#3-comparator">3) Comparator</a></li><li data-level="3"><a href="#unsigned-comparator">unsigned comparator</a></li><li data-level="1"><a href="#%E2%9C%85-2-sequential-logic">✅ 2. Sequential Logic</a></li><li data-level="2"><a href="#1-d-ff">1) D F/F</a></li><li data-level="2"><a href="#2-register">2) Register</a></li><li data-level="3"><a href="#enable%EC%9D%98-%EC%A2%85%EB%A5%98">Enable의 종류</a></li><li data-level="2"><a href="#3-counter">3) Counter</a></li><li data-level="3"><a href="#1b1-vs-1">1&#39;b1 vs 1</a></li><li data-level="3"><a href="#up-counter">Up Counter</a></li><li data-level="3"><a href="#cycle-counter">Cycle Counter</a></li><li data-level="2"><a href="#4-shift-register">4) Shift Register</a></li><li data-level="1"><a href="#%E2%9C%85-3-control">✅ 3. Control</a></li><li data-level="2"><a href="#1-fsm">1) FSM</a></li><li data-level="2"><a href="#2-validready-handshake">2) Valid/Ready Handshake</a></li><li data-level="1"><a href="#%E2%9C%85-4-memory--buffer">✅ 4. Memory / Buffer</a></li><li data-level="2"><a href="#1-ram">1) RAM</a></li><li data-level="2"><a href="#2-fifo">2) FIFO</a></li><li data-level="1"><a href="#%E2%9C%85-5-arithmetic">✅ 5. Arithmetic</a></li><li data-level="2"><a href="#1-adder--subtractor">1) Adder / Subtractor</a></li><li data-level="2"><a href="#2-accumulator">2) Accumulator</a></li><li data-level="2"><a href="#3-mac">3) MAC</a></li><li data-level="2"><a href="#4-saturation--clipping">4) Saturation / Clipping</a></li><li data-level="1"><a href="#%E2%9C%85-6-mathematical">✅ 6. Mathematical</a></li><li data-level="2"><a href="#1-reciprocal">1) Reciprocal</a></li><li data-level="2"><a href="#2-divider">2) Divider</a></li><li data-level="2"><a href="#3-exponential">3) Exponential</a></li><li data-level="2"><a href="#4-logarithm">4) Logarithm</a></li><li data-level="2"><a href="#5-sine--cosine">5) Sine / Cosine</a></li></ul></details></aside>
+<div class="prose"><h2 id="✅-1-combinational-logic">✅ 1. Combinational Logic</h2>
+<h3 id="1-mux">1) MUX</h3>
+<ul>
+<li>모든 출력 할당</li>
+<li>우선순위 MUX인지 일반 MUX인지 구분</li>
+</ul>
+<h5 id="verilog">Verilog</h5>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">module</span><span style="color:#D6DEEB"> mux_2to1 #(</span></span>
+<span class="line"><span style="color:#C792EA">    parameter</span><span style="color:#C5E478"> WIDTH</span><span style="color:#7FDBCA"> =</span><span style="color:#F78C6C"> 8</span></span>
+<span class="line"><span style="color:#D6DEEB">) (</span></span>
+<span class="line"><span style="color:#C792EA">    input</span><span style="color:#C792EA">  wire</span><span style="color:#D6DEEB"> [</span><span style="color:#C5E478">WIDTH</span><span style="color:#7FDBCA">-</span><span style="color:#F78C6C">1</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">i_data_a</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    input</span><span style="color:#C792EA">  wire</span><span style="color:#D6DEEB"> [</span><span style="color:#C5E478">WIDTH</span><span style="color:#7FDBCA">-</span><span style="color:#F78C6C">1</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">i_data_b</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    input</span><span style="color:#C792EA">  wire</span><span style="color:#C5E478">             i_sel</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    output</span><span style="color:#C792EA"> wire</span><span style="color:#D6DEEB"> [</span><span style="color:#C5E478">WIDTH</span><span style="color:#7FDBCA">-</span><span style="color:#F78C6C">1</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">o_data</span></span>
+<span class="line"><span style="color:#D6DEEB">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">assign</span><span style="color:#C5E478"> o_data</span><span style="color:#7FDBCA"> =</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">i_sel</span><span style="color:#D6DEEB">) ? </span><span style="color:#C5E478">i_data_a</span><span style="color:#D6DEEB"> : </span><span style="color:#C5E478">i_data_b</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">endmodule</span></span>
+<span class="line"></span>
+<span class="line"></span></code></pre>
+<h5 id="systemverilog">SystemVerilog</h5>
+<ul>
+<li>assign문 말고, always_comb 사용함.
+<ul>
+<li>2:1 같이 한 줄 코딩은 assign 사용</li>
+</ul>
+</li>
+</ul>
+<pre data-language="systemverilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">module</span><span style="color:#D6DEEB"> mux_2to1 </span><span style="color:#7FDBCA">#</span><span style="color:#D6DEEB">(</span></span>
+<span class="line"><span style="color:#C792EA">    parameter</span><span style="color:#C792EA"> int</span><span style="color:#C792EA;font-style:italic"> unsigned</span><span style="color:#82AAFF"> WIDTH</span><span style="color:#C792EA"> =</span><span style="color:#F78C6C"> 8</span></span>
+<span class="line"><span style="color:#D6DEEB">) (</span></span>
+<span class="line"><span style="color:#C5E478">    input</span><span style="color:#C792EA">  logic</span><span style="color:#D6DEEB"> [</span><span style="color:#82AAFF">WIDTH</span><span style="color:#C792EA">-</span><span style="color:#F78C6C">1</span><span style="color:#C792EA">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">i_data_a</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C5E478">    input</span><span style="color:#C792EA">  logic</span><span style="color:#D6DEEB"> [</span><span style="color:#82AAFF">WIDTH</span><span style="color:#C792EA">-</span><span style="color:#F78C6C">1</span><span style="color:#C792EA">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">i_data_b</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C5E478">    input</span><span style="color:#C792EA">  logic</span><span style="color:#C5E478">             i_sel</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C5E478">    output</span><span style="color:#C792EA"> logic</span><span style="color:#D6DEEB"> [</span><span style="color:#82AAFF">WIDTH</span><span style="color:#C792EA">-</span><span style="color:#F78C6C">1</span><span style="color:#C792EA">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">o_data</span></span>
+<span class="line"><span style="color:#D6DEEB">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">always_comb</span><span style="color:#C792EA;font-style:italic"> begin</span></span>
+<span class="line"><span style="color:#C5E478">    o_data</span><span style="color:#C792EA"> =</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">i_sel</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">?</span><span style="color:#C5E478"> i_data_b</span><span style="color:#C792EA"> :</span><span style="color:#C5E478"> i_data_a</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">end</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">endmodule</span></span>
+<span class="line"></span>
+<span class="line"></span></code></pre>
+<h3 id="2-decoder">2) Decoder</h3>
+<h5 id="verilog-1">Verilog</h5>
+<ul>
+<li>latch 방지용으로 <code>i_en</code>이 0인 상황에서의 default를 초기화해줌.</li>
+</ul>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">module</span><span style="color:#D6DEEB"> dec_2to4_onehot (</span></span>
+<span class="line"><span style="color:#C792EA">    input</span><span style="color:#C792EA">  wire</span><span style="color:#C5E478">       i_en</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    input</span><span style="color:#C792EA">  wire</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">1</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">i_addr</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    output</span><span style="color:#C792EA"> reg</span><span style="color:#D6DEEB">  [</span><span style="color:#F78C6C">3</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">o_dec</span></span>
+<span class="line"><span style="color:#D6DEEB">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">always</span><span style="color:#D6DEEB"> @(</span><span style="color:#7FDBCA">*</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">begin</span></span>
+<span class="line"><span style="color:#C5E478">    o_dec</span><span style="color:#7FDBCA"> =</span><span style="color:#F78C6C"> 4'b0000</span><span style="color:#D6DEEB">; </span><span style="color:#637777;font-style:italic">// latch 방지용</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">    if</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">i_en</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">begin</span></span>
+<span class="line"><span style="color:#C792EA">        case</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">i_addr</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#F78C6C">            2'b00</span><span style="color:#D6DEEB">: </span><span style="color:#C5E478">o_dec</span><span style="color:#7FDBCA"> =</span><span style="color:#F78C6C"> 4'b0001</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#F78C6C">            2'b01</span><span style="color:#D6DEEB">: </span><span style="color:#C5E478">o_dec</span><span style="color:#7FDBCA"> =</span><span style="color:#F78C6C"> 4'b0010</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#F78C6C">            2'b10</span><span style="color:#D6DEEB">: </span><span style="color:#C5E478">o_dec</span><span style="color:#7FDBCA"> =</span><span style="color:#F78C6C"> 4'b0100</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#F78C6C">            2'b11</span><span style="color:#D6DEEB">: </span><span style="color:#C5E478">o_dec</span><span style="color:#7FDBCA"> =</span><span style="color:#F78C6C"> 4'b1000</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">            default</span><span style="color:#D6DEEB">: </span><span style="color:#C5E478">o_dec</span><span style="color:#7FDBCA"> =</span><span style="color:#F78C6C"> 4'b0000</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">        endcase</span></span>
+<span class="line"><span style="color:#C792EA">    end</span></span>
+<span class="line"><span style="color:#C792EA">end</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">endmodule</span></span>
+<span class="line"></span>
+<span class="line"></span></code></pre>
+<h5 id="systemverilog-1">SystemVerilog</h5>
+<ul>
+<li><code>unique</code> 케이스는 중복되거나 누락되는 케이스를 감지함.
+<ul>
+<li>보통 합성 결과는 같음. 검증용.</li>
+<li>누락은 default로 처리돼서 누락보다는 중복에 강함.</li>
+</ul>
+</li>
+</ul>
+<pre data-language="systemverilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">module</span><span style="color:#D6DEEB"> dec_2to4_onehot (</span></span>
+<span class="line"><span style="color:#C5E478">    input</span><span style="color:#C792EA">  logic</span><span style="color:#C5E478">       i_en</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C5E478">    input</span><span style="color:#C792EA">  logic</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">1</span><span style="color:#C792EA">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">i_addr</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C5E478">    output</span><span style="color:#C792EA"> logic</span><span style="color:#D6DEEB"> [</span><span style="color:#F78C6C">3</span><span style="color:#C792EA">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">o_dec</span></span>
+<span class="line"><span style="color:#D6DEEB">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">always_comb</span><span style="color:#C792EA;font-style:italic"> begin</span></span>
+<span class="line"><span style="color:#C5E478">    o_dec</span><span style="color:#C792EA"> =</span><span style="color:#F78C6C"> 4'b0000</span><span style="color:#D6DEEB">; </span><span style="color:#637777;font-style:italic">// latch 방지용</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    if</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">i_en</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA;font-style:italic">begin</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        unique</span><span style="color:#C792EA;font-style:italic"> case</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">i_addr</span><span style="color:#D6DEEB">) </span><span style="color:#637777;font-style:italic">// unique case는 모든 케이스가 다뤄지는지 체크해줌</span></span>
+<span class="line"><span style="color:#F78C6C">            2'b00</span><span style="color:#C792EA">:</span><span style="color:#C5E478"> o_dec</span><span style="color:#C792EA"> =</span><span style="color:#F78C6C"> 4'b0001</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#F78C6C">            2'b01</span><span style="color:#C792EA">:</span><span style="color:#C5E478"> o_dec</span><span style="color:#C792EA"> =</span><span style="color:#F78C6C"> 4'b0010</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#F78C6C">            2'b10</span><span style="color:#C792EA">:</span><span style="color:#C5E478"> o_dec</span><span style="color:#C792EA"> =</span><span style="color:#F78C6C"> 4'b0100</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#F78C6C">            2'b11</span><span style="color:#C792EA">:</span><span style="color:#C5E478"> o_dec</span><span style="color:#C792EA"> =</span><span style="color:#F78C6C"> 4'b1000</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">            default</span><span style="color:#C792EA">:</span><span style="color:#C5E478"> o_dec</span><span style="color:#C792EA"> =</span><span style="color:#F78C6C"> 4'b0000</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">        endcase</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    end</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">end</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">endmodule</span></span>
+<span class="line"></span>
+<span class="line"></span></code></pre>
+<h3 id="3-comparator">3) Comparator</h3>
+<h4 id="unsigned-comparator">unsigned comparator</h4>
+<ul>
+<li>lhs(left-hand side)와 rhs(right-hand side)로 비교함.</li>
+</ul>
+<h5 id="verilog-2">Verilog</h5>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">module</span><span style="color:#D6DEEB"> cmp_unsigned #(</span></span>
+<span class="line"><span style="color:#C792EA">    parameter</span><span style="color:#C5E478"> WIDTH</span><span style="color:#7FDBCA"> =</span><span style="color:#F78C6C"> 8</span></span>
+<span class="line"><span style="color:#D6DEEB">)(</span></span>
+<span class="line"><span style="color:#C792EA">    input</span><span style="color:#C792EA">  wire</span><span style="color:#D6DEEB"> [</span><span style="color:#C5E478">WIDTH</span><span style="color:#7FDBCA">-</span><span style="color:#F78C6C">1</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">i_lhs</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    input</span><span style="color:#C792EA">  wire</span><span style="color:#D6DEEB"> [</span><span style="color:#C5E478">WIDTH</span><span style="color:#7FDBCA">-</span><span style="color:#F78C6C">1</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">i_rhs</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    output</span><span style="color:#C792EA"> wire</span><span style="color:#C5E478">              o_eq</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    output</span><span style="color:#C792EA"> wire</span><span style="color:#C5E478">              o_gt</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    output</span><span style="color:#C792EA"> wire</span><span style="color:#C5E478">              o_lt</span></span>
+<span class="line"><span style="color:#D6DEEB">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">assign</span><span style="color:#C5E478"> o_eq</span><span style="color:#7FDBCA"> =</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">i_lhs</span><span style="color:#7FDBCA"> ==</span><span style="color:#C5E478"> i_rhs</span><span style="color:#D6DEEB">);</span></span>
+<span class="line"><span style="color:#C792EA">assign</span><span style="color:#C5E478"> o_gt</span><span style="color:#7FDBCA"> =</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">i_lhs</span><span style="color:#7FDBCA"> &gt;</span><span style="color:#C5E478">  i_rhs</span><span style="color:#D6DEEB">);</span></span>
+<span class="line"><span style="color:#C792EA">assign</span><span style="color:#C5E478"> o_lt</span><span style="color:#7FDBCA"> =</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">i_lhs</span><span style="color:#7FDBCA"> &lt;</span><span style="color:#C5E478">  i_rhs</span><span style="color:#D6DEEB">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">endmodule</span></span>
+<span class="line"></span>
+<span class="line"></span></code></pre>
+<h5 id="systemverilog-2">SystemVerilog</h5>
+<pre data-language="systemverilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">module</span><span style="color:#D6DEEB"> cmp_unsigned </span><span style="color:#7FDBCA">#</span><span style="color:#D6DEEB">(</span></span>
+<span class="line"><span style="color:#C792EA">    parameter</span><span style="color:#C792EA"> int</span><span style="color:#C792EA;font-style:italic"> unsigned</span><span style="color:#82AAFF"> WIDTH</span><span style="color:#C792EA"> =</span><span style="color:#F78C6C"> 8</span></span>
+<span class="line"><span style="color:#D6DEEB">)(</span></span>
+<span class="line"><span style="color:#C5E478">    input</span><span style="color:#C792EA">  logic</span><span style="color:#D6DEEB"> [</span><span style="color:#82AAFF">WIDTH</span><span style="color:#C792EA">-</span><span style="color:#F78C6C">1</span><span style="color:#C792EA">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">i_lhs</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C5E478">    input</span><span style="color:#C792EA">  logic</span><span style="color:#D6DEEB"> [</span><span style="color:#82AAFF">WIDTH</span><span style="color:#C792EA">-</span><span style="color:#F78C6C">1</span><span style="color:#C792EA">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">i_rhs</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C5E478">    output</span><span style="color:#C792EA"> logic</span><span style="color:#C5E478">              o_eq</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C5E478">    output</span><span style="color:#C792EA"> logic</span><span style="color:#C5E478">              o_gt</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C5E478">    output</span><span style="color:#C792EA"> logic</span><span style="color:#C5E478">              o_lt</span></span>
+<span class="line"><span style="color:#D6DEEB">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">always_comb</span><span style="color:#C792EA;font-style:italic"> begin</span></span>
+<span class="line"><span style="color:#C5E478">    o_eq</span><span style="color:#C792EA"> =</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">i_lhs</span><span style="color:#C792EA"> ==</span><span style="color:#C5E478"> i_rhs</span><span style="color:#D6DEEB">);</span></span>
+<span class="line"><span style="color:#C5E478">    o_gt</span><span style="color:#C792EA"> =</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">i_lhs</span><span style="color:#C792EA"> &gt;</span><span style="color:#C5E478">  i_rhs</span><span style="color:#D6DEEB">);</span></span>
+<span class="line"><span style="color:#C5E478">    o_lt</span><span style="color:#C792EA"> =</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">i_lhs</span><span style="color:#C792EA"> &lt;</span><span style="color:#C5E478">  i_rhs</span><span style="color:#D6DEEB">);</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">end</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">endmodule</span></span>
+<span class="line"></span>
+<span class="line"></span></code></pre>
+<h2 id="✅-2-sequential-logic">✅ 2. Sequential Logic</h2>
+<h3 id="1-d-ff">1) D F/F</h3>
+<h5 id="verilog-3">Verilog</h5>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">module</span><span style="color:#D6DEEB"> dff_en #(</span></span>
+<span class="line"><span style="color:#C792EA">    parameter</span><span style="color:#C5E478"> WIDTH</span><span style="color:#7FDBCA"> =</span><span style="color:#F78C6C"> 8</span></span>
+<span class="line"><span style="color:#D6DEEB">)(</span></span>
+<span class="line"><span style="color:#C792EA">    input</span><span style="color:#C792EA">  wire</span><span style="color:#C5E478">             clk</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    input</span><span style="color:#C792EA">  wire</span><span style="color:#C5E478">             rst_n</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    input</span><span style="color:#C792EA">  wire</span><span style="color:#C5E478">             i_en</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    input</span><span style="color:#C792EA">  wire</span><span style="color:#D6DEEB"> [</span><span style="color:#C5E478">WIDTH</span><span style="color:#7FDBCA">-</span><span style="color:#F78C6C">1</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">i_d</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    output</span><span style="color:#C792EA"> reg</span><span style="color:#D6DEEB">  [</span><span style="color:#C5E478">WIDTH</span><span style="color:#7FDBCA">-</span><span style="color:#F78C6C">1</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">o_q</span></span>
+<span class="line"><span style="color:#D6DEEB">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">always</span><span style="color:#D6DEEB"> @(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#C792EA"> or</span><span style="color:#C792EA"> negedge</span><span style="color:#C5E478"> rst_n</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">begin</span></span>
+<span class="line"><span style="color:#C792EA">    if</span><span style="color:#D6DEEB"> (</span><span style="color:#7FDBCA">!</span><span style="color:#C5E478">rst_n</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">begin</span></span>
+<span class="line"><span style="color:#C5E478">        o_q</span><span style="color:#7FDBCA"> &lt;=</span><span style="color:#D6DEEB"> {</span><span style="color:#C5E478">WIDTH</span><span style="color:#D6DEEB">{</span><span style="color:#F78C6C">1'b0</span><span style="color:#D6DEEB">}};</span></span>
+<span class="line"><span style="color:#C792EA">    end</span><span style="color:#C792EA"> else</span><span style="color:#C792EA"> if</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">i_en</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">begin</span></span>
+<span class="line"><span style="color:#C5E478">        o_q</span><span style="color:#7FDBCA"> &lt;=</span><span style="color:#C5E478"> i_d</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">    end</span></span>
+<span class="line"><span style="color:#C792EA">end</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">endmodule</span></span>
+<span class="line"></span>
+<span class="line"></span></code></pre>
+<h5 id="systemverilog-3">SystemVerilog</h5>
+<pre data-language="systemverilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">module</span><span style="color:#D6DEEB"> dff_en </span><span style="color:#7FDBCA">#</span><span style="color:#D6DEEB">(</span></span>
+<span class="line"><span style="color:#C792EA">    parameter</span><span style="color:#C792EA"> int</span><span style="color:#C792EA;font-style:italic"> unsigned</span><span style="color:#82AAFF"> WIDTH</span><span style="color:#C792EA"> =</span><span style="color:#F78C6C"> 8</span></span>
+<span class="line"><span style="color:#D6DEEB">)(</span></span>
+<span class="line"><span style="color:#C5E478">    input</span><span style="color:#C792EA">  logic</span><span style="color:#C5E478">             clk</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C5E478">    input</span><span style="color:#C792EA">  logic</span><span style="color:#C5E478">             rst_n</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C5E478">    input</span><span style="color:#C792EA">  logic</span><span style="color:#C5E478">             i_en</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C5E478">    input</span><span style="color:#C792EA">  logic</span><span style="color:#D6DEEB"> [</span><span style="color:#82AAFF">WIDTH</span><span style="color:#C792EA">-</span><span style="color:#F78C6C">1</span><span style="color:#C792EA">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">i_d</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C5E478">    output</span><span style="color:#C792EA"> logic</span><span style="color:#D6DEEB"> [</span><span style="color:#82AAFF">WIDTH</span><span style="color:#C792EA">-</span><span style="color:#F78C6C">1</span><span style="color:#C792EA">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">o_q</span></span>
+<span class="line"><span style="color:#D6DEEB">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">always_ff</span><span style="color:#7FDBCA"> @</span><span style="color:#D6DEEB">(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#C792EA"> or</span><span style="color:#C792EA"> negedge</span><span style="color:#C5E478"> rst_n</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA;font-style:italic">begin</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    if</span><span style="color:#D6DEEB"> (</span><span style="color:#C792EA">!</span><span style="color:#C5E478">rst_n</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA;font-style:italic">begin</span></span>
+<span class="line"><span style="color:#C5E478">        o_q</span><span style="color:#C792EA"> &lt;=</span><span style="color:#F78C6C"> 0</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    end</span><span style="color:#C792EA;font-style:italic"> else</span><span style="color:#C792EA;font-style:italic"> if</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">i_en</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA;font-style:italic">begin</span></span>
+<span class="line"><span style="color:#C5E478">        o_q</span><span style="color:#C792EA"> &lt;=</span><span style="color:#C5E478"> i_d</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    end</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">end</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">endmodule</span></span>
+<span class="line"></span>
+<span class="line"></span></code></pre>
+<ul>
+<li><code>'0</code>은 비트 폭 맞게 0으로 채우라는 의미</li>
+</ul>
+<h3 id="2-register">2) Register</h3>
+<h4 id="enable의-종류">Enable의 종류</h4>
+<ul>
+<li><code>i_en</code>: 모듈 전체 enable</li>
+<li><code>i_load_en</code>: 레지스터에 데이터를 load하는 enable</li>
+<li><code>i_wr_en</code> <code>i_wen</code>: 메모리/레지스터 write enable</li>
+<li><code>i_rd_en</code> <code>i_ren</code>: read 동작 enable</li>
+<li><code>i_valid</code>: 입력 데이터가 유효함</li>
+<li><code>i_ready</code>: 상대가 데이터를 받을 준비됨</li>
+<li><code>i_clk_en</code>: clock enable</li>
+<li><code>i_start</code>: FSM 시작 펄스</li>
+<li><code>i_done</code>: 동작 완료 상태</li>
+</ul>
+<h5 id="verilog-4">Verilog</h5>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">module</span><span style="color:#D6DEEB"> data_reg_en #(</span></span>
+<span class="line"><span style="color:#C792EA">    parameter</span><span style="color:#C5E478"> WIDTH</span><span style="color:#7FDBCA"> =</span><span style="color:#F78C6C"> 8</span></span>
+<span class="line"><span style="color:#D6DEEB">)(</span></span>
+<span class="line"><span style="color:#C792EA">    input</span><span style="color:#C792EA">  wire</span><span style="color:#C5E478">             clk</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    input</span><span style="color:#C792EA">  wire</span><span style="color:#C5E478">             rst_n</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    input</span><span style="color:#C792EA">  wire</span><span style="color:#C5E478">             i_load_en</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    input</span><span style="color:#C792EA">  wire</span><span style="color:#D6DEEB"> [</span><span style="color:#C5E478">WIDTH</span><span style="color:#7FDBCA">-</span><span style="color:#F78C6C">1</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">i_data</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    output</span><span style="color:#C792EA"> reg</span><span style="color:#D6DEEB">  [</span><span style="color:#C5E478">WIDTH</span><span style="color:#7FDBCA">-</span><span style="color:#F78C6C">1</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">o_data</span></span>
+<span class="line"><span style="color:#D6DEEB">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic">// assign load_en = i_valid &amp; i_ready; // valid과 ready의 AND 연산 결과를 load_en으로 사용</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">always</span><span style="color:#D6DEEB"> @(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#C792EA"> or</span><span style="color:#C792EA"> negedge</span><span style="color:#C5E478"> rst_n</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">begin</span></span>
+<span class="line"><span style="color:#C792EA">    if</span><span style="color:#D6DEEB"> (</span><span style="color:#7FDBCA">!</span><span style="color:#C5E478">rst_n</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">begin</span></span>
+<span class="line"><span style="color:#C5E478">        o_data</span><span style="color:#7FDBCA"> &lt;=</span><span style="color:#D6DEEB"> {</span><span style="color:#C5E478">WIDTH</span><span style="color:#D6DEEB">{</span><span style="color:#F78C6C">1'b0</span><span style="color:#D6DEEB">}};</span></span>
+<span class="line"><span style="color:#C792EA">    end</span><span style="color:#C792EA"> else</span><span style="color:#C792EA"> if</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">i_load_en</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">begin</span></span>
+<span class="line"><span style="color:#C5E478">        o_data</span><span style="color:#7FDBCA"> &lt;=</span><span style="color:#C5E478"> i_data</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA">    end</span></span>
+<span class="line"><span style="color:#C792EA">end</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">endmodule</span></span>
+<span class="line"></span>
+<span class="line"></span></code></pre>
+<h5 id="systemverilog-4">SystemVerilog</h5>
+<pre data-language="systemverilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">module</span><span style="color:#D6DEEB"> dff_en </span><span style="color:#7FDBCA">#</span><span style="color:#D6DEEB">(</span></span>
+<span class="line"><span style="color:#C792EA">    parameter</span><span style="color:#C792EA"> int</span><span style="color:#C792EA;font-style:italic"> unsigned</span><span style="color:#82AAFF"> WIDTH</span><span style="color:#C792EA"> =</span><span style="color:#F78C6C"> 8</span></span>
+<span class="line"><span style="color:#D6DEEB">)(</span></span>
+<span class="line"><span style="color:#C5E478">    input</span><span style="color:#C792EA">  logic</span><span style="color:#C5E478">             clk</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C5E478">    input</span><span style="color:#C792EA">  logic</span><span style="color:#C5E478">             rst_n</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C5E478">    input</span><span style="color:#C792EA">  logic</span><span style="color:#C5E478">             i_load_en</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C5E478">    input</span><span style="color:#C792EA">  logic</span><span style="color:#D6DEEB"> [</span><span style="color:#82AAFF">WIDTH</span><span style="color:#C792EA">-</span><span style="color:#F78C6C">1</span><span style="color:#C792EA">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">i_data</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C5E478">    output</span><span style="color:#C792EA"> logic</span><span style="color:#D6DEEB"> [</span><span style="color:#82AAFF">WIDTH</span><span style="color:#C792EA">-</span><span style="color:#F78C6C">1</span><span style="color:#C792EA">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">o_data</span></span>
+<span class="line"><span style="color:#D6DEEB">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic">// always_comb begin</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">//     load_en = i_valid &amp; i_ready;</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">// end</span></span>
+<span class="line"><span style="color:#637777;font-style:italic">// assign load_en = i_valid &amp; i_ready; 한 줄은 이게 더 깔끔함.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">always_ff</span><span style="color:#7FDBCA"> @</span><span style="color:#D6DEEB">(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#C792EA"> or</span><span style="color:#C792EA"> negedge</span><span style="color:#C5E478"> rst_n</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA;font-style:italic">begin</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    if</span><span style="color:#D6DEEB"> (</span><span style="color:#C792EA">!</span><span style="color:#C5E478">rst_n</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA;font-style:italic">begin</span></span>
+<span class="line"><span style="color:#C5E478">        o_data</span><span style="color:#C792EA"> &lt;=</span><span style="color:#F78C6C"> '0</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    end</span><span style="color:#C792EA;font-style:italic"> else</span><span style="color:#C792EA;font-style:italic"> if</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">i_load_en</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA;font-style:italic">begin</span></span>
+<span class="line"><span style="color:#C5E478">        o_data</span><span style="color:#C792EA"> &lt;=</span><span style="color:#C5E478"> i_data</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    end</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">end</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">endmodule</span></span>
+<span class="line"></span>
+<span class="line"></span></code></pre>
+<h3 id="3-counter">3) Counter</h3>
+<h4 id="1b1-vs-1"><code>1'b1</code> vs <code>1</code></h4>
+<ul>
+<li><code>1'b1</code>: unsigned 1</li>
+<li><code>1</code>: unsized decimal constant, signed 정수 취급</li>
+<li><code>WIDTH'(1)</code>: sv에서는 이렇게 캐스팅함.</li>
+</ul>
+<h4 id="up-counter">Up Counter</h4>
+<h5 id="verilog-5">Verilog</h5>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">module</span><span style="color:#D6DEEB"> up_counter #(</span></span>
+<span class="line"><span style="color:#C792EA">    parameter</span><span style="color:#C5E478"> WIDTH</span><span style="color:#7FDBCA"> =</span><span style="color:#F78C6C"> 8</span></span>
+<span class="line"><span style="color:#D6DEEB">)(</span></span>
+<span class="line"><span style="color:#C792EA">    input</span><span style="color:#C792EA">  wire</span><span style="color:#C5E478">             clk</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    input</span><span style="color:#C792EA">  wire</span><span style="color:#C5E478">             rst_n</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    input</span><span style="color:#C792EA">  wire</span><span style="color:#C5E478">             i_en</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    input</span><span style="color:#C792EA">  wire</span><span style="color:#C5E478">             i_clear</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    output</span><span style="color:#C792EA"> reg</span><span style="color:#D6DEEB">  [</span><span style="color:#C5E478">WIDTH</span><span style="color:#7FDBCA">-</span><span style="color:#F78C6C">1</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">o_cnt</span></span>
+<span class="line"><span style="color:#D6DEEB">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">always</span><span style="color:#D6DEEB"> @(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#C792EA"> or</span><span style="color:#C792EA"> negedge</span><span style="color:#C5E478"> rst_n</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">begin</span></span>
+<span class="line"><span style="color:#C792EA">    if</span><span style="color:#D6DEEB"> (</span><span style="color:#7FDBCA">!</span><span style="color:#C5E478">rst_n</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">begin</span></span>
+<span class="line"><span style="color:#C5E478">        o_cnt</span><span style="color:#7FDBCA"> &lt;=</span><span style="color:#D6DEEB"> {</span><span style="color:#C5E478">WIDTH</span><span style="color:#D6DEEB">{</span><span style="color:#F78C6C">1'b0</span><span style="color:#D6DEEB">}};</span></span>
+<span class="line"><span style="color:#C792EA">    end</span><span style="color:#C792EA"> else</span><span style="color:#C792EA"> if</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">i_clear</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">begin</span></span>
+<span class="line"><span style="color:#C5E478">        o_cnt</span><span style="color:#7FDBCA"> &lt;=</span><span style="color:#D6DEEB"> {</span><span style="color:#C5E478">WIDTH</span><span style="color:#D6DEEB">{</span><span style="color:#F78C6C">1'b0</span><span style="color:#D6DEEB">}};</span></span>
+<span class="line"><span style="color:#C792EA">    end</span><span style="color:#C792EA"> else</span><span style="color:#C792EA"> if</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">i_en</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">begin</span></span>
+<span class="line"><span style="color:#C5E478">        o_cnt</span><span style="color:#7FDBCA"> &lt;=</span><span style="color:#C5E478"> o_cnt</span><span style="color:#7FDBCA"> +</span><span style="color:#F78C6C"> 1'b1</span><span style="color:#D6DEEB">; </span><span style="color:#637777;font-style:italic">// WIDTH에 상관없이 항상 unsigned 1을 더함.</span></span>
+<span class="line"><span style="color:#C792EA">    end</span></span>
+<span class="line"><span style="color:#C792EA">end</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">endmodule</span></span>
+<span class="line"></span>
+<span class="line"></span></code></pre>
+<h5 id="systemverilog-5">SystemVerilog</h5>
+<ul>
+<li><code>WIDTH'(1)</code>: 1을 WIDTH 비트로 확장하여 더하는 것. 이렇게 하면 WIDTH가 변경되어도 항상 1이 더해짐.</li>
+</ul>
+<pre data-language="systemverilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">module</span><span style="color:#D6DEEB"> up_counter </span><span style="color:#7FDBCA">#</span><span style="color:#D6DEEB">(</span></span>
+<span class="line"><span style="color:#C792EA">    parameter</span><span style="color:#C792EA"> int</span><span style="color:#C792EA;font-style:italic"> unsigned</span><span style="color:#82AAFF"> WIDTH</span><span style="color:#C792EA"> =</span><span style="color:#F78C6C"> 8</span></span>
+<span class="line"><span style="color:#D6DEEB">)(</span></span>
+<span class="line"><span style="color:#C5E478">    input</span><span style="color:#C792EA">  logic</span><span style="color:#C5E478">             clk</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C5E478">    input</span><span style="color:#C792EA">  logic</span><span style="color:#C5E478">             rst_n</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C5E478">    input</span><span style="color:#C792EA">  logic</span><span style="color:#C5E478">             i_en</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C5E478">    input</span><span style="color:#C792EA">  logic</span><span style="color:#C5E478">             i_clear</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C5E478">    output</span><span style="color:#C792EA"> logic</span><span style="color:#D6DEEB"> [</span><span style="color:#82AAFF">WIDTH</span><span style="color:#C792EA">-</span><span style="color:#F78C6C">1</span><span style="color:#C792EA">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">o_cnt</span></span>
+<span class="line"><span style="color:#D6DEEB">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">always_ff</span><span style="color:#7FDBCA"> @</span><span style="color:#D6DEEB">(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#C792EA"> or</span><span style="color:#C792EA"> negedge</span><span style="color:#C5E478"> rst_n</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA;font-style:italic">begin</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    if</span><span style="color:#D6DEEB"> (</span><span style="color:#C792EA">!</span><span style="color:#C5E478">rst_n</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA;font-style:italic">begin</span></span>
+<span class="line"><span style="color:#C5E478">        o_cnt</span><span style="color:#C792EA"> &lt;=</span><span style="color:#F78C6C"> '0</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    end</span><span style="color:#C792EA;font-style:italic"> else</span><span style="color:#C792EA;font-style:italic"> if</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">i_clear</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA;font-style:italic">begin</span></span>
+<span class="line"><span style="color:#C5E478">        o_cnt</span><span style="color:#C792EA"> &lt;=</span><span style="color:#F78C6C"> '0</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    end</span><span style="color:#C792EA;font-style:italic"> else</span><span style="color:#C792EA;font-style:italic"> if</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">i_en</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA;font-style:italic">begin</span></span>
+<span class="line"><span style="color:#C5E478">        o_cnt</span><span style="color:#C792EA"> &lt;=</span><span style="color:#C5E478"> o_cnt</span><span style="color:#C792EA"> +</span><span style="color:#82AAFF"> WIDTH</span><span style="color:#7FDBCA">'</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">1</span><span style="color:#D6DEEB">); </span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    end</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">end</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">endmodule</span></span>
+<span class="line"></span>
+<span class="line"></span></code></pre>
+<h4 id="cycle-counter">Cycle Counter</h4>
+<h5 id="verilog-6">Verilog</h5>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA">module</span><span style="color:#D6DEEB"> up_counter #(</span></span>
+<span class="line"><span style="color:#C792EA">    parameter</span><span style="color:#C5E478"> WIDTH</span><span style="color:#7FDBCA"> =</span><span style="color:#F78C6C"> 8</span></span>
+<span class="line"><span style="color:#D6DEEB">)(</span></span>
+<span class="line"><span style="color:#C792EA">    input</span><span style="color:#C792EA">  wire</span><span style="color:#C5E478">             clk</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    input</span><span style="color:#C792EA">  wire</span><span style="color:#C5E478">             rst_n</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    input</span><span style="color:#C792EA">  wire</span><span style="color:#C5E478">             i_en</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    input</span><span style="color:#C792EA">  wire</span><span style="color:#C5E478">             i_clear</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C792EA">    output</span><span style="color:#C792EA"> reg</span><span style="color:#D6DEEB">  [</span><span style="color:#C5E478">WIDTH</span><span style="color:#7FDBCA">-</span><span style="color:#F78C6C">1</span><span style="color:#D6DEEB">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">o_cnt</span></span>
+<span class="line"><span style="color:#D6DEEB">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">always</span><span style="color:#D6DEEB"> @(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#C792EA"> or</span><span style="color:#C792EA"> negedge</span><span style="color:#C5E478"> rst_n</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">begin</span></span>
+<span class="line"><span style="color:#C792EA">    if</span><span style="color:#D6DEEB"> (</span><span style="color:#7FDBCA">!</span><span style="color:#C5E478">rst_n</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">begin</span></span>
+<span class="line"><span style="color:#C5E478">        o_cnt</span><span style="color:#7FDBCA"> &lt;=</span><span style="color:#D6DEEB"> {</span><span style="color:#C5E478">WIDTH</span><span style="color:#D6DEEB">{</span><span style="color:#F78C6C">1'b0</span><span style="color:#D6DEEB">}};</span></span>
+<span class="line"><span style="color:#C792EA">    end</span><span style="color:#C792EA"> else</span><span style="color:#C792EA"> if</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">i_clear</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">begin</span></span>
+<span class="line"><span style="color:#C5E478">        o_cnt</span><span style="color:#7FDBCA"> &lt;=</span><span style="color:#D6DEEB"> {</span><span style="color:#C5E478">WIDTH</span><span style="color:#D6DEEB">{</span><span style="color:#F78C6C">1'b0</span><span style="color:#D6DEEB">}};</span></span>
+<span class="line"><span style="color:#C792EA">    end</span><span style="color:#C792EA"> else</span><span style="color:#C792EA"> if</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">i_en</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA">begin</span></span>
+<span class="line"><span style="color:#C5E478">        o_cnt</span><span style="color:#7FDBCA"> &lt;=</span><span style="color:#C5E478"> o_cnt</span><span style="color:#7FDBCA"> +</span><span style="color:#F78C6C"> 1'b1</span><span style="color:#D6DEEB">; </span><span style="color:#637777;font-style:italic">// WIDTH에 상관없이 항상 unsigned 1을 더함.</span></span>
+<span class="line"><span style="color:#C792EA">    end</span></span>
+<span class="line"><span style="color:#C792EA">end</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA">endmodule</span></span>
+<span class="line"></span>
+<span class="line"></span></code></pre>
+<h5 id="systemverilog-6">SystemVerilog</h5>
+<ul>
+<li><code>WIDTH'(1)</code>: 1을 WIDTH 비트로 확장하여 더하는 것. 이렇게 하면 WIDTH가 변경되어도 항상 1이 더해짐.</li>
+</ul>
+<pre data-language="systemverilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C792EA;font-style:italic">module</span><span style="color:#D6DEEB"> up_counter </span><span style="color:#7FDBCA">#</span><span style="color:#D6DEEB">(</span></span>
+<span class="line"><span style="color:#C792EA">    parameter</span><span style="color:#C792EA"> int</span><span style="color:#C792EA;font-style:italic"> unsigned</span><span style="color:#82AAFF"> WIDTH</span><span style="color:#C792EA"> =</span><span style="color:#F78C6C"> 8</span></span>
+<span class="line"><span style="color:#D6DEEB">)(</span></span>
+<span class="line"><span style="color:#C5E478">    input</span><span style="color:#C792EA">  logic</span><span style="color:#C5E478">             clk</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C5E478">    input</span><span style="color:#C792EA">  logic</span><span style="color:#C5E478">             rst_n</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C5E478">    input</span><span style="color:#C792EA">  logic</span><span style="color:#C5E478">             i_en</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C5E478">    input</span><span style="color:#C792EA">  logic</span><span style="color:#C5E478">             i_clear</span><span style="color:#D6DEEB">,</span></span>
+<span class="line"><span style="color:#C5E478">    output</span><span style="color:#C792EA"> logic</span><span style="color:#D6DEEB"> [</span><span style="color:#82AAFF">WIDTH</span><span style="color:#C792EA">-</span><span style="color:#F78C6C">1</span><span style="color:#C792EA">:</span><span style="color:#F78C6C">0</span><span style="color:#D6DEEB">] </span><span style="color:#C5E478">o_cnt</span></span>
+<span class="line"><span style="color:#D6DEEB">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">always_ff</span><span style="color:#7FDBCA"> @</span><span style="color:#D6DEEB">(</span><span style="color:#C792EA">posedge</span><span style="color:#C5E478"> clk</span><span style="color:#C792EA"> or</span><span style="color:#C792EA"> negedge</span><span style="color:#C5E478"> rst_n</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA;font-style:italic">begin</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    if</span><span style="color:#D6DEEB"> (</span><span style="color:#C792EA">!</span><span style="color:#C5E478">rst_n</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA;font-style:italic">begin</span></span>
+<span class="line"><span style="color:#C5E478">        o_cnt</span><span style="color:#C792EA"> &lt;=</span><span style="color:#F78C6C"> '0</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    end</span><span style="color:#C792EA;font-style:italic"> else</span><span style="color:#C792EA;font-style:italic"> if</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">i_clear</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA;font-style:italic">begin</span></span>
+<span class="line"><span style="color:#C5E478">        o_cnt</span><span style="color:#C792EA"> &lt;=</span><span style="color:#F78C6C"> '0</span><span style="color:#D6DEEB">;</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    end</span><span style="color:#C792EA;font-style:italic"> else</span><span style="color:#C792EA;font-style:italic"> if</span><span style="color:#D6DEEB"> (</span><span style="color:#C5E478">i_en</span><span style="color:#D6DEEB">) </span><span style="color:#C792EA;font-style:italic">begin</span></span>
+<span class="line"><span style="color:#C5E478">        o_cnt</span><span style="color:#C792EA"> &lt;=</span><span style="color:#C5E478"> o_cnt</span><span style="color:#C792EA"> +</span><span style="color:#82AAFF"> WIDTH</span><span style="color:#7FDBCA">'</span><span style="color:#D6DEEB">(</span><span style="color:#F78C6C">1</span><span style="color:#D6DEEB">); </span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">    end</span></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">end</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C792EA;font-style:italic">endmodule</span></span>
+<span class="line"></span>
+<span class="line"></span></code></pre>
+<h3 id="4-shift-register">4) Shift Register</h3>
+<h5 id="verilog-7">Verilog</h5>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"></span>
+<span class="line"></span></code></pre>
+<h5 id="systemverilog-7">SystemVerilog</h5>
+<pre data-language="systemverilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"></span>
+<span class="line"></span></code></pre>
+<h2 id="✅-3-control">✅ 3. Control</h2>
+<h3 id="1-fsm">1) FSM</h3>
+<h5 id="verilog-8">Verilog</h5>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"></span>
+<span class="line"></span></code></pre>
+<h5 id="systemverilog-8">SystemVerilog</h5>
+<pre data-language="systemverilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"></span>
+<span class="line"></span></code></pre>
+<h3 id="2-validready-handshake">2) Valid/Ready Handshake</h3>
+<h5 id="verilog-9">Verilog</h5>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"></span>
+<span class="line"></span></code></pre>
+<h5 id="systemverilog-9">SystemVerilog</h5>
+<pre data-language="systemverilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"></span>
+<span class="line"></span></code></pre>
+<h2 id="✅-4-memory--buffer">✅ 4. Memory / Buffer</h2>
+<h3 id="1-ram">1) RAM</h3>
+<h5 id="verilog-10">Verilog</h5>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"></span>
+<span class="line"></span></code></pre>
+<h5 id="systemverilog-10">SystemVerilog</h5>
+<pre data-language="systemverilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"></span>
+<span class="line"></span></code></pre>
+<h3 id="2-fifo">2) FIFO</h3>
+<h5 id="verilog-11">Verilog</h5>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"></span>
+<span class="line"></span></code></pre>
+<h5 id="systemverilog-11">SystemVerilog</h5>
+<pre data-language="systemverilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"></span>
+<span class="line"></span></code></pre>
+<h2 id="✅-5-arithmetic">✅ 5. Arithmetic</h2>
+<h3 id="1-adder--subtractor">1) Adder / Subtractor</h3>
+<h5 id="verilog-12">Verilog</h5>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"></span>
+<span class="line"></span></code></pre>
+<h5 id="systemverilog-12">SystemVerilog</h5>
+<pre data-language="systemverilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"></span>
+<span class="line"></span></code></pre>
+<h3 id="2-accumulator">2) Accumulator</h3>
+<h5 id="verilog-13">Verilog</h5>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"></span>
+<span class="line"></span></code></pre>
+<h5 id="systemverilog-13">SystemVerilog</h5>
+<pre data-language="systemverilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"></span>
+<span class="line"></span></code></pre>
+<h3 id="3-mac">3) MAC</h3>
+<h5 id="verilog-14">Verilog</h5>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"></span>
+<span class="line"></span></code></pre>
+<h5 id="systemverilog-14">SystemVerilog</h5>
+<pre data-language="systemverilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"></span>
+<span class="line"></span></code></pre>
+<h3 id="4-saturation--clipping">4) Saturation / Clipping</h3>
+<h5 id="verilog-15">Verilog</h5>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"></span>
+<span class="line"></span></code></pre>
+<h5 id="systemverilog-15">SystemVerilog</h5>
+<pre data-language="systemverilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"></span>
+<span class="line"></span></code></pre>
+<h2 id="✅-6-mathematical">✅ 6. Mathematical</h2>
+<h3 id="1-reciprocal">1) Reciprocal</h3>
+<h5 id="verilog-16">Verilog</h5>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"></span>
+<span class="line"></span></code></pre>
+<h5 id="systemverilog-16">SystemVerilog</h5>
+<pre data-language="systemverilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"></span>
+<span class="line"></span></code></pre>
+<h3 id="2-divider">2) Divider</h3>
+<h5 id="verilog-17">Verilog</h5>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"></span>
+<span class="line"></span></code></pre>
+<h5 id="systemverilog-17">SystemVerilog</h5>
+<pre data-language="systemverilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"></span>
+<span class="line"></span></code></pre>
+<h3 id="3-exponential">3) Exponential</h3>
+<h5 id="verilog-18">Verilog</h5>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"></span>
+<span class="line"></span></code></pre>
+<h5 id="systemverilog-18">SystemVerilog</h5>
+<pre data-language="systemverilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"></span>
+<span class="line"></span></code></pre>
+<h3 id="4-logarithm">4) Logarithm</h3>
+<h5 id="verilog-19">Verilog</h5>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"></span>
+<span class="line"></span></code></pre>
+<h5 id="systemverilog-19">SystemVerilog</h5>
+<pre data-language="systemverilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"></span>
+<span class="line"></span></code></pre>
+<h3 id="5-sine--cosine">5) Sine / Cosine</h3>
+<h5 id="verilog-20">Verilog</h5>
+<pre data-language="verilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"></span>
+<span class="line"></span></code></pre>
+<h5 id="systemverilog-20">SystemVerilog</h5>
+<pre data-language="systemverilog" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"></span>
+<span class="line"></span></code></pre>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/Verilog-SystemVerilog-2-Modules">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

@@ -1,0 +1,15 @@
+{
+  "slug": "AMDXillinx-Zybo-Z7-20",
+  "title": "수정 중 [AMD/Xillinx] Zybo Z7 - 20",
+  "date": "2026-04-20T14:50:58.164Z",
+  "originalUrl": "https://velog.io/@oerreo/AMDXillinx-Zybo-Z7-20",
+  "series": "FPGA",
+  "tags": [
+    "AMD",
+    "FPGA",
+    "Zynq7000"
+  ],
+  "thumbnail": "https://velog.velcdn.com/images/oerreo/post/e69d1676-4c6d-4aae-9bf3-d11656287842/image.png",
+  "markdown": "# 💡Concepts\n- **FPGA**: Digilent의 **Zybo Z7 - 20**\n- **SoC**: **Zynq-7000 AP SoC**\n  - Zynq-7000 관련 내용은 이전 글을 참고하기 바람.\n\n\n- Digilent와 AMD에서 제공하는 Reference Manual 기반으로 작성함.\n1️⃣[Zybo Z7 Reference Manual](https://digilent.com/reference/programmable-logic/zybo-z7/reference-manual?srsltid=AfmBOoqotzrhngX0sGqfyO88fNmgHgs-TCZLT73XnyaYYpDakMZFEqNI)\n2️⃣[Zynq 7000 SoC Technical Reference Manual(UG585)](https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/Introduction?tocId=Hf6C7Oo5ABvv2hkWRoiihQ)\n3️⃣[Zynq-7000 SoC Embedded DesignTutorial (UG1165)](https://docs.amd.com/r/en-US/ug1165-zynq-embedded-design-tutorial/Zynq-7000-Embedded-Design-Tutorial-UG1165)\n4️⃣[Zybo-Z7-Master.xdc](https://github.com/Digilent/digilent-xdc/blob/master/Zybo-Z7-Master.xdc)\n",
+  "html": ""
+}

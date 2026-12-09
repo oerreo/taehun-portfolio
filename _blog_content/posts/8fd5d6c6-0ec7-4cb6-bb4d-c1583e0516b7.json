@@ -1,0 +1,15 @@
+{
+  "slug": "HDLBits-14-Basics-1",
+  "title": "[HDLBits #1~4] Basics - 1",
+  "date": "2025-07-14T10:21:09.061Z",
+  "originalUrl": "https://velog.io/@oerreo/HDLBits-14-Basics-1",
+  "series": "Verilog Coding Test",
+  "tags": [
+    "RTL",
+    "Verilog",
+    "VerilogHDL"
+  ],
+  "thumbnail": "https://velog.velcdn.com/images/oerreo/post/723b62ce-abb2-4377-9c87-5027811169a0/image.png",
+  "markdown": "\n# #1 Getting Started\n- 학습 방법, 채점 기준 등 설명\n- 1만 drive하도록 output 설정\n```verilog\nmodule top_module( output one );\n\t\n\tassign one = 1'b1;\n\t\nendmodule\n```\n\n# #2 Output Zero\n- no input, only 1 output\n- output is 0 (constant)\n```verilog\nmodule top_module ( output zero );\n\t\n\tassign zero = 1'b0;\n\t\nendmodule\n```\n\n# #3 Simple wire\n- In verilog, wire is directional (방향성을 가짐)\n\t- from (usually one) source to the sinks\n- source =  driver (that drives a value onto a wire)\n\t- In module, input port == source  / output port == sinks\n- assign문은 continuous assignment. 할당하는 값이 바뀌면 계속 반영됨.\n\n![](https://velog.velcdn.com/images/oerreo/post/723b62ce-abb2-4377-9c87-5027811169a0/image.png)\n\n```verilog\nmodule top_module( input in, output out );\n\t\n\tassign out = in;\n\t// Note that wires are directional, so \"assign in = out\" is not equivalent.\n\t\nendmodule\n```\n\n# #4 Four wires\n- 4개의 wire 연결\n- 3 in, 4 out\n![](https://velog.velcdn.com/images/oerreo/post/9ab675a4-c96b-4dd2-b47a-08f28a2e07c5/image.png)\n\n```verilog\nmodule top_module (\n\tinput a,\n\tinput b,\n\tinput c,\n\toutput w,\n\toutput x,\n\toutput y,\n\toutput z  );\n\t\n\tassign w = a;\n\tassign x = b;\n\tassign y = b;\n\tassign z = c;\n\n\t// If we're certain about the width of each signal, using \n\t// the concatenation operator is equivalent and shorter:\n\t// assign {w,x,y,z} = {a,b,b,c};\n\t\nendmodule\n```\n",
+  "html": ""
+}

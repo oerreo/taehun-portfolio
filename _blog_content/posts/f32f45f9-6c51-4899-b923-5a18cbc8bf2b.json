@@ -1,0 +1,14 @@
+{
+  "slug": "SensorNetwork-SPEED-Protocol",
+  "title": "[Sensor/Network] SPEED Protocol",
+  "date": "2026-04-23T08:19:36.148Z",
+  "originalUrl": "https://velog.io/@oerreo/SensorNetwork-SPEED-Protocol",
+  "series": "Sensor/Network",
+  "tags": [
+    "SensorNetwork",
+    "speed"
+  ],
+  "thumbnail": "https://velog.velcdn.com/images/oerreo/post/8414ef0a-48d3-4c2d-8952-8455d1d253c7/image.png",
+  "markdown": "# Motivation\n\n![](https://velog.velcdn.com/images/oerreo/post/2bc5b483-cd09-4218-8794-c2ec3a60cc54/image.png)\n\n# SPEED protocol\n\n![](https://velog.velcdn.com/images/oerreo/post/1a3e7a9a-0109-4efc-acdb-d478ab2de32a/image.png)\n\n![](https://velog.velcdn.com/images/oerreo/post/7c25cafd-410a-46b5-a89b-dffd11cabdb6/image.png)\n\n![](https://velog.velcdn.com/images/oerreo/post/4c3237fb-8804-4dac-824c-64da2dc016a7/image.png)\n\n![](https://velog.velcdn.com/images/oerreo/post/c79ea289-8e87-4f5b-8358-69f407ce29f5/image.png)\n\n# SNGF\n## Stateless Non-Deterministic\n- SPEED 프로토콜의 라우팅 엔진\n- 각 홉마다 요구되는 전송 속도를 만족시키는 노드를 확률적으로 선택\n\n![](https://velog.velcdn.com/images/oerreo/post/e5ab91ff-afbc-41b2-8c48-426650e7bc45/image.png)\n\n- 현재 노드 i가 이웃 노드 j로  패킷을 보낼 때의 전송 속도를 위와 같이 정의함.\n\n## Forwarding Candidate Set\n- 노드는 패킷을 설정한 기준 속도를 만족하는 노드들만을 FCS로 추려 전송함.\n- FCS에 노드가 없다면, void 상태로 판단\n\n## Non-Deterministic Selection\n- 후보군(FCS) 내에서 하나를 확률적으로 선택함.\n- 지연 시간이 짧고 거리가 가까운(속도가 높은) 노드일수록 확률이 높게 가중치를 둠.\n\n![](https://velog.velcdn.com/images/oerreo/post/fcfb843e-2dfa-4554-ad69-777da3129e1a/image.png)\n",
+  "html": ""
+}

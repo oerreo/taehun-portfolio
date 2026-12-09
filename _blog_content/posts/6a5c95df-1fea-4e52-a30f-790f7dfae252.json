@@ -1,0 +1,13 @@
+{
+  "slug": "AI-Study-3-ML-Autograd",
+  "title": "[AI Study #3] ML - Autograd",
+  "date": "2026-04-17T11:21:23.329Z",
+  "originalUrl": "https://velog.io/@oerreo/AI-Study-3-ML-Autograd",
+  "series": "Machine Learning",
+  "tags": [
+    "AI"
+  ],
+  "thumbnail": "",
+  "markdown": "## Autograd (자동미분)\n\n> Concepts\n\n- required_grad  = True : Tensor에 대한 기울기를 저장한다는 의미\n- .backward() : 해당 수식에서 `required_grad  = True` 로 선언된 Tensor에 대한 기울기를 계산\n- 임의의 Tensor의 Attribute인 `.grad`에 미분한 값이 저장됨.\n\n> Example\n\n\n```python\nimport torch\n\nw = torch.tensor(2.0, requires_grad=True)\n\ny = w**2\nz = 2*y + 5\n\nz.backward()\n\nprint('수식을 w로 미분한 값 : {}'.format(w.grad))\n```\n\n`수식을 w로 미분한 값 : 8.0`",
+  "html": ""
+}

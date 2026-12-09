@@ -1,0 +1,15 @@
+{
+  "slug": "HDLBits-510-Basics-2",
+  "title": "[HDLBits #5~10] Basics - 2",
+  "date": "2025-07-14T10:23:33.166Z",
+  "originalUrl": "https://velog.io/@oerreo/HDLBits-510-Basics-2",
+  "series": "Verilog Coding Test",
+  "tags": [
+    "RTL",
+    "Verilog",
+    "VerilogHDL"
+  ],
+  "thumbnail": "https://velog.velcdn.com/images/oerreo/post/0320e404-fd52-47a1-a79f-5cd912162fb4/image.png",
+  "markdown": "# #5 Inverter\n- NOT gate\n- ~ 사용\n![](https://velog.velcdn.com/images/oerreo/post/0320e404-fd52-47a1-a79f-5cd912162fb4/image.png)\n```verilog\nmodule top_module(\n\tinput in,\n\toutput out\n);\n\t\n\tassign out = ~in;\n\t\nendmodule\n```\n\n# #6 AND gate\n- & 사용\n![](https://velog.velcdn.com/images/oerreo/post/93262cbc-869c-495b-83d8-f8e1ded33d2b/image.png)\n```verilog\nmodule top_module( \n    input a, \n    input b, \n    output out );\n\tassign out = a & b;\nendmodule\n```\n\n# #7 NOR gate\n- NOT + OR\n- | 사용 후 ~ 사용\n![](https://velog.velcdn.com/images/oerreo/post/082d3e6b-20b9-409d-b6b9-db733d8d7d0e/image.png)\n```verilog\nmodule top_module( \n    input a, \n    input b, \n    output out );\n    assign out = ~(a | b);\nendmodule\n```\n\n# #8 XNOR gate\n- NOT + XOR\n- XOR은 bitwise로 다르면 1, 같으면 0\n![](https://velog.velcdn.com/images/oerreo/post/5fca1c83-736e-4ddb-9b8c-786a3195627c/image.png)\n```verilog\nmodule top_module( \n    input a, \n    input b, \n    output out );\n    assign out = ~(a ^ b);\nendmodule\n```\n\n# #9 Declaring wires\n- 필요한 중간 wire 신호들을 선언하고 사용\n![](https://velog.velcdn.com/images/oerreo/post/704be319-4d0e-42f4-a3a8-5f0a7a031c69/image.png)\n- 위처럼 in, out port를 제외한 wire를 선언하고 사용할 수 있음.\n![](https://velog.velcdn.com/images/oerreo/post/e89e865a-ff00-4c47-85b3-1da64f48c6b4/image.png)\n```verilog\n`default_nettype none\nmodule top_module(\n    input a,\n    input b,\n    input c,\n    input d,\n    output out,\n    output out_n   ); \n    \n\twire out_and0, out_and1; // 답안에서는 w1, w2라고 명명함.\n    \n    assign out_and0 = a & b;\n    assign out_and1 = c & d;\n    assign out = out_and0 | out_and1;\n    assign out_n = ~out;\nendmodule\n```\n\n# #10 7458 chip\n- The 7458 is a chip with four AND gates and two OR gates\n![](https://velog.velcdn.com/images/oerreo/post/e8ff461d-31ff-417b-b1c3-f933b97a020e/image.png)\n```verilog\nmodule top_module ( \n    input p1a, p1b, p1c, p1d, p1e, p1f,\n    output p1y,\n    input p2a, p2b, p2c, p2d,\n    output p2y );\n\t\n    assign p2y = (p2a & p2b) | (p2c & p2d);\n    assign p1y = (p1a & p1b & p1c) | (p1d & p1e & p1f);\n\nendmodule\n```\n",
+  "html": ""
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "Git-3-Git-Flow-vs-GitHub-Flow",
+  "title": "[Git #3] Git Flow vs GitHub Flow",
+  "date": "2026-05-02T08:12:18.167Z",
+  "originalUrl": "https://velog.io/@oerreo/Git-3-Git-Flow-vs-GitHub-Flow",
+  "series": "Git",
+  "tags": [
+    "GITHUB-FLOW",
+    "git",
+    "git flow",
+    "github"
+  ],
+  "thumbnail": "https://velog.velcdn.com/images/oerreo/post/5379f4f2-1427-46c2-898d-d9626ba71930/image.png",
+  "markdown": "[사진 출처 1](https://devocean.sk.com/blog/techBoardDetail.do?ID=165571&boardType=techBlog)\n[사진 출처 2](https://wikidocs.net/280123)\n\n# 💡 Git Branch 전략\n\n- 프로젝트의 특성에 따라 적절한 브랜치 배포 전략을 채택함.\n- 보통 프로젝트 규모에 따른 안정성이나 유연성으로 판단함.\n\n\n# Branch 이름\n\n# 1️⃣ Git Flow\n\n![](https://velog.velcdn.com/images/oerreo/post/1ad2f81e-d97b-49ca-961c-2d8b1bd0da3d/image.png)\n\n![](https://velog.velcdn.com/images/oerreo/post/a52b4aab-c9fc-4790-a418-7c1943cf5ac6/image.png)\n\n\n# 2️⃣ GitHub Flow\n\n![](https://velog.velcdn.com/images/oerreo/post/5379f4f2-1427-46c2-898d-d9626ba71930/image.png)\n\n- 개인이나 소규모 프로젝트에 용이함.\n  - 간단하고 빠름\n- 하나의 Base 브랜치인 main이나 master + 기능 추가 위한 브랜치 feature\n",
+  "html": ""
+}

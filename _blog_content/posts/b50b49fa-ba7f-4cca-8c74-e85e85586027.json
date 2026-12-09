@@ -1,0 +1,13 @@
+{
+  "slug": "AI-Study-14-ML-Regression-Module-in-pytorch",
+  "title": "[AI Study #14] ML - Regression Module in pytorch",
+  "date": "2026-04-17T17:36:06.463Z",
+  "originalUrl": "https://velog.io/@oerreo/AI-Study-14-ML-Regression-Module-in-pytorch",
+  "series": "ML - Regression",
+  "tags": [
+    "AI"
+  ],
+  "thumbnail": "",
+  "markdown": "## **Modeling**\n\n- `import torch.nn as nn\n model = nn.Linear(input_dim, output_dim)`\n    - 알아서 식 구현해줌→Hypothesis에 사용\n- 임의의 가중치와 편향이 저장 + 두 값 모두 학습의 대상이므로 requires_grad=True\n    - `print(list(model.parameters()))`\n        \n        `[Parameter containing:\n        tensor([[0.5153]], requires_grad=True), Parameter containing:\n        tensor([-0.4414], requires_grad=True)]`\n        \n\n## Modeling Using Class\n\n> **Class(oop)**\n\n- nn.module 상속\n- self.linear = nn.Linear(input_dim, output_dim)\n- forward overriding\n\n```python\nclass LinearRegressionModel(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.linear = nn.Linear(input_dim, output_dim)\n\n    def forward(self, x):\n        return self.linear(x)\n```\n\n## Loss Function\n\n- `import torch.nn.functional as F\n cost = F.mse_loss(prediction, y_train)`\n\n## Optimizer\n\n- `optimizer = torch.optim.SGD(model.parameters(), lr=0.01)`\n    - model.parameters()를 사용하여 W와 b를 전달",
+  "html": ""
+}

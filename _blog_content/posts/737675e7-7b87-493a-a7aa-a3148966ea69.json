@@ -1,0 +1,13 @@
+{
+  "slug": "Semiconductor-PLL",
+  "title": "[Semiconductor] PLL",
+  "date": "2026-04-23T06:01:42.518Z",
+  "originalUrl": "https://velog.io/@oerreo/Semiconductor-PLL",
+  "series": "Semiconductor",
+  "tags": [
+    "PLL"
+  ],
+  "thumbnail": "https://velog.velcdn.com/images/oerreo/post/469e7589-47f6-4738-ac5b-54c7fc7c4431/image.png",
+  "markdown": "![](https://velog.velcdn.com/images/oerreo/post/469e7589-47f6-4738-ac5b-54c7fc7c4431/image.png)\n\n![](https://velog.velcdn.com/images/oerreo/post/46f41494-5af8-4c6c-a06b-2e2df7ae314e/image.png)\n\n> ### Phase Detector\n- PFD 이외에도 RF 통신 시스템에 사용되는 Mixer-based, 디지털 PLL인 JK Flip-flop 등이 있음.\n\n![](https://velog.velcdn.com/images/oerreo/post/afa00c91-5c43-4798-99d5-f7cbc77d181a/image.png)\n\n- **위상 노이즈(Phase Noise)**\n  - 출력 신호의 위상 불확실성\n\n# PMS value & Jitter\n\n![](https://velog.velcdn.com/images/oerreo/post/2d10f878-4c4d-4de3-8116-8c83ee0cb3c5/image.png)\n\n## for Jitter\n- **가능하면 P를 작게** 유지하여 PFD 비교 주파수를 높게 가져가기\n- 매우 높은 주파수가 필요할 때는 **M을 무작정 키우기보다**, 입력 프리퀀시 자체를 높이는 방향을 고려하기\n- 동일한 최종 주파수를 만들 때, '낮은 VCO 주파수 + 작은 S' 보다 **'높은 VCO 주파수 + 큰 S’**\n",
+  "html": ""
+}

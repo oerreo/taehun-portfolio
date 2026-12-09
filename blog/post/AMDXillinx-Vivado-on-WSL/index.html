@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[AMD/Xillinx] Vivado on WSL | oerreo.log</title><meta name="description" content="💡나중에 내가 환경 바뀌었을 때, 다시 설치하기에 용이하라고 정리하는 것. 가독성 떨어질 수 있음. 🔗참고 - 위키독스 🔗참고 - 유튜브 1. WSL 다운로드 Ubuntu 22.04 LTS로 받음. 2. Vivado 다운로드 WSL에서 사용하기에 24.01이 안정된 거 같아서 그걸로 받음 WSL이라 Linux용 Bin 파일로 받아야됨">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[AMD/Xillinx] Vivado on WSL</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2026-05-02T10:58:57.224Z">2026년 5월 2일</time></div>
+</header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=FPGA">FPGA</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a href="../../post/FPGA-Background/">[FPGA] Background</a></li><li><a href="../../post/AMDXillinx-Zynq7000-SoC/">수정 중 [AMD/Xillinx] Zynq7000 SoC</a></li><li><a href="../../post/AMDXillinx-Zybo-Z7-20/">수정 중 [AMD/Xillinx] Zybo Z7 - 20</a></li><li><a aria-current="page" href="../../post/AMDXillinx-Vivado-on-WSL/">[AMD/Xillinx] Vivado on WSL</a></li></ol></details>
+<span class="series-pages">4/4 <a href="../../post/AMDXillinx-Zybo-Z7-20/" aria-label="시리즈 이전 글">‹</a> </span></div></section>
+<img class="article-cover" src="../../media/8ee4165396d500b88a8796f6.png" alt="" decoding="async">
+<aside class="toc"><details><summary>목차</summary><ul><li data-level="2"><a href="#1-wsl-%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C">1. WSL 다운로드</a></li><li data-level="2"><a href="#2-vivado-%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C">2. Vivado 다운로드</a></li><li data-level="2"><a href="#3-mobaxterm-%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C">3. MobaXterm 다운로드</a></li><li data-level="2"><a href="#4-movaxterm%EC%9C%BC%EB%A1%9C-wsl-%EC%97%B4%EA%B8%B0">4. MovaXterm으로 WSL 열기</a></li><li data-level="2"><a href="#5-vivado-bin-%ED%8C%8C%EC%9D%BC-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0">5. Vivado Bin 파일 가져오기</a></li><li data-level="2"><a href="#6-bin-%ED%8C%8C%EC%9D%BC%EC%97%90-%EC%8B%A4%ED%96%89-%EA%B6%8C%ED%95%9C-%EC%A3%BC%EA%B8%B0">6. Bin 파일에 실행 권한 주기</a></li><li data-level="2"><a href="#7-wsl-%EA%B8%B0%EB%B3%B8-%EC%84%B8%ED%8C%85--vivado-%EA%B5%AC%EB%8F%99-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC">7. WSL 기본 세팅 + Vivado 구동 라이브러리</a></li><li data-level="2"><a href="#8-vivado-%EC%84%A4%EC%B9%98">8. Vivado 설치</a></li><li data-level="3"><a href="#1-xilinx-%EA%B3%84%EC%A0%95%ED%86%A0%ED%81%B0%EC%83%9D%EC%84%B1">1) xilinx 계정토큰생성</a></li><li data-level="3"><a href="#2-config-%ED%8C%8C%EC%9D%BC-%EC%83%9D%EC%84%B1">2) config 파일 생성</a></li><li data-level="3"><a href="#3-config-%ED%8C%8C%EC%9D%BC-%EC%88%98%EC%A0%95">3) config 파일 수정</a></li><li data-level="3"><a href="#4-%EC%84%A4%EC%B9%98">4) 설치</a></li><li data-level="2"><a href="#9-%EC%84%A4%EC%B9%98-%ED%9B%84-%EC%85%8B%ED%8C%85">9. 설치 후 셋팅</a></li><li data-level="2"><a href="#10-%EC%8B%A4%ED%96%89">10. 실행</a></li><li data-level="2"><a href="#11-%ED%84%B0%EB%AF%B8%EB%84%90-%EA%B4%80%EB%A6%AC">11. 터미널 관리</a></li></ul></details></aside>
+<div class="prose"><p>💡나중에 내가 환경 바뀌었을 때, 다시 설치하기에 용이하라고 정리하는 것.</p>
+<ul>
+<li>가독성 떨어질 수 있음.</li>
+</ul>
+<p>🔗<a href="https://wikidocs.net/258475">참고 - 위키독스</a>
+🔗<a href="https://www.youtube.com/watch?v=rng4dsqDP0A">참고 - 유튜브</a></p>
+<h3 id="1-wsl-다운로드">1. WSL 다운로드</h3>
+<ul>
+<li>Ubuntu 22.04 LTS로 받음.</li>
+</ul>
+<h3 id="2-vivado-다운로드">2. Vivado 다운로드</h3>
+<ul>
+<li>WSL에서 사용하기에 24.01이 안정된 거 같아서 그걸로 받음</li>
+<li>WSL이라 Linux용 Bin 파일로 받아야됨</li>
+</ul>
+<p><img src="../../media/8ee4165396d500b88a8796f6.png" alt="" loading="lazy" decoding="async" /></p>
+<p><img src="../../media/235df4e22b2393bb7232e5a4.png" alt="" loading="lazy" decoding="async" /></p>
+<h3 id="3-mobaxterm-다운로드">3. MobaXterm 다운로드</h3>
+<p><a href="https://mobaxterm.mobatek.net/">MobaXterm 다운로드 링크</a></p>
+<ul>
+<li>다운로드 들어가서 Free</li>
+<li>Linux 쓰면서 디렉토리 GUI도 쓸 수 있어서 편함.
+<ul>
+<li>영역 선택하고 복붙도 됨.</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p>그냥 터미널 열어서 하는 게 더 편한 거 같긴 함..?</p>
+</blockquote>
+<h3 id="4-movaxterm으로-wsl-열기">4. MovaXterm으로 WSL 열기</h3>
+<ul>
+<li>내가 다운로드한 우분투 열면 됨.</li>
+</ul>
+<h3 id="5-vivado-bin-파일-가져오기">5. Vivado Bin 파일 가져오기</h3>
+<ul>
+<li>다운로드한 vivado bin 파일을</li>
+<li>home/유저명에 갖다두면 됨.
+<ul>
+<li><code>explorer.exe .</code>하면 디렉토리 열리는데 거기에 드래그해서 갖다두면 됨.</li>
+</ul>
+</li>
+</ul>
+<h3 id="6-bin-파일에-실행-권한-주기">6. Bin 파일에 실행 권한 주기</h3>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">chmod</span><span style="color:#ECC48D"> +x</span><span style="color:#ECC48D"> FPGAs_AdaptiveSoCs_Unified_2024.1_0522_2023_Lin64.bin</span></span>
+<span class="line"></span></code></pre>
+<p><img src="../../media/143c9014319329bec7ca40fd.png" alt="" loading="lazy" decoding="async" /></p>
+<ul>
+<li>초록색으로 실행권한 생긴 걸 볼 수 있음.</li>
+</ul>
+<h3 id="7-wsl-기본-세팅--vivado-구동-라이브러리">7. WSL 기본 세팅 + Vivado 구동 라이브러리</h3>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">sudo</span><span style="color:#ECC48D"> apt-get</span><span style="color:#ECC48D"> install</span><span style="color:#ECC48D"> libtinfo5</span><span style="color:#ECC48D"> libncurses5</span><span style="color:#ECC48D"> libxrender1</span><span style="color:#82AAFF"> -y</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">sudo</span><span style="color:#ECC48D"> apt</span><span style="color:#ECC48D"> install</span><span style="color:#ECC48D"> libncurses5-dev</span><span style="color:#ECC48D"> libncursesw5-dev</span><span style="color:#ECC48D"> libtinfo-dev</span><span style="color:#82AAFF"> -y</span></span>
+<span class="line"></span></code></pre>
+<h3 id="8-vivado-설치">8. Vivado 설치</h3>
+<h4 id="1-xilinx-계정토큰생성">1) xilinx 계정토큰생성</h4>
+<p>→ 계정 정보는 설치 시 사용한 계정</p>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">./FPGAs_AdaptiveSoCs_Unified_2024.1_0522_2023_Lin64.bin</span><span style="color:#82AAFF"> --</span><span style="color:#82AAFF"> -b</span><span style="color:#ECC48D"> AuthTokengen</span></span>
+<span class="line"></span></code></pre>
+<p><img src="../../media/603fbce86555b81f8f11185c.png" alt="" loading="lazy" decoding="async" /></p>
+<h4 id="2-config-파일-생성">2) config 파일 생성</h4>
+<ul>
+<li>vivado standard로</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">./FPGAs_AdaptiveSoCs_Unified_2024.1_0522_2023_Lin64.bin</span><span style="color:#82AAFF"> --</span><span style="color:#82AAFF"> -b</span><span style="color:#ECC48D"> ConfigGen</span></span>
+<span class="line"></span></code></pre>
+<p><img src="../../media/e77185360d4ca0dd048d24ad.png" alt="" loading="lazy" decoding="async" /></p>
+<h4 id="3-config-파일-수정">3) config 파일 수정</h4>
+<ul>
+<li>config 파일 들어가서 설치 위치랑 필요없는 부분 0으로 바꿔주기
+<ul>
+<li>vertex, kintex 이런 거</li>
+</ul>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#7FDBCA">~</span><span style="color:#D6DEEB">/.Xilinx/install_config.txt</span></span>
+<span class="line"></span></code></pre>
+<p><img src="../../media/e9164de18b2aa66349e201dd.png" alt="" loading="lazy" decoding="async" /></p>
+<ul>
+<li>destinaion에서 <code>/tools</code>를 내 계정 <code>/home/oreo/tools</code>으로 옮겨주기</li>
+</ul>
+<h4 id="4-설치">4) 설치</h4>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">./FPGAs_AdaptiveSoCs_Unified_2024.1_0522_2023_Lin64.bin</span><span style="color:#82AAFF"> --</span><span style="color:#82AAFF"> -a</span><span style="color:#ECC48D"> XilinxEULA,3rdPartyEULA</span><span style="color:#82AAFF"> -b</span><span style="color:#ECC48D"> Install</span><span style="color:#82AAFF"> -c</span><span style="color:#ECC48D"> ~/.Xilinx/install_config.txt</span></span>
+<span class="line"></span></code></pre>
+<p><img src="../../media/68e6a5172ab50dffda64d50d.png" alt="" loading="lazy" decoding="async" /></p>
+<h3 id="9-설치-후-셋팅">9. 설치 후 셋팅</h3>
+<ul>
+<li>설치한 Vivado의 환경을 잡아주는 shell script 적용</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C5E478;font-style:italic">source</span><span style="color:#ECC48D"> ~/tools/Xilinx/Vivado/2024.1/settings64.sh</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>terminal open 시 자동으로 실행되게 설정.
+<ul>
+<li><code>~/.zshrc</code>에서 설정</li>
+</ul>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C5E478;font-style:italic">echo</span><span style="color:#D9F5DD"> '</span><span style="color:#ECC48D">source ~/tools/Xilinx/Vivado/2024.1/settings64.sh</span><span style="color:#D9F5DD">'</span><span style="color:#7FDBCA"> &gt;&gt;</span><span style="color:#ECC48D"> ~/.zshrc</span></span>
+<span class="line"><span style="color:#C5E478;font-style:italic">source</span><span style="color:#ECC48D"> ~/.zshrc</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>아래 <code>~/.bashrc</code> 열어서 설정할 수도 있음.
+<ul>
+<li>이건 안 되던데?</li>
+</ul>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">code</span><span style="color:#ECC48D"> ~/.bashrc</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 이거 추가</span></span>
+<span class="line"><span style="color:#C5E478;font-style:italic">source</span><span style="color:#ECC48D"> ~/tools/Xilinx/Vivado/2024.1/settings64.sh</span></span>
+<span class="line"></span></code></pre>
+<h3 id="10-실행">10. 실행</h3>
+<ul>
+<li>background mode 로 vivado 실행
+<ul>
+<li>백그라운드로 해야 터미널이랑 같이 쓸 수 있음.</li>
+</ul>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">vivado</span><span style="color:#D6DEEB"> &amp;</span></span>
+<span class="line"></span></code></pre>
+<h3 id="11-터미널-관리">11. 터미널 관리</h3>
+<ul>
+<li>vivado는 백그라운드로 열어도 터미널 꺼버리면 같이 꺼지고
+<ul>
+<li>계속 로그를 남김</li>
+<li>아래 코드로 실행하면 그런 문제 해결</li>
+</ul>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">nohup</span><span style="color:#ECC48D"> vivado</span><span style="color:#7FDBCA"> &gt;</span><span style="color:#ECC48D"> /dev/null</span><span style="color:#7FDBCA"> 2&gt;&amp;1</span><span style="color:#D6DEEB"> &amp;</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>
+<p><code>nohup vivado &amp;</code>가 안 꺼지게 하는 거</p>
+</li>
+<li>
+<p>편하게 명령어(별칭) 새로 만들어서 실행하기</p>
+<ul>
+<li>아래 코드를 <code>~/.zshrc</code>에 추가</li>
+</ul>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C5E478">VIVADO_PATH</span><span style="color:#C792EA">=</span><span style="color:#D6DEEB">$(</span><span style="color:#C5E478;font-style:italic">which</span><span style="color:#ECC48D"> vivado</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 1. 일반 실행 (터미널 끄면 같이 꺼짐)</span></span>
+<span class="line"><span style="color:#C792EA">alias</span><span style="color:#C5E478"> viv</span><span style="color:#C792EA">=</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">mkdir -p logs &amp;&amp; $VIVADO_PATH -log logs/vivado.log -journal logs/vivado.jou</span><span style="color:#D9F5DD">'</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 1. 백그라운드 실행 + 터미널 꺼도 괜찮음.</span></span>
+<span class="line"><span style="color:#C792EA">alias</span><span style="color:#C5E478"> v</span><span style="color:#C792EA">=</span><span style="color:#D9F5DD">'</span><span style="color:#ECC48D">mkdir -p logs &amp;&amp; nohup $VIVADO_PATH -log logs/vivado.log -journal logs/vivado.jou &gt; logs/nohup.out 2&gt;&amp;1 &amp;</span><span style="color:#D9F5DD">'</span></span>
+<span class="line"></span>
+<span class="line"></span></code></pre>
+<p><img src="../../media/5403b63287134e43634d52c0.png" alt="" loading="lazy" decoding="async" /></p>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/AMDXillinx-Vivado-on-WSL">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[Git #2] Git Workflow | oerreo.log</title><meta name="description" content="💡 일반적인 Workflow 1. repo 생성 GUI로 하거나 CLI로 하거나 2. 클론 SSH로 레포지토리 클론해옴 3. 작업 후 commit/push 💻 WSL에서 사용하기 📍repo 먼저 생성 1. GitHub에서 repo 생성 2. WSL에서 📍WSL에서 먼저 생성 1. WSL에서 디렉토리 생성 2. git 초기화 3. G">
+<script>try{const p=localStorage.getItem('oerreo-theme');document.documentElement.dataset.theme=p==='dark'||p==='light'?p:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="../../assets/blog.css">
+<script src="../../assets/ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="site-bar">
+<a class="wordmark" href="../../"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M7 8h10v2H9v2h7v2H9v2h8v2H7Z" fill="var(--bg)"/></svg><span>oerreo.log</span></a><div class="site-actions"><a href="../../../">포트폴리오</a><button id="theme-toggle" type="button" aria-label="다크 모드" title="다크 모드" aria-pressed="false"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="main" class="blog-wrap article-wrap"><article>
+<header class="article-header"><h1>[Git #2] Git Workflow</h1><div class="article-meta"><a href="../../">oerreo</a><span aria-hidden="true">·</span><time datetime="2026-05-02T07:02:04.603Z">2026년 5월 2일</time></div>
+<ul class="tags" aria-label="태그"><li><a href="../../?tag=git">git</a></li></ul></header><section class="series-box" aria-label="시리즈"><h2><a href="../../?series=Git">Git</a></h2><div class="series-meta">
+<details><summary>목록 보기</summary><ol><li><a href="../../post/Git-1-Git-GitHub/">[Git #1] Git? GitHub?</a></li><li><a aria-current="page" href="../../post/Git-2-Git-Workflow/">[Git #2] Git Workflow</a></li><li><a href="../../post/Git-3-Git-Flow-vs-GitHub-Flow/">[Git #3] Git Flow vs GitHub Flow</a></li></ol></details>
+<span class="series-pages">2/3 <a href="../../post/Git-1-Git-GitHub/" aria-label="시리즈 이전 글">‹</a> <a href="../../post/Git-3-Git-Flow-vs-GitHub-Flow/" aria-label="시리즈 다음 글">›</a></span></div></section>
+
+<aside class="toc"><details><summary>목차</summary><ul><li data-level="1"><a href="#%F0%9F%92%A1-%EC%9D%BC%EB%B0%98%EC%A0%81%EC%9D%B8-workflow">💡 일반적인 Workflow</a></li><li data-level="2"><a href="#1-repo-%EC%83%9D%EC%84%B1">1. repo 생성</a></li><li data-level="2"><a href="#2-%ED%81%B4%EB%A1%A0">2. 클론</a></li><li data-level="2"><a href="#3-%EC%9E%91%EC%97%85-%ED%9B%84-commitpush">3. 작업 후 commit/push</a></li><li data-level="1"><a href="#%F0%9F%92%BB-wsl%EC%97%90%EC%84%9C-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0">💻 WSL에서 사용하기</a></li><li data-level="2"><a href="#%F0%9F%93%8Drepo-%EB%A8%BC%EC%A0%80-%EC%83%9D%EC%84%B1">📍repo 먼저 생성</a></li><li data-level="2"><a href="#%F0%9F%93%8Dwsl%EC%97%90%EC%84%9C-%EB%A8%BC%EC%A0%80-%EC%83%9D%EC%84%B1">📍WSL에서 먼저 생성</a></li><li data-level="1"><a href="#%F0%9F%8F%A2-%EC%8B%A4%EC%A0%9C-workflow-%EC%98%88%EC%8B%9C">🏢 실제 workflow 예시</a></li><li data-level="2"><a href="#1-repo-%EC%83%9D%EC%84%B1-1">1) repo 생성</a></li><li data-level="2"><a href="#2-%ED%81%B4%EB%A1%A0ssh">2) 클론(SSH)</a></li><li data-level="2"><a href="#3-%EA%B8%B0%EB%8A%A5-%EB%8B%A8%EC%9C%84-%EA%B0%9C%EB%B0%9C">3) 기능 단위 개발</a></li><li data-level="2"><a href="#4-%EC%BB%A4%EB%B0%8B">4) 커밋</a></li><li data-level="2"><a href="#5-%ED%91%B8%EC%8B%9C">5) 푸시</a></li><li data-level="2"><a href="#6-pr-%EC%83%9D%EC%84%B1">6) PR 생성</a></li><li data-level="1"><a href="#%E2%9D%95vivado-%EC%A3%BC%EC%9D%98-%EC%82%AC%ED%95%AD">❕Vivado 주의 사항</a></li><li data-level="2"><a href="#repo-%EA%B5%AC%EC%A1%B0">repo 구조</a></li><li data-level="2"><a href="#gitignore-%EC%84%A4%EC%A0%95">.gitignore 설정</a></li><li data-level="2"><a href="#vivado-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%9E%AC%ED%98%84-by-tcl">Vivado 프로젝트 재현 by TCL</a></li><li data-level="1"><a href="#readmemd-%EC%9E%91%EC%84%B1">Readme.md 작성</a></li><li data-level="2"><a href="#%ED%8F%AC%EC%9D%B8%ED%8A%B8">포인트</a></li></ul></details></aside>
+<div class="prose"><h2 id="💡-일반적인-workflow">💡 일반적인 Workflow</h2>
+<h3 id="1-repo-생성">1. repo 생성</h3>
+<ul>
+<li>GUI로 하거나 CLI로 하거나</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># CLI</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">gh</span><span style="color:#ECC48D"> repo</span><span style="color:#ECC48D"> create</span><span style="color:#ECC48D"> 레포명</span></span>
+<span class="line"></span></code></pre>
+<h3 id="2-클론">2. 클론</h3>
+<ul>
+<li>SSH로 레포지토리 클론해옴</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> clone</span><span style="color:#ECC48D"> git@github.com:유저명/레포명.git</span></span>
+<span class="line"></span></code></pre>
+<h3 id="3-작업-후-commitpush">3. 작업 후 commit/push</h3>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#C5E478;font-style:italic">cd</span><span style="color:#ECC48D"> 레포명</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">code</span><span style="color:#ECC48D"> .</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> add</span><span style="color:#ECC48D"> .</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> commit</span><span style="color:#82AAFF"> -m</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">Initial commit</span><span style="color:#D9F5DD">"</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> push</span><span style="color:#82AAFF"> -u</span><span style="color:#ECC48D"> origin</span><span style="color:#ECC48D"> main</span></span>
+<span class="line"></span></code></pre>
+<h2 id="💻-wsl에서-사용하기">💻 WSL에서 사용하기</h2>
+<h3 id="📍repo-먼저-생성">📍repo 먼저 생성</h3>
+<ol>
+<li>GitHub에서 repo 생성</li>
+<li>WSL에서</li>
+</ol>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> clone</span><span style="color:#ECC48D"> git@github.com:유저명/레포명.git</span></span>
+<span class="line"><span style="color:#C5E478;font-style:italic">cd</span><span style="color:#ECC48D"> 클론한-레포명</span></span>
+<span class="line"></span></code></pre>
+<h3 id="📍wsl에서-먼저-생성">📍WSL에서 먼저 생성</h3>
+<ol>
+<li>WSL에서 디렉토리 생성</li>
+<li>git 초기화</li>
+</ol>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">mkdir</span><span style="color:#ECC48D"> 디렉토리명</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF;font-style:italic">레포명</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#C5E478;font-style:italic">cd</span><span style="color:#ECC48D"> 디렉토리명</span><span style="color:#D6DEEB">(</span><span style="color:#82AAFF;font-style:italic">레포명</span><span style="color:#D6DEEB">)</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> init</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> branch</span><span style="color:#82AAFF"> -M</span><span style="color:#ECC48D"> main</span><span style="color:#637777;font-style:italic">  # 기본 브랜치 이름을 main으로 설정</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> add</span><span style="color:#ECC48D"> .</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> commit</span><span style="color:#82AAFF"> -m</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">Initial commit</span><span style="color:#D9F5DD">"</span></span>
+<span class="line"></span></code></pre>
+<ol start="3">
+<li>GitHub repo 생성 후에 원격 연결해주기</li>
+</ol>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> remote</span><span style="color:#ECC48D"> add</span><span style="color:#ECC48D"> origin</span><span style="color:#ECC48D"> git@github.com:유저명/레포명.git</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> push</span><span style="color:#82AAFF"> -u</span><span style="color:#ECC48D"> origin</span><span style="color:#ECC48D"> main</span></span>
+<span class="line"></span></code></pre>
+<h2 id="🏢-실제-workflow-예시">🏢 실제 workflow 예시</h2>
+<h3 id="1-repo-생성-1">1) repo 생성</h3>
+<ul>
+<li>CLI or GUI</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">gh</span><span style="color:#ECC48D"> repo</span><span style="color:#ECC48D"> create</span><span style="color:#ECC48D"> my-rtl-project</span></span>
+<span class="line"></span></code></pre>
+<h3 id="2-클론ssh">2) 클론(SSH)</h3>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> clone</span><span style="color:#ECC48D"> git@github.com:user/my-rtl-project.git</span></span>
+<span class="line"></span></code></pre>
+<h3 id="3-기능-단위-개발">3) 기능 단위 개발</h3>
+<ul>
+<li>기능 단위 분리 → 설계 검증에 유리
+<ul>
+<li>특정 branch에서 원인 추적 가능</li>
+</ul>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> checkout</span><span style="color:#82AAFF"> -b</span><span style="color:#ECC48D"> feature/axi-interface</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">				feature/uart</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">				feature/axi_dma</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">				feature/pipeline</span></span>
+<span class="line"><span style="color:#D6DEEB">                </span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">code</span><span style="color:#ECC48D"> .</span><span style="color:#637777;font-style:italic"> # 코드 수정</span></span>
+<span class="line"></span></code></pre>
+<h3 id="4-커밋">4) 커밋</h3>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> status</span><span style="color:#637777;font-style:italic">  # 변경 사항 확인</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> add</span><span style="color:#ECC48D"> .</span><span style="color:#637777;font-style:italic">   # 파일 하나만 넣어줘도 됨.</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> commit</span><span style="color:#82AAFF"> -m</span><span style="color:#D9F5DD"> "</span><span style="color:#ECC48D">[feat] Add AXI4-lite slave interface</span><span style="color:#D9F5DD">"</span></span>
+<span class="line"></span></code></pre>
+<h3 id="5-푸시">5) 푸시</h3>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> push</span><span style="color:#ECC48D"> origin</span><span style="color:#ECC48D"> feature/axi-interface</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 이후부터는</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">git</span><span style="color:#ECC48D"> push</span></span>
+<span class="line"></span></code></pre>
+<h3 id="6-pr-생성">6) PR 생성</h3>
+<ul>
+<li>CLI or GUI</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">gh</span><span style="color:#ECC48D"> pr</span><span style="color:#ECC48D"> create</span></span>
+<span class="line"></span></code></pre>
+<h2 id="❕vivado-주의-사항">❕Vivado 주의 사항</h2>
+<ul>
+<li>Vivado는 용량도 크고, 자동 생성 파일 많음. + 재현성 떨어짐</li>
+<li>그래서 .gitignore 설정이랑 레포 구조를 정확히 하는 게 좋음</li>
+</ul>
+<h3 id="repo-구조">repo 구조</h3>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">fpga-project/</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">├──</span><span style="color:#ECC48D"> README.md</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">├──</span><span style="color:#ECC48D"> src/</span><span style="color:#637777;font-style:italic">            # RTL (Verilog)</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">├──</span><span style="color:#ECC48D"> sim/</span><span style="color:#637777;font-style:italic">            # testbench</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">├──</span><span style="color:#ECC48D"> constraints/</span><span style="color:#637777;font-style:italic">    # XDC</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">├──</span><span style="color:#ECC48D"> scripts/</span><span style="color:#637777;font-style:italic">        # tcl (Vivado 재생성용)</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">└──</span><span style="color:#ECC48D"> .gitignore</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li>예시
+<ul>
+<li>포트폴리오처럼 만들 거면 이런 식으로 프로젝트 묶어둘 수 있음.</li>
+</ul>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">fpga-portfolio/</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">├──</span><span style="color:#ECC48D"> README.md</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">├──</span><span style="color:#ECC48D"> common/</span><span style="color:#637777;font-style:italic">                # 공통 모듈 (FIFO, AXI-lite, utils)</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">├──</span><span style="color:#ECC48D"> scripts/</span><span style="color:#637777;font-style:italic">               # 공통 빌드/검증 스크립트</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">├──</span><span style="color:#ECC48D"> docs/</span><span style="color:#637777;font-style:italic">                  # 공통 문서 (스타일, 코딩 가이드)</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">├──</span><span style="color:#ECC48D"> projects/</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">│</span><span style="color:#ECC48D">   ├──</span><span style="color:#ECC48D"> 01_pipelined_cpu/</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">│</span><span style="color:#ECC48D">   ├──</span><span style="color:#ECC48D"> 02_axi_dma/</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">│</span><span style="color:#ECC48D">   └──</span><span style="color:#ECC48D"> 03_softmax_ip/</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">└──</span><span style="color:#ECC48D"> .gitignore</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">01_pipelined_cpu/</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">├──</span><span style="color:#ECC48D"> README.md</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">├──</span><span style="color:#ECC48D"> src/</span><span style="color:#637777;font-style:italic">                  # RTL</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">│</span><span style="color:#ECC48D">   ├──</span><span style="color:#ECC48D"> top.v</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">│</span><span style="color:#ECC48D">   ├──</span><span style="color:#ECC48D"> alu.v</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">│</span><span style="color:#ECC48D">   ├──</span><span style="color:#ECC48D"> register_file.v</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">│</span><span style="color:#ECC48D">   └──</span><span style="color:#ECC48D"> pipeline/</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">├──</span><span style="color:#ECC48D"> sim/</span><span style="color:#637777;font-style:italic">                  # testbench</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">│</span><span style="color:#ECC48D">   ├──</span><span style="color:#ECC48D"> tb_top.v</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">│</span><span style="color:#ECC48D">   └──</span><span style="color:#ECC48D"> run.sh</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">├──</span><span style="color:#ECC48D"> constraints/</span><span style="color:#637777;font-style:italic">          # FPGA constraint</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">│</span><span style="color:#ECC48D">   └──</span><span style="color:#ECC48D"> top.xdc</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">├──</span><span style="color:#ECC48D"> scripts/</span><span style="color:#637777;font-style:italic">              # Vivado TCL</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">│</span><span style="color:#ECC48D">   ├──</span><span style="color:#ECC48D"> create_project.tcl</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">│</span><span style="color:#ECC48D">   └──</span><span style="color:#ECC48D"> run_all.tcl</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">├──</span><span style="color:#ECC48D"> docs/</span><span style="color:#637777;font-style:italic">                 # 설계 문서</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">│</span><span style="color:#ECC48D">   ├──</span><span style="color:#ECC48D"> architecture.md</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">│</span><span style="color:#ECC48D">   └──</span><span style="color:#ECC48D"> block_diagram.png</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">├──</span><span style="color:#ECC48D"> results/</span><span style="color:#637777;font-style:italic">              # 결과 (리포트)</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">│</span><span style="color:#ECC48D">   ├──</span><span style="color:#ECC48D"> timing.txt</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">│</span><span style="color:#ECC48D">   └──</span><span style="color:#ECC48D"> resource.txt</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">└──</span><span style="color:#ECC48D"> .gitignore</span></span>
+<span class="line"></span>
+<span class="line"></span></code></pre>
+<h3 id="gitignore-설정">.gitignore 설정</h3>
+<ul>
+<li>
+<p>올릴 거</p>
+<ul>
+<li>✔ RTL 코드</li>
+<li>✔ XDC</li>
+<li>✔ TCL script (project recreate용)</li>
+</ul>
+</li>
+<li>
+<p>예시</p>
+</li>
+</ul>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># 시뮬레이션 생성 파일</span></span>
+<span class="line"><span style="color:#7FDBCA">*</span><span style="color:#D6DEEB">.vcd</span></span>
+<span class="line"><span style="color:#7FDBCA">*</span><span style="color:#D6DEEB">.wlf</span></span>
+<span class="line"><span style="color:#7FDBCA">*</span><span style="color:#D6DEEB">.fsdb</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">transcript</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">vsim.wlf</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 합성 결과 파일</span></span>
+<span class="line"><span style="color:#7FDBCA">*</span><span style="color:#D6DEEB">.ddc</span></span>
+<span class="line"><span style="color:#7FDBCA">*</span><span style="color:#D6DEEB">.sdf</span></span>
+<span class="line"><span style="color:#7FDBCA">*</span><span style="color:#D6DEEB">.v.out</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 로그 및 임시 파일</span></span>
+<span class="line"><span style="color:#7FDBCA">*</span><span style="color:#D6DEEB">.log</span></span>
+<span class="line"><span style="color:#7FDBCA">*</span><span style="color:#D6DEEB">.bak</span></span>
+<span class="line"><span style="color:#7FDBCA">*</span><span style="color:#D6DEEB">~</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 라이브러리 및 IP 파일 (선택적)</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">/lib/</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">/ip/</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># 대형 테스트 벡터 파일</span></span>
+<span class="line"><span style="color:#7FDBCA">*</span><span style="color:#D6DEEB">.mem</span></span>
+<span class="line"><span style="color:#7FDBCA">*</span><span style="color:#D6DEEB">.dat</span></span>
+<span class="line"></span></code></pre>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#637777;font-style:italic"># Vivado</span></span>
+<span class="line"><span style="color:#7FDBCA">*</span><span style="color:#D6DEEB">.jou</span></span>
+<span class="line"><span style="color:#7FDBCA">*</span><span style="color:#D6DEEB">.log</span></span>
+<span class="line"><span style="color:#7FDBCA">*</span><span style="color:#D6DEEB">.str</span></span>
+<span class="line"><span style="color:#7FDBCA">*</span><span style="color:#D6DEEB">.cache/</span></span>
+<span class="line"><span style="color:#7FDBCA">*</span><span style="color:#D6DEEB">.hw/</span></span>
+<span class="line"><span style="color:#7FDBCA">*</span><span style="color:#D6DEEB">.ip_user_files/</span></span>
+<span class="line"><span style="color:#7FDBCA">*</span><span style="color:#D6DEEB">.runs/</span></span>
+<span class="line"><span style="color:#7FDBCA">*</span><span style="color:#D6DEEB">.sim/</span></span>
+<span class="line"><span style="color:#7FDBCA">*</span><span style="color:#D6DEEB">.xpr</span></span>
+<span class="line"><span style="color:#7FDBCA">*</span><span style="color:#D6DEEB">.xcworkspace</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># Bitstream (선택)</span></span>
+<span class="line"><span style="color:#7FDBCA">*</span><span style="color:#D6DEEB">.bit</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#637777;font-style:italic"># OS</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">.DS_Store</span></span>
+<span class="line"></span></code></pre>
+<h3 id="vivado-프로젝트-재현-by-tcl">Vivado 프로젝트 재현 by TCL</h3>
+<pre data-language="bash" class="blog-code shiki night-owl" style="background-color:#011627;color:#d6deeb" tabindex="0"><code><span class="line"><span style="color:#82AAFF;font-style:italic">create_project</span><span style="color:#ECC48D"> my_proj</span><span style="color:#ECC48D"> ./proj</span><span style="color:#82AAFF"> -part</span><span style="color:#ECC48D"> xc7z020clg400-1</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">add_files</span><span style="color:#ECC48D"> ./src/top.v</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">add_files</span><span style="color:#ECC48D"> ./constraints/top.xdc</span></span>
+<span class="line"><span style="color:#82AAFF;font-style:italic">update_compile_order</span><span style="color:#82AAFF"> -fileset</span><span style="color:#ECC48D"> sources_1</span></span>
+<span class="line"></span></code></pre>
+<h2 id="readmemd-작성">Readme.md 작성</h2>
+<pre class="blog-code shiki night-owl" data-language="text"><code># 프로젝트 이름
+
+## 1. 개요
+- BERT Softmax 가속기
+- FPGA: Zynq-7000
+
+## 2. 아키텍처
+- Block diagram
+- 데이터 흐름 설명
+
+## 3. 설계 특징
+- pipeline 구조
+- fixed-point 최적화
+
+## 4. 성능
+- latency
+- resource usage (LUT, FF, BRAM)
+
+## 5. 실행 방법
+- Vivado 실행
+- tcl script 실행 방법
+
+## 6. 결과
+- waveform
+- timing report
+</code></pre>
+<h3 id="포인트">포인트</h3>
+<ol>
+<li>구조 설명 (block diagram)</li>
+<li>왜 이렇게 설계했는지 (trade-off)</li>
+<li>성능 개선 근거</li>
+<li>재현 가능성 (tcl/script)</li>
+<li>검증 (testbench)</li>
+</ol>
+</div>
+<footer class="post-footer"><a href="../../">← 글 목록</a><a href="https://velog.io/@oerreo/Git-2-Git-Workflow">Velog 원본 ↗</a></footer>
+</article></main>
+<footer class="site-footer"><a href="../../">oerreo.log</a><span>·</span><a href="https://velog.io/@oerreo/posts">Velog 아카이브</a></footer></body></html>

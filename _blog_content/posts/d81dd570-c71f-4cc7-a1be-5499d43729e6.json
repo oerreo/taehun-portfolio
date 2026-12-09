@@ -1,0 +1,14 @@
+{
+  "slug": "OS-Shared-Resource",
+  "title": "[OS] Shared Resource",
+  "date": "2026-04-23T07:51:22.493Z",
+  "originalUrl": "https://velog.io/@oerreo/OS-Shared-Resource",
+  "series": "OS",
+  "tags": [
+    "OS",
+    "shared resource"
+  ],
+  "thumbnail": "https://velog.velcdn.com/images/oerreo/post/c46ce7b6-fd04-473b-b6fa-30cd75c92ea2/image.png",
+  "markdown": "\n![](https://velog.velcdn.com/images/oerreo/post/c46ce7b6-fd04-473b-b6fa-30cd75c92ea2/image.png)\n\n- 자체 제작 PPT\n\n# Critical Section\n![](https://velog.velcdn.com/images/oerreo/post/f299350c-cc88-4808-bd7a-ec25d9df6137/image.png)\n\n### Race condition\n- 공유 자원을 둘 이상의 스레드 혹은 프로세스가 읽거나 쓰면서 결과값이 의도와 달라질 수 있는 문제 \n-> 동기화가 필요함.\n\n# Mutex & Spin Lock\n![](https://velog.velcdn.com/images/oerreo/post/ed4c2867-d19b-44e1-97c9-bb58a6411b81/image.png)\n\n- 자원을 사용하려는 스레드나 프로세스가 Lock을 획득함. Lock을 획득 못한 다른 프로세스들은 Wait. 사용을 마치면 Lock을 Release\n\n\n## Example\n![](https://velog.velcdn.com/images/oerreo/post/6dfe58ec-6e60-4a0b-a0c7-bfa0bf94fa97/image.png)\n\n\n# Semaphore\n![](https://velog.velcdn.com/images/oerreo/post/b021a7b3-d57e-4a24-b88b-5c4fac2f1bc2/image.png)\n\n## Example\n![](https://velog.velcdn.com/images/oerreo/post/b8e038e4-22b2-4516-bd0f-6d6fc7aaf545/image.png)\n\n# Deadlock\n![](https://velog.velcdn.com/images/oerreo/post/1705d6d3-0dfc-4f11-a8d9-0b13479d2131/image.png)\n\n- **교착 상태** -> 여러 공유 자원에 대해 lock을 들고 놓지 않음.\n\n- **Hold and wait**\n  - 필요한 자원이 모두 충족된 상태가 아니고, 일부만 사용가능하더라도 그 자원을 획득 후 대기함.\n- **Non-preemption**\n  - 다른 프로세스가 자원을 못 뺏음.\n- **Circular Wait**\n  - 여러 프로세스가 서로 점유 중인 자원을 기다림. \n\n## Example\n![](https://velog.velcdn.com/images/oerreo/post/7ee08193-f318-41f7-8157-e8767a466cbe/image.png)\n\n![](https://velog.velcdn.com/images/oerreo/post/8d6791a3-fd4a-4411-8243-ff20c8bc4b0d/image.png)\n",
+  "html": ""
+}

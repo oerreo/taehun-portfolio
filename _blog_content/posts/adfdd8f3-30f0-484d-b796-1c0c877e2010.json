@@ -1,0 +1,14 @@
+{
+  "slug": "SensorNetwork-Routing",
+  "title": "[Sensor/Network] Routing",
+  "date": "2026-04-23T08:03:05.304Z",
+  "originalUrl": "https://velog.io/@oerreo/SensorNetwork-Routing",
+  "series": "Sensor/Network",
+  "tags": [
+    "Sensor Network",
+    "routing"
+  ],
+  "thumbnail": "https://velog.velcdn.com/images/oerreo/post/0350aee5-2996-4acc-a775-98e6bc383d01/image.png",
+  "markdown": "![](https://velog.velcdn.com/images/oerreo/post/0350aee5-2996-4acc-a775-98e6bc383d01/image.png)\n\n![](https://velog.velcdn.com/images/oerreo/post/6f6920c1-014e-4b6a-82f4-5b5cbc7c569f/image.png)\n\n![](https://velog.velcdn.com/images/oerreo/post/59212810-9ba2-4ab9-955e-3936eddc7dc4/image.png)\n\n- INTERIOR gateway protocol\n- Exterior gateway protocol\n\n- IGP에는 최적 경로를 결정하는 방식에 따라 Distance Vector (DV), Link State (LS)가 있음.\n\n# Distance Vector (DV)\n![](https://velog.velcdn.com/images/oerreo/post/94768770-e689-4cd1-86f1-98e1a337c8ba/image.png)\n\n- 목적지까지 가는 최단 경로는 어느 이웃을 통해 가느냐에 따라 달라짐.\n그 이웃들 중 가장 비용이 적게 드는 경로를 선택\n\n- Dx(y): 라우터 x부터 y까지 현재까지 계산된 최단 경로 비용\n- V: 라우터 x에 직접 연결된 이웃 라우터\n- C: x->v까지 링크 비용\n\n- 정보교환: x가 v로 부터 y까지에 대한 정보 받음.\n\n## RIP (Routing Information Protocol)\n- DV 예시\n\n![](https://velog.velcdn.com/images/oerreo/post/805996ea-5e84-47fb-80ae-6e51e29437ed/image.png)\n\n# Link State (LS)\n![](https://velog.velcdn.com/images/oerreo/post/72f2599c-b971-4ece-9fe3-3984741e52e5/image.png)\n\n## OSPF (Open Shortest Path First)\n![](https://velog.velcdn.com/images/oerreo/post/8884fb4c-606d-46a3-890d-8f300dc4deeb/image.png)\n\n\n# Comparison (DV vs LS)\n![](https://velog.velcdn.com/images/oerreo/post/7543ba8f-e56e-442f-b5c7-05f043c6fdd8/image.png)\n\n![](https://velog.velcdn.com/images/oerreo/post/f051786a-9c2b-4a41-823a-33da50867b9d/image.png)\n\n![](https://velog.velcdn.com/images/oerreo/post/cdbfc6fb-ed48-4067-8e16-11323468feaf/image.png)\n",
+  "html": ""
+}
