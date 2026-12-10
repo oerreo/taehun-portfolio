@@ -1,7 +1,7 @@
 {
   "timezone": "Asia/Seoul",
   "first": 114,
-  "last": 167,
+  "last": 168,
   "issues": [
     {
       "issue": 114,
@@ -1728,6 +1728,38 @@
           "key": "commerce-rogue-valley-300mm-mems-funding-20261208",
           "url": "https://www.nist.gov/news-events/news/2026/12/department-commerce-announces-direct-funding-agreement-rogue-valley",
           "publicationDate": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "issue": 168,
+      "issueDate": "2026-12-10",
+      "slug": "semicon-insights-168",
+      "articles": [
+        {
+          "key": "chips-media-pie-perceptual-preprocessor-roadmap-20261209",
+          "url": "https://chipsnmedia.com/en/company/news?boardid=news_en&category=&idx=64&mode=view&offset=&sk=&sw=",
+          "publicationDate": "2026-12-09"
+        },
+        {
+          "key": "broadcom-fy2026-q4-ai-semiconductor-results-20261209",
+          "url": "https://www.prnewswire.com/news-releases/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026-financial-results-and-quarterly-dividend-302962491.html",
+          "publicationDate": "2026-12-09"
+        },
+        {
+          "key": "bestbon-hbm-hybrid-bonding-particle-control-20261209",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=66582",
+          "publicationDate": "2026-12-09"
+        },
+        {
+          "key": "usi-pre-mold-power-unit-platform-20261209",
+          "url": "https://www.usiglobal.com/public/en/news/pre-mold-power-unit-platform",
+          "publicationDate": "2026-12-09"
+        },
+        {
+          "key": "rapidus-dream-fab-digital-twin-20261209",
+          "url": "https://www.rapidus.inc/en/news_topics/information/20261209-2/",
+          "publicationDate": "2026-12-09"
         }
       ]
     }

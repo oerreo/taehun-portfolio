@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-168",
+  "title": "[Semicon Insights #168] Chips&Media PIE, Broadcom AI Silicon",
+  "date": "2026-12-10",
+  "issueDate": "2026-12-10",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #168] Chips&Media PIE, Broadcom AI Silicon\n\n📅 2026.12.10 (Thu)\n\n# 💡Today Keyword\n\n- AI Video Preprocessing\n- Custom AI Silicon\n- HBM Hybrid Bonding\n- Embedded Power Packaging\n\n---\n\n# 📢[칩스앤미디어, HEVC·AV1 앞단의 AI 화질 전처리 IP ‘PIE’ 공개](https://chipsnmedia.com/en/company/news?boardid=news_en&category=&idx=64&mode=view&offset=&sk=&sw=)\n\n- ✔️발표 기업: Chips&Media\n- ✔️발표 일자: 26.12.09\n- ✔️발표 기술 분야: Video Codec IP, AI Preprocessing, NPU\n\n- ✔️핵심 내용\n\n1️⃣ PIE는 HEVC·AV1 인코더 앞에서 입력 영상을 보정하는 독립 AI 전처리 블록이다. 기존 인코더 코어를 바꾸지 않고 붙이는 구조다.  \n2️⃣ 프로그래밍 가능한 가중치 세트 5개로 원본 충실도와 지각 화질 개선 사이의 균형을 콘텐츠별로 조정한다.  \n3️⃣ 먼저 WAVE-N이나 외부 NPU에서 평가할 수 있도록 모델을 제공하고, 전용 하드웨어는 후속으로 내놓을 계획이다. 8K 60fps는 설계 목표이며 VMAF 개선 폭은 공개하지 않았다.  \n4️⃣ 실제 도입을 검토할 땐 같은 비트레이트에서 화질이 얼마나 달라지는지와 전처리로 늘어난 지연·메모리 트래픽을 함께 측정해야 한다.\n\n---\n\n# 📢[브로드컴, 4분기 AI 반도체 매출 223억 달러](https://www.prnewswire.com/news-releases/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026-financial-results-and-quarterly-dividend-302962491.html)\n\n- ✔️발표 기업: Broadcom\n- ✔️발표 일자: 26.12.09\n- ✔️발표 기술 분야: AI Semiconductors, Custom Accelerators, Data Center Networking\n\n- ✔️핵심 내용\n\n1️⃣ 브로드컴의 2026 회계연도 4분기 매출은 354억 달러로 전년 동기 대비 97% 늘었다.  \n2️⃣ AI 반도체 매출은 223억 달러로 전년 동기보다 245% 증가해 연결 매출의 약 63%를 차지했다.  \n3️⃣ 회사는 2027 회계연도 1분기 매출을 약 387억 달러로, 그중 AI 반도체 매출을 260억 달러로 전망했다.  \n4️⃣ AI 반도체 수요의 규모를 보여 주지만, 가속기와 네트워크 칩 각각의 생산 물량이나 패키징 수요를 추산하려면 매출 구성과 단가를 따로 봐야 한다.\n\n---\n\n# 📢[베스트본, HBM 하이브리드 본딩의 양산 난제로 미세 입자 제어 지목](https://www.thelec.kr/news/articleView.html?idxno=66582)\n\n- ✔️발표 기업: Bestbon\n- ✔️발표 일자: 26.12.09\n- ✔️발표 기술 분야: HBM, Hybrid Bonding, Surface Preparation\n\n- ✔️핵심 내용\n\n1️⃣ 베스트본은 웨이퍼 절단 과정에서 생긴 입자가 칩 표면과 측면에 달라붙고, 일반 세정만으로 제거하기 어렵다고 설명했다.  \n2️⃣ 하이브리드 본딩은 범프 없이 구리 패드와 절연막을 직접 맞붙인다. 접합면에 입자가 끼면 주변이 들떠 빈 공간이 생기며, 500nm 수준의 입자도 수율에 영향을 줄 수 있다는 설명이다.  \n3️⃣ 플라즈마 다이싱은 오염을 줄이는 후보지만 공정 수와 처리 시간이 양산의 제약이다. 접합 전 CMP 평탄도와 구리 산화 관리도 필요하다.  \n4️⃣ HBM 양산 공정을 고를 때는 미세 피치뿐 아니라 절단부터 접합까지의 결함 밀도와 시간당 처리량을 함께 비교해야 한다.\n\n---\n\n# 📢[USI, SiC·GaN 다이를 PCB에 내장하는 전력 모듈 플랫폼 공개](https://www.usiglobal.com/public/en/news/pre-mold-power-unit-platform)\n\n- ✔️발표 기업: USI\n- ✔️발표 일자: 26.12.09\n- ✔️발표 기술 분야: SiC/GaN, Embedded PCB Packaging, Power Modules\n\n- ✔️핵심 내용\n\n1️⃣ USI는 SiC·GaN 베어다이를 먼저 몰딩하고 후속 PCB 적층 공정에 내장하는 Pre-Mold Power Unit 플랫폼을 공개했다.  \n2️⃣ 회사 설명에 따르면 은 소결로 몰딩 구조를 AMB 세라믹 기판에 접합하고, 후연삭으로 두께를 ±5µm 이내로 관리한다. 현재 최대 1.2kV급 SiC 소자를 지원한다.  \n3️⃣ 180kW 구동 인버터 내부 평가에서 면적이 약 14,200mm²에서 4,800mm²로 줄었다. 양산 모듈의 일반적인 면적 절감률을 입증한 수치는 아니다.  \n4️⃣ PCB에 전력 소자를 넣으면 공간을 줄일 수 있지만, 레이저 비아의 깊이 관리와 전력 사이클에서의 접합 신뢰성을 함께 검증해야 한다.\n\n---\n\n# 📢[라피더스, IIM-1 공정 검증용 디지털 트윈 ‘DREAM’ 공개](https://www.rapidus.inc/en/news_topics/information/20261209-2/)\n\n- ✔️발표 기업: Rapidus\n- ✔️발표 일자: 26.12.09\n- ✔️발표 기술 분야: Foundry, Digital Twin, Fab Operations\n\n- ✔️핵심 내용\n\n1️⃣ 라피더스는 첨단 로직 공정의 제조 시뮬레이션과 디지털 트윈을 묶은 DREAM 플랫폼을 발표했다.  \n2️⃣ 고객 설계와 제조 조건을 함께 비교하고, 장비 운영이나 공정 변경을 실제 생산 라인에 적용하기 전에 가상 환경에서 검토하는 구조다.  \n3️⃣ 홋카이도 치토세의 IIM-1에서 수집한 제조 데이터를 AI 모델과 디지털 트윈에 되먹임하는 체계는 구축 중이다.  \n4️⃣ 가상 검증이 실제 웨이퍼 실험을 얼마나 줄이는지는 모델 예측과 실측 결과의 일치도, 공정 변경 검증 시간으로 확인해야 한다.\n",
+  "html": "",
+  "description": "칩스앤미디어의 AI 영상 전처리 IP, 브로드컴 AI 반도체 실적, HBM 접합 수율, PCB 내장형 전력 모듈과 라피더스의 팹 디지털 트윈을 정리합니다.",
+  "issueNumber": 168
+}
