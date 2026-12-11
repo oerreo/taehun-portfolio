@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-169",
+  "title": "[Semicon Insights #169] Sentaurus II TCAD, CPO 레이저 가공",
+  "date": "2026-12-11",
+  "issueDate": "2026-12-11",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #169] Sentaurus II TCAD, CPO 레이저 가공\n\n📅 2026.12.11 (Fri)\n\n# 💡Today Keyword\n\n- 멀티피직스 TCAD\n- CPO 유리 가공\n- 웨어러블 4K 영상\n- AI 네트워크 IP\n\n---\n\n# 📢[시높시스, 소자부터 패키지까지 분석하는 Sentaurus II 공개](https://www.thelec.kr/news/articleView.html?idxno=66697)\n\n- ✔️발표 기업: Synopsys\n- ✔️발표 일자: 26.12.10\n- ✔️발표 기술 분야: TCAD, 멀티피직스, GPU 가속\n\n- ✔️핵심 내용\n\n1️⃣ Sentaurus II는 기존 공정·소자 시뮬레이션에 앤시스의 멀티피직스 해석을 통합해 전기·열·기계·광학 효과를 패키지 수준까지 분석한다.\n2️⃣ GPU 가속과 물리 기반 AI 대리 모델을 적용했다. 회사가 제시한 설계 공간 최대 100배 확대와 결과 도출 최대 10배 가속은 비교 조건에 따른 수치다.\n3️⃣ 현재는 얼리 액세스 단계이며, 첫 기능의 정식 제공은 2027년 초로 예정돼 있다.\n4️⃣ 3D 적층처럼 소자 특성과 패키지 열 조건이 맞물리는 설계에서는 초기 후보를 넓게 탐색하고, 유력 후보를 정밀 해석으로 재검증하는 데 쓸 수 있다.\n\n---\n\n# 📢[트럼프, CPO용 유리 부품의 레이저 가공 공정 공개](https://www.trumpf.com/en_US/newsroom/global-press-releases/press-release-detail-page/release/faster-data-transmission-in-ai-data-centers-trumpf-enables-mass-production-of-co-packaged-optics-10527/)\n\n- ✔️발표 기업: TRUMPF\n- ✔️발표 일자: 26.12.10\n- ✔️발표 기술 분야: CPO, 유리 미세가공, 광 패키징\n\n- ✔️핵심 내용\n\n1️⃣ 트럼프는 SEMICON Japan에서 광섬유와 미세 광학 부품에 쓰이는 유리의 절단·트리밍·용접·연마를 연속 처리하는 자동화 공정을 공개했다.\n2️⃣ 초단펄스 레이저로 유리끼리 직접 접합해 접착제 사용을 피한다. 일부 CPO 부품은 1µm 미만의 정렬 정밀도가 필요하다.\n3️⃣ 회사 시험에서 CO₂ 레이저 연마로 유리 표면 거칠기를 90% 이상 줄였다. 이는 완성 모듈의 수율이나 광손실 개선율을 뜻하지 않는다.\n4️⃣ 양산 적용을 판단하려면 표면 거칠기뿐 아니라 조립 후 결합 손실과 온도 변화에 따른 정렬 안정성도 확인해야 한다.\n\n---\n\n# 📢[샤오미, 4K 1인칭 촬영과 적응형 손떨림 보정을 지원하는 AI 글래스 프로 공개](https://www.ithome.com/1/040/115.htm)\n\n- ✔️발표 기업: Xiaomi\n- ✔️발표 일자: 26.12.10\n- ✔️발표 기술 분야: 웨어러블 카메라, 4K 영상 처리, 시선 추적\n\n- ✔️핵심 내용\n\n1️⃣ 샤오미가 AI 글래스 프로를 공개했다. 외부 카메라로 착용자의 시점에서 4K 영상을 촬영한다.\n2️⃣ 움직임에 맞춰 흔들림을 줄이는 AI 적응형 보정을 지원한다. 120fps 슬로모션도 소개됐지만, 이를 4K에서 지원한다고 확인되지는 않았다.\n3️⃣ 코받침의 적외선 광원과 소형 고속 카메라는 시선을 추적한다. 바깥 풍경을 찍는 카메라와는 별도의 입력이다.\n4️⃣ 안경형 기기에서 4K 촬영과 보정을 함께 구현하려면 영상 처리 전력과 발열을 함께 봐야 한다. 공개 내용만으로는 코덱이나 4K 연속 촬영 시간을 판단할 수 없다.\n\n---\n\n# 📢[칼레이, AI 네트워크 칩용 패킷 처리·PCIe·DMA IP 공개](https://www.actusnews.com/fr/kalray/cp/2026/12/10/kalray-lance-une-offre-complete-de-briques-technologiques-pour-accelerer-la-conception-des-puces-de-l_ia)\n\n- ✔️발표 기업: Kalray\n- ✔️발표 일자: 26.12.10\n- ✔️발표 기술 분야: 네트워크 IP, PCIe Gen6·Gen7, DMA\n\n- ✔️핵심 내용\n\n1️⃣ 칼레이는 AI 서버용 네트워크 카드와 DPU 개발에 쓰이는 프로그래머블 패킷 처리 엔진과 재사용 가능한 실리콘 IP를 공개했다.\n2️⃣ 설계 블록에는 PCIe Gen6·Gen7 서브시스템, DMA, 관리 서브시스템과 내부 인터커넥트가 포함된다.\n3️⃣ 회사가 제시한 1.6Tbit/s와 초당 8억 패킷은 패킷 처리 엔진 기준이다. PCIe 실효 대역폭이나 새 완제품 칩의 출하 성능은 아니다.\n4️⃣ 검증된 인터페이스 블록을 재사용하면 맞춤형 네트워크 칩에서 패킷 스케줄링이나 가속 기능처럼 제품별로 다른 부분에 개발 역량을 집중할 수 있다.\n\n---\n\n# 📢[TSMC, 11월 매출 5,619억 대만달러…전년 동월 대비 63.5% 증가](https://pr.tsmc.com/english/news/3361)\n\n- ✔️발표 기업: TSMC\n- ✔️발표 일자: 26.12.10\n- ✔️발표 기술 분야: 파운드리, 위탁생산, 반도체 수요\n\n- ✔️핵심 내용\n\n1️⃣ TSMC의 11월 연결 매출은 약 5,619억 대만달러로 전년 동월보다 63.5% 늘었다.\n2️⃣ 10월과 비교하면 매출은 4.3% 감소했다. 전년 대비 성장률과 전월 대비 흐름은 방향이 달랐다.\n3️⃣ 1~11월 누적 매출은 약 5조 475억 대만달러로 전년 같은 기간보다 45.3% 증가했다.\n4️⃣ 월간 매출로 파운드리 사업의 성장세는 볼 수 있지만, 공정별 매출이 공개되지 않아 2nm나 첨단 패키징의 기여도를 따로 계산할 수는 없다.\n",
+  "html": "",
+  "description": "시높시스 Sentaurus II, 트럼프 CPO 레이저 공정, 샤오미 4K 스마트 글래스, 칼레이 네트워크 IP, TSMC 11월 매출을 정리합니다.",
+  "issueNumber": 169
+}
