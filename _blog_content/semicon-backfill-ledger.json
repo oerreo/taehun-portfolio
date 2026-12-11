@@ -1,7 +1,7 @@
 {
   "timezone": "Asia/Seoul",
   "first": 114,
-  "last": 168,
+  "last": 169,
   "issues": [
     {
       "issue": 114,
@@ -1760,6 +1760,38 @@
           "key": "rapidus-dream-fab-digital-twin-20261209",
           "url": "https://www.rapidus.inc/en/news_topics/information/20261209-2/",
           "publicationDate": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "issue": 169,
+      "issueDate": "2026-12-11",
+      "slug": "semicon-insights-169",
+      "articles": [
+        {
+          "key": "synopsys-sentaurus-ii-early-access-20261210",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=66697",
+          "publicationDate": "2026-12-11"
+        },
+        {
+          "key": "trumpf-cpo-glass-laser-process-semicon-japan-20261210",
+          "url": "https://www.trumpf.com/en_US/newsroom/global-press-releases/press-release-detail-page/release/faster-data-transmission-in-ai-data-centers-trumpf-enables-mass-production-of-co-packaged-optics-10527/",
+          "publicationDate": "2026-12-10"
+        },
+        {
+          "key": "xiaomi-ai-glasses-pro-4k-stabilization-launch-20261210",
+          "url": "https://www.ithome.com/1/040/115.htm",
+          "publicationDate": "2026-12-10"
+        },
+        {
+          "key": "kalray-ai-networking-silicon-ip-portfolio-20261210",
+          "url": "https://www.actusnews.com/fr/kalray/cp/2026/12/10/kalray-lance-une-offre-complete-de-briques-technologiques-pour-accelerer-la-conception-des-puces-de-l_ia",
+          "publicationDate": "2026-12-10"
+        },
+        {
+          "key": "tsmc-november-revenue-20261210",
+          "url": "https://pr.tsmc.com/english/news/3361",
+          "publicationDate": "2026-12-10"
         }
       ]
     }
