@@ -1,7 +1,7 @@
 {
   "timezone": "Asia/Seoul",
   "first": 114,
-  "last": 169,
+  "last": 170,
   "issues": [
     {
       "issue": 114,
@@ -1792,6 +1792,38 @@
           "key": "tsmc-november-revenue-20261210",
           "url": "https://pr.tsmc.com/english/news/3361",
           "publicationDate": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "issue": 170,
+      "issueDate": "2026-12-14",
+      "slug": "semicon-insights-170",
+      "articles": [
+        {
+          "key": "hana-micron-hic-25d-three-customer-tests-20261213",
+          "url": "https://www.etnews.com/20261211000240",
+          "publicationDate": "2026-12-13"
+        },
+        {
+          "key": "ast-singapore-glass-substrate-pilot-plan-20261213",
+          "url": "https://www.etnews.com/20261213000087",
+          "publicationDate": "2026-12-13"
+        },
+        {
+          "key": "vcip-tencent-vcm-keynote-20261214",
+          "url": "https://vcip-2026.org/keynotes/",
+          "publicationDate": "2026-12-14"
+        },
+        {
+          "key": "samsung-rebellions-equity-investment-talks-20261213",
+          "url": "https://www.hankyung.com/article/2026121367991",
+          "publicationDate": "2026-12-13"
+        },
+        {
+          "key": "sk-hynix-gsa-asia-pacific-award-20261213",
+          "url": "https://news.skhynix.com/en/gsa-awards-2026-winner/",
+          "publicationDate": "2026-12-13"
         }
       ]
     }
