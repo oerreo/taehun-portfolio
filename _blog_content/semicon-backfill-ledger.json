@@ -1,7 +1,7 @@
 {
   "timezone": "Asia/Seoul",
   "first": 114,
-  "last": 170,
+  "last": 171,
   "issues": [
     {
       "issue": 114,
@@ -1824,6 +1824,38 @@
           "key": "sk-hynix-gsa-asia-pacific-award-20261213",
           "url": "https://news.skhynix.com/en/gsa-awards-2026-winner/",
           "publicationDate": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "issue": 171,
+      "issueDate": "2026-12-15",
+      "slug": "semicon-insights-171",
+      "articles": [
+        {
+          "key": "iedm-2026-samsung-16-layer-dram-sk-hynix-capacitorless-4f2",
+          "url": "https://m.etnews.com/20261214000360",
+          "publicationDate": "2026-12-14"
+        },
+        {
+          "key": "chipsk-700v-gan-fast-charger-q1-2027",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=66779",
+          "publicationDate": "2026-12-14"
+        },
+        {
+          "key": "vadzo-bolt-2020mrs-nir-monochrome-launch-20261214",
+          "url": "https://www.newswire.com/newsroom/en/electronics-and-engineering/vadzo-20mp-nir-camera-for-uav-based-aerial-photogrammetry-and-terrain-mapping-1553318",
+          "publicationDate": "2026-12-14"
+        },
+        {
+          "key": "skhynix-ninebell-ion-implant-beta-verification-20261214",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=66777",
+          "publicationDate": "2026-12-14"
+        },
+        {
+          "key": "gigavis-china-substrate-inspection-contract-20261214",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214900166",
+          "publicationDate": "2026-12-14"
         }
       ]
     }
