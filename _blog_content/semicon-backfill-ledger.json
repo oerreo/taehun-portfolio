@@ -1,7 +1,7 @@
 {
   "timezone": "Asia/Seoul",
   "first": 114,
-  "last": 171,
+  "last": 172,
   "issues": [
     {
       "issue": 114,
@@ -1856,6 +1856,38 @@
           "key": "gigavis-china-substrate-inspection-contract-20261214",
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214900166",
           "publicationDate": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "issue": 172,
+      "issueDate": "2026-12-16",
+      "slug": "semicon-insights-172",
+      "articles": [
+        {
+          "key": "mipi-die-to-die-bof-20261215",
+          "url": "https://www.mipi.org/press-releases/mipi-launches-new-exploratory-die-to-die-group-to-evaluate-potential-standardized-solutions",
+          "publicationDate": "2026-12-15"
+        },
+        {
+          "key": "skhynix-iedm-integrated-ai-memory-platform-keynote-20261215",
+          "url": "https://news.skhynix.com/en/keynote-speech-in-iedm-2026/",
+          "publicationDate": "2026-12-15"
+        },
+        {
+          "key": "arrow-imdt-embedded-vision-supplier-agreement-20261215",
+          "url": "https://electronics-sourcing.com/2026/12/15/arrow-electronics-expands-embedded-computing-and-computer-vision-offering-with-imdt-supplier-agreement/",
+          "publicationDate": "2026-12-15"
+        },
+        {
+          "key": "navitas-xfab-us-sic-capacity-expansion-20261215",
+          "url": "https://www.xfab.com/news/details/article/navitas-and-x-fab-announce-long-term-strategic-partnership-to-boost-us-domestic-sic-manufacturing",
+          "publicationDate": "2026-12-15"
+        },
+        {
+          "key": "etri-gangwon-05um-cmos-public-fab-transfer-20261215",
+          "url": "https://www.etnews.com/20261215000072",
+          "publicationDate": "2026-12-15"
         }
       ]
     }
