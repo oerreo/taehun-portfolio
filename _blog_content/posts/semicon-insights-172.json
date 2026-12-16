@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-172",
+  "title": "[Semicon Insights #172] MIPI 다이 간 연결, AI 메모리 플랫폼",
+  "date": "2026-12-16",
+  "issueDate": "2026-12-16",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #172] MIPI 다이 간 연결, AI 메모리 플랫폼\n\n📅 2026.12.16 (Wed)\n\n# 💡Today Keyword\n\n- 저전력 다이 간 연결\n- 웨이퍼 본딩 메모리\n- 엣지 비전 ISP\n- SiC 생산능력\n\n---\n\n# 📢[MIPI, 모바일·엣지용 다이 간 연결 검토 그룹 출범](https://www.mipi.org/press-releases/mipi-launches-new-exploratory-die-to-die-group-to-evaluate-potential-standardized-solutions)\n\n- ✔️발표 기업: MIPI Alliance\n- ✔️발표 일자: 26.12.15\n- ✔️발표 기술 분야: 다이 간 인터페이스, 칩렛, 저전력 PHY\n\n- ✔️핵심 내용\n\n1️⃣ MIPI Alliance는 다른 표준화 단체의 규격이 아직 다루지 않는 다이 간 연결 수요를 조사할 탐색 그룹을 만들었다.\n2️⃣ 모바일 기기, 클라이언트 시스템, 엣지 AI 등 멀티다이 설계가 늘어나는 분야에서 먼저 적용 사례를 살핀다.\n3️⃣ 저전력·초단거리·적은 핀 수를 목표로 기존 MIPI 규격을 활용할지, 새 규격을 만들지 검토한다. 채택된 규격은 아직 없다.\n4️⃣ 패키지 설계팀은 기존 인터페이스와 비교해 핀 수와 전력 예산에서 실제로 어떤 이점이 있는지 규격 구체화 이후 판단해야 한다.\n\n---\n\n# 📢[SK하이닉스, 공통 메모리 셀에 용도별 주변회로를 결합하는 플랫폼 제안](https://news.skhynix.com/en/keynote-speech-in-iedm-2026/)\n\n- ✔️발표 기업: SK하이닉스\n- ✔️발표 일자: 26.12.15\n- ✔️발표 기술 분야: AI 메모리, 웨이퍼 본딩, 시스템·공정 공동 최적화\n\n- ✔️핵심 내용\n\n1️⃣ SK하이닉스는 IEDM 기조연설에서 공통 메모리 셀 구조에 용도별 주변회로 웨이퍼를 조합하는 AI 메모리 플랫폼을 제안했다.\n2️⃣ 셀과 주변회로를 각각 다른 웨이퍼에 만든 뒤 본딩하면, 셀은 집적도와 비용에, 주변회로는 성능과 전력에 맞춰 공정을 선택할 여지가 생긴다.\n3️⃣ 설계와 공정을 함께 조정하는 DTCO에 더해, 시스템과 고객 워크로드까지 최적화 범위에 넣는 STCO를 방향으로 제시했다.\n4️⃣ 특정 셀 구조의 양산 발표와는 다르다. 제품화 여부는 워크로드별 성능과 전력 이점이 본딩 비용과 수율 부담을 상쇄하는지에 달려 있다.\n\n---\n\n# 📢[Arrow, IMDT 공급 계약으로 임베디드 비전과 ISP 튜닝 지원 확대](https://electronics-sourcing.com/2026/12/15/arrow-electronics-expands-embedded-computing-and-computer-vision-offering-with-imdt-supplier-agreement/)\n\n- ✔️발표 기업: Arrow Electronics, IMD Technologies\n- ✔️발표 일자: 26.12.15\n- ✔️발표 기술 분야: 임베디드 컴퓨터 비전, ISP 튜닝, 엣지 AI\n\n- ✔️핵심 내용\n\n1️⃣ Arrow Electronics는 IMDT와 공급 계약을 맺고 임베디드 컴퓨팅 모듈, 캐리어 보드, 카메라를 제공한다.\n2️⃣ IMDT는 카메라 드라이버, ISP 튜닝, 3D 보정, 깊이 인식 기술을 제공해 센서와 영상 파이프라인 통합을 지원한다.\n3️⃣ 퀄컴 Dragonwing Q 시리즈 기반 모듈은 핀 호환 성능 등급 여섯 가지를 제공한다. 이번 발표는 새 칩 출시가 아니라 기존 제품군의 공급과 지원 확대다.\n4️⃣ 캐리어 보드를 재사용하더라도 카메라 센서별 드라이버, ISP 튜닝 값, 입력 대역폭은 제품 조합마다 확인해야 한다.\n\n---\n\n# 📢[Navitas·X-FAB, 미국 GeneSiC 생산 협력 확대](https://www.xfab.com/news/details/article/navitas-and-x-fab-announce-long-term-strategic-partnership-to-boost-us-domestic-sic-manufacturing)\n\n- ✔️발표 기업: Navitas Semiconductor, X-FAB\n- ✔️발표 일자: 26.12.15\n- ✔️발표 기술 분야: SiC 전력반도체, 특화 파운드리, 생산능력\n\n- ✔️핵심 내용\n\n1️⃣ Navitas와 X-FAB은 GeneSiC 전력소자의 미국 공급을 늘리기 위해 기존 장기 협력을 확대한다고 발표했다.\n2️⃣ 양사는 AI 인프라와 고전력 시장 수요에 대응해 2030년까지 제조 능력을 크게 늘리는 것을 목표로 잡았다.\n3️⃣ 계획이 완료되면 X-FAB 전체 SiC 웨이퍼 투입 능력은 월 1만4000장에 이를 전망이다. Navitas 전용 물량이나 현재 출하량을 뜻하지 않는다.\n4️⃣ 전력 시스템의 조달 계획에는 웨이퍼 투입 목표뿐 아니라 소자별 인증, 수율, 후공정 능력도 별도로 반영해야 한다.\n\n---\n\n# 📢[ETRI, 강원테크노파크에 0.5㎛ CMOS 공정·소자 기술 이전](https://www.etnews.com/20261215000072)\n\n- ✔️발표 기업: 한국전자통신연구원, 강원테크노파크\n- ✔️발표 일자: 26.12.15\n- ✔️발표 기술 분야: CMOS 표준공정, 공공팹, 멀티프로젝트 웨이퍼\n\n- ✔️핵심 내용\n\n1️⃣ ETRI가 강원테크노파크에 6인치 웨이퍼 기반 0.5㎛ CMOS 공정과 소자 기술을 이전한다.\n2️⃣ 서울대·DGIST와 공동 개발한 기술은 공공팹 간 호환을 염두에 뒀으며, 마스크 설계 데이터와 공정 흐름·작업 절차가 이전 대상에 포함된다.\n3️⃣ 연구팀은 여러 설계를 한 웨이퍼에 제조하는 MPW 서비스를 구축했다. 강원테크노파크는 의료용 반도체와 광센서 등 지역 기업의 시제품 개발에 기술을 활용할 계획이다.\n4️⃣ 소량 센서·아날로그 시제품을 검증할 접점이 늘어난다. 실제 설계 착수 전에는 제공 소자 모델과 설계 규칙, 제작 일정부터 확인할 필요가 있다.\n",
+  "html": "",
+  "description": "MIPI 다이 간 연결, SK하이닉스 AI 메모리, 임베디드 비전, SiC 제조 협력 및 공공팹 CMOS 기술 이전을 정리합니다.",
+  "issueNumber": 172
+}
