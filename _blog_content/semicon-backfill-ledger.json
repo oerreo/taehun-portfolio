@@ -1,7 +1,7 @@
 {
   "timezone": "Asia/Seoul",
   "first": 114,
-  "last": 172,
+  "last": 173,
   "issues": [
     {
       "issue": 114,
@@ -1888,6 +1888,38 @@
           "key": "etri-gangwon-05um-cmos-public-fab-transfer-20261215",
           "url": "https://www.etnews.com/20261215000072",
           "publicationDate": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "issue": 173,
+      "issueDate": "2026-12-17",
+      "slug": "semicon-insights-173",
+      "articles": [
+        {
+          "key": "micron-apple-manassas-lpddr5x-modem-20261216",
+          "url": "https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/",
+          "publicationDate": "2026-12-16"
+        },
+        {
+          "key": "umc-silicon-box-panel-rdl-dtc-demo-20261216",
+          "url": "https://www.silicon-box.com/umc-and-silicon-box-collaborate-to-advance-panel-level-packaging-solution-for-ai-chip-integration",
+          "publicationDate": "2026-12-16"
+        },
+        {
+          "key": "st-lumiere-almae-inp-optics-platform-20261216",
+          "url": "https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-acquires-laser-capabilities-from-almae-and-unveils-st-lumiere-2026-c3430.html",
+          "publicationDate": "2026-12-16"
+        },
+        {
+          "key": "siemens-gf-emram-memorybist-20261216",
+          "url": "https://news.siemens.com/en-us/siemens-globalfoundries-mram/",
+          "publicationDate": "2026-12-16"
+        },
+        {
+          "key": "vadzo-imx568-thermal-validation-20261216",
+          "url": "https://thnews.marketminute.com/article/accwirecq-2026-12-16-vadzo-imaging-validates-extended-temperature-operation-of-falcon-568mgs-5mp-sony-imx568-monochrome-global-shutter-usb-camera",
+          "publicationDate": "2026-12-16"
         }
       ]
     }

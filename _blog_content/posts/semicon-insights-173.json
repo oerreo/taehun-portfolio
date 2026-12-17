@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-173",
+  "title": "[Semicon Insights #173] 모뎀용 LPDDR5X, 패널 패키징",
+  "date": "2026-12-17",
+  "issueDate": "2026-12-17",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #173] 모뎀용 LPDDR5X, 패널 패키징\n\n📅 2026.12.17 (Thu)\n\n# 💡Today Keyword\n\n- 모뎀용 LPDDR5X\n- 패널 RDL 인터포저\n- InP 광연결\n- 글로벌 셔터 검증\n\n---\n\n# 📢[마이크론·애플, 자체 5G 모뎀용 LPDDR5X 공급 협력 확대](https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/)\n\n- ✔️발표 기업: 마이크론, 애플\n- ✔️발표 일자: 26.12.16\n- ✔️발표 기술 분야: LPDDR5X, 5G 모뎀, 메모리 공급망\n\n- ✔️핵심 내용\n\n1️⃣ 양사는 애플이 자체 설계한 5G 모뎀에 통합할 저전력 메모리 솔루션을 공동 개발한다.\n2️⃣ 마이크론은 버지니아주 매너서스 팹에서 1α 공정으로 LPDDR5X를 생산할 계획이다. 생산 개시는 2028년으로 예상한다.\n3️⃣ 협약에는 해당 팹의 메모리 제품 구매 등을 뒷받침하는 약 85억 달러 규모의 직접 재정 약정이 포함됐다.\n4️⃣ 모뎀 설계팀은 저전력 상태 전환과 메모리 대역폭을 함께 검증해야 한다. 공급 약정은 제품별 양산 인증이 끝났다는 뜻이 아니다.\n\n---\n\n# 📢[UMC·Silicon Box, 패널 패키지에 실리콘 브리지와 트렌치 커패시터 통합 시연](https://www.silicon-box.com/umc-and-silicon-box-collaborate-to-advance-panel-level-packaging-solution-for-ai-chip-integration)\n\n- ✔️발표 기업: UMC, Silicon Box\n- ✔️발표 일자: 26.12.16\n- ✔️발표 기술 분야: 패널 레벨 패키징, RDL 인터포저, 전력 무결성\n\n- ✔️핵심 내용\n\n1️⃣ 양사는 Silicon Box의 패널 단위 재배선층 인터포저에 UMC의 실리콘 브리지와 심층 트렌치 커패시터를 통합해 시연했다.\n2️⃣ 재배선층은 패키지의 연결을 담당하고, 실리콘 브리지는 칩렛 사이에 더 촘촘한 연결이 필요한 구간에 쓰인다.\n3️⃣ 트렌치 커패시터는 부하 근처에 용량을 확보하는 방법이다. 발표의 핵심은 연결과 전력 공급 요소를 같은 패키지에 통합한 시연이며, 양산 출하 확인은 아니다.\n4️⃣ 실제 AI 패키지에 적용할 때는 패널 위치별 정렬 편차와 수율뿐 아니라 부하가 급변할 때의 전압 강하도 검증해야 한다.\n\n---\n\n# 📢[ST, Almae 레이저 기술을 더한 광연결 플랫폼 Lumiere 공개](https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-acquires-laser-capabilities-from-almae-and-unveils-st-lumiere-2026-c3430.html)\n\n- ✔️발표 기업: STMicroelectronics, Almae Technologies\n- ✔️발표 일자: 26.12.16\n- ✔️발표 기술 분야: 실리콘 포토닉스, InP 레이저, 데이터센터 광연결\n\n- ✔️핵심 내용\n\n1️⃣ ST가 AI 데이터센터용 광엔진 설계·제조를 지원하는 ST Lumiere 플랫폼을 공개했다.\n2️⃣ 플랫폼은 실리콘 포토닉스, BiCMOS, 내장 비휘발성 메모리, 인화인듐 기반 레이저 기술을 묶는다.\n3️⃣ Almae와의 계약에는 레이저 연구 인력, 기술 라이선스와 기존 제조 역량이 포함된다. ST는 향후 프랑스 투르에서 InP 레이저 양산을 준비할 계획이다.\n4️⃣ 광엔진 공급망을 평가할 때는 기술 보유 여부와 양산 능력을 구분하고, 실제 패키지에서 광결합 손실·발열·수율을 확인해야 한다.\n\n---\n\n# 📢[Siemens·GlobalFoundries, 임베디드 MRAM 생산 테스트 협력](https://news.siemens.com/en-us/siemens-globalfoundries-mram/)\n\n- ✔️발표 기업: Siemens EDA, GlobalFoundries\n- ✔️발표 일자: 26.12.16\n- ✔️발표 기술 분야: eMRAM, 메모리 BIST, DFT\n\n- ✔️핵심 내용\n\n1️⃣ Siemens와 GF는 양산 중인 내장 MRAM의 테스트와 수리를 지원하는 검증 흐름을 확대한다.\n2️⃣ 대상은 GF의 AutoPro150 eMRAM과 후속 eMRAM 2.0 로드맵이다. 후속 플랫폼까지 양산을 시작했다는 발표는 아니다.\n3️⃣ Tessent MemoryBIST는 내장 메모리 테스트와 자동 트리밍, 수리, 진단을 지원한다.\n4️⃣ DFT 설계에서는 제품에 쓰는 eMRAM 매크로별로 고장 검출 범위와 수리 정책을 정하고, 테스트 시간이 생산 목표에 맞는지 검토해야 한다.\n\n---\n\n# 📢[Vadzo, Sony IMX568 기반 글로벌 셔터 카메라의 확장 온도 동작 검증](https://thnews.marketminute.com/article/accwirecq-2026-12-16-vadzo-imaging-validates-extended-temperature-operation-of-falcon-568mgs-5mp-sony-imx568-monochrome-global-shutter-usb-camera)\n\n- ✔️발표 기업: Vadzo Imaging\n- ✔️발표 일자: 26.12.16\n- ✔️발표 기술 분야: CMOS 이미지 센서, 글로벌 셔터, 산업용 머신 비전\n\n- ✔️핵심 내용\n\n1️⃣ Vadzo는 Sony IMX568 기반 510만 화소 흑백 글로벌 셔터 모듈 Falcon-568MGS의 확장 온도 동작을 검증했다고 밝혔다.\n2️⃣ 모듈은 USB 3.2 Gen 1 Type-C를 사용하고 UVC를 지원한다. 새 이미지 센서를 발표한 것은 아니다.\n3️⃣ 모듈의 동작 범위는 −30~85℃지만 전체 사양을 적용하는 권장 범위는 −10~60℃다.\n4️⃣ 산업용 검사 장비에서는 모듈이 켜지는지만 볼 것이 아니라 실제 온도에서 렌즈 초점과 영상 품질, 케이블 및 호스트의 동작까지 확인해야 한다.\n",
+  "html": "",
+  "description": "모뎀용 LPDDR5X, 패널 패키징 시연, ST 광연결, eMRAM 테스트와 산업용 카메라 소식을 정리합니다.",
+  "issueNumber": 173
+}
