@@ -1922,6 +1922,38 @@
           "publicationDate": "2026-12-16"
         }
       ]
+    },
+    {
+      "issue": 174,
+      "issueDate": "2026-12-18",
+      "slug": "semicon-insights-174",
+      "articles": [
+        {
+          "key": "micron-marcy-hbm-advanced-packaging-20261217",
+          "url": "https://investors.micron.com/news/press-release/2026/Micron-to-Invest-25-Billion-in-Marcy-New-York-for-its-First-U-S--Advanced-Packaging-Site-for-High-Bandwidth-Memory/default.aspx",
+          "publicationDate": "2026-12-17"
+        },
+        {
+          "key": "msit-nia-npu-video-analytics-deployment-20261217",
+          "url": "https://m.etnews.com/20261217000247",
+          "publicationDate": "2026-12-17"
+        },
+        {
+          "key": "brite-xspi-psram-controller-20261217",
+          "url": "https://www.design-reuse.com/news/202531602-brite-semiconductor-releases-high-speed-psram-controller-enabling-high-bandwidth-low-power-memory-solutions-across-diverse-applications/",
+          "publicationDate": "2026-12-17"
+        },
+        {
+          "key": "nexchip-hefei-advanced-packaging-jv-20261217",
+          "url": "https://www.digitimes.com/news/a20261217VL205.html?chid=10",
+          "publicationDate": "2026-12-17"
+        },
+        {
+          "key": "sony-iedm-145um-lofic-hdr-20261217",
+          "url": "https://eetimes.itmedia.co.jp/ee/articles/2612/17/news016.html",
+          "publicationDate": "2026-12-17"
+        }
+      ]
     }
   ]
 }

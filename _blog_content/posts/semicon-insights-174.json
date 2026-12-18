@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-174",
+  "title": "[Semicon Insights #174] 마이크론 HBM 패키징, 영상 추론 NPU",
+  "date": "2026-12-18",
+  "issueDate": "2026-12-18",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #174] 마이크론 HBM 패키징, 영상 추론 NPU\n\n📅 2026.12.18 (Fri)\n\n# 💡Today Keyword\n\n- HBM 후공정\n- 영상 추론 NPU\n- xSPI PSRAM\n- 단일 노출 HDR\n\n---\n\n# 📢[마이크론, 뉴욕에 미국 첫 HBM 첨단 패키징 거점 구축 계획](https://investors.micron.com/news/press-release/2026/Micron-to-Invest-25-Billion-in-Marcy-New-York-for-its-First-U-S--Advanced-Packaging-Site-for-High-Bandwidth-Memory/default.aspx)\n\n- ✔️발표 기업: 마이크론\n- ✔️발표 일자: 26.12.17\n- ✔️발표 기술 분야: HBM, 첨단 패키징, 메모리 공급망\n\n- ✔️핵심 내용\n\n1️⃣ 마이크론이 뉴욕주 마시에 250억 달러를 투자해 자사 최초의 미국 HBM 첨단 패키징 거점을 짓겠다고 발표했다.\n2️⃣ 신설 시설은 2031년부터 HBM 생산을 지원할 계획이다. 그 전에는 울프스피드의 기존 클린룸 일부를 임차해 2028년부터 현지 패키징 역량을 확보한다는 구상이다.\n3️⃣ 뉴욕주 클레이의 DRAM 전공정과 마시의 후공정을 연결하는 계획이다. 임차 시설 가동과 신설 공장 가동은 별도 일정이다.\n4️⃣ HBM 조달 계획에서는 DRAM 웨이퍼 생산 능력과 적층·테스트 능력이 각각 언제 확보되는지 따로 확인해야 한다.\n\n---\n\n# 📢[국산 NPU, 공공 카메라 약 1만7600대의 영상 관제에 적용](https://m.etnews.com/20261217000247)\n\n- ✔️발표 기업: 과학기술정보통신부, 한국지능정보사회진흥원\n- ✔️발표 일자: 26.12.17\n- ✔️발표 기술 분야: NPU, 실시간 영상 추론, 컴퓨터 비전\n\n- ✔️핵심 내용\n\n1️⃣ 경상남도·울산광역시·한국도로공사가 공공 카메라 약 1만7600대 규모의 영상 관제에 국산 NPU 기반 분석 시스템을 도입했다.\n2️⃣ 이 수치는 분석 대상 카메라 수다. 카메라 한 대마다 NPU를 장착한 것이 아니라 관제 시스템에 NPU를 적용했다.\n3️⃣ 첫해 사업에서는 탐지 정확도, 처리 성능, 전력 효율, 운영 안정성, 경제성을 평가했다. 2030년까지 4만8000대 규모로 확대하는 것은 향후 계획이다.\n4️⃣ 관제 서버의 용량을 정할 때는 칩의 연산 성능만 보지 말고, 동시 입력 영상 수와 디코딩부터 탐지 결과가 나오기까지의 지연을 함께 측정해야 한다.\n\n---\n\n# 📢[Brite Semiconductor, xSPI PSRAM 컨트롤러 IP 출시](https://www.design-reuse.com/news/202531602-brite-semiconductor-releases-high-speed-psram-controller-enabling-high-bandwidth-low-power-memory-solutions-across-diverse-applications/)\n\n- ✔️발표 기업: Brite Semiconductor\n- ✔️발표 일자: 26.12.17\n- ✔️발표 기술 분야: PSRAM, xSPI, 메모리 컨트롤러 IP\n\n- ✔️핵심 내용\n\n1️⃣ Brite Semiconductor가 웨어러블·IoT·엣지 비전 SoC를 위한 xSPI PSRAM 컨트롤러 IP를 공개했다.\n2️⃣ 8비트 및 16비트 Xccela·HyperBus PSRAM을 지원하며 xSPI NOR 플래시, NAND 플래시, EEPROM과도 호환된다.\n3️⃣ 물리 계층, 설정 가능한 호스트 컨트롤러와 입출력 회로를 제공한다. 회사는 실리콘 검증을 마치고 여러 고객에 IP를 공급했다고 밝혔다.\n4️⃣ 외부 DDR을 쓰지 않는 비전 SoC에서 프레임이나 중간 결과를 저장할 후보가 될 수 있다. 설계 전에는 연속 전송 대역폭과 짧은 접근의 지연을 실제 트래픽 기준으로 비교해야 한다.\n\n---\n\n# 📢[Nexchip, 허페이 2.5D·3D 패키징 합작사 출자 추진](https://www.digitimes.com/news/a20261217VL205.html?chid=10)\n\n- ✔️발표 기업: Nexchip Semiconductor\n- ✔️발표 일자: 26.12.17\n- ✔️발표 기술 분야: 2.5D·3D 패키징, 실리콘 인터포저, 하이브리드 본딩\n\n- ✔️핵심 내용\n\n1️⃣ 중국 파운드리 Nexchip이 허페이에 설립할 첨단 패키징 합작사에 1억5000만 위안을 출자하는 안을 공개했다.\n2️⃣ 합작사의 예정 등록 자본은 5억5000만 위안이며 Nexchip의 예정 지분은 27.27%다.\n3️⃣ 합작사는 실리콘 인터포저와 하이브리드 본딩 등 2.5D·3D 집적 기술 개발을 추진한다. 출자 제안 단계로, 공정 시연이나 양산 일정 발표는 아니다.\n4️⃣ 신규 후공정 업체를 공급망에 편입할 때는 출자 규모보다 실제 공정의 수율, 신뢰성 시험 결과, 고객 인증 일정을 먼저 확인해야 한다.\n\n---\n\n# 📢[소니, 1.45µm LOFIC 픽셀에서 단일 노출 HDR 109dB 시연](https://eetimes.itmedia.co.jp/ee/articles/2612/17/news016.html)\n\n- ✔️발표 기업: Sony Semiconductor Solutions\n- ✔️발표 일자: 26.12.16\n- ✔️발표 기술 분야: CMOS 이미지 센서, LOFIC, HDR\n\n- ✔️핵심 내용\n\n1️⃣ 소니는 IEDM에서 1.45µm 피치의 비공유형 LOFIC 픽셀 연구 결과를 발표했다. 단일 노출에서 109dB의 동적 범위와 0.57전자 RMS의 랜덤 노이즈를 보고했다.\n2️⃣ LOFIC는 밝은 영역에서 포토다이오드의 용량을 넘은 전하를 별도 커패시터에 저장해 포화로 잃는 신호를 줄인다.\n3️⃣ 읽기 회로는 세 가지 변환 이득을 사용한다. 어두운 영역의 작은 신호는 높은 이득으로 읽고, 밝은 영역은 더 큰 용량을 쓴다. 109dB는 학회 연구 결과다.\n4️⃣ 단일 노출 HDR은 서로 다른 노출의 프레임을 합칠 때 생기는 움직임 잔상을 피하는 데 유리하다. ISP에서는 이득 구간을 바꿀 때 밝기와 노이즈가 갑자기 변하지 않는지 검증해야 한다.\n",
+  "html": "",
+  "description": "마이크론 HBM 후공정 투자, 국산 NPU 영상 관제, xSPI PSRAM IP, Nexchip 패키징 합작, 소니 HDR 픽셀을 정리합니다.",
+  "issueNumber": 174
+}
