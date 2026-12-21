@@ -1,7 +1,7 @@
 {
   "timezone": "Asia/Seoul",
   "first": 114,
-  "last": 173,
+  "last": 175,
   "issues": [
     {
       "issue": 114,
@@ -1952,6 +1952,38 @@
           "key": "sony-iedm-145um-lofic-hdr-20261217",
           "url": "https://eetimes.itmedia.co.jp/ee/articles/2612/17/news016.html",
           "publicationDate": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "issue": 175,
+      "issueDate": "2026-12-21",
+      "slug": "semicon-insights-175",
+      "articles": [
+        {
+          "key": "lg-meta-instagram-transcoding-asic-report-20261220",
+          "url": "https://www.hankyung.com/article/202612201143i",
+          "publicationDate": "2026-12-20"
+        },
+        {
+          "key": "samsung-electro-nvidia-rubin-fcbga-sample-20261218",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=67092",
+          "publicationDate": "2026-12-18"
+        },
+        {
+          "key": "lg-innotek-robot-palm-mvs-sam-ces-20261220",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=67096",
+          "publicationDate": "2026-12-20"
+        },
+        {
+          "key": "us-senate-s6088-export-controls-passage-20261220",
+          "url": "https://www.senate.gov/legislative/LIS/floor_activity/12_19_2026_Senate_Floor.htm",
+          "publicationDate": "2026-12-20"
+        },
+        {
+          "key": "samsung-smartwatch-microled-testing-20261220",
+          "url": "https://www.etnews.com/20261218000289",
+          "publicationDate": "2026-12-20"
         }
       ]
     }
