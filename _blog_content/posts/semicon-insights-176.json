@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-176",
+  "title": "[Semicon Insights #176] 하이맥스 상시 비전 AI, TSMC 차량용 3nm",
+  "date": "2026-12-22",
+  "issueDate": "2026-12-22",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #176] 하이맥스 상시 비전 AI, TSMC 차량용 3nm\n\n📅 2026.12.22 (Tue)\n\n# 💡Today Keyword\n\n- 상시 비전 AI\n- 차량용 N3A\n- 200mm SiC\n- 첨단 패키징 검사\n\n---\n\n# 📢[하이맥스, CES서 상시 비전 AI와 AR 안경용 Tcon 시연 예고](https://rss.globenewswire.com/news-release/2026/12/21/3424885/8267/en/himax-to-showcase-ultralow-power-always-on-wiseeye-ai-smart-glasses-innovations-and-automotive-display-leadership-at-ces-2027.html)\n\n- ✔️발표 기업: Himax Technologies\n- ✔️발표 일자: 26.12.21\n- ✔️발표 기술 분야: 저전력 비전 AI, 온디바이스 추론, AR 디스플레이 IC\n\n- ✔️핵심 내용\n\n1️⃣ 하이맥스는 CES 2027에서 스마트 안경용 WiseEye 비전 AI와 AR 전용 타이밍 컨트롤러를 결합한 LCoS 마이크로디스플레이를 시연할 계획이다.\n2️⃣ WiseEye는 주변 장면과 물체를 기기에서 분류해 필요할 때만 메인 프로세서를 깨운다. 하이맥스는 상시 시각 감지에 밀리와트급 전력을 제시했다.\n3️⃣ AR용 타이밍 컨트롤러는 고속 순차 컬러 구동, 듀얼 패널, 자체 화면 갱신을 지원한다. 이번 발표는 시연 계획이며 새 칩의 양산 발표는 아니다.\n4️⃣ 웨어러블 전력 예산을 잡을 때는 상시 추론 블록의 소비전력뿐 아니라 메인 프로세서를 얼마나 자주 깨우는지도 함께 측정해야 한다.\n\n---\n\n# 📢[TSMC, 2027년 중국 차량용 3nm N3A 협력 추진](https://www.leiphone.com/category/transportation/Z12jJXY7K2c1V6FY.html)\n\n- ✔️발표 기업: TSMC, Horizon Robotics\n- ✔️발표 일자: 26.12.20\n- ✔️발표 기술 분야: 차량용 파운드리, 3nm FinFET, ADAS SoC\n\n- ✔️핵심 내용\n\n1️⃣ TSMC 중국 책임자는 12월 19일 Horizon Robotics 기술 행사에서 중국 차량용 칩 설계사와 2027년부터 N3A 협력을 단계적으로 추진한다고 밝혔다.\n2️⃣ TSMC는 중국 고객과 진행한 7nm·5nm 차량용 프로젝트가 양산에 진입했다고 설명했다. N3A는 차세대 자율주행과 디지털 콕핏을 겨냥한다.\n3️⃣ N3A 공정의 초기 생산과 고객 칩의 양산은 별개다. 이번 발언에는 Horizon의 특정 N3A 칩 출시 일정이 포함되지 않았다.\n4️⃣ 차량용 SoC 일정을 짤 때는 공정 접근, 칩 신뢰성 검증, 완성차 승인에 각각 필요한 기간을 구분해야 한다.\n\n---\n\n# 📢[인피니언·레조낙, 200mm SiC 에피택시 소재 장기 공급 계약](https://www.infineon.com/press-release/2026/infpr202612-043)\n\n- ✔️발표 기업: Infineon Technologies, Resonac\n- ✔️발표 일자: 26.12.21\n- ✔️발표 기술 분야: SiC 전력반도체, 200mm 웨이퍼, 에피택시\n\n- ✔️핵심 내용\n\n1️⃣ 인피니언과 레조낙이 200mm SiC 에피택시 소재를 공급하는 다년 계약을 체결했다.\n2️⃣ 인피니언은 이번 계약으로 기존 150mm에서 200mm로 제조 공정을 전환하는 데 필요한 소재를 추가 확보한다.\n3️⃣ 회사는 전기차와 재생에너지뿐 아니라 AI 데이터센터 전력 인프라도 수요처로 제시했다. 계약 금액과 공급 물량은 발표하지 않았다.\n4️⃣ 웨이퍼가 커지면 장당 취득 가능한 칩 수는 늘지만, 실제 칩당 원가는 에피층 균일도와 결함 밀도에 따른 수율까지 봐야 한다.\n\n---\n\n# 📢[앰코, 송도 K5 테스트동 준공…광주 패키징과 연계 계획](https://www.thelec.net/news/articleView.html?idxno=16616)\n\n- ✔️발표 기업: Amkor Technology Korea\n- ✔️발표 일자: 26.12.21\n- ✔️발표 기술 분야: 웨이퍼 테스트, 최종 검사, 첨단 패키징\n\n- ✔️핵심 내용\n\n1️⃣ 앰코테크놀로지코리아는 12월 18일 인천 송도 K5 캠퍼스에서 신규 반도체 테스트동 준공식을 열었다.\n2️⃣ 4층 규모의 테스트동은 연면적 약 4만6200㎡로, 생산 라인과 클린룸을 각각 4개 갖췄다.\n3️⃣ 앰코는 광주에서 첨단 패키징을, 송도에서 테스트를 수행하는 체계를 구축할 계획이다. 공장 준공이 고객 제품의 본격 양산을 뜻하지는 않는다.\n4️⃣ 후공정 용량을 비교할 때는 패키징 물량만 보지 말고 웨이퍼 검사와 최종 테스트 처리량도 따로 확인해야 한다.\n\n---\n\n# 📢[대만 레이저텍, CoWoS 검사·TCV 장비 수요로 2027년 성장 전망](https://www.digitimes.com/news/a20261221PD212.html)\n\n- ✔️발표 기업: Lasertek Taiwan\n- ✔️발표 일자: 26.12.21\n- ✔️발표 기술 분야: 첨단 패키징 장비, CoWoS 검사, 세라믹 관통 비아\n\n- ✔️핵심 내용\n\n1️⃣ 대만 레이저텍은 웨이퍼 팹과 후공정 업체의 증설 수요로 장비 주문 가시성이 2027년 4분기까지 확보됐다고 설명했다.\n2️⃣ 회사가 언급한 수요에는 CoWoS용 검사 장비가 포함된다. 세라믹 관통 비아 관련 프로젝트에서도 일본 고객의 주문을 확보했다.\n3️⃣ 2027년 매출 약 30% 성장은 회사 전망이다. 주문 가시성이 모든 물량의 계약이나 매출 인식을 보장하지는 않는다.\n4️⃣ 패키징 투자 속도를 판단하려면 장비 주문뿐 아니라 실제 납품, 설치, 고객 검수 시점까지 구분해 추적해야 한다.\n",
+  "html": "",
+  "description": "하이맥스 상시 비전 AI, TSMC 차량용 N3A, 200mm SiC 소재 공급, 송도 K5 테스트동과 후공정 장비 수요를 정리합니다.",
+  "issueNumber": 176
+}
