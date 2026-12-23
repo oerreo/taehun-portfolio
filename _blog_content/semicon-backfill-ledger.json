@@ -1,7 +1,7 @@
 {
   "timezone": "Asia/Seoul",
   "first": 114,
-  "last": 176,
+  "last": 177,
   "issues": [
     {
       "issue": 114,
@@ -2016,6 +2016,38 @@
           "key": "lasertek-taiwan-cowos-tcv-equipment-outlook-20261221",
           "url": "https://www.digitimes.com/news/a20261221PD212.html",
           "publicationDate": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "issue": 177,
+      "issueDate": "2026-12-23",
+      "slug": "semicon-insights-177",
+      "articles": [
+        {
+          "key": "nepes-600mm-plp-2p5d-20261222",
+          "url": "https://www.etoday.co.kr/news/view/2663920",
+          "publicationDate": "2026-12-22"
+        },
+        {
+          "key": "minimax-four-eda-partners-20261222",
+          "url": "https://www.minimax.io/blog/eda-chip-design",
+          "publicationDate": "2026-12-22"
+        },
+        {
+          "key": "cubixel-samsung-holography-inspection-20261222",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=67134",
+          "publicationDate": "2026-12-22"
+        },
+        {
+          "key": "primax-ces-2027-edge-aisf-20261222",
+          "url": "https://www.primax.com.tw/en/news/ces-2027",
+          "publicationDate": "2026-12-22"
+        },
+        {
+          "key": "globalwafers-micron-bond-shareholder-approval-20261222",
+          "url": "https://www.digitimes.com/news/a20261222PD200/globalwafers-capacity-micron-demand-2027.html",
+          "publicationDate": "2026-12-22"
         }
       ]
     }
