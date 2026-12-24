@@ -1,0 +1,17 @@
+{
+  "slug": "semicon-insights-178",
+  "title": "[Semicon Insights #178] 엑시노스 2700 APV, PQC 보안 반도체",
+  "date": "2026-12-24",
+  "issueDate": "2026-12-24",
+  "series": "Semicon Insights",
+  "tags": [
+    "Semicon Insights",
+    "반도체"
+  ],
+  "thumbnail": "",
+  "originalUrl": "",
+  "markdown": "[Semicon Insights #178] 엑시노스 2700 APV, PQC 보안 반도체\n\n📅 2026.12.24 (Thu)\n\n# 💡Today Keyword\n\n- APV 8K 영상 처리\n- 차량용 TSV 패키지\n- 양자내성암호\n- FPGA 프로토타이핑\n\n---\n\n# 📢[삼성전자, 2nm 엑시노스 2700 공개…APV 8K 30fps 지원](https://www.sammobile.com/news/galaxy-s27-exynos-2700-chip-official-33-percent-more-powerful-gpu/)\n\n- ✔️발표 기업: 삼성전자\n- ✔️발표 일자: 26.12.23\n- ✔️발표 기술 분야: 모바일 SoC, APV 영상 코덱, ISP·NPU\n\n- ✔️핵심 내용\n\n1️⃣ 삼성전자가 2세대 2nm GAA 공정 기반 모바일 SoC 엑시노스 2700의 사양을 공개했다. 기존 제품 대비 CPU 성능 최대 19%, GPU와 NPU 성능 각각 최대 33% 향상을 제시했다.\n2️⃣ 영상 처리에서는 APV 코덱의 하드웨어 처리 범위를 기존 4K 60fps에서 8K 30fps로 확장했다. AI 카메라의 영상 합성 과정에서는 움직임을 보정한다.\n3️⃣ GPU에 행렬 연산 가속기를 추가해 AI 기반 게임 업스케일링 기술 ENSS 2.0을 구현하며, 패키지에서는 DRAM을 프로세서 옆에 배치하는 SbS 구조를 적용했다.\n4️⃣ 8K 30fps는 4K 60fps 대비 초당 픽셀 수가 약 2배여서, 영상 IP 설계 시 처리량과 프레임 버퍼 대역폭을 함께 검토해야 한다.\n\n---\n\n# 📢[글로벌테크놀로지, 차량용 스마트글래스 초소형 패키지 초기 신뢰성 시험 완료](https://www.thelec.kr/news/articleView.html?idxno=67293)\n\n- ✔️발표 기업: 글로벌테크놀로지\n- ✔️발표 일자: 26.12.23\n- ✔️발표 기술 분야: 마이크로 LED, 구동 IC, TSV 패키징\n\n- ✔️핵심 내용\n\n1️⃣ 글로벌테크놀로지가 차량용 투명 디스플레이를 위한 마이크로 패키지 0504의 초기 신뢰성 시험을 마치고 개발 마무리 단계에 진입했다.\n2️⃣ 가로 0.5mm, 세로 0.4mm의 패키지에 RGB 광원과 구동 IC를 통합하고 맞춤형 실리콘 관통전극(TSV)으로 배선 면적을 줄였다.\n3️⃣ 회사에 따르면 1mm 광원 피치에서 약 70%의 투명도를 확보했다. 완성차 검증과 공급 협의는 향후 추진할 계획이다.\n4️⃣ 차량용 투명 표시장치에서는 픽셀 밀도와 시야 확보가 상충할 수 있으므로 광학 성능과 온도·진동 조건의 신뢰성을 함께 검증해야 한다.\n\n---\n\n# 📢[인피니언, PQC 지원 보안 반도체·MCU 제품군 확대](https://www.e4ds.com/sub_view.asp?idx=24457)\n\n- ✔️발표 기업: Infineon Technologies\n- ✔️발표 일자: 26.12.23\n- ✔️발표 기술 분야: 양자내성암호, 보안 컨트롤러, 차량용 MCU\n\n- ✔️핵심 내용\n\n1️⃣ 인피니언은 양자내성암호(PQC)에 대응하는 보안 반도체와 마이크로컨트롤러의 공급 확대 전략을 밝혔다.\n2️⃣ PQC 지원 솔루션의 출하량이 2026~2031 회계연도에 연평균 50% 이상 성장할 것으로 전망했다. 이는 실제 출하 성과나 확정 주문량이 아니라 기업 전망이다.\n3️⃣ OPTIGA TPM, TEGRION 보안 컨트롤러, PSOC 및 AURIX 등 제품군에서 시스템 요구사항에 맞춰 PQC 지원 기능을 확대할 계획이다.\n4️⃣ PQC를 하드웨어에 적용할 때는 기존 공개키 암호 대비 증가하는 키·데이터 크기와 연산 지연, 부채널 공격 대응 비용을 고려해야 한다.\n\n---\n\n# 📢[넥소라, Synopsys HAPS 검증 모듈 기반 EDA 사업 비중 확대](https://www.digitimes.com/news/a20261222PD209.html)\n\n- ✔️발표 기업: Nexora Technology, Synopsys\n- ✔️발표 일자: 26.12.23\n- ✔️발표 기술 분야: FPGA 프로토타이핑, ASIC 설계 검증, 고속 인터페이스\n\n- ✔️핵심 내용\n\n1️⃣ 대만 FPGA 설계 및 시스템 통합 업체 넥소라의 2026년 1~9월 EDA 사업 매출 비중이 약 56.3%로 증가했다.\n2️⃣ 넥소라는 Synopsys HAPS 프로토타이핑 플랫폼에 고속 주변 모듈과 서브시스템을 공급하며 일부 기종의 단독 공급사 역할도 맡고 있다.\n3️⃣ 검증용 확장 모듈은 DDR, PCIe, 이더넷, HDMI 및 MIPI 등 다양한 시스템 인터페이스를 지원한다. 이는 신규 FPGA 칩 발표가 아니라 검증 플랫폼 사업 확대 소식이다.\n4️⃣ ASIC 설계의 초기 FPGA 프로토타이핑은 소프트웨어·인터페이스 통합을 검증하는 데 유용하지만, 최종 ASIC 타이밍이나 전력 검증을 대체하지는 않는다.\n\n---\n\n# 📢[큐니티, 대만 신주 첨단 칩·패키징 소재 거점 인수 계약](https://ir.qnityelectronics.com/press-releases/detail/89/qnity-enters-agreement-to-acquire-taiwan-campus-to-meet-accelerating-ai-demand-for-advanced-chips-and-advanced-packaging)\n\n- ✔️발표 기업: Qnity Electronics\n- ✔️발표 일자: 26.12.23\n- ✔️발표 기술 분야: 반도체 소재, 첨단 패키징, 제조·R&D\n\n- ✔️핵심 내용\n\n1️⃣ 반도체 소재 기업 큐니티가 대만 신주과학단지 내 기존 캠퍼스를 인수하기 위해 3,800만 달러 규모의 투자를 발표했다.\n2️⃣ 신규 거점에서 전공정과 후공정 소재의 연구개발 및 제조 역량을 확대하고 고객사와 공동 개발·검증을 추진할 계획이다.\n3️⃣ 인수 완료 목표는 2027년 상반기이며 규제 승인 등 거래 조건이 남아 있다. 신규 시설 가동은 2028년 하반기를 목표로 한다.\n4️⃣ 첨단 소재의 공급 확보는 시설 인수보다 고객 공정에서의 소재 적합성 평가와 양산 승인 시점이 중요하므로 각 단계를 구분해 추적해야 한다.\n",
+  "html": "",
+  "description": "엑시노스 2700의 8K APV, 차량용 마이크로 LED 패키지, PQC 보안 반도체, FPGA 검증과 반도체 소재 사업 소식을 정리합니다.",
+  "issueNumber": 178
+}
