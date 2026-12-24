@@ -1,7 +1,7 @@
 {
   "timezone": "Asia/Seoul",
   "first": 114,
-  "last": 177,
+  "last": 178,
   "issues": [
     {
       "issue": 114,
@@ -2048,6 +2048,38 @@
           "key": "globalwafers-micron-bond-shareholder-approval-20261222",
           "url": "https://www.digitimes.com/news/a20261222PD200/globalwafers-capacity-micron-demand-2027.html",
           "publicationDate": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "issue": 178,
+      "issueDate": "2026-12-24",
+      "slug": "semicon-insights-178",
+      "articles": [
+        {
+          "key": "samsung-exynos-2700-apv-8k-disclosure-20261223",
+          "url": "https://www.sammobile.com/news/galaxy-s27-exynos-2700-chip-official-33-percent-more-powerful-gpu/",
+          "publicationDate": "2026-12-23"
+        },
+        {
+          "key": "globaltechnology-0504-transparent-microled-package-20261223",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=67293",
+          "publicationDate": "2026-12-23"
+        },
+        {
+          "key": "infineon-pqc-ready-shipment-outlook-2031-20261223",
+          "url": "https://www.e4ds.com/sub_view.asp?idx=24457",
+          "publicationDate": "2026-12-23"
+        },
+        {
+          "key": "nexora-haps-fpga-eda-sales-mix-20261223",
+          "url": "https://www.digitimes.com/news/a20261222PD209.html",
+          "publicationDate": "2026-12-23"
+        },
+        {
+          "key": "qnity-hsinchu-38m-materials-campus-acquisition-agreement-20261223",
+          "url": "https://ir.qnityelectronics.com/press-releases/detail/89/qnity-enters-agreement-to-acquire-taiwan-campus-to-meet-accelerating-ai-demand-for-advanced-chips-and-advanced-packaging",
+          "publicationDate": "2026-12-23"
         }
       ]
     }
