@@ -1,7 +1,7 @@
 {
   "timezone": "Asia/Seoul",
   "first": 114,
-  "last": 178,
+  "last": 179,
   "issues": [
     {
       "issue": 114,
@@ -2080,6 +2080,38 @@
           "key": "qnity-hsinchu-38m-materials-campus-acquisition-agreement-20261223",
           "url": "https://ir.qnityelectronics.com/press-releases/detail/89/qnity-enters-agreement-to-acquire-taiwan-campus-to-meet-accelerating-ai-demand-for-advanced-chips-and-advanced-packaging",
           "publicationDate": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "issue": 179,
+      "issueDate": "2026-12-25",
+      "slug": "semicon-insights-179",
+      "articles": [
+        {
+          "key": "samsung-snstech-euv-blank-mask-requalification-20261224",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=67390",
+          "publicationDate": "2026-12-24"
+        },
+        {
+          "key": "samsung-electromechanics-broadcom-glass-core-initial-reliability-20261224",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=67378",
+          "publicationDate": "2026-12-24"
+        },
+        {
+          "key": "renesas-atom-humanoid-semiconductor-mou-20261224",
+          "url": "https://www.channelnewsasia.com/business/renesas-and-robotics-startup-atom-agree-develop-humanoid-robot-chips-6735766",
+          "publicationDate": "2026-12-24"
+        },
+        {
+          "key": "kanc-waveroad-8inch-gan-device-validation-20261224",
+          "url": "https://www.etnews.com/20261220000088",
+          "publicationDate": "2026-12-24"
+        },
+        {
+          "key": "vadzo-falcon1335crs-usb-fixed-focus-validation-20261224",
+          "url": "https://www.newswire.com/newsroom/en/electronics-and-engineering/vadzo-imaging-validates-fixed-focus-performance-on-falcon-1335crs-onsemi-ar13-1564805",
+          "publicationDate": "2026-12-24"
         }
       ]
     }
