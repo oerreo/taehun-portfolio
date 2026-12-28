@@ -1,7 +1,7 @@
 {
   "timezone": "Asia/Seoul",
   "first": 114,
-  "last": 179,
+  "last": 180,
   "issues": [
     {
       "issue": 114,
@@ -2112,6 +2112,38 @@
           "key": "vadzo-falcon1335crs-usb-fixed-focus-validation-20261224",
           "url": "https://www.newswire.com/newsroom/en/electronics-and-engineering/vadzo-imaging-validates-fixed-focus-performance-on-falcon-1335crs-onsemi-ar13-1564805",
           "publicationDate": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "issue": 180,
+      "issueDate": "2026-12-28",
+      "slug": "semicon-insights-180",
+      "articles": [
+        {
+          "key": "skhynix-8high-hbm4e-mass-production-20261227",
+          "url": "https://news.skhynix.com/en/mass-production-hbm4e/",
+          "publicationDate": "2026-12-27"
+        },
+        {
+          "key": "taesung-jwmt-hybrid-etching-tgv-contract-20261228",
+          "url": "https://www.newspim.com/news/view/20261228000367",
+          "publicationDate": "2026-12-28"
+        },
+        {
+          "key": "nowrobotics-domestic-npu-vla-robot-demonstration-20261228",
+          "url": "https://view.asiae.co.kr/article/2026122809222510843",
+          "publicationDate": "2026-12-28"
+        },
+        {
+          "key": "samsungdisplay-1100hz-qd-oled-dual-triple-mode-ces-20261227",
+          "url": "https://news.samsungdisplay.com/34561?category=55&page=1&type=list",
+          "publicationDate": "2026-12-27"
+        },
+        {
+          "key": "di-samsung-xian-semiconductor-test-equipment-order-20261228",
+          "url": "https://www.fntoday.co.kr/news/articleView.html?idxno=411853",
+          "publicationDate": "2026-12-28"
         }
       ]
     }
