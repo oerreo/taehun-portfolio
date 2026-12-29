@@ -1,7 +1,7 @@
 {
   "timezone": "Asia/Seoul",
   "first": 114,
-  "last": 180,
+  "last": 181,
   "issues": [
     {
       "issue": 114,
@@ -2144,6 +2144,38 @@
           "key": "di-samsung-xian-semiconductor-test-equipment-order-20261228",
           "url": "https://www.fntoday.co.kr/news/articleView.html?idxno=411853",
           "publicationDate": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "issue": 181,
+      "issueDate": "2026-12-29",
+      "slug": "semicon-insights-181",
+      "articles": [
+        {
+          "key": "skhynix-shbm-3d-dram-testline-20261228",
+          "url": "https://www.hankyung.com/article/2026122868641",
+          "publicationDate": "2026-12-28"
+        },
+        {
+          "key": "signatureip-cacheplex-coherent-noc-evaluation-20261228",
+          "url": "https://www.einpresswire.com/article/965125666/signatureip-introduces-cacheplex-a-physically-aware-coherent-network-on-chip-for-multi-core-cpu-subsystems",
+          "publicationDate": "2026-12-28"
+        },
+        {
+          "key": "unosilicon-industrial-sensor-mcu-scaleup-tips-20261228",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=67471",
+          "publicationDate": "2026-12-28"
+        },
+        {
+          "key": "vadzo-armor234mgs-fpdlinkiii-15m-validation-20261228",
+          "url": "https://www.accessnewswire.com/newsroom/en/electronics-and-engineering/vadzo-imaging-validates-15m-fpd-link-iii-camera-transmission-for-remote-1565749",
+          "publicationDate": "2026-12-28"
+        },
+        {
+          "key": "samsungdisplay-everysight-rgb-oledos-ar-mou-20261229",
+          "url": "https://news.samsungdisplay.com/34562",
+          "publicationDate": "2026-12-29"
         }
       ]
     }
