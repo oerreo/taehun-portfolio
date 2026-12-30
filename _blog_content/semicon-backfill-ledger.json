@@ -1,7 +1,7 @@
 {
   "timezone": "Asia/Seoul",
   "first": 114,
-  "last": 181,
+  "last": 182,
   "issues": [
     {
       "issue": 114,
@@ -2175,6 +2175,38 @@
         {
           "key": "samsungdisplay-everysight-rgb-oledos-ar-mou-20261229",
           "url": "https://news.samsungdisplay.com/34562",
+          "publicationDate": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "issue": 182,
+      "issueDate": "2026-12-30",
+      "slug": "semicon-insights-182",
+      "articles": [
+        {
+          "key": "techwing-samsung-memory-test-handler-co-development-20261229",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=67522",
+          "publicationDate": "2026-12-29"
+        },
+        {
+          "key": "moorethreads-s6000-t1000-gpu-musa-conference-20261229",
+          "url": "https://www.yicaiglobal.com/news/chinas-moore-threads-unveils-new-generation-gpu-products",
+          "publicationDate": "2026-12-29"
+        },
+        {
+          "key": "nota-recap-kv-asq-iclr-2027-acceptance-20261229",
+          "url": "https://www.e4ds.com/sub_view.asp?idx=24510",
+          "publicationDate": "2026-12-29"
+        },
+        {
+          "key": "chipmos-jtron-test-equipment-maintenance-investment-20261229",
+          "url": "https://www.prnewswire.com/news-releases/chipmos-announces-participation-in-jtron-technologys-private-placement-as-semiconductor-test-demand-outpaces-capacity-302975694.html",
+          "publicationDate": "2026-12-29"
+        },
+        {
+          "key": "silwerk-assam-sic-bare-wafer-epitaxy-facility-approval-20261229",
+          "url": "https://www.indiatodayne.in/amp/assam/story/assam-cabinet-approves-rs-1618-crore-semiconductor-project-rs-10125-crore-defence-unit-1493592-2026-12-29",
           "publicationDate": "2026-12-29"
         }
       ]
