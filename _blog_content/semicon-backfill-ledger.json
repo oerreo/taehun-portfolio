@@ -1,7 +1,7 @@
 {
   "timezone": "Asia/Seoul",
   "first": 114,
-  "last": 182,
+  "last": 183,
   "issues": [
     {
       "issue": 114,
@@ -2208,6 +2208,38 @@
           "key": "silwerk-assam-sic-bare-wafer-epitaxy-facility-approval-20261229",
           "url": "https://www.indiatodayne.in/amp/assam/story/assam-cabinet-approves-rs-1618-crore-semiconductor-project-rs-10125-crore-defence-unit-1493592-2026-12-29",
           "publicationDate": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "issue": 183,
+      "issueDate": "2026-12-31",
+      "slug": "semicon-insights-183",
+      "articles": [
+        {
+          "key": "skhynix-asml-duv-lithography-equipment-acquisition-20261230",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=67630",
+          "publicationDate": "2026-12-31"
+        },
+        {
+          "key": "robosense-sc1-spad-soc-native-rgbd-camera-20261230",
+          "url": "https://www.prnewswire.com/news-releases/robosense-launches-space-camera-a-unified-perception-gateway-for-physical-ai-302976346.html",
+          "publicationDate": "2026-12-30"
+        },
+        {
+          "key": "samsung-dbhitek-200mm-gan-equipment-sale-review-20261230",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=67600",
+          "publicationDate": "2026-12-30"
+        },
+        {
+          "key": "chemtros-dongjin-krf-photoresist-polymer-new-nand-allocation-20261230",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=67608",
+          "publicationDate": "2026-12-30"
+        },
+        {
+          "key": "vadzo-falcon821brh-raw-bayer-usb-autofocus-launch-20261230",
+          "url": "https://www.accessnewswire.com/newsroom/en/electronics-and-engineering/vadzo-imaging-introduces-falcon-821brh-8mp-raw-bayer-usb-camera-with-au-1567110",
+          "publicationDate": "2026-12-30"
         }
       ]
     }
