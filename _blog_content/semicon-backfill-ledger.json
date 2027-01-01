@@ -1,7 +1,7 @@
 {
   "timezone": "Asia/Seoul",
   "first": 114,
-  "last": 183,
+  "last": 184,
   "issues": [
     {
       "issue": 114,
@@ -2240,6 +2240,38 @@
           "key": "vadzo-falcon821brh-raw-bayer-usb-autofocus-launch-20261230",
           "url": "https://www.accessnewswire.com/newsroom/en/electronics-and-engineering/vadzo-imaging-introduces-falcon-821brh-8mp-raw-bayer-usb-camera-with-au-1567110",
           "publicationDate": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "issue": 184,
+      "issueDate": "2027-01-01",
+      "slug": "semicon-insights-184",
+      "articles": [
+        {
+          "key": "gpixel-gcine2252-52mp-8k-bsi-cmos-20261231",
+          "url": "https://www.gpixel.com/en/details_248.html",
+          "publicationDate": "2026-12-31"
+        },
+        {
+          "key": "smartsens-sc612hs-68mp-square-cis-launch-20261231",
+          "url": "https://m.ithome.com/html/1050148.htm",
+          "publicationDate": "2026-12-31"
+        },
+        {
+          "key": "samyang-holdings-g2n-cmp-pad-acquisition-20261231",
+          "url": "https://m.etnews.com/20261231000144",
+          "publicationDate": "2026-12-31"
+        },
+        {
+          "key": "chipbond-disco-hitec-taiwan-equipment-acquisition-disclosure-20261231",
+          "url": "https://news.cnyes.com/news/id/6710452",
+          "publicationDate": "2026-12-31"
+        },
+        {
+          "key": "korea-motir-december-2026-semiconductor-export-results-20270101",
+          "url": "https://view.asiae.co.kr/article/economic-general/2027010109344995705",
+          "publicationDate": "2027-01-01"
         }
       ]
     }
